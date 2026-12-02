@@ -7,3 +7,5 @@
 @media(prefers-reduced-motion:reduce){.dialog{animation:none}}
 /* Scene typography is light over timber; journal ink must remain dark on paper. */
 .dialog .spread h3,.dialog .spread p{color:#302b20}.dialog .spread .eyebrow{color:#635838}.dialog .spread .note{color:#61563c}.dialog .spread .action{color:#f7efd9}
+/* Keep the binding/header fixed while either spread scrolls on short screens. */
+.dialog[open]{display:flex;flex-direction:column}.dialog .header{flex-shrink:0}.dialog .spread{flex:1;min-height:0;height:auto;max-height:none}.dialog .personal{flex:1;min-height:0;height:auto}

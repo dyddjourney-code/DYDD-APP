@@ -106,8 +106,9 @@
 /* Authenticated wayfinding is registered to the unchanged source-art plane.
    Buttons move with the camera; they are never a viewport toolbar. */
 .stationSign{position:absolute;left:62.20096%;top:20.19129%;width:22.12919%;height:31.88098%;object-fit:contain;pointer-events:none;user-select:none}
-.stationEntrance{position:absolute;left:74%;top:61.5%;translate:-50% -50%;transform:none;display:inline-flex;align-items:center;gap:10px;min-width:88px;min-height:48px;padding:9px 12px;border:0;background:transparent;color:#fff8e5;text-shadow:0 1px 3px #17251d,0 2px 9px #17251d;font:600 17px/1.4 "DM Sans",sans-serif;cursor:pointer}
-.stationEntrance span{font-size:21px}.stationEntrance:hover{text-decoration:underline;text-underline-offset:6px}.stationEntrance:active{transform:translateY(1px)}
+/* Staircase center in the approved 1672 × 941 source: (1234, 512). */
+.stationEntrance{position:absolute;left:73.8%;top:54.4%;translate:-50% -50%;transform:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-width:140px;min-height:56px;padding:10px 20px;border:1px solid #f7e7bd26;border-radius:3px;background:#17281e66;box-shadow:0 2px 8px #10201622;backdrop-filter:blur(2px);color:#fff4db;text-shadow:0 1px 3px #14251c;font:600 26px/1.3 "DM Sans",sans-serif;cursor:pointer}
+.stationEntrance span{font-size:28px}.stationEntrance:hover{background:#17281ea6;border-color:#f7e7bd66}.stationEntrance:focus-visible{outline:2px solid #fff4db;outline-offset:4px}.stationEntrance:active{transform:translateY(1px)}
 .objects{position:absolute;inset:0;display:block;width:auto;pointer-events:none}
 .objects button{position:absolute;display:block;width:max-content;min-height:44px;max-width:180px;padding:9px 13px;border:1px solid #f7e7bd26;border-radius:3px;background:#17281e66;box-shadow:0 2px 8px #10201622;backdrop-filter:blur(2px);color:#fff4db;text-shadow:0 1px 3px #14251c;font:500 14px/1.4 "DM Sans",sans-serif;pointer-events:auto;cursor:pointer;translate:-50% -50%;transform:none}
 .objects button:hover{background:#17281ea6;border-color:#f7e7bd66}.objects button:active{transform:translateY(1px)}
@@ -120,7 +121,7 @@
 .tableLabel{font-size:12px!important}.tableActions{display:flex;justify-content:center;gap:14px;margin-top:24px}.tableActions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 23px;border:1px solid #efdfb6aa;border-radius:3px;background:#eee1bf;color:#203729;text-decoration:none;font:600 14px/1.4 "DM Sans",sans-serif}.tableActions a+a{background:#17312555;color:#fff1cd}.tableActions a:hover{box-shadow:inset 0 0 0 1px currentColor}
 @media(max-width:700px){
  .camera[data-art=camp]{transform:translateX(-74%)}
- .stationEntrance{font-size:16px;top:61.5%;padding:9px 12px;min-height:48px}
+ .stationEntrance{font-size:24px;padding:10px 18px;min-height:56px}
  /* Native horizontal room exploration keeps the original art immersive.
     All destinations remain attached to their real physical objects. */
  .adventure[data-stop=station] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}

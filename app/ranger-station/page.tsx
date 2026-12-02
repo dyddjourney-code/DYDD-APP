@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Suspense } from "react";
+import { ReviewAwareLink as Link } from "@/components/review-aware-link";
 import { RangerReliefMap } from "@/components/ranger-relief-map";
 import { SuggestedTrailRoute } from "@/components/suggested-trail-route";
 import { RangerDesk } from "@/components/ranger-desk";
@@ -64,7 +65,7 @@ const pathGroups = [
 
 export default function RangerStationPage() {
   return (
-    <main className="journey-shell hq-standalone-page ranger-station-page">
+    <Suspense><main id="top" className="journey-shell hq-standalone-page ranger-station-page">
       <header className="standalone-hero"><h1>Ranger Station</h1><p className="lede">Find your bearings and choose your next faithful step.</p></header>
       <div className="ranger-station-header-image">
         <img
@@ -74,9 +75,9 @@ export default function RangerStationPage() {
       </div>
 
       <nav className="ranger-orientation-strip" aria-label="Start at Ranger Station">
-        <a href="#ecosystem-map"><span>First</span><strong>Explore the map</strong></a>
-        <a href="#ranger-desk"><span>Then</span><strong>Ask your questions</strong></a>
-        <a href="/trailheads"><span>Get started</span><strong>Choose a trail</strong></a>
+        <a href="#ecosystem-map"><span>Explore</span><strong>Discovery Map</strong></a>
+        <Link href="/base-camp?scene=classroom"><span>Learn</span><strong>Discovery Center</strong></Link>
+        <a href="#ranger-desk"><span>Ask</span><strong>Ranger Desk</strong></a>
       </nav>
 
       <section id="ecosystem-map" className="ranger-map-section relief-map-section" aria-label="Interactive DYDD relief map">
@@ -86,9 +87,12 @@ export default function RangerStationPage() {
         <RangerReliefMap />
       </section>
 
+      <nav className="ranger-orientation-strip" aria-label="Discovery Map returns"><a href="#top">Ranger Station</a><Link href="/base-camp?scene=camp">Base Camp</Link></nav>
+
       <SuggestedTrailRoute />
 
       <RangerDesk />
+      <nav className="ranger-orientation-strip" aria-label="Ranger Desk returns"><a href="#top">Ranger Station</a><Link href="/base-camp?scene=camp">Base Camp</Link></nav>
 
       <section className="visual-journey-map ranger-journey-map ranger-path-finder" aria-label="What path is right for me">
         <div className="card-heading">
@@ -131,6 +135,6 @@ export default function RangerStationPage() {
           for after the foundation has been laid.
         </p>
       </section>
-    </main>
+    </main></Suspense>
   );
 }

@@ -115,3 +115,11 @@
 @media(max-width:700px){.stationSign{left:60%;width:14%}.registrationTable{bottom:calc(4% + 64px)}}
 @media(max-height:600px) and (min-width:701px){.registrationTable{bottom:calc(4% + 64px)}}
 @media(min-width:701px) and (max-aspect-ratio:6/5){.stationSign{left:53%}}
+
+/* Station wayfinding: three equally legible choices, independent of art crops. */
+.objects,.atDesk{inset:auto 4% 105px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:none}
+.objects button{position:static;min-height:52px;padding:14px 20px;font-size:15px}
+.roomReturns{position:relative;display:flex;gap:12px;flex-wrap:wrap;padding:14px 4%;background:#14251c}
+.roomReturns button{min-height:44px;padding:10px 15px;background:#20382e;border:1px solid #ccb98688;color:#f1e1b6;font:500 13px/1.4 "DM Sans",sans-serif;cursor:pointer}
+@media(max-width:700px){.objects,.atDesk{inset:auto 5% 115px;display:grid;grid-template-columns:1fr;width:90%;gap:8px}.objects button{width:100%;text-align:left;min-height:48px;font-size:14px;padding:12px 16px}.roomReturns{padding:12px 5%}.roomReturns button{font-size:12px}}
+@media(max-height:600px) and (min-width:701px){.objects,.atDesk{bottom:94px}.objects button{min-height:46px;padding:10px 16px}}

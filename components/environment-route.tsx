@@ -21,10 +21,11 @@ function environmentFor(pathname: string): Environment | null {
     description: "Step inside. Get to know the landscape, ask your questions, and find a good place to begin.",
     invitation: "Find your bearings",
     contentTitle: "A little direction for the journey.",
-    contentDescription: "Explore the map, then bring your questions to the ranger desk.",
+    contentDescription: "Explore the Discovery Map, open the Discovery Center, or bring your questions to the Ranger Desk.",
     objects: [
-      { href: "#ecosystem-map", title: "The map table", description: "Explore how the journey fits together",x:44,y:56 },
-      { href: "#ranger-desk", title: "The ranger desk", description: "Ask Dydi about your next step",x:85,y:61 },
+      { href: "#ecosystem-map", title: "Discovery Map", description: "Explore how the journey fits together",x:32,y:56 },
+      { href: "/base-camp?scene=classroom", title: "Discovery Center", description: "Open the existing course library",x:58,y:40 },
+      { href: "#ranger-desk", title: "Ranger Desk", description: "Find answers to your questions",x:85,y:61 },
     ],
   };
   if (path === "/trailheads") return {
@@ -99,7 +100,7 @@ export function EnvironmentRoute({ pathname, children }: { pathname: string; chi
   if (environment.key === "journey") return (
     <div className="environment-route environment-route--journey course-cabin">
       <div className="course-cabin-art" aria-hidden="true" />
-      <header className="course-cabin-arrival"><ReviewAwareLink href="/trailheads">← Trailheads</ReviewAwareLink><span>{pathname === "/journey" ? "Learning Center · Journey classroom" : "The reading room"}</span><ReviewAwareLink href={`/field-kit/reflections/${courseSlug}`}>Field Kit ↗</ReviewAwareLink></header>
+      <header className="course-cabin-arrival"><ReviewAwareLink href="/trailheads">← Trailheads</ReviewAwareLink><span>{pathname === "/journey" ? "Discovery Center · Journey classroom" : "The reading room"}</span><ReviewAwareLink href={`/field-kit/reflections/${courseSlug}`}>Field Kit ↗</ReviewAwareLink></header>
       <div className="environment-destination" id="destination-content" tabIndex={-1}><div className="environment-original-content">{children}</div></div>
     </div>
   );

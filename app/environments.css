@@ -124,7 +124,7 @@
 .environment-route .game-support { margin-top: 60px; }
 .environment-route :is(#ecosystem-map, #ranger-desk) { scroll-margin-top: 32px; }
 .environment-route :is(.ranger-station-page, .trailhead-renewal, .fieldkit-renewal, .fireside-page) > .standalone-hero { display: none !important; }
-.environment-route .ranger-orientation-strip { display: none !important; }
+.environment-route .ranger-orientation-strip { display: grid !important; margin-block: 24px; }
 .environment-route :is(h2, h3, h4) { text-wrap: pretty; }
 .environment-route .environment-original-content p { color: var(--environment-copy); }
 /* Ranger: open map table and working desk, not a stack of bordered panels. */

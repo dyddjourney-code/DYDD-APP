@@ -98,12 +98,13 @@ export function CourseBook({ onClose, courses }: { onClose: () => void; courses:
     >
       <header className={styles.header}>
         <div>
-          <p className={styles.imprint}>Learning Center · Field Library</p>
+          <p className={styles.imprint}>Discovery Center · Field Library</p>
           <ReviewAwareLink href="/base-camp?scene=camp" onClick={event=>{event.preventDefault();const url=new URL(location.href);url.pathname="/base-camp";url.searchParams.set("scene","camp");url.searchParams.delete("book");location.assign(url.pathname+url.search+url.hash);}}>Base Camp</ReviewAwareLink>
+          <ReviewAwareLink href="/base-camp?scene=station" onClick={event=>{event.preventDefault();const url=new URL(location.href);url.pathname="/base-camp";url.searchParams.set("scene","station");url.searchParams.delete("book");location.assign(url.pathname+url.search+url.hash);}}>Ranger Station</ReviewAwareLink>
           <h2 id={`${id}-title`}>Explore Courses</h2>
           <p id={`${id}-description`} className={styles.srOnly}>Use the course tabs to turn pages. Open a course or its connected assessment.</p>
         </div>
-        <button type="button" className={styles.close} onClick={closeBook} aria-label="Close course book" autoFocus>
+        <button type="button" className={styles.close} onClick={closeBook} aria-label="Close course book and return to Discovery Center" autoFocus>
           <span aria-hidden="true">×</span>
         </button>
       </header>

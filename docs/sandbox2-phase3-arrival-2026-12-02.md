@@ -19,3 +19,8 @@ Optional welcome video deferred; none was approved. No database/provider/scoring
 Evidence and release proof: workspace `outputs/dydd-sandbox2-2026-12-02/phase3/HANDOFF.md` and accompanying native safe-GET reports. All non-GET/HEAD/OPTIONS browser requests are intercepted before transport. Actual signed-in `/hq` can sync existing Passport awards, so no real learner session is used for this presentation QA.
 
 Independent source review found no concrete blocker. Existing server `getUser()`/middleware may refresh real sessions and rotate auth cookies; browser interception does not observe server-to-provider calls. QA uses no real learner auth/refresh session and does not claim transaction-free real-user navigation. Preserving existing auth refresh is intentional, not a provider redesign.
+
+
+## Superseded arrival boundary
+
+The authorized correction pass replaces the automatic-review gateway with a genuine customer-auth checkpoint. See `sandbox2-arrival-corrections-2026-12-02.md`; earlier verification above describes the prior release, not the current entry policy.

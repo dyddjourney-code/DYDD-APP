@@ -4,66 +4,43 @@ import { getSupabaseConfig } from "./lib/supabase/config";
 
 export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
-  // Sandbox review is not a learner login. Preserve only the already-authorized
-  // preview credential across plain links and existing gold-bar browser sessions.
-  const sandbox = process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox";
-  const token = process.env.DYDD_REVIEW_TOKEN;
-  const key = request.nextUrl.searchParams.get("key");
-  const review = request.nextUrl.searchParams.get("review");
-  const validQuery = Boolean(token && key === token && (review === "new" || review === "owner"));
-  const validCookie = Boolean(token && request.cookies.get("dydd_sandbox_review")?.value === token);
-  const previewPath = /^\/(?:hq|designpd|journey|trailheads|ranger-station|field-kit|gear|fireside|waypoints|live|camp-circle|command-center|courses|learn)(?:\/|$)/.test(request.nextUrl.pathname);
   const { anonKey, url } = getSupabaseConfig();
-
   const supabase = createServerClient(url, anonKey, {
     cookies: {
-      getAll() {
-        return request.cookies.getAll();
-      },
+      getAll() { return request.cookies.getAll(); },
       setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value }) => {
-          request.cookies.set(name, value);
-        });
-
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
-
-        cookiesToSet.forEach(({ name, options, value }) => {
-          response.cookies.set(name, value, options);
-        });
+        cookiesToSet.forEach(({ name, options, value }) => response.cookies.set(name, value, options));
       },
     },
   });
-
   const { data: { user } } = await supabase.auth.getUser();
-
-  // This origin is the isolated sandbox, including its Command Center.
-  // Route-level verified-user/admin guards remain authoritative. Never silently
-  // forward a sandbox/login navigation into the separate live-data console.
-  // Prefetched sandbox links may set a review cookie. It must never replace
-  // a genuine signed-in learner on reload or ordinary navigation.
-  if (sandbox && request.method === "GET" && previewPath && !key && validCookie && !user) {
-    const destination = request.nextUrl.clone();
-    destination.searchParams.set("review", destination.pathname.startsWith("/command-center") ? "owner" : "new");
-    destination.searchParams.set("key", token!);
-    const restored = NextResponse.redirect(destination);
-    restored.headers.set("Cache-Control", "private, no-store");
-    restored.headers.set("Referrer-Policy", "no-referrer");
-    for (const cookie of response.cookies.getAll()) restored.cookies.set(cookie);
-    return restored;
+  const path=request.nextUrl.pathname;
+  const pageRequest=request.method==="GET"&&!path.startsWith("/api/")&&!path.startsWith("/auth/")&&!path.startsWith("/_next/")&&!/\.[a-z0-9]+$/i.test(path);
+  // Sandbox2 now tests ordinary customer arrival. A review key/cookie is never
+  // a learner session, including direct scene, classroom and legacy HQ links.
+  const learnerPage=/^\/(?:hq|profile|first-launch|designpd|journey|trailheads|ranger-station|field-kit|gear|fireside|waypoints|live|camp-circle|command-center|courses|learn)(?:\/|$)/.test(path);
+  function forward(destination:URL){
+    const redirected=NextResponse.redirect(destination);
+    for(const cookie of response.cookies.getAll())redirected.cookies.set(cookie);
+    redirected.headers.set("Cache-Control","private, no-store");
+    redirected.headers.set("Referrer-Policy","no-referrer");
+    return redirected;
   }
-
-
-  if (sandbox && validQuery) {
-    response.cookies.set("dydd_sandbox_review", token!, {
-      httpOnly: true, secure: request.nextUrl.protocol === "https:",
-      sameSite: "lax", path: "/", maxAge: 60 * 60 * 24 * 7,
-    });
-    response.headers.set("Cache-Control", "private, no-store");
-    response.headers.set("Referrer-Policy", "no-referrer");
+  if(pageRequest&&learnerPage&&!user){
+    const intended=request.nextUrl.clone();intended.searchParams.delete("review");
+    if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");
+    const checkpoint=new URL("/base-camp",request.url);
+    checkpoint.searchParams.set("next",intended.pathname+intended.search);
+    return forward(checkpoint);
+  }
+  if(pageRequest&&(request.nextUrl.searchParams.has("review")||(Boolean(process.env.DYDD_REVIEW_TOKEN)&&request.nextUrl.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN))){
+    const destination=request.nextUrl.clone();destination.searchParams.delete("review");destination.searchParams.delete("key");
+    return forward(destination);
   }
   return response;
 }
-
 export const config = {
   matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)"],
 };

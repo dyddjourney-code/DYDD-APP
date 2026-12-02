@@ -103,23 +103,50 @@
 /* Scene names remain landmarks/focus targets, never panels over the artwork. */
 .adventure .title,.adventure .mapTitle{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;max-width:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;background:transparent!important;box-shadow:none!important}
 
-/* Phase3: reversible camp overlays; the approved image and source motion stay intact. */
-.stationSign{position:absolute;left:69%;top:32%;width:17%;padding:8px 12px;text-align:center;color:#f2ddb0;background:repeating-linear-gradient(2deg,#49311fe8 0 3px,#593d29ed 4px 8px,#483120ed 9px 11px);border:2px solid #967048;border-radius:2px;box-shadow:0 3px 9px #0b160dbb,inset 0 0 0 2px #2d1e18;rotate:-3deg;text-shadow:0 1px 2px #1c150e;pointer-events:none}
-.stationSign strong{display:block;font:700 clamp(16px,2vw,32px)/1.1 Georgia,serif;letter-spacing:.18em;padding-left:.18em}.stationSign span{display:block;font:600 clamp(9px,.85vw,14px)/1.6 Georgia,serif;letter-spacing:.08em;text-transform:uppercase}
-.stationEntrance{position:absolute;right:10%;top:59%;display:flex;gap:16px;align-items:center;min-height:48px;padding:12px 18px;border:1px solid #eed6a2;background:#20382eee;color:#fff0d1;box-shadow:0 4px 15px #10221980;font:600 14px/1.4 "DM Sans",sans-serif;cursor:pointer}.stationEntrance:hover{background:#35513b}.stationEntrance span{font-size:21px}
-.registrationTable{position:absolute;left:4%;bottom:5%;width:min(370px,38%);padding:22px 26px 24px;background:linear-gradient(105deg,#e5d2a9f5,#f1e1bef5 48%,#dfc99ff5);color:#263528;border:1px solid #b09565;border-bottom:10px solid #60432d;box-shadow:0 8px 28px #0d1b19aa,inset 0 0 0 4px #b79a6b44;rotate:-.6deg}.registrationTable:after{content:"";position:absolute;left:7%;right:7%;bottom:-19px;height:9px;background:#39291e;border-radius:0 0 2px 2px;z-index:-1}.tableLabel{margin:0 0 9px!important;font:700 10px/1.4 "DM Sans",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#5a452c!important}.registrationTable h2{margin:0 0 10px;font:500 clamp(21px,2vw,28px)/1.15 Georgia,serif;letter-spacing:-.02em;color:#25392a}.registrationTable p{font:400 13px/1.65 "DM Sans",sans-serif;margin:0;color:#34432f}.tableActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.tableActions:empty{display:none}.tableActions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 17px;border:1px solid #40563a;color:#223a27;font:600 13px/1.4 "DM Sans",sans-serif;text-decoration:none}.tableActions a:first-child{background:#2a432f;color:#fff2d6}.tableActions a:hover{box-shadow:inset 0 0 0 1px currentColor}.registrationTable a:focus-visible{outline-color:#243e2b}
-@media(max-width:700px){.stationSign{left:63%;top:30%;width:15%;padding:6px 9px}.stationSign strong{font-size:22px}.stationSign span{font-size:10px}.stationEntrance{right:5%;top:42%;font-size:12px;min-height:46px;padding:10px 13px;gap:10px}.registrationTable{left:5%;bottom:4%;width:90%;padding:17px 20px 19px;rotate:0}.registrationTable h2{font-size:24px}.registrationTable p{font-size:12px;line-height:1.6}.tableLabel{font-size:9px!important}.tableActions{margin-top:12px}.tableActions a{font-size:12px}}
-@media(max-height:600px) and (min-width:701px){.registrationTable{bottom:4%;padding:14px 18px;width:350px}.registrationTable h2{font-size:23px}.registrationTable p{font-size:12px}.stationEntrance{top:53%}}
-/* Keep the entire plaque and table readable inside the viewport below the header. */
-.stationSign{z-index:1}.registrationTable{bottom:calc(5% + 64px)}
-@media(max-width:700px){.stationSign{left:60%;width:14%}.registrationTable{bottom:calc(4% + 64px)}}
-@media(max-height:600px) and (min-width:701px){.registrationTable{bottom:calc(4% + 64px)}}
-@media(min-width:701px) and (max-aspect-ratio:6/5){.stationSign{left:53%}}
-
-/* Station wayfinding: three equally legible choices, independent of art crops. */
-.objects,.atDesk{inset:auto 4% 105px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:none}
-.objects button{position:static;min-height:52px;padding:14px 20px;font-size:15px}
+/* Authenticated wayfinding is registered to the unchanged source-art plane.
+   Buttons move with the camera; they are never a viewport toolbar. */
+.stationSign{position:absolute;left:62.20096%;top:26.03613%;width:22.12919%;height:26.03613%;object-fit:contain;pointer-events:none;user-select:none}
+.stationEntrance{position:absolute;left:74%;top:61.5%;translate:-50% -50%;transform:none;display:inline-flex;align-items:center;gap:10px;min-width:88px;min-height:48px;padding:9px 12px;border:0;background:transparent;color:#fff8e5;text-shadow:0 1px 3px #17251d,0 2px 9px #17251d;font:600 17px/1.4 "DM Sans",sans-serif;cursor:pointer}
+.stationEntrance span{font-size:21px}.stationEntrance:hover{text-decoration:underline;text-underline-offset:6px}.stationEntrance:active{transform:translateY(1px)}
+.objects{position:absolute;inset:0;display:block;width:auto;pointer-events:none}
+.objects button{position:absolute;display:block;width:max-content;min-height:44px;max-width:180px;padding:9px 13px;border:1px solid #f7e7bd26;border-radius:3px;background:#17281e66;box-shadow:0 2px 8px #10201622;backdrop-filter:blur(2px);color:#fff4db;text-shadow:0 1px 3px #14251c;font:500 14px/1.4 "DM Sans",sans-serif;pointer-events:auto;cursor:pointer;translate:-50% -50%;transform:none}
+.objects button:hover{background:#17281ea6;border-color:#f7e7bd66}.objects button:active{transform:translateY(1px)}
+.objects .mapObject{left:44%;top:59%;right:auto}.objects .deskObject{left:86%;top:61%;right:auto}.objects .hallObject{left:62%;top:43%;right:auto}.hallObject span{padding-left:6px}
 .roomReturns{position:relative;display:flex;gap:12px;flex-wrap:wrap;padding:14px 4%;background:#14251c}
 .roomReturns button{min-height:44px;padding:10px 15px;background:#20382e;border:1px solid #ccb98688;color:#f1e1b6;font:500 13px/1.4 "DM Sans",sans-serif;cursor:pointer}
-@media(max-width:700px){.objects,.atDesk{inset:auto 5% 115px;display:grid;grid-template-columns:1fr;width:90%;gap:8px}.objects button{width:100%;text-align:left;min-height:48px;font-size:14px;padding:12px 16px}.roomReturns{padding:12px 5%}.roomReturns button{font-size:12px}}
-@media(max-height:600px) and (min-width:701px){.objects,.atDesk{bottom:94px}.objects button{min-height:46px;padding:10px 16px}}
+/* Arrival checkpoint floats over the living camp without impersonating scenery. */
+.registrationTable{position:absolute;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(480px,calc(100% - 40px));padding:32px 34px;background:#183126ba;border:1px solid #f3e8c533;border-radius:8px;box-shadow:0 12px 40px #10211744,inset 0 1px 0 #fff2;backdrop-filter:blur(8px);color:#fff5df;z-index:4}
+.registrationTable h2{margin:0 0 16px;font:500 clamp(25px,3vw,32px)/1.2 "DM Sans",sans-serif;letter-spacing:-.025em;color:#fff5df}.registrationTable p{margin:0;font:400 15px/1.7 "DM Sans",sans-serif;color:#f0ecdd}.registrationTable p+p{margin-top:6px}
+.tableLabel{font-size:12px!important}.tableActions{display:flex;justify-content:center;gap:14px;margin-top:24px}.tableActions a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 23px;border:1px solid #efdfb6aa;border-radius:3px;background:#eee1bf;color:#203729;text-decoration:none;font:600 14px/1.4 "DM Sans",sans-serif}.tableActions a+a{background:#17312555;color:#fff1cd}.tableActions a:hover{box-shadow:inset 0 0 0 1px currentColor}
+@media(max-width:700px){
+ .camera[data-art=camp]{transform:translateX(-74%)}
+ .stationEntrance{font-size:16px;top:61.5%;padding:9px 12px;min-height:48px}
+ /* Native horizontal room exploration keeps the original art immersive.
+    All destinations remain attached to their real physical objects. */
+ .adventure[data-stop=station] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .adventure[data-stop=station] .sceneFrame::-webkit-scrollbar{display:none}
+ .adventure[data-stop=station] .camera[data-art=station]{position:relative;left:0;top:0;width:max(1137.17px,177.683dvh);height:100%;aspect-ratio:1672/941;translate:none;transform:none}
+ .adventure[data-stop=station][data-camera=hallway] .camera[data-art=station]{transform:scale(1.9)}
+ .adventure[data-stop=station][data-camera=map] .camera[data-art=station]{transform:scale(1.7)}
+ .adventure[data-stop=station][data-camera=desk] .camera[data-art=station]{transform:scale(1.75)}
+ .objects button{min-height:44px;padding:7px 10px;font-size:12px;max-width:160px}
+ .objects .mapObject{left:47.5%;top:59%}.objects .deskObject{left:86%;top:61%}.objects .hallObject{left:62%;top:43%}
+ .adventure .roomPanHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;bottom:22px;translate:-50% 0;margin:0;padding:8px 12px;border-radius:3px;background:#182a20a6;color:#fff0ce;font:500 11px/1.4 "DM Sans",sans-serif;pointer-events:none;z-index:2}
+ .registrationTable{width:calc(100% - 34px);padding:26px 23px}.registrationTable h2{font-size:27px}.registrationTable p{font-size:14px}.tableActions{gap:12px;margin-top:22px}.tableActions a{padding:10px 20px}
+ .roomReturns{padding:12px 5%}.roomReturns button{font-size:12px}
+}
+@media(max-width:360px){.objects button{font-size:10px;padding:6px}.registrationTable h2{font-size:24px}}
+@media(max-height:520px){.registrationTable{padding:20px 26px;max-width:470px}.registrationTable h2{font-size:25px;margin-bottom:10px}.registrationTable p{font-size:13px}.tableActions{margin-top:15px}}
+
+.roomPanHint{display:none}
+
+/* Portrait tablets need the same physical room exploration as phones. */
+@media(min-width:701px) and (max-aspect-ratio:6/5){
+ .adventure[data-stop=station] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .adventure[data-stop=station] .sceneFrame::-webkit-scrollbar{display:none}
+ .adventure[data-stop=station] .camera[data-art=station]{position:relative;left:0;top:0;width:177.683dvh;height:100%;translate:none;transform:none}
+ .adventure[data-stop=station][data-camera=hallway] .camera[data-art=station]{transform:scale(1.9)}
+ .adventure[data-stop=station][data-camera=map] .camera[data-art=station]{transform:scale(1.7)}
+ .adventure[data-stop=station][data-camera=desk] .camera[data-art=station]{transform:scale(1.75)}
+ .adventure .roomPanHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;bottom:22px;translate:-50% 0;margin:0;padding:8px 12px;border-radius:3px;background:#182a20a6;color:#fff0ce;font:500 12px/1.4 "DM Sans",sans-serif;pointer-events:none;z-index:2}
+}

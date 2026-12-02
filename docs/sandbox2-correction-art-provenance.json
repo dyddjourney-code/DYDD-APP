@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "foundation": "public/brand/sandbox2-jungle.webp (1672x941), unchanged",
+  "sourceCrop": [1040,245,1410,490],
+  "generatedEdit": "outputs/dydd-sandbox2-2026-12-02/porch-sign-generated.png, 1541x1021",
+  "provider": "OpenAI configured image edit / gpt-image-2; reference-image edit",
+  "deliveredAsset": "public/brand/environments/ranger-hanging-sign.webp",
+  "deliveredDimensions": [370,245],
+  "compositing": "Only generated timber board, two iron chains and two mounting plates isolated with feathered alpha. Surrounding generated porch pixels discarded. Registered to exact source crop; source art and animation patches untouched.",
+  "reproducer": "python3 scripts/sandbox2-hanging-sign.py <generatedEdit.png> public/brand/environments/ranger-hanging-sign.webp",
+  "interpretation": "Generated photorealistic artwork; not a photograph of a real sign. Noninteractive scene decoration."
+}

@@ -93,7 +93,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           </h2>
           <p className="helper-text">
             {mode === "signup"
-              ? "Create your account once, then return anytime with your email and password."
+              ? "Register with your email and password. We’ll send you a verification email. Open its confirmation link, then sign in. Check your spam folder too."
               : mode === "recovery"
                 ? "Enter your account email and we will send a reset link."
                 : isCommandCenterAccess

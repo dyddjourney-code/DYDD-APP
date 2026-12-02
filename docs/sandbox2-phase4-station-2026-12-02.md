@@ -17,3 +17,8 @@ Workspace `outputs/dydd-sandbox2-2026-12-02/phase4/` owns native GET/HEAD/OPTION
 No real account/session, submission, save, email or checkout is exercised. Existing provider refresh and HQ award bookkeeping can be server-side side effects for real identities; use only established review context and fresh anonymous contexts. Chromium touch emulation is not physical iOS/Safari certification.
 
 Book redesign/order/filtering, Field Kit journal, new Desk art/agent, Profile/Fireside redesign are later phases and intentionally absent. Parent owns visible Telegram delivery; child ledger/evidence are not delivery.
+
+
+## Superseded station presentation
+
+The authorized correction pass removes the grouped toolbar in favor of source-anchored object hotspots and native portrait room exploration; existing destinations remain. See `sandbox2-arrival-corrections-2026-12-02.md`. No later book/interior redesign is included.

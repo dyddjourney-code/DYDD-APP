@@ -41,7 +41,10 @@ from older runbooks. Original Sandbox, production, owner consoles are protected.
   changing zoom or route geometry. Closing/Escape returns focus to its legend
   trigger. Legend is a sibling outside the gesture viewport; Map guide is retained.
   Native320px QA found the enlarged Field Kit label covering Trailheads dot;
-  only that label is shifted up11px at<=360px, with every landmark unchanged.
+  only that label is shifted up11px at<=360px. Actual hosted visual review then
+  caught name-to-name crowding missed by center-hit tests; three phone text-only
+  offsets now separate Journey/Gifts and the cabin/river names. Verify zero label
+  rectangle overlaps at320/390 in normal AND fullscreen; all landmarks unchanged.
 
 `python3 scripts/sandbox2-ambient-patches.py` verifies all nine new source-only
 patches; `--write` regenerates them. Existing interior patches still verify with

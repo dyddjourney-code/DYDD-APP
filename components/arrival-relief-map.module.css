@@ -183,3 +183,10 @@ to{opacity:1;transform:none}
 /* At320px the larger Field Kit name otherwise covers the Trailheads dot.
    Move only its text, not the landmark, route, or gesture target geometry. */
 @media(max-width:360px){.hotspot[data-place=field-kit] .label{transform:translateY(-8px)}}
+/* Larger phone names need separate rows, not overlapping text near the cabin.
+   Text offsets only: every source landmark, dot and trail stays registered. */
+@media(max-width:700px){
+ .hotspot[data-side=roof] .label{bottom:38px}
+ .hotspot[data-place=spiritual-gifts] .label{transform:translateY(7px)}
+ .hotspot[data-place=fruitlife-360] .label{transform:translate(-12px,-27px)}
+}

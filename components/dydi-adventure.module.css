@@ -16,7 +16,7 @@
 .waterfall img{position:absolute;width:100%;height:100%;object-fit:fill;animation:waterFlow 1.8s linear infinite;mix-blend-mode:screen;opacity:.35}
 @keyframes waterFlow{0%{transform:translateY(-.12%);opacity:.12}50%{opacity:.48}100%{transform:translateY(.24%);opacity:.12}}
 .sourceBook{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 2px 2px #1b160c88)}
-.adventure[data-camera=steps] .camera{transform-origin:74% 53%;transform:scale(1.9);transition-duration:780ms}.adventure[data-camera=hallway] .camera{transform-origin:62% 45%;transform:scale(2.45)}.adventure[data-camera=desk] .camera{transform-origin:90% 59%;transform:scale(1.75)}.adventure[data-camera=map] .camera{transform-origin:44% 59%;transform:scale(1.85)}.adventure[data-camera=book] .camera{transform-origin:52% 62%;transform:scale(2.25);transition-duration:780ms}.adventure[data-destination]:not([data-destination=""]) .title{opacity:0;transition:opacity .4s}.adventure button:focus-visible,.adventure a:focus-visible{outline:2px solid #f3d799;outline-offset:4px}.quiet *{animation:none!important;transition:none!important}
+.adventure[data-camera=steps] .camera{transform-origin:74% 53%;transform:scale(1.9);transition-duration:780ms}.adventure[data-camera=hallway] .camera{transform-origin:62% 45%;transform:scale(2.45)}.adventure[data-camera=map] .camera{transform-origin:44% 59%;transform:scale(1.85)}.adventure[data-camera=book] .camera{transform-origin:52% 62%;transform:scale(2.25);transition-duration:780ms}.adventure[data-destination]:not([data-destination=""]) .title{opacity:0;transition:opacity .4s}.adventure button:focus-visible,.adventure a:focus-visible{outline:2px solid #f3d799;outline-offset:4px}.quiet *{animation:none!important;transition:none!important}
 @media(min-width:1800px){.sceneFrame{max-height:1100px}}
 @media(max-width:700px){.adventure{min-height:calc(100dvh - 200px)}.sceneHeader{padding:8px 5%}.route{width:100%;justify-content:space-between;gap:12px}.route button{font-size:11px}.title{top:7%;font-size:clamp(21px,5vw,32px);max-width:57%;left:5%}.sceneFrame{aspect-ratio:auto;padding-bottom:94px}.camera{position:relative;inset:auto;aspect-ratio:1672/941;transform-origin:center}.shade{bottom:94px}.start{top:auto;bottom:23px;left:5%;min-height:48px;min-width:150px;padding:10px 17px;font-size:13px}.objects,.atDesk{inset:auto 5% 16px;display:flex;justify-content:flex-start;gap:8px;flex-wrap:wrap}.objects button{position:static;font-size:11px;min-height:44px;padding:10px 12px}.objects .hallObject span{padding-left:4px}.bookObject{top:calc((100% - 94px)*.71);font-size:11px;padding:8px 12px;min-height:40px}.arrival{left:5%;bottom:12px;right:5%;gap:8px;justify-content:space-between;font-size:11px;padding:4px 10px}.arrival button{font-size:10px}.atDesk{inset:auto 5% 16px}.mapTitle{font-size:22px}.deskReturn{padding-top:0}.sceneFrame:has(.bookObject){padding-bottom:32px}.sceneFrame:has(.bookObject) .shade{bottom:32px}.sceneFrame:has(.bookObject) .bookObject{top:calc((100% - 32px)*.71)}
 }
@@ -34,7 +34,7 @@
  .shade{bottom:80px}.title{max-width:75%}
  .adventure[data-camera=steps] .camera{transform-origin:74% 53%;transform:translateX(-74%) scale(1.65)}
  .adventure[data-camera=hallway] .camera{transform-origin:62% 45%;transform:translateX(-62%) scale(1.9)}
- .adventure[data-camera=desk] .camera{transform-origin:85% 59%;transform:translateX(-85%) scale(1.8)}
+
  .adventure[data-camera=map] .camera{transform-origin:44% 59%;transform:translateX(-44%) scale(1.7)}
  .adventure[data-camera=book] .camera{transform-origin:52% 62%;transform:translateX(-52%) scale(1.9);transition-duration:780ms}
  .sceneFrame:has(.bookObject){padding-bottom:0}.sceneFrame:has(.bookObject) .shade{bottom:0}.sceneFrame:has(.bookObject) .camera{height:100%}
@@ -129,7 +129,7 @@
  .adventure[data-stop=station] .camera[data-art=station]{position:relative;left:0;top:0;width:max(1137.17px,177.683dvh);height:100%;aspect-ratio:1672/941;translate:none;transform:none}
  .adventure[data-stop=station][data-camera=hallway] .camera[data-art=station]{transform:scale(1.9)}
  .adventure[data-stop=station][data-camera=map] .camera[data-art=station]{transform:scale(1.7)}
- .adventure[data-stop=station][data-camera=desk] .camera[data-art=station]{transform:scale(1.75)}
+
  .objects button{min-height:44px;padding:7px 10px;font-size:12px;max-width:160px}
  .objects .mapObject{left:47.5%;top:59%}.objects .deskObject{left:86%;top:61%}.objects .hallObject{left:62%;top:43%}
  .adventure .roomPanHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;bottom:22px;translate:-50% 0;margin:0;padding:8px 12px;border-radius:3px;background:#182a20a6;color:#fff0ce;font:500 11px/1.4 "DM Sans",sans-serif;pointer-events:none;z-index:2}
@@ -148,7 +148,7 @@
  .adventure[data-stop=station] .camera[data-art=station]{position:relative;left:0;top:0;width:177.683dvh;height:100%;translate:none;transform:none}
  .adventure[data-stop=station][data-camera=hallway] .camera[data-art=station]{transform:scale(1.9)}
  .adventure[data-stop=station][data-camera=map] .camera[data-art=station]{transform:scale(1.7)}
- .adventure[data-stop=station][data-camera=desk] .camera[data-art=station]{transform:scale(1.75)}
+
  .adventure .roomPanHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;bottom:22px;translate:-50% 0;margin:0;padding:8px 12px;border-radius:3px;background:#182a20a6;color:#fff0ce;font:500 12px/1.4 "DM Sans",sans-serif;pointer-events:none;z-index:2}
 }
 
@@ -182,3 +182,19 @@
 .adventure[data-stop=desk] .lanterns i::after{display:none}
 
 .adventure[data-stop=desk] .roomPanHint{white-space:nowrap}
+
+/* Back-left passage in the ORIGINAL station source, x28%, y43%.
+   First walk into the depth of the passage; then veer left behind its timber.
+   Transform-only travel remains registered to the actual native pan plane. */
+.objects .deskObject{left:28%;top:43%;right:auto}
+.adventure[data-stop=station][data-camera=leftHall] .camera[data-art=station]{transform-origin:28% 43%;animation:walkLeftHall 1250ms cubic-bezier(.4,0,.2,1) both;transition:none}
+@keyframes walkLeftHall{
+  0%{transform:translateX(0) scale(1)}
+  60%{transform:translateX(0) scale(1.85)}
+  100%{transform:translateX(8%) scale(2.65)}
+}
+@media(max-width:700px),(max-aspect-ratio:6/5){.objects .deskObject{left:28%;top:43%}}
+@media(prefers-reduced-motion:reduce){.adventure[data-camera=leftHall] .camera{animation:none!important}}
+
+/* Three tightly extracted generated finds, registered to untouched station art. */
+.curiosities{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}

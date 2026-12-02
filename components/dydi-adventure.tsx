@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrivalReliefMap } from "@/components/arrival-relief-map";
+import { RangerReadingBook } from "@/components/ranger-reading-book";
 import { RangerCounter } from "@/components/ranger-counter";
 import { CourseBook, type CourseBookSummary } from "@/components/course-book";
 import styles from "./dydi-adventure.module.css";
@@ -14,7 +15,7 @@ import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit";
 export type SceneRequest = { stop: SceneStop; serial: number };
-type Camera = "rest" | "steps" | "hallway" | "desk" | "map" | "book" | "journal" | "fieldtable" | "depart";
+type Camera = "rest" | "steps" | "hallway" | "leftHall" | "map" | "book" | "journal" | "fieldtable" | "depart";
 const titles: Record<SceneStop,string> = {camp:"Welcome to Base Camp",station:"Ranger Station",desk:"Ranger Desk",relief:"Discovery Map",classroom:"Discovery Center",fieldkit:"Field Kit"};
 const art = {desk:"/brand/environments/ranger-desk-counter.webp",camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
 // Coordinates are percentages of the approved 1672 × 941 artwork, not the viewport.
@@ -83,10 +84,10 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     setStop(next);setCamera("rest");setDestination(null);onScene?.(next);
   }
   function schedule(fn:()=>void,ms:number,run:number){timer.current=setTimeout(()=>{if(version.current===run)fn();},ms);}
-  function cameraFrames(fn:()=>void,run:number){
+  function cameraFrames(fn:()=>void,run:number, duration=780){
     // Give the committed source plane a paint before starting its 780ms clock.
     // Otherwise a cold compositor can consume the timer before frame one.
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(version.current===run)schedule(fn,780,run);}));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(version.current===run)schedule(fn,duration,run);}));
   }
   function travel(next:SceneStop){
     if(!sceneAccess)return;
@@ -98,9 +99,9 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     if(reducedRef.current||next===current.current){arrive(next);return;}
     const run=version.current;
     setDestination(next);
-    // Continuous eased camera travel, one 780ms trip regardless of origin.
-    setCamera(current.current==="camp"?"steps":next==="fieldkit"?"fieldtable":next==="classroom"?"hallway":next==="desk"?"desk":next==="relief"?"map":next==="station"&&current.current==="desk"?"rest":"depart");
-    cameraFrames(()=>arrive(next),run);
+    // Source-registered travel: the Ranger Desk takes a two-leg walk into the back-left passage.
+    setCamera(current.current==="camp"?"steps":next==="fieldkit"?"fieldtable":next==="classroom"?"hallway":next==="desk"&&current.current==="station"?"leftHall":next==="relief"?"map":"depart");
+    cameraFrames(()=>arrive(next),run,current.current==="station"&&next==="desk"?1250:780);
   }
 
   useEffect(()=>{
@@ -155,7 +156,9 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     </div>:<>
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
-          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="desk"?"A welcoming timber Ranger Desk counter in the same forest station, with maps spread out and folded maps ready to take":scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, hallway ahead and ranger desk on the right":"Discovery Center with a closed Trails book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
+          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="desk"?"A welcoming timber Ranger Desk counter in the same forest station, with maps spread out and folded maps ready to take":scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, back-left Ranger Desk hallway, back-right Discovery Center passage and a relief map table":"Discovery Center with a closed Trails book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
+          {scene==="station"&&<img className={styles.curiosities} data-ranger-curiosities src="/brand/environments/ranger-natural-history-overlay.webp" alt="" aria-hidden="true" draggable={false} width={1672} height={941}/>}
+          {scene!=="camp"&&<div inert={walking} style={{display:"contents"}}><RangerReadingBook scene={scene}/></div>}
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>
           {scene==="camp"&&<BaseCampNature/>}
           {(scene==="classroom"||scene==="fieldkit")&&<DiscoveryWaterfall scene={scene}/>}
@@ -166,7 +169,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {sceneAccess&&!walking&&stop==="camp"&&<button className={styles.stationEntrance} aria-label="Enter Ranger Station" onClick={()=>travel("station")}>Enter <span aria-hidden="true">→</span></button>}
           {sceneAccess&&!walking&&stop==="station"&&<nav className={styles.objects} aria-label="Ranger Station actions">
             <button className={styles.mapObject} onClick={()=>travel("relief")}>Discovery Map</button>
-            <button className={styles.deskObject} onClick={()=>travel("desk")}>Ranger Desk</button>
+            <button className={styles.deskObject} onClick={()=>travel("desk")}><span aria-hidden="true">← </span>Ranger Desk</button>
             <button className={styles.hallObject} onClick={()=>travel("classroom")}>Discovery Center <span aria-hidden="true">→</span></button>
           </nav>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore trails</button>}
@@ -180,7 +183,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
         {(!sceneAccess||(!walking&&stop==="camp"))&&<>
           {!sceneAccess&&<BaseCampArrival status={arrivalStatus}/>}
         </>}
-        {sceneAccess&&walking&&<div className={styles.arrival} role="status">{destination==="camp"?"Returning to Base Camp":destination==="station"?"Entering Ranger Station":destination==="classroom"?"Entering Discovery Center":destination==="fieldkit"?"Approaching the Field Kit table":destination==="desk"?"Approaching Ranger Desk":"Approaching Discovery Map"}<button onClick={()=>arrive(destination!,true)}>Skip movement</button></div>}
+        {sceneAccess&&walking&&<div className={styles.arrival} role="status">{destination==="camp"?"Returning to Base Camp":destination==="station"?"Entering Ranger Station":destination==="classroom"?"Entering Discovery Center":destination==="fieldkit"?"Approaching the Field Kit table":destination==="desk"?"Through the left hallway to Ranger Desk":"Approaching Discovery Map"}<button onClick={()=>arrive(destination!,true)}>Skip movement</button></div>}
         {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}
       </div>
     </>}

@@ -1,0 +1,26 @@
+{
+  "baseline": "f25d9f38f15c453b9d03035e2fbf8094474304f6",
+  "coverSource": "public/brand/dydd-book-cover.webp (existing approved Gear/book teaching asset)",
+  "authorUrl": "https://www.amazon.com/author/john-willoughby",
+  "authorUrlSource": "app/gear/page.tsx:100",
+  "bibleScenesOnly": [
+    "station",
+    "desk"
+  ],
+  "naturalHistory": "Existing original station + source-edited tight patch overlay; full provider edit not used as foundation",
+  "naturalHistoryNativeSize": [
+    1672,
+    941
+  ],
+  "naturalHistoryOutsidePatchChangedPixels": 0,
+  "curiosityProvenance": "outputs/ranger-curiosities-2026-12-02/README.md and composite.py",
+  "physicalDetails": "Pillow projective mapping of actual cover plus procedural worn paper/leather/contact shadows; Bible label only Holy Bible",
+  "assetSha256": {
+    "public/brand/dydd-book-cover.webp": "573988aba370f23382785ba0be0dc725eb08bc291a36bbc567b95e81d062b4b5",
+    "public/brand/adventure/reading-books/classroom.webp": "5bb58b08bca8c1a3da0b33af35dd68d090738c3f6c2857fe7f167e87f9c53a89",
+    "public/brand/adventure/reading-books/desk.webp": "b7ebfbf673c5c5d4994070e3ca2c7d980022842cbb0a959c2a7cb01dd154d7b9",
+    "public/brand/adventure/reading-books/fieldkit.webp": "bc026158fd01a10a84cbf4f172e347d6d5bf5be89c8bebe4e34281e37d683279",
+    "public/brand/adventure/reading-books/station.webp": "9ffdf09f769ced42965fd0653e1bd657171a531d235eb7391dee4c3321751b7e",
+    "public/brand/environments/ranger-natural-history-overlay.webp": "46a41f20ab1f7274d61b100770913d89d686b7e82ec29700d420bfa3ac20e9ea"
+  }
+}

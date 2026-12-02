@@ -7,7 +7,9 @@ import { ForestNavigation } from "@/components/forest-navigation";
 type ChromeProps={children:React.ReactNode;courses:readonly CourseBookSummary[];arrivalStatus:ArrivalStatus|null;sceneReviewEnabled:boolean};
 function AppChromeFrame({children,courses,arrivalStatus,sceneReviewEnabled}:ChromeProps) {
  const params=useSearchParams();
- if(usePathname()!=="/base-camp"&&params.get("lane")==="fruitlife")return <>{children}</>;
+ const pathname=usePathname();
+ if(pathname==="/field-kit"&&params.get("journal")==="1"&&params.get("lane")!=="fruitlife")return <>{children}</>;
+ if(pathname!=="/base-camp"&&params.get("lane")==="fruitlife")return <>{children}</>;
  return <ForestNavigation courses={courses} arrivalStatus={arrivalStatus} sceneReviewEnabled={sceneReviewEnabled}>{children}</ForestNavigation>;
 }
 export function AppChrome({children,courses,arrivalStatus,sceneReviewEnabled}:ChromeProps) {return <Suspense fallback={children}><AppChromeFrame courses={courses} arrivalStatus={arrivalStatus} sceneReviewEnabled={sceneReviewEnabled}>{children}</AppChromeFrame></Suspense>;}

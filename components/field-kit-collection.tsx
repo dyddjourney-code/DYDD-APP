@@ -27,20 +27,8 @@ const assessmentIcons: Record<string, string> = {
   "fruitlife-360-formation": "/brand/tools/badge-icons/fruitlife-360-icon.png",
   "designpd-alignment": "/brand/tools/badge-icons/designpd-icon.png",
 };
-function ReportRow({ artifact, latest = false }: { artifact: CollectedArtifact; latest?: boolean }) {
-  const timestamp =
-    artifact.meta.find(([label]) => label === "Completed")?.[1] ??
-    artifact.detail.replace(/^Completed\s+/i, "").replace(/\.$/, "");
-  const status = artifact.meta.find(([label]) => label === "Status")?.[1];
+function ReportActions({ artifact }: { artifact: CollectedArtifact }) {
   return (
-    <article className="fieldkit-report-row">
-      <div>
-        <h5>{artifact.title}</h5>
-        <p className="fieldkit-report-date">{timestamp}{latest ? " · Latest" : ""}</p>
-        {status && status.toLowerCase() !== "completed" ? (
-          <span className="fieldkit-report-status">{status}</span>
-        ) : null}
-      </div>
       <div className="fieldkit-report-actions">
         <Link className="button secondary" href={artifact.href} target="_blank" rel="noopener noreferrer" prefetch={false}>
           {artifact.action}
@@ -51,6 +39,24 @@ function ReportRow({ artifact, latest = false }: { artifact: CollectedArtifact; 
           </Link>
         ) : <span className="fieldkit-report-status">Snapshot only — original PDF unavailable</span>}
       </div>
+  );
+}
+function ReportRow({ artifact, latest = false, journal = false }: { artifact: CollectedArtifact; latest?: boolean; journal?: boolean }) {
+  const timestamp =
+    artifact.meta.find(([label]) => label === "Completed")?.[1] ??
+    artifact.detail.replace(/^Completed\s+/i, "").replace(/\.$/, "");
+  const status = artifact.meta.find(([label]) => label === "Status")?.[1];
+  return (
+    <article className="fieldkit-report-row">
+      <div>
+        <h5>{artifact.title}</h5>
+        <p className="fieldkit-report-date">{timestamp}{latest ? " · Latest" : ""}</p>
+        {journal ? <dl className="fieldkit-journal-meta">{artifact.meta.filter(([label]) => label !== "Completed").map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl> : null}
+        {status && status.toLowerCase() !== "completed" ? (
+          <span className="fieldkit-report-status">{status}</span>
+        ) : null}
+      </div>
+      {!journal ? <ReportActions artifact={artifact} /> : null}
     </article>
   );
 }
@@ -59,7 +65,9 @@ export function FieldKitCollection({
   rounds,
   reviewParams,
   timing,
+  journal = false,
 }: {
+  journal?: boolean;
   timing?: AssessmentTimingMap;
   artifacts: CollectedArtifact[];
   rounds: Array<{
@@ -121,6 +129,7 @@ export function FieldKitCollection({
                       key={artifact.id ?? artifact.href}
                       artifact={artifact}
                       latest
+                      journal={journal}
                     />
                   ))}
                   {reports.length > 1 ? (
@@ -133,6 +142,7 @@ export function FieldKitCollection({
                           <ReportRow
                             key={artifact.id ?? artifact.href}
                             artifact={artifact}
+                            journal={journal}
                           />
                         ))}
                       </div>
@@ -146,6 +156,7 @@ export function FieldKitCollection({
               )}
             </section>
             <section aria-label={`${name} course reflections`}>
+              {journal && reports.length ? <div className="fieldkit-journal-downloads"><p className="section-label">Saved report actions</p>{reports.map((artifact) => <div key={artifact.id ?? artifact.href}><p>{artifact.title} · {artifact.meta.find(([label]) => label === "Completed")?.[1] ?? artifact.detail}</p><ReportActions artifact={artifact} /></div>)}</div> : null}
               <p className="section-label">Course Reflections</p>
               <h4>
                 {saved.length
@@ -216,10 +227,10 @@ export function FieldKitCollection({
             <p className="fieldkit-mobile-status">{main ? "Journey workbook" : reports.length ? `${reports.length} completed ${reports.length === 1 ? "report" : "reports"}` : "No completed report yet"} · {saved.length ? `${saved.length} reflection ${saved.length === 1 ? "round" : "rounds"}` : "No reflection rounds yet"}</p>
             <Link className="button secondary" href={path(`/field-kit/reflections/${slug}`)}>Review my reflections</Link>
           </div>
-          <details className="fieldkit-mobile-details">
+          {!journal ? <details className="fieldkit-mobile-details">
             <summary>Reports, workbook &amp; course details</summary>
             {collectionDetails}
-          </details>
+          </details> : null}
           <div className="fieldkit-desktop-details">{collectionDetails}</div>
         </div>
         <div className="trail-placard-foot" aria-hidden="true">

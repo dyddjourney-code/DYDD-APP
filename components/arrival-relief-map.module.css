@@ -190,3 +190,31 @@ to{opacity:1;transform:none}
  .hotspot[data-place=spiritual-gifts] .label{transform:translateY(7px)}
  .hotspot[data-place=fruitlife-360] .label{transform:translate(-12px,-27px)}
 }
+
+/* Relief review: source-registered translucent trail key on the quiet lower-left forest. */
+.legend{left:3%;bottom:8%;width:23%;max-width:300px;background:#244d35b8;backdrop-filter:blur(3px);border:1px solid #b8d29b8c;box-shadow:0 5px 20px #102b1d55,inset 0 0 22px #d3e9ad0c;border-radius:9px 3px 8px 3px;transform:none}
+.legend summary{font-size:11px;min-height:32px;padding:0 10px;letter-spacing:.6px}
+.legend nav{width:100%;max-width:none;grid-template-columns:1fr;gap:0;padding:0 5px 5px}
+.legend button{min-height:29px;font-size:11px;padding:4px 7px}
+.legendSwatches{display:none}
+.expanded .legend{left:3%;bottom:8%}
+.hotspot[data-place=start-here] .label{font-size:18px;letter-spacing:.7px;text-shadow:0 1px 3px #1d2215}
+.hotspot[data-place=expedition]{transform:translate(-10px,0) scale(var(--inverse-zoom));transform-origin:10px top}
+.hotspot[data-place=expedition] .label{font-size:13px;color:#fff1c7}
+.hotspot[data-place=fruitlife-360] .label{transform:translateY(-13px)}
+/* Keep the full selected route saturated; glow never replaces the route hue. */
+.activeTrail .trailLights{stroke:var(--route-color);filter:drop-shadow(0 0 2px var(--route-color))}
+@media(max-width:700px){
+ .legend summary{min-height:22px;font-size:8px;padding:0 5px;letter-spacing:0}
+ .legend nav{padding:0 2px 3px}
+ .legend button{min-height:20px;padding:3px 4px;font-size:8px;gap:5px}
+ .legendDot{width:5px;height:5px}
+ .hotspot[data-place=start-here] .label{font-size:13px}
+ .hotspot[data-place=expedition] .label{font-size:10px}
+ .hotspot[data-place=fruitlife-360] .label{transform:translate(-3px,-28px)}
+}
+@media(max-width:700px){.hotspot[data-place=spiritual-gifts] .label{transform:translateY(-6px)}}
+@media(max-width:700px){.hotspot[data-place=expedition] .label{transform:translateY(8px)}}
+/* At320px the top-right tools occupy the original Fruitful label; offset text
+   only into the open central ridge. The landmark dot never moves. */
+@media(max-width:360px){.hotspot[data-place=fruitlife-360] .label{transform:translate(-85px,-12px)}}

@@ -1,0 +1,50 @@
+.journal {
+  --journal-ink: #493d2c;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: clamp(16px, 3vw, 40px);
+  color: var(--journal-ink);
+  background: #f4ecd9;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 31px, #8f734c08 32px);
+}
+.journal :global(.fieldkit-hero[hidden]),
+.journal :global(.trail-showcase-art),
+.journal :global(.trail-guide-route-art),
+.journal :global(.fieldkit-mobile-summary),
+.journal :global(.trail-placard-foot) { display: none; }
+.journal :global(.fieldkit-collections),
+.journal :global(.trail-guide-routes) { display: grid; gap: 28px; }
+.journal :global(.trail-showcase),
+.journal :global(.trail-guide-route) { display: block; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.journal :global(.trail-section-title) { max-width: none; margin: 12px 0 20px; }
+.journal :global(.trail-section-title h2) { font-family: Georgia, serif; font-size: clamp(24px, 3vw, 34px); color: var(--journal-ink); }
+.journal :global(.fieldkit-collection) {
+  background: linear-gradient(90deg, #faf4e5 0%, #f8f0de 48%, #e3d5b8 50%, #faf3e3 52%, #f8f0df 100%);
+  border: 1px solid #c8b995;
+  border-radius: 4px 12px 12px 4px;
+  box-shadow: 0 5px 14px #493d2c12;
+  overflow: hidden;
+}
+.journal :global(.trail-placard-top) { color: #786342; background: transparent; border-bottom: 1px solid #c8b99580; }
+.journal :global(.trail-placard-body) { padding: clamp(16px, 3vw, 32px); }
+.journal :global(.fieldkit-collection-heading h3) { font-family: Georgia, serif; color: var(--journal-ink); }
+.journal :global(.fieldkit-desktop-details) { display: block; }
+.journal :global(.fieldkit-collection-columns) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); }
+.journal :global(.fieldkit-collection-columns > section) { min-width: 0; background: transparent; border: 0; }
+.journal :global(.fieldkit-report-row) { display: block; background: transparent; border-bottom: 1px solid #c8b99580; border-radius: 0; padding: 16px 0; }
+.journal :global(.fieldkit-report-row h5) { font-family: Georgia, serif; font-size: 19px; }
+.journal :global(.fieldkit-journal-meta) { margin: 12px 0; font-size: 13px; }
+.journal :global(.fieldkit-journal-meta > div) { display: flex; flex-wrap: wrap; gap: 8px; }
+.journal :global(.fieldkit-journal-meta dt) { color: #786342; }
+.journal :global(.fieldkit-journal-meta dd) { margin: 0; overflow-wrap: anywhere; }
+.journal :global(.fieldkit-journal-downloads) { margin-bottom: 28px; }
+.journal :global(.fieldkit-journal-downloads > div) { padding-bottom: 16px; }
+.journal :global(.fieldkit-report-actions) { display: flex; flex-wrap: wrap; gap: 8px; }
+.journal :global(.fieldkit-collection-footer) { background: transparent; border-top: 1px solid #c8b99580; margin-top: 24px; }
+@media (max-width: 620px) {
+  .journal :global(.fieldkit-collection-columns) { grid-template-columns: 1fr; gap: 24px; }
+  .journal :global(.fieldkit-collection) { background: #faf3e3; }
+}
+.journal > nav { display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;font:13px/1.5 Georgia,serif;color:#493d2c; }
+.journal > nav a { color:#405532;text-underline-offset:4px; }

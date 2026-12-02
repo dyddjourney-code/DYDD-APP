@@ -6,7 +6,8 @@ import { mapTerrain, positions, trails, routeNotes } from "./arrival-map-geograp
 import { mapPoints } from "./arrival-map-places";
 import styles from "./arrival-relief-map.module.css";
 
-const destinations = [...mapPoints, { id: "field-kit", label: "Field Kit", title: "Gather your discoveries", body: "Return to your available results, reports and Journey reflections. The discoveries you bring back from the trail have a place here.", bullets: ["Available assessment results and reports", "Journey reflections"], href: "/field-kit", cta: "Open Field Kit", type: "place" }];
+const expedition = { id: "expedition", label: "Expedition", title: "A guided leadership ascent", body: "A guided leadership ascent for Christian teams, churches, ministries, mission agencies, and organizations that know they were made for more. Expedition helps teams discover their design, align their mission, climb toward greater Kingdom impact, and return equipped to lead with clarity, courage, and purpose.", bullets: ["Discovery", "Alignment", "Formation", "Execution"], type: "place", provisional: true };
+const destinations = [...mapPoints, expedition, { id: "field-kit", label: "Field Kit", title: "Gather your discoveries", body: "Return to your available results, reports and Journey reflections. The discoveries you bring back from the trail have a place here.", bullets: ["Available assessment results and reports", "Journey reflections"], href: "/field-kit", cta: "Open Field Kit", type: "place" }];
 type View = { x: number; y: number; z: number };
 const overview: View = { x: 0, y: 0, z: 1 };
 export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { reducedMotion: boolean; onOrient: (place: "camp" | "desk") => void; onPassport: () => void }) {
@@ -111,7 +112,8 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
     moved.current = pointers.current.size > 1;
     // Capture on the actual button when present: retain native clicks while
     // still receiving drag/end events outside the image or marker.
-    ((e.target as HTMLElement).closest("button") ?? e.currentTarget).setPointerCapture(e.pointerId);
+    const capture=(e.target as HTMLElement).closest("button, summary") ? e.target as HTMLElement : e.currentTarget;
+    capture.setPointerCapture(e.pointerId);
     setDragging(true);
   }
   function move(e: PointerEvent<HTMLDivElement>) {
@@ -133,7 +135,16 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
     } else update({ ...current.current, x: current.current.x + next.x - previous.x, y: current.current.y + next.y - previous.y });
     pointers.current.set(e.pointerId, next);
   }
-  function up(e: PointerEvent<HTMLDivElement>) { pointers.current.delete(e.pointerId); origins.current.delete(e.pointerId); setDragging(pointers.current.size > 0); }
+  function up(e: PointerEvent<HTMLDivElement>) {
+    // Chromium touch can retarget a synthesized click past a pointer-events:none
+    // marker shell. Activate the actual visible touch target at release instead;
+    // a moved/multi-pointer gesture never selects a destination.
+    const marker=(e.target as HTMLElement).closest<HTMLButtonElement>("button[data-place]");
+    if(e.type === "pointerup" && e.pointerType === "touch" && marker && pointers.current.has(e.pointerId) && pointers.current.size === 1 && !moved.current){
+      e.preventDefault();choose(marker.dataset.place!,marker);
+    }
+    pointers.current.delete(e.pointerId);origins.current.delete(e.pointerId);setDragging(pointers.current.size > 0);
+  }
   return <section ref={host} className={`${styles.map} ${reducedMotion ? styles.quiet : ""} ${expanded ? styles.expanded : ""}`} aria-label="Interactive relief landscape" data-arrival-map data-expanded={expanded}>
     <div className={styles.mapHeading}><span>THE DYDD PARK</span><p>A place to discover. A trail to follow.</p></div>
     <div className={styles.table}>
@@ -141,7 +152,7 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
         <details className={styles.access}><summary aria-label="Map help and accessible destinations">Map guide</summary><div className={styles.guide}><p>Scroll or pinch to zoom. Drag to explore. Select a name and dot for details.</p><p>Keyboard: + / − to zoom, arrows to pan, Home for the whole park.</p><div className={styles.controls}><button type="button" aria-label="Zoom out" disabled={view.z <= 1} onClick={() => zoom(view.z - .25)}>−</button><output aria-label="Map zoom">{Math.round(view.z * 100)}%</output><button type="button" aria-label="Zoom in" disabled={view.z >= 3} onClick={() => zoom(view.z + .25)}>+</button><button type="button" onClick={() => update(overview)}>Whole park</button></div><nav className={styles.index} aria-label="Relief map destinations">{destinations.map(place => <button type="button" key={place.id} aria-pressed={selected === place.id} onClick={() => { host.current?.querySelector("details")?.removeAttribute("open"); choose(place.id); }}>{place.label}</button>)}</nav><button type="button" className={styles.passport} onClick={() => void openPassport()}>Open my Passport</button></div></details>
         <button type="button" className={styles.fullscreen} aria-label={expanded ? "Exit full screen map" : "Full screen map"} aria-pressed={expanded} onClick={() => void fullscreen()}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">{expanded ? <path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/> : <path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/>}</svg></button>
       </div>
-      <div ref={viewport} className={`${styles.landscape} ${dragging ? styles.dragging : ""}`} style={{aspectRatio: expanded ? undefined : `${mapTerrain.width}/${mapTerrain.height}`}} data-map-viewport tabIndex={0} aria-label="Relief map. Arrow keys pan; plus and minus zoom; Home returns to overview." onDoubleClick={e => { if ((e.target as HTMLElement).closest("button")) return; if (!moved.current) zoom(current.current.z < 2 ? 2 : 1); }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onClickCapture={e => { const dragged = moved.current; moved.current = false; if (dragged && e.detail > 0) { e.preventDefault(); e.stopPropagation(); } }} onKeyDown={e => {
+      <div ref={viewport} className={`${styles.landscape} ${dragging ? styles.dragging : ""}`} style={{aspectRatio: expanded ? undefined : `${mapTerrain.width}/${mapTerrain.height}`}} data-map-viewport tabIndex={0} aria-label="Relief map. Arrow keys pan; plus and minus zoom; Home returns to overview." onDoubleClick={e => { if ((e.target as HTMLElement).closest("button, details")) return; if (!moved.current) zoom(current.current.z < 2 ? 2 : 1); }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onClickCapture={e => { const dragged = moved.current; moved.current = false; if (dragged && e.detail > 0) { e.preventDefault(); e.stopPropagation(); } }} onKeyDown={e => {
         if (e.target !== e.currentTarget) return;
         if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "+", "=", "-", "Home"].includes(e.key)) e.preventDefault();
         if (e.key === "Home") update(overview);
@@ -159,20 +170,21 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
             {selected === "fireside" && <g className={styles.fireWarmth}><ellipse cx="86.9" cy="54.5" rx=".6" ry=".9" fill="#e4b06b" opacity=".25"/><ellipse cx="86.9" cy="54.5" rx=".17" ry=".25" fill="#f7d69a"/></g>}
             {selected === "designid" && <g transform="translate(44.3 68.5) rotate(63)"><ellipse rx=".35" ry=".9" fill="#433d29" opacity=".35" transform="translate(.12 .12)"/><path d="M0 -.85 Q.55 -.4 .25 .7 L-.25 .7 Q-.55 -.4 0 -.85" fill="#d4bb81" stroke="#665035" strokeWidth=".08"/><path d="M-.22 -.1H.22M-.22 .35H.22" stroke="#8c7248" strokeWidth=".12"/></g>}
           </svg>
-          {destinations.map(place => <button key={place.id} className={`${styles.hotspot} ${selected === place.id ? styles.selected : ""}`} type="button" data-place={place.id} data-side={place.id === "start-here" ? "left" : place.id === "ranger-station" ? "roof" : ["designid", "fireside", "trailheads", "field-kit", "designpd", "fruitlife-360"].includes(place.id) ? "left" : "right"} aria-label={`Explore ${place.label}`} aria-pressed={selected === place.id} aria-haspopup="dialog" aria-controls="arrival-map-selection" style={{ "--x": `${positions[place.id][0]}%`, "--y": `${positions[place.id][1]}%` } as CSSProperties} onClick={() => choose(place.id)}><span className={styles.pin} aria-hidden="true"/><span className={styles.label}>{place.label}</span></button>)}
-        </div>
-        <span className={styles.compass} aria-hidden="true">N<span>↑</span></span>
-      </div>
-      <details className={styles.legend} data-map-legend>
-        <summary><span className={styles.legendSwatches} aria-hidden="true">{trails.map(trail => <i key={trail.id} style={{ "--route-color": trail.color } as CSSProperties}/>)}</span>Trail lights<span className={styles.legendChevron} aria-hidden="true">⌃</span></summary>
+      <details className={styles.legend} open={plane.width === 0 || plane.width > 900} data-map-legend>
+        <summary><span className={styles.legendSwatches} aria-hidden="true">{trails.map(trail => <i key={trail.id} style={{ "--route-color": trail.color } as CSSProperties}/>)}</span>Trail legend<span className={styles.legendChevron} aria-hidden="true">⌃</span></summary>
         <nav aria-label="Trail lights and destination details">{trails.map(trail => {
           const place = destinations.find(destination => destination.id === trail.id)!;
           return <button key={trail.id} type="button" aria-pressed={selected === trail.id} aria-haspopup="dialog" aria-controls="arrival-map-selection" style={{ "--route-color": trail.color } as CSSProperties} onClick={event => choose(trail.id, event.currentTarget)}><span className={styles.legendDot} aria-hidden="true"/>{place.label}</button>;
         })}</nav>
       </details>
+          {destinations.map(place => <button key={place.id} className={`${styles.hotspot} ${selected === place.id ? styles.selected : ""}`} type="button" data-place={place.id} data-side={place.id === "start-here" ? "left" : place.id === "ranger-station" ? "roof" : ["designid", "fireside", "trailheads", "field-kit", "designpd", "fruitlife-360", "spiritual-gifts"].includes(place.id) ? "left" : "right"} aria-label={`Explore ${place.label}`} aria-pressed={selected === place.id} aria-haspopup="dialog" aria-controls="arrival-map-selection" style={{ "--x": `${positions[place.id][0]}%`, "--y": `${positions[place.id][1]}%` } as CSSProperties} onClick={() => choose(place.id)}><span className={styles.pin} aria-hidden="true"/><span className={styles.label}>{place.label}</span></button>)}
+        </div>
+        <span className={styles.compass} aria-hidden="true">N<span>↑</span></span>
+      </div>
+
     </div>
     <dialog ref={popup} id="arrival-map-selection" className={styles.popup} aria-labelledby="map-destination-title" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePopup();}}}>
-      {active && <><button autoFocus type="button" className={styles.close} aria-label="Close destination details" onClick={closePopup}>×</button><p className={styles.place}>{active.type === "trail" ? "Explore the trail" : "A place in the park"} · {active.label}</p><h2 id="map-destination-title">{active.title}</h2>{routeNotes[active.id] && <p className={styles.routeNote}>{routeNotes[active.id]}</p>}<p>{active.body}</p><ul>{active.bullets.map(b => <li key={b}>{b}</li>)}</ul>{active.id === "ranger-station" || active.id === "base-camp" || active.id === "start-here" ? <button type="button" className={styles.link} onClick={() => { closePopup(); setExpanded(false); if(document.fullscreenElement)void document.exitFullscreen(); onOrient(active.id === "ranger-station" ? "desk" : "camp"); }}>{active.cta}<span aria-hidden="true">↗</span></button> : <ReviewAwareLink href={active.href} className={styles.link}>{active.cta}<span aria-hidden="true">↗</span></ReviewAwareLink>}</>}
+      {active && <><button autoFocus type="button" className={styles.close} aria-label="Close destination details" onClick={closePopup}>×</button><p className={styles.place}>{active.type === "trail" ? "Explore the trail" : "A place in the park"} · {active.label}</p><h2 id="map-destination-title">{active.title}</h2>{routeNotes[active.id] && <p className={styles.routeNote}>{routeNotes[active.id]}</p>}<p>{active.body}</p><ul>{active.bullets.map(b => <li key={b}>{b}</li>)}</ul>{active.id === "expedition" ? <p className={styles.routeNote}>Provisional expedition preview · route in development</p> : "href" in active && (active.id === "ranger-station" || active.id === "base-camp" || active.id === "start-here") ? <button type="button" className={styles.link} onClick={() => { closePopup(); setExpanded(false); if(document.fullscreenElement)void document.exitFullscreen(); onOrient(active.id === "ranger-station" ? "desk" : "camp"); }}>{active.cta}<span aria-hidden="true">↗</span></button> : "href" in active ? <ReviewAwareLink href={active.href} className={styles.link}>{active.cta}<span aria-hidden="true">↗</span></ReviewAwareLink> : null}</>}
     </dialog>
   </section>;
 }

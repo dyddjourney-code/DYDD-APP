@@ -7,6 +7,7 @@ import { hasFullReport } from "@/lib/assessments/report-recovery";
 import { previewParams, previewReflectionRounds } from "@/lib/reflections/preview";
 import { isTrailAssessmentComplete } from "@/lib/trails/catalog";
 import { FieldKitCollection } from "@/components/field-kit-collection";
+import journalStyles from "@/components/field-kit-journal-content.module.css";
 import { FieldKitLegacyLinks } from "@/components/field-kit-legacy-links";
 import { hasDesignPdCourseAccess } from "@/lib/designpd/access";
 import Link from "next/link";
@@ -17,6 +18,8 @@ import { FruitLifeCurrentAssessmentProcess } from "@/components/fruitlife-curren
 import {
   assessmentLabels,
   displayDateTime,
+  snapshotHighlights,
+  snapshotInsightRows,
   getAssessmentSnapshotsForParticipantMatch,
   getAssessmentSnapshotsForUser,
   type AssessmentSnapshotSummary,
@@ -49,6 +52,7 @@ type FieldKitPageProps = {
       fruitlife_token?: string;
       checkout?: string;
       lane?: string;
+      journal?: string;
     }
   >;
 };
@@ -68,6 +72,15 @@ type FieldKitArtifact = {
   title: string;
 };
 export const dynamic = "force-dynamic";
+// Read existing saved values through the same report extractors; no rescoring,
+// normalization, placeholder zeros or writes. Historical point units stay intact.
+function savedJournalHighlights(snapshot: AssessmentSnapshotSummary): Array<[string,string]> {
+ const scoreKeys = snapshot.assessment_type === "designid" ? ["Architect_Pts", "Artisan_Pts", "Shepherd_Pts", "Steward_Pts"]
+  : snapshot.assessment_type === "spiritual_gifts" ? ["Top1_Score", "Top2_Score", "Top3_Score", "Top4_Score", "Top5_Score"] : [];
+ const rows=[...snapshotHighlights(snapshot),...snapshotInsightRows(snapshot,scoreKeys)];
+ return [...new Map(rows.map(({label,value})=>[label,[label,value] as [string,string]])).values()];
+}
+
 function artifactDownloadHref(
   snapshot: AssessmentSnapshotSummary,
   reviewParams?: ReviewSearchParams | null,
@@ -227,6 +240,7 @@ export default async function FieldKitPage({
                   ? "/brand/tools/fruitful-life-360-logo.jpg"
                   : "/brand/tools/design-pathways-logo.jpg",
         meta: [
+          ...(rawParams?.journal === "1" ? savedJournalHighlights(snapshot) : []),
           ["Status", "Completed"],
           [
             "Completed",
@@ -434,11 +448,13 @@ export default async function FieldKitPage({
         .eq("user_id", user.id)
         .order("started_at", { ascending: false })
     : { data: [] };
+  const journal = rawParams?.journal === "1";
   return (
-    <main className="journey-shell hq-standalone-page fieldkit-renewal">
+    <main data-fieldkit-journal-content={journal ? "true" : undefined} className={`journey-shell hq-standalone-page fieldkit-renewal${journal ? ` ${journalStyles.journal}` : ""}`}>
+      {journal ? <nav aria-label="Return from personal journal"><Link href="/base-camp?scene=fieldkit">← Field Kit table</Link> · <Link href="/base-camp?scene=camp">Base Camp</Link></nav> : null}
       <TrailAnchor />
-      <FieldKitLegacyLinks />
-      <header className="standalone-hero fieldkit-hero">
+      {!journal ? <FieldKitLegacyLinks /> : null}
+      <header className="standalone-hero fieldkit-hero" hidden={journal}>
         <div>
           <p className="eyebrow">Field Kit</p>
           <h1>Field Kit</h1>
@@ -463,6 +479,7 @@ export default async function FieldKitPage({
         </aside>
       ) : null}
       <FieldKitCollection
+        journal={journal}
         timing={timing}
         artifacts={artifacts}
         rounds={reflectionRounds ?? []}

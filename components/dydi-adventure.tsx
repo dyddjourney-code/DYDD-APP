@@ -16,7 +16,7 @@ export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "
 export type SceneRequest = { stop: SceneStop; serial: number };
 type Camera = "rest" | "steps" | "hallway" | "desk" | "map" | "book" | "journal" | "fieldtable" | "depart";
 const titles: Record<SceneStop,string> = {camp:"Welcome to Base Camp",station:"Ranger Station",desk:"Ranger Desk",relief:"Discovery Map",classroom:"Discovery Center",fieldkit:"Field Kit"};
-const art = {camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-divine-design-20261125.webp",fieldkit:"/brand/environments/fieldkit-window-table.webp"};
+const art = {camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
 // Coordinates are percentages of the approved 1672 × 941 artwork, not the viewport.
 const lanterns = {fieldkit:[[48.8,17.4],[74.3,20.1],[85.8,7.6],[69.6,24.3]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
 
@@ -155,7 +155,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     </div>:<>
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
-          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, hallway ahead and ranger desk on the right":"Discovery Center with a closed Discover Your Divine Design book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
+          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, hallway ahead and ranger desk on the right":"Discovery Center with a closed Trails book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>
           {scene==="camp"&&<BaseCampNature/>}
           {(scene==="classroom"||scene==="fieldkit")&&<DiscoveryWaterfall scene={scene}/>}

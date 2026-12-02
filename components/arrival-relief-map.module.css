@@ -219,3 +219,17 @@ to{opacity:1;transform:none}
    only into the open central ridge. The landmark dot never moves. */
 @media(max-width:360px){.hotspot[data-place=fruitlife-360] .label{transform:translate(-85px,-12px)}}
 @media(max-width:360px){.hotspot[data-place=camp-circles] .label{transform:translateY(-3px)}}
+/* A translucent engraved cartographic plate: shaped corners, relief contours,
+   compass rose and fine bronze rules stay on the same source-image plane. */
+.legend{background-color:#234730c9;background-image:url('/brand/adventure/relief-trail-legend.svg');background-size:100% 100%;border:0;border-radius:0;clip-path:polygon(7% 0,93% 0,100% 7%,100% 93%,93% 100%,7% 100%,0 93%,0 7%);padding:25px 11px 20px;box-shadow:inset 0 1px 12px #e5e1b51c;backdrop-filter:blur(2px)}
+.legend summary{justify-content:center;text-transform:uppercase;letter-spacing:1.8px;font-family:Georgia,'Times New Roman',serif;font-size:12px;text-shadow:0 1px 1px #102519;min-height:29px;border-bottom:1px solid #d4c89d66;margin:0 12px 4px;padding:0 0 5px}
+.legendChevron{margin-left:4px}
+.legend nav{padding:0 8px}
+.legend button{font-size:11px;letter-spacing:.3px;min-height:29px;border-bottom:1px solid #d4cf9b18}
+.legendDot{box-shadow:0 0 0 2px #152d23,0 0 0 3px #b8bc855c}
+.hotspot[data-place=expedition]{transform:translate(-10px,-50%) scale(var(--inverse-zoom));transform-origin:10px center}
+.hotspot[data-place=expedition] .label{transform:translateY(-4px)}
+@media(max-width:700px){.legend{padding:13px 4px 10px}.legend summary{font-size:8px;letter-spacing:.6px;margin:0 5px 2px;min-height:20px;padding-bottom:2px}.legend nav{padding:0 2px}.legend button{font-size:8px;min-height:20px;letter-spacing:0}.hotspot[data-place=expedition] .label{transform:translateY(8px)}}
+/* On phone overviews the summit name sits west of its fixed summit dot,
+   leaving Expedition's eastward word fully owned and readable. */
+@media(max-width:700px){.hotspot[data-place=dydd-journey] .label{position:absolute;right:calc(100% - 3px);top:14px}}

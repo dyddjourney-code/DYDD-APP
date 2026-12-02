@@ -152,11 +152,11 @@
  .adventure .roomPanHint{display:flex;align-items:center;gap:10px;position:fixed;left:50%;bottom:22px;translate:-50% 0;margin:0;padding:8px 12px;border-radius:3px;background:#182a20a6;color:#fff0ce;font:500 12px/1.4 "DM Sans",sans-serif;pointer-events:none;z-index:2}
 }
 
-/* New writing nook to the LEFT of the original reading desk, same building. */
+/* Walk beyond the reading book toward the left back corner: plant/map-wall junction. */
 .fieldKitObject,.journalObject{position:absolute;min-height:44px;padding:10px 17px;border:1px solid #e0cf9c88;border-radius:2px;background:#17281ed9;color:#f8efd9;backdrop-filter:blur(5px);font:500 13px/1.3 "DM Sans",sans-serif;box-shadow:0 4px 14px #17251d55;cursor:pointer}
-.fieldKitObject{left:24%;top:65%;transform:translateX(-50%)}.fieldKitObject span{padding-left:12px}.journalObject{left:43%;top:78%;transform:translateX(-50%)}.fieldKitObject:hover,.journalObject:hover{background:#293d2e;border-color:#e9d49d}.journalObject:disabled{opacity:0;pointer-events:none}
-.adventure[data-camera=fieldtable] .camera{transform-origin:24% 50%;transform:scale(1.5)}.adventure[data-camera=journal] .camera{transform-origin:43% 70%;transform:scale(1.6)}
-@media(max-width:700px),(max-aspect-ratio:6/5){.camera[data-art=fieldkit]{transform:translateX(-42%)}.adventure[data-camera=fieldtable] .camera{transform:translateX(-24%) scale(1.3)}.adventure[data-camera=journal] .camera{transform:translateX(-43%) scale(1.45)}.fieldKitObject{font-size:12px;padding:10px 14px}.journalObject{font-size:12px;padding:10px 14px}.adventure[data-stop=fieldkit] .title{max-width:80%}}
+.fieldKitObject{left:46%;top:44%;transform:translateX(-50%)}.fieldKitObject span{padding-left:12px}.journalObject{left:43%;top:78%;transform:translateX(-50%)}.fieldKitObject:hover,.journalObject:hover{background:#293d2e;border-color:#e9d49d}.journalObject:disabled{opacity:0;pointer-events:none}
+.adventure[data-camera=fieldtable] .camera{transform-origin:44% 40%;transform:scale(1.5)}.adventure[data-camera=journal] .camera{transform-origin:43% 70%;transform:scale(1.6)}
+@media(max-width:700px),(max-aspect-ratio:6/5){.camera[data-art=fieldkit]{transform:translateX(-42%)}.adventure[data-camera=fieldtable] .camera{transform:translateX(-44%) scale(1.3)}.adventure[data-camera=journal] .camera{transform:translateX(-43%) scale(1.45)}.fieldKitObject{font-size:12px;padding:10px 14px}.journalObject{font-size:12px;padding:10px 14px}.adventure[data-stop=fieldkit] .title{max-width:80%}}
 @media(prefers-reduced-motion:reduce){.adventure[data-camera=fieldtable] .camera,.adventure[data-camera=journal] .camera{transition:none}}
 @media(max-width:700px),(max-aspect-ratio:6/5){
  .adventure:is([data-stop=classroom],[data-stop=fieldkit]) .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}

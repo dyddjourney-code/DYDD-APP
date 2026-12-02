@@ -116,13 +116,7 @@ export function CourseBook({ onClose, courses: availableCourses }: { onClose: ()
     >
       <header className={styles.header}>
         <div>
-          <p className={styles.imprint}>Discovery Center · Field Library</p>
-          <nav className={styles.locationLinks} aria-label="Return to camp">
-          <ReviewAwareLink href="/base-camp?scene=camp" onClick={event=>{event.preventDefault();const url=new URL(location.href);url.pathname="/base-camp";url.searchParams.set("scene","camp");url.searchParams.delete("book");location.assign(url.pathname+url.search+url.hash);}}>Base Camp</ReviewAwareLink>
-          <ReviewAwareLink href="/base-camp?scene=station" onClick={event=>{event.preventDefault();const url=new URL(location.href);url.pathname="/base-camp";url.searchParams.set("scene","station");url.searchParams.delete("book");location.assign(url.pathname+url.search+url.hash);}}>Ranger Station</ReviewAwareLink>
-          </nav>
           <h2 id={`${id}-title`}>Explore trails</h2>
-          <p className={styles.subtitle}>Trails book</p>
           <p id={`${id}-description`} className={styles.srOnly}>Use the trail tabs to turn pages. Review each trail’s access, difficulty, and guide before following its course or assessment.</p>
         </div>
         <button type="button" className={styles.close} onClick={closeBook} aria-label="Close trails book and return to Discovery Center" autoFocus>
@@ -226,14 +220,11 @@ export function CourseBook({ onClose, courses: availableCourses }: { onClose: ()
       </div>}
       </div>
       <nav className={styles.pageNavigation} aria-label="Turn trails book pages">
-        <button type="button" onClick={() => turnTo(selected - 1)} disabled={selected === 0}>← Previous trail</button>
-        <span role="status" aria-live="polite" aria-atomic="true">Trail {selected + 1} of {courses.length}</span>
-        <button type="button" onClick={() => turnTo(selected + 1)} disabled={selected === courses.length - 1}>Next trail →</button>
+        <button type="button" onClick={() => turnTo(selected - 1)} disabled={selected === 0}>← Previous</button>
+        <span className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">Trail {selected + 1} of {courses.length}</span>
+        <button type="button" onClick={() => turnTo(selected + 1)} disabled={selected === courses.length - 1}>Next →</button>
       </nav>
-      <footer className={styles.footer}>
-        <span>Discover Your Divine Design</span>
-        <ReviewAwareLink href="/assessments" data-course-link="assessments">Explore assessments →</ReviewAwareLink>
-      </footer>
+
     </dialog>
   );
 }

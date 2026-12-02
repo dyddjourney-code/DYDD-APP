@@ -91,16 +91,14 @@
    The unchanged foundation image is never filtered or animated. */
 .emission{position:absolute;inset:0;pointer-events:none}
 .emission img{position:absolute;display:block;transform:translate(-50%,-50%);object-fit:fill;filter:brightness(1)}
-/* Cache the source composite during the very short camera flight / book modal. */
-.adventure[data-destination]:not([data-destination=""]) .camera *,
-.adventure[data-destination]:not([data-destination=""]) .camera *::before,
-.adventure[data-destination]:not([data-destination=""]) .camera *::after,
-.adventure[data-camera=book] .camera *,
-.adventure[data-camera=book] .camera *::before,
-.adventure[data-camera=book] .camera *::after{animation-play-state:paused!important}
+/* Ambient source motion continues while its scene remains mounted, including
+   camera travel and the book overlay. Reduced motion is the intentional stop. */
 
 .lanterns i::after{opacity:.65;animation:none;transform:none}
 
 /* The temporary travel control must own its hit area above the persistent dock. */
 .arrival{bottom:110px;z-index:4}
 @media(max-width:700px){.arrival{bottom:164px}}
+
+/* Scene names remain landmarks/focus targets, never panels over the artwork. */
+.adventure .title,.adventure .mapTitle{position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;max-width:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;background:transparent!important;box-shadow:none!important}

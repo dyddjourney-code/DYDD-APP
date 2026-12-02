@@ -228,3 +228,8 @@
 }
 @media(max-width:360px){.walkthrough-actions{align-items:flex-start;flex-direction:column;gap:0}.walkthrough-actions .walkthrough-open{max-width:100%}.walkthrough-paging{width:100%;justify-content:space-between}.destination-switch{align-items:start}}
 @media(prefers-reduced-motion:reduce){.scene-object>span:last-child,.scene-object .object-marker{transition:none}}
+
+/* Sandbox2 scene names remain accessible landmarks/dialog names without large
+   title overlays. Course/body headings and all room controls are unchanged. */
+.game-world .environment-scene-copy>h1,
+.game-overlay .destination-intro>h2#game-panel-title{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;background:transparent!important;box-shadow:none!important}

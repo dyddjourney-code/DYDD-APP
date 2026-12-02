@@ -5,6 +5,7 @@ import styles from "./base-camp-nature.module.css";
 const foliage = [
   { name: "camp-leaf-center", box: [994, 451, 94, 81], delay: "-2.6s" },
   { name: "camp-vine", box: [685, 88, 41, 159], delay: "-1.8s" },
+  { name: "camp-vine-center", box: [1011, 3, 30, 309], delay: "-5.2s" },
   { name: "camp-leaf", box: [1355, 527, 204, 88], delay: "-.7s" },
   { name: "camp-leaf-low", box: [1456, 735, 175, 112], delay: "-3.4s" },
 ] as const;
@@ -19,9 +20,10 @@ export function BaseCampNature() {
     <div className={styles.fall} style={position([865, 201, 45, 76])} data-source-waterfall>
       <img className={styles.water} src="/brand/nature/camp-fall.png" alt="" draggable={false} />
       <img className={`${styles.water} ${styles.secondWater}`} src="/brand/nature/camp-fall.png" alt="" draggable={false} />
+      <img className={`${styles.water} ${styles.thirdWater}`} src="/brand/nature/camp-fall.png" alt="" draggable={false} />
     </div>
     {foliage.map(({ name, box, delay }) => <img key={name}
-      className={`${styles.foliage} ${name === "camp-vine" ? styles.vine : styles.leaf}`}
+      className={`${styles.foliage} ${name.startsWith("camp-vine") ? styles.vine : styles.leaf}`}
       src={`/brand/nature/${name}.png`} alt="" draggable={false}
       data-source-foliage={name} style={{ ...position(box), animationDelay: delay }} />)}
   </div>;

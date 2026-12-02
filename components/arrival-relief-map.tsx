@@ -99,8 +99,8 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
     const old = current.current; const scale = Math.max(1, Math.min(3, z)) / old.z;
     update({ z, x: x - (x - old.x) * scale, y: y - (y - old.y) * scale });
   }
-  function choose(id: string) {
-    opener.current = host.current?.querySelector(`[aria-label="Explore ${destinations.find(place => place.id === id)?.label}"]`) as HTMLElement | null;
+  function choose(id: string, trigger?: HTMLElement) {
+    opener.current = trigger ?? host.current?.querySelector(`[aria-label="Explore ${destinations.find(place => place.id === id)?.label}"]`) as HTMLElement | null;
     setSelected(id);
     requestAnimationFrame(() => { if (!popup.current?.open) popup.current?.showModal(); });
   }
@@ -163,6 +163,13 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport }: { redu
         </div>
         <span className={styles.compass} aria-hidden="true">N<span>↑</span></span>
       </div>
+      <details className={styles.legend} data-map-legend>
+        <summary><span className={styles.legendSwatches} aria-hidden="true">{trails.map(trail => <i key={trail.id} style={{ "--route-color": trail.color } as CSSProperties}/>)}</span>Trail lights<span className={styles.legendChevron} aria-hidden="true">⌃</span></summary>
+        <nav aria-label="Trail lights and destination details">{trails.map(trail => {
+          const place = destinations.find(destination => destination.id === trail.id)!;
+          return <button key={trail.id} type="button" aria-pressed={selected === trail.id} aria-haspopup="dialog" aria-controls="arrival-map-selection" style={{ "--route-color": trail.color } as CSSProperties} onClick={event => choose(trail.id, event.currentTarget)}><span className={styles.legendDot} aria-hidden="true"/>{place.label}</button>;
+        })}</nav>
+      </details>
     </div>
     <dialog ref={popup} id="arrival-map-selection" className={styles.popup} aria-labelledby="map-destination-title" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePopup();}}}>
       {active && <><button autoFocus type="button" className={styles.close} aria-label="Close destination details" onClick={closePopup}>×</button><p className={styles.place}>{active.type === "trail" ? "Explore the trail" : "A place in the park"} · {active.label}</p><h2 id="map-destination-title">{active.title}</h2>{routeNotes[active.id] && <p className={styles.routeNote}>{routeNotes[active.id]}</p>}<p>{active.body}</p><ul>{active.bullets.map(b => <li key={b}>{b}</li>)}</ul>{active.id === "ranger-station" || active.id === "base-camp" || active.id === "start-here" ? <button type="button" className={styles.link} onClick={() => { closePopup(); setExpanded(false); if(document.fullscreenElement)void document.exitFullscreen(); onOrient(active.id === "ranger-station" ? "desk" : "camp"); }}>{active.cta}<span aria-hidden="true">↗</span></button> : <ReviewAwareLink href={active.href} className={styles.link}>{active.cta}<span aria-hidden="true">↗</span></ReviewAwareLink>}</>}

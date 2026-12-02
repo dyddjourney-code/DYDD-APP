@@ -1,0 +1,12 @@
+{
+  "source": "/brand/sandbox2-jungle.webp",
+  "sourceBounds": [
+    1011,
+    3,
+    1041,
+    312
+  ],
+  "output": "/brand/nature/camp-vine-center.png",
+  "sha256": "cad9dbfc6aaa17719cb2b3e969307158e970c0d2d446b2981a55cdc02a64c1e4",
+  "mask": "Source-registered narrow hanging-vine trace with .55px feather; source RGB unchanged."
+}

@@ -1,10 +1,16 @@
 .nature{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* The stationary source-shaped mask excludes the rock/trees. Three staggered
+   source-water layers keep downward flow present at EVERY wrap. */
 .fall{position:absolute;isolation:isolate;overflow:hidden;mask-image:url('/brand/nature/camp-fall.png');mask-size:100% 100%;mask-repeat:no-repeat}
-.water{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:.72;animation:waterSlip 2.6s linear infinite}
-.secondWater{animation-delay:-1.3s}
-.foliage{position:absolute;display:block;object-fit:fill;will-change:transform;animation:breeze 5.8s ease-in-out infinite}
-.vine{transform-origin:50% 0;animation-duration:6.8s}
+.water{position:absolute;inset:0;display:block;width:100%;height:100%;opacity:.85;will-change:transform,opacity;animation:waterSlip 2.8s linear infinite}
+.secondWater{animation-delay:-.933333s}
+.thirdWater{animation-delay:-1.866667s}
+.foliage{position:absolute;display:block;object-fit:fill;will-change:transform;animation:leafBreeze 8.4s ease-in-out infinite}
+.vine{transform-origin:50% 0;animation-name:vineSway;animation-duration:9.6s}
 .leaf{transform-origin:92% 50%}
-@keyframes breeze{0%,100%{transform:translateX(-.5px) rotate(-.12deg)}45%{transform:translateX(1.5px) rotate(.2deg)}72%{transform:translateX(.3px) rotate(.05deg)}}
-@keyframes waterSlip{0%{transform:translateY(-2.4px) scaleY(1.08);opacity:0}25%{opacity:.88}50%{opacity:.72}75%{opacity:.88}100%{transform:translateY(3.8px) scaleY(1.08);opacity:0}}
-@media(prefers-reduced-motion:reduce){.nature *{animation:none!important;will-change:auto}.water,.stream{opacity:0}.foliage{transform:none}}
+@keyframes leafBreeze{0%,100%{transform:translate(-1px,.3px) rotate(-.45deg)}45%{transform:translate(3px,-.8px) rotate(.65deg)}72%{transform:translate(.4px,-.2px) rotate(.12deg)}}
+@keyframes vineSway{0%,100%{transform:rotate(-1.3deg)}45%{transform:rotate(1.65deg)}74%{transform:rotate(.25deg)}}
+@keyframes waterSlip{0%{transform:translateY(-12px) scaleY(1.24);opacity:0}22%{opacity:.95}50%{opacity:.85}78%{opacity:.95}100%{transform:translateY(12px) scaleY(1.24);opacity:0}}
+/* Quiet mode deliberately shows the unchanged still illustration and steady
+   lighting: no drift, shimmer, flashes or synthetic replacement water. */
+@media(prefers-reduced-motion:reduce){.nature *{animation:none!important;will-change:auto}.water{opacity:0}.foliage{transform:none}}

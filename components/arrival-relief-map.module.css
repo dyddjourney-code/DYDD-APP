@@ -27,8 +27,8 @@
 .trails path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
 .hotspot{position:absolute;left:var(--x);top:var(--y);display:flex;align-items:center;gap:6px;min-width:44px;min-height:44px;border:0!important;background:transparent!important;color:#fff4d5!important;padding:4px 6px!important;cursor:pointer;z-index:1;transform:translate(-10px,-50%) scale(var(--inverse-zoom));transform-origin:10px center;white-space:nowrap;text-shadow:0 1px 3px #1d3025,0 1px 8px #1d3025}
 .map .hotspot:active:not(:disabled){transform:translate(-10px,-50%) scale(var(--inverse-zoom))}
-.pin{width:7px;height:7px;flex:none;border-radius:50%;background:#f4dfb0;border:1px solid #35513a;box-shadow:0 1px 4px #1c3027}
-.label{font-size:11px;line-height:1.2;font-weight:600;letter-spacing:.1px}
+.pin{width:8px;height:8px;flex:none;border-radius:50%;background:#f4dfb0;border:1px solid #35513a;box-shadow:0 1px 4px #1c3027}
+.label{font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.1px}
 .selected .pin{background:#fff4cf;box-shadow:0 0 0 3px #edd59c33}
 .selected .label{text-decoration:underline;text-underline-offset:4px}
 .hotspot:hover .label{color:#fff}
@@ -69,9 +69,9 @@ to{opacity:1;transform:none}
 .fullscreen,.access summary{min-width:36px;min-height:36px}
 .access summary{font-size:9px;padding:7px 9px}
 .fullscreen{padding:6px}
-.label{font-size:8px;letter-spacing:0}
+.label{font-size:9px;letter-spacing:0}
 .hotspot{gap:3px}
-.pin{width:5px;height:5px}
+.pin{width:6px;height:6px}
 .compass{left:12px;top:12px;font-size:7px}
 .compass span{font-size:18px}
 
@@ -79,7 +79,7 @@ to{opacity:1;transform:none}
 .popup h2{font-size:23px!important}
 .popup p{font-size:12px}
 .guide{width:260px}
-.expanded .label{font-size:9px}
+.expanded .label{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.map,.map *{animation:none!important;transition:none!important}
 }
@@ -146,19 +146,40 @@ to{opacity:1;transform:none}
  .hotspot[data-place=designpd] .label{transform:translateY(8px)}
  .hotspot[data-place=trailheads] .label{transform:translateY(9px)}
 }
-/* Only the clicked route lights up. A gentle whole-route strobe preserves the original terrain. */
+/* Only the selected route is visible. A bright core and colored halo stay readable through the entire gentle breath. */
 .trails g{opacity:0;animation:none}
 .trails .activeTrail{opacity:1}
-.trailLights{stroke:var(--route-color);stroke-width:3.6;stroke-dasharray:.01 9;filter:none}
-.activeTrail .trailLights{stroke:var(--route-color);stroke-width:4.2;filter:drop-shadow(0 0 3px var(--route-color))}
+.trailLights{stroke:var(--route-color);stroke-width:4.8;stroke-dasharray:.01 12;filter:none}
+.activeTrail .trailLights{stroke:var(--route-hot);stroke-width:5.2;filter:drop-shadow(0 0 2px var(--route-color)) drop-shadow(0 0 5px var(--route-color))}
 
 .trails .activeTrail{animation:selectedRoutePulse 2.4s ease-in-out infinite}
-@keyframes selectedRoutePulse{0%,100%{opacity:.32}50%{opacity:1}}
+@keyframes selectedRoutePulse{0%,100%{opacity:.8}50%{opacity:1}}
 .hotspot[data-place=start-here]{z-index:2}
-.hotspot[data-place=start-here] .label{font-size:11px;letter-spacing:.5px}
+.hotspot[data-place=start-here] .label{font-size:12px;letter-spacing:.5px}
 @media(max-width:700px){.hotspot[data-place=start-here] .label{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.trails g{animation:none!important}}
 
 .hotspot[data-place=fruitlife-360] .label{transform:translateY(-9px)}
 
 @media(prefers-reduced-motion:reduce){.riverFlow img{animation:none!important;opacity:0;will-change:auto}}
+
+/* Screen-space legend stays clear of image gestures and the lower-right Start Here. */
+.legend{position:absolute;left:14px;bottom:14px;z-index:3;max-width:calc(100% - 28px);color:#f5ead2;background:#20392ef2;border:1px solid #d7c39180;box-shadow:0 4px 18px #12271e66;border-radius:3px}
+.legend summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;list-style:none;font-size:11px;font-weight:600;cursor:pointer}
+.legend summary::-webkit-details-marker{display:none}
+.legendSwatches{display:flex;gap:3px}
+.legendSwatches i,.legendDot{display:block;flex:none;width:7px;height:7px;border-radius:50%;background:var(--route-color);box-shadow:0 0 3px var(--route-color)}
+.legendChevron{margin-left:auto;font-size:15px;line-height:1}
+.legend[open] .legendChevron{transform:rotate(180deg)}
+.legend nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:280px;max-width:calc(100vw - 56px);gap:2px;padding:0 6px 6px;box-sizing:border-box}
+.legend button{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;background:transparent;border:1px solid transparent;color:#f5ead2;text-align:left;font:11px/1.3 Arial,Helvetica,sans-serif;cursor:pointer;border-radius:2px}
+.legend button:hover{background:#ffffff12}
+.legend button[aria-pressed=true]{border-color:var(--route-color);background:#ffffff12}
+.legend button[aria-pressed=true] .legendDot{box-shadow:0 0 0 2px #ffffff44,0 0 7px var(--route-color)}
+.legend summary:focus-visible,.legend button:focus-visible{outline:2px solid #f6e1ae;outline-offset:2px}
+.legend[open]{z-index:5}
+.expanded .legend{left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:700px){.legend{left:8px;bottom:8px}.legend summary{padding:0 9px;font-size:10px;gap:6px}.legend nav{max-height:calc(100dvh - 160px);overflow:auto}.legend button{font-size:11px}}
+/* At320px the larger Field Kit name otherwise covers the Trailheads dot.
+   Move only its text, not the landmark, route, or gesture target geometry. */
+@media(max-width:360px){.hotspot[data-place=field-kit] .label{transform:translateY(-8px)}}

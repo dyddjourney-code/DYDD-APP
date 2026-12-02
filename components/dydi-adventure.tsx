@@ -131,7 +131,7 @@ export function DydiAdventure({onPassport,onProfile,dock,request,onScene,courses
     setCamera("book");const run=version.current;cameraFrames(()=>setBook(true),run);
   }
   function closeBook(){if(bookHistory.current){bookHistory.current=false;history.back();}else {const url=new URL(location.href);url.searchParams.delete("book");history.replaceState(null,"",url.pathname+url.search+url.hash);}restoreBookFocus.current=true;cancel();setBook(false);setCamera("rest");}
-  return <section ref={atmosphere} className={`${styles.adventure} ${reduced?styles.quiet:""}`} data-stop={stop} data-destination={destination??""} data-motion={reduced?"reduced":"full"} data-camera={camera} aria-labelledby="adventure-title">
+  return <section ref={atmosphere} className={`${styles.adventure} ${reduced?styles.quiet:""}`} data-stop={stop} data-ready={ready} data-destination={destination??""} data-motion={reduced?"reduced":"full"} data-camera={camera} aria-labelledby="adventure-title">
     {stop==="relief"?<div className={styles.mapScene} data-map-scene>
       <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.mapTitle}>Camp Map</h1>
       <ArrivalReliefMap reducedMotion={reduced} onOrient={place=>travel(place==="desk"?"station":"camp")} onPassport={onPassport}/>

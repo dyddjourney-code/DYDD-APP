@@ -169,3 +169,16 @@
 /* Keep the entire journal target on the visible leather cover at320px, while
    retaining the waterfall in the left-window crop. */
 @media(max-width:700px){.adventure[data-stop=fieldkit] .journalObject{left:40%}}
+
+/* Dedicated counter destination; the station camera never substitutes for it. */
+.adventure[data-stop=desk][data-camera=rest] .camera{transform:scale(1);transform-origin:50% 50%}
+@media(max-width:700px),(max-aspect-ratio:6/5){
+ .adventure[data-stop=desk] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .adventure[data-stop=desk] .camera[data-art=desk]{position:relative;left:0;top:0;width:177.683dvh;height:100%;translate:none;transform:none}
+ .adventure[data-stop=desk][data-camera=depart] .camera{transform:scale(1.12)}
+}
+
+.daylight[data-daylight=desk]{background:linear-gradient(120deg,transparent 20%,#ffeab966 48%,transparent 75%);clip-path:polygon(21% 28%,93% 28%,100% 80%,0 80%);animation-delay:-6s}
+.adventure[data-stop=desk] .lanterns i::after{display:none}
+
+.adventure[data-stop=desk] .roomPanHint{white-space:nowrap}

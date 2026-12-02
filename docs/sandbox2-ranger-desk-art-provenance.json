@@ -1,0 +1,24 @@
+{
+  "provider": "openai/gpt-image-2",
+  "reference": "public/brand/environments/ranger.webp",
+  "referenceSHA256": "9e92901aab03468ae6175d0cee81fcfa50b95d4806d0da221e61eb927a34ae0c",
+  "referenceUnchanged": true,
+  "generated": "outputs/ranger-desk-art-2026-12-02/generated.png",
+  "generatedSHA256": "c2c859159550cc181edc0cc10b846fd69a6cad1632e45e8b28224a90b67a552d",
+  "nativeDimensions": [
+    1672,
+    941
+  ],
+  "output": "public/brand/environments/ranger-desk-counter.webp",
+  "outputSHA256": "d04d7360416dfc4c6067de04d995d6fe65e9029df7d11d74fadea09a8e53f374",
+  "outputDimensions": [
+    1672,
+    941
+  ],
+  "conversion": "Native-size WebP quality92 method6 for delivery; generated PNG retained unchanged in task artifacts",
+  "visualInspection": "Reviewed generated full scene: new substantial carved floral timber reception counter, broad unfolded map and three folded-map stacks, warm amber hanging lanterns, emerald jungle daylight, sparse side shelves, clear standing area behind counter; no people, Didi, signage or visible lettering.",
+  "scope": "Sandbox2 artwork and provenance only; no code or deployment",
+  "losslessIntermediateSHA256": "d1ef02ebfc032c6a0c6ce771bbae7be74d4ab59cc41d96f2c9a15e5250e7b8c5",
+  "deliveryBytes": 635096,
+  "losslessIntermediateBytes": 2379404
+}

@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrivalReliefMap } from "@/components/arrival-relief-map";
-import { RangerDesk } from "@/components/ranger-desk";
+import { RangerCounter } from "@/components/ranger-counter";
 import { CourseBook, type CourseBookSummary } from "@/components/course-book";
 import styles from "./dydi-adventure.module.css";
 import { useNaturalLampFlicker } from "./use-natural-lamp-flicker";
@@ -16,9 +16,9 @@ export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "
 export type SceneRequest = { stop: SceneStop; serial: number };
 type Camera = "rest" | "steps" | "hallway" | "desk" | "map" | "book" | "journal" | "fieldtable" | "depart";
 const titles: Record<SceneStop,string> = {camp:"Welcome to Base Camp",station:"Ranger Station",desk:"Ranger Desk",relief:"Discovery Map",classroom:"Discovery Center",fieldkit:"Field Kit"};
-const art = {camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
+const art = {desk:"/brand/environments/ranger-desk-counter.webp",camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
 // Coordinates are percentages of the approved 1672 × 941 artwork, not the viewport.
-const lanterns = {fieldkit:[[48.8,17.4],[74.3,20.1],[85.8,7.6],[69.6,24.3]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
+const lanterns = {desk:[[50.4,12],[34.3,22],[75.3,22],[12.3,56.5]],fieldkit:[[48.8,17.4],[74.3,20.1],[85.8,7.6],[69.6,24.3]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
 
 /** Presentation only: camera crops of approved art; no account/progress writes. */
 export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,dock,request,onScene,courses}:{sceneAccess:boolean;arrivalStatus:ArrivalStatus|null;dock?:React.ReactNode;onProfile:()=>void;courses:readonly CourseBookSummary[];onPassport:()=>void;request?:SceneRequest|null;onScene?:(stop:SceneStop)=>void}) {
@@ -35,7 +35,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
   const enterPending=useRef(false);
   const pendingAction=useRef<(()=>void)|null>(null);
   const [stop,setStop]=useState<SceneStop>(sceneFromUrl);
-  const [camera,setCamera]=useState<Camera>(sceneFromUrl==="desk"?"desk":"rest");
+  const [camera,setCamera]=useState<Camera>("rest");
   const [destination,setDestination]=useState<SceneStop|null>(null);
   const [reduced,setReduced]=useState(false);
   const [ready,setReady]=useState(false);
@@ -49,7 +49,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
   const pendingFocus=useRef(false);
   const requestSeen=useRef(0);
   const target=useRef<SceneStop|null>(null);
-  const scene=stop==="camp"?"camp":stop==="classroom"?"classroom":stop==="fieldkit"?"fieldkit":"station";
+  const scene=stop==="desk"?"desk":stop==="camp"?"camp":stop==="classroom"?"classroom":stop==="fieldkit"?"fieldkit":"station";
   const walking=destination!==null;
   useNaturalLampFlicker(atmosphere, stop);
   function clearHandoff(){handoff.current?.remove();handoff.current=null;for(const a of settling.current)a.cancel();settling.current=[];}
@@ -78,9 +78,9 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
   }
   function arrive(next:SceneStop, immediate=false){
     cancel();
-    if(!immediate&&!reducedRef.current&&next!==current.current&&!(next==="desk"&&current.current==="station")&&!(next==="station"&&current.current==="desk")){retainDeparture();enterPending.current=true;}
+    if(!immediate&&!reducedRef.current&&next!==current.current){retainDeparture();enterPending.current=true;}
     target.current=null;current.current=next;pendingFocus.current=true;
-    setStop(next);setCamera(next==="desk"?"desk":"rest");setDestination(null);onScene?.(next);
+    setStop(next);setCamera("rest");setDestination(null);onScene?.(next);
   }
   function schedule(fn:()=>void,ms:number,run:number){timer.current=setTimeout(()=>{if(version.current===run)fn();},ms);}
   function cameraFrames(fn:()=>void,run:number){
@@ -110,17 +110,17 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     for(const src of Object.values(art)){const img=new Image();img.src=src;}
     return()=>{media.removeEventListener("change",update);cancel();};
   },[]);
-  useEffect(()=>{if(ownLocation.current===location.search){ownLocation.current=null;return;}if(sceneFromUrl!==current.current||target.current)arrive(sceneFromUrl,true);if(params.get("book")!=="open"){setBook(false);setCamera(sceneFromUrl==="desk"?"desk":"rest");if(bookHistory.current){bookHistory.current=false;restoreBookFocus.current=true;}}else if(sceneAccess&&["classroom","fieldkit"].includes(sceneFromUrl))setBook(true);},[sceneFromUrl,params,sceneAccess]);
+  useEffect(()=>{if(ownLocation.current===location.search){ownLocation.current=null;return;}if(sceneFromUrl!==current.current||target.current)arrive(sceneFromUrl,true);if(params.get("book")!=="open"){setBook(false);setCamera("rest");if(bookHistory.current){bookHistory.current=false;restoreBookFocus.current=true;}}else if(sceneAccess&&["classroom","fieldkit"].includes(sceneFromUrl))setBook(true);},[sceneFromUrl,params,sceneAccess]);
   useEffect(()=>{if(request&&request.serial!==requestSeen.current){requestSeen.current=request.serial;travel(request.stop);}},[request]);
   useLayoutEffect(()=>{if(!book&&camera!=="book"&&restoreBookFocus.current){restoreBookFocus.current=false;requestAnimationFrame(()=>requestAnimationFrame(()=>opener.current?.focus({preventScroll:true})));}},[book,camera]);
   // Portrait rooms keep the original immersive crop, with native horizontal
   // exploration rather than shrinking the whole room into a thumbnail.
   useLayoutEffect(()=>{
-    if(!["station","classroom","fieldkit"].includes(stop))return;
+    if(!["station","classroom","fieldkit","desk"].includes(stop))return;
     const frame=atmosphere.current?.querySelector<HTMLElement>("[data-scene-frame]");
     const plane=frame?.querySelector<HTMLElement>("[data-scene-plane]");
     if(!frame||!plane)return;
-    const position=()=>{frame.scrollLeft=matchMedia("(max-width:700px), (max-aspect-ratio:6/5)").matches?plane.offsetWidth*(stop==="classroom"?.46:stop==="fieldkit"?.35:.55)-frame.clientWidth/2:0;};
+    const position=()=>{frame.scrollLeft=matchMedia("(max-width:700px), (max-aspect-ratio:6/5)").matches?plane.offsetWidth*(stop==="classroom"?.46:stop==="fieldkit"?.35:stop==="desk"?.6:.55)-frame.clientWidth/2:0;};
     position();window.addEventListener("resize",position);
     return()=>window.removeEventListener("resize",position);
   },[stop]);
@@ -155,11 +155,11 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
     </div>:<>
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
-          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, hallway ahead and ranger desk on the right":"Discovery Center with a closed Trails book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
+          <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="desk"?"A welcoming timber Ranger Desk counter in the same forest station, with maps spread out and folded maps ready to take":scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, hallway ahead and ranger desk on the right":"Discovery Center with a closed Trails book on the reading desk"} width={1672} height={941} fetchPriority="high" draggable={false}/>
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>
           {scene==="camp"&&<BaseCampNature/>}
           {(scene==="classroom"||scene==="fieldkit")&&<DiscoveryWaterfall scene={scene}/>}
-          <div className={styles.emission} data-lamp-emission aria-hidden="true">{scene!=="fieldkit"&&lanterns[scene].map(([x,y],i)=><img key={i} src={`/brand/lighting/${scene==="camp"?"camp":scene==="station"?"ranger":"archive"}-${i+1}.webp`} alt="" draggable={false} style={{left:`${x}%`,top:`${y}%`,width:`${2*(scene==="camp"?[.65,.5,.45,.7,.45,.4,.4,3.3][i]:scene==="station"&&i===5?1.6:scene==="classroom"&&i===5?.8:i===0?.8:.5)}%`,height:`${2*(scene==="camp"?[1.6,1.4,1.2,1.9,1.3,.95,1.2,2.3][i]:scene==="station"&&i===5?.32:scene==="classroom"&&i===5?.3:i===0?1.8:1.1)}%`,animationDelay:`${-i*.39}s`}}/>)}</div>
+          <div className={styles.emission} data-lamp-emission aria-hidden="true">{scene!=="fieldkit"&&scene!=="desk"&&lanterns[scene].map(([x,y],i)=><img key={i} src={`/brand/lighting/${scene==="camp"?"camp":scene==="station"?"ranger":"archive"}-${i+1}.webp`} alt="" draggable={false} style={{left:`${x}%`,top:`${y}%`,width:`${2*(scene==="camp"?[.65,.5,.45,.7,.45,.4,.4,3.3][i]:scene==="station"&&i===5?1.6:scene==="classroom"&&i===5?.8:i===0?.8:.5)}%`,height:`${2*(scene==="camp"?[1.6,1.4,1.2,1.9,1.3,.95,1.2,2.3][i]:scene==="station"&&i===5?.32:scene==="classroom"&&i===5?.3:i===0?1.8:1.1)}%`,animationDelay:`${-i*.39}s`}}/>)}</div>
           <div className={styles.lanterns} aria-hidden="true" data-lanterns>{lanterns[scene].map(([x,y],i)=><i key={`${scene}-${i}`} data-candlelight={`${scene}-${i+1}`} data-light-kind={scene==="station"&&i===5?"wall-bar":"lantern"} style={{left:`${x}%`,top:`${y}%`,animationDelay:`${-i*1.7}s`}}/>)}</div>
           {/* The forward timber occludes the shutter light behind it. */}
           {scene==="camp"&&<img className={styles.stationSign} src="/brand/environments/ranger-hanging-sign.webp" alt="DYDD Ranger Station — weathered wood suspended from the upper roof-support crossbeam" width={370} height={300} draggable={false}/>}
@@ -171,10 +171,10 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           </nav>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore trails</button>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.fieldKitObject} data-fieldkit-table onClick={()=>travel("fieldkit")}>Field Kit <span aria-hidden="true">↗</span></button>}
-          {sceneAccess&&!walking&&stop==="fieldkit"&&<button className={styles.journalObject} data-open-journal disabled={camera==="journal"} aria-haspopup="dialog" onClick={openBook}>Open your journal</button>}
+          {sceneAccess&&!walking&&stop==="desk"&&<RangerCounter onMap={()=>travel("relief")}/>}{sceneAccess&&!walking&&stop==="fieldkit"&&<button className={styles.journalObject} data-open-journal disabled={camera==="journal"} aria-haspopup="dialog" onClick={openBook}>Open your journal</button>}
         </div>
         <div className={styles.shade} aria-hidden="true"/>
-        {sceneAccess&&!walking&&["station","classroom","fieldkit"].includes(stop)&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
+        {sceneAccess&&!walking&&["station","classroom","fieldkit","desk"].includes(stop)&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
         <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.title}>{titles[stop]}</h1>
 
         {(!sceneAccess||(!walking&&stop==="camp"))&&<>
@@ -183,7 +183,6 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
         {sceneAccess&&walking&&<div className={styles.arrival} role="status">{destination==="camp"?"Returning to Base Camp":destination==="station"?"Entering Ranger Station":destination==="classroom"?"Entering Discovery Center":destination==="fieldkit"?"Approaching the Field Kit table":destination==="desk"?"Approaching Ranger Desk":"Approaching Discovery Map"}<button onClick={()=>arrive(destination!,true)}>Skip movement</button></div>}
         {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}
       </div>
-      {sceneAccess&&stop==="desk"&&!walking&&<div className={styles.deskReturn}><details open className={styles.deskGuide}><summary>Ranger guide</summary><RangerDesk unhosted/></details></div>}
     </>}
     {sceneAccess&&stop!=="camp"&&!walking&&<nav className={styles.roomReturns} aria-label="Return from destination">{stop==="fieldkit"&&<button onClick={()=>travel("classroom")}>← Discovery Center</button>}{stop!=="station"&&<button onClick={()=>travel("station")}>← Ranger Station</button>}<button onClick={()=>travel("camp")}>← Base Camp</button></nav>}
     {sceneAccess&&book&&(stop==="fieldkit"?<FieldKitJournal arrivalStatus={arrivalStatus} onClose={closeBook}/>:<CourseBook courses={courses} onClose={closeBook}/>)}

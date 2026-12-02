@@ -1,3 +1,4 @@
+import { getArrivalStatus } from "@/lib/basecamp/arrival-status";
 import type { Metadata } from "next";
 import { allCourseSummaries } from "@/lib/courses/course-catalog";
 import { AppChrome } from "@/components/app-chrome";
@@ -16,17 +17,19 @@ export const metadata: Metadata = {
     "A course and companion platform for Discover Your Divine Design.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // A later camp GET refreshes this projection across cached client layouts.
+  const arrivalStatus = await getArrivalStatus().catch(() => null);
   // Project public metadata on the server; never bundle gated lesson bodies with the book.
   const courseBook=allCourseSummaries.map(({slug,title,description,hrefBase,logo})=>({slug,title,description,hrefBase,logo}));
   return (
     <html lang="en">
       <body>
-        <AppChrome courses={courseBook}>{children}</AppChrome>
+        <AppChrome courses={courseBook} arrivalStatus={arrivalStatus}>{children}</AppChrome>
       </body>
     </html>
   );

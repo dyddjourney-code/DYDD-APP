@@ -7,6 +7,7 @@ import {
 
 type LoginPageProps = {
   searchParams?: Promise<{
+    arrival?: string;
     message?: string;
     mode?: string;
     next?: string;
@@ -16,6 +17,7 @@ type LoginPageProps = {
 export default async function LoginPage({ searchParams }: LoginPageProps) {
   const params = await searchParams;
   const message = params?.message;
+  const campArrival = params?.arrival === "base-camp";
   const next = params?.next?.startsWith("/") ? params.next : "/hq";
   const mode = params?.mode === "signup" || params?.mode === "recovery"
     ? params.mode
@@ -49,9 +51,9 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       : isCommandCenterAccess
       ? "Use the owner account to review assessment activity, create groups, and manage the people connected to classes, circles, and future dashboards."
       : "Sign in to continue the DYDD Journey, collect your artifacts, and prepare for guided reflection around your design.";
-  const signInHref = `/login?${new URLSearchParams({ mode: "signin", next }).toString()}`;
-  const signUpHref = `/login?${new URLSearchParams({ mode: "signup", next }).toString()}`;
-  const recoveryHref = `/login?${new URLSearchParams({ mode: "recovery", next }).toString()}`;
+  const signInHref = `/login?${new URLSearchParams({ ...(campArrival ? {arrival:"base-camp"} : {}), mode: "signin", next }).toString()}`;
+  const signUpHref = `/login?${new URLSearchParams({ ...(campArrival ? {arrival:"base-camp"} : {}), mode: "signup", next }).toString()}`;
+  const recoveryHref = `/login?${new URLSearchParams({ ...(campArrival ? {arrival:"base-camp"} : {}), mode: "recovery", next }).toString()}`;
 
   return (
     <main className={`login-shell${isMiniAppAccess ? " fruitlife-access-shell" : ""}`}>
@@ -63,8 +65,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
               src={isSpiritualGiftsAccess ? "/brand/tools/spiritual-gifts-logo.jpg" : "/brand/tools/fruitful-life-360-logo.jpg"}
               alt={isSpiritualGiftsAccess ? "Spiritual Gifts" : "Fruitful Life 360"}
             />
-            <p className="eyebrow">{accessTitle}</p>
-            <h1>{accessHeading}</h1>
+            <p className="eyebrow">{campArrival ? "Base Camp registration" : accessTitle}</p>
+            <h1>{campArrival ? mode === "signup" ? "Register for your journey." : mode === "recovery" ? "Recover your account." : "Welcome back to Base Camp." : accessHeading}</h1>
             <p className="lede">{accessCopy}</p>
           </>
         ) : (
@@ -72,8 +74,8 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
             <Link className="text-link" href="/">
               Discover Your Divine Design
             </Link>
-            <p className="eyebrow">{accessTitle}</p>
-            <h1>{accessHeading}</h1>
+            <p className="eyebrow">{campArrival ? "Base Camp registration" : accessTitle}</p>
+            <h1>{campArrival ? mode === "signup" ? "Register for your journey." : mode === "recovery" ? "Recover your account." : "Welcome back to Base Camp." : accessHeading}</h1>
             <p className="lede">{accessCopy}</p>
           </>
         )}

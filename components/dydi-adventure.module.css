@@ -166,3 +166,6 @@
  .adventure[data-stop=fieldkit][data-camera=journal] .camera{transform:scale(1.45)}
  .adventure:is([data-stop=classroom],[data-stop=fieldkit])[data-camera=depart] .camera{transform:scale(1.12)}
 }
+/* Keep the entire journal target on the visible leather cover at320px, while
+   retaining the waterfall in the left-window crop. */
+@media(max-width:700px){.adventure[data-stop=fieldkit] .journalObject{left:40%}}

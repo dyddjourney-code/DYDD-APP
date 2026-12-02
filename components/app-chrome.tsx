@@ -4,10 +4,10 @@ import type { CourseBookSummary } from "@/components/course-book";
 import { Suspense } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { ForestNavigation } from "@/components/forest-navigation";
-type ChromeProps={children:React.ReactNode;courses:readonly CourseBookSummary[];arrivalStatus:ArrivalStatus|null};
-function AppChromeFrame({children,courses,arrivalStatus}:ChromeProps) {
+type ChromeProps={children:React.ReactNode;courses:readonly CourseBookSummary[];arrivalStatus:ArrivalStatus|null;sceneReviewEnabled:boolean};
+function AppChromeFrame({children,courses,arrivalStatus,sceneReviewEnabled}:ChromeProps) {
  const params=useSearchParams();
  if(usePathname()!=="/base-camp"&&params.get("lane")==="fruitlife")return <>{children}</>;
- return <ForestNavigation courses={courses} arrivalStatus={arrivalStatus}>{children}</ForestNavigation>;
+ return <ForestNavigation courses={courses} arrivalStatus={arrivalStatus} sceneReviewEnabled={sceneReviewEnabled}>{children}</ForestNavigation>;
 }
-export function AppChrome({children,courses,arrivalStatus}:ChromeProps) {return <Suspense fallback={children}><AppChromeFrame courses={courses} arrivalStatus={arrivalStatus}>{children}</AppChromeFrame></Suspense>;}
+export function AppChrome({children,courses,arrivalStatus,sceneReviewEnabled}:ChromeProps) {return <Suspense fallback={children}><AppChromeFrame courses={courses} arrivalStatus={arrivalStatus} sceneReviewEnabled={sceneReviewEnabled}>{children}</AppChromeFrame></Suspense>;}

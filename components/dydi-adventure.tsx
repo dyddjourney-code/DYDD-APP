@@ -19,13 +19,13 @@ const art = {camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ran
 const lanterns = {camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
 
 /** Presentation only: camera crops of approved art; no account/progress writes. */
-export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,dock,request,onScene,courses}:{authenticated:boolean;arrivalStatus:ArrivalStatus|null;dock?:React.ReactNode;onProfile:()=>void;courses:readonly CourseBookSummary[];onPassport:()=>void;request?:SceneRequest|null;onScene?:(stop:SceneStop)=>void}) {
+export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,dock,request,onScene,courses}:{sceneAccess:boolean;arrivalStatus:ArrivalStatus|null;dock?:React.ReactNode;onProfile:()=>void;courses:readonly CourseBookSummary[];onPassport:()=>void;request?:SceneRequest|null;onScene?:(stop:SceneStop)=>void}) {
   const params=useSearchParams();
   const ownLocation=useRef<string|null>(null);
   const bookHistory=useRef(false);
   const restoreBookFocus=useRef(false);
   const urlStop=params.get("scene");
-  const sceneFromUrl:SceneStop=authenticated&&["camp","station","desk","relief","classroom"].includes(urlStop??"")?urlStop as SceneStop:"camp";
+  const sceneFromUrl:SceneStop=sceneAccess&&["camp","station","desk","relief","classroom"].includes(urlStop??"")?urlStop as SceneStop:"camp";
   function locate(next:SceneStop){const url=new URL(location.href);url.searchParams.set("scene",next);url.searchParams.delete("book");ownLocation.current=url.search;history.pushState(null,"",url.pathname+url.search+url.hash);}
   const atmosphere=useRef<HTMLElement>(null);
   const handoff=useRef<HTMLElement|null>(null);
@@ -37,7 +37,7 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
   const [destination,setDestination]=useState<SceneStop|null>(null);
   const [reduced,setReduced]=useState(false);
   const [ready,setReady]=useState(false);
-  const [book,setBook]=useState(authenticated&&sceneFromUrl==="classroom"&&params.get("book")==="open");
+  const [book,setBook]=useState(sceneAccess&&sceneFromUrl==="classroom"&&params.get("book")==="open");
   const heading=useRef<HTMLHeadingElement>(null);
   const opener=useRef<HTMLElement|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
@@ -87,7 +87,7 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
     requestAnimationFrame(()=>requestAnimationFrame(()=>{if(version.current===run)schedule(fn,780,run);}));
   }
   function travel(next:SceneStop){
-    if(!authenticated)return;
+    if(!sceneAccess)return;
     // Coalesce rapid input until the visible arrival completes; never tear a
     // partially dissolved / zooming composite away from under the next trip.
     if(settling.current.length){pendingAction.current=()=>travel(next);return;}
@@ -108,7 +108,7 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
     for(const src of Object.values(art)){const img=new Image();img.src=src;}
     return()=>{media.removeEventListener("change",update);cancel();};
   },[]);
-  useEffect(()=>{if(ownLocation.current===location.search){ownLocation.current=null;return;}if(sceneFromUrl!==current.current||target.current)arrive(sceneFromUrl,true);if(params.get("book")!=="open"){setBook(false);setCamera(sceneFromUrl==="desk"?"desk":"rest");if(bookHistory.current){bookHistory.current=false;restoreBookFocus.current=true;}}else if(authenticated&&sceneFromUrl==="classroom")setBook(true);},[sceneFromUrl,params,authenticated]);
+  useEffect(()=>{if(ownLocation.current===location.search){ownLocation.current=null;return;}if(sceneFromUrl!==current.current||target.current)arrive(sceneFromUrl,true);if(params.get("book")!=="open"){setBook(false);setCamera(sceneFromUrl==="desk"?"desk":"rest");if(bookHistory.current){bookHistory.current=false;restoreBookFocus.current=true;}}else if(sceneAccess&&sceneFromUrl==="classroom")setBook(true);},[sceneFromUrl,params,sceneAccess]);
   useEffect(()=>{if(request&&request.serial!==requestSeen.current){requestSeen.current=request.serial;travel(request.stop);}},[request]);
   useLayoutEffect(()=>{if(!book&&camera!=="book"&&restoreBookFocus.current){restoreBookFocus.current=false;requestAnimationFrame(()=>requestAnimationFrame(()=>opener.current?.focus({preventScroll:true})));}},[book,camera]);
   // Portrait rooms keep the original immersive crop, with native horizontal
@@ -136,7 +136,7 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
     arrival.onfinish=()=>{const queued=pendingAction.current;pendingAction.current=null;clearHandoff();queued?.();};
   },[stop]);
   function openBook(){
-    if(!authenticated)return;
+    if(!sceneAccess)return;
     if(settling.current.length){pendingAction.current=openBook;return;}
     bookHistory.current=true;
     const url=new URL(location.href);url.searchParams.set("book","open");ownLocation.current=url.search;history.pushState(null,"",url.pathname+url.search+url.hash);
@@ -146,10 +146,10 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
   }
   function closeBook(){if(bookHistory.current){bookHistory.current=false;history.back();}else {const url=new URL(location.href);url.searchParams.delete("book");history.replaceState(null,"",url.pathname+url.search+url.hash);}restoreBookFocus.current=true;cancel();setBook(false);setCamera("rest");}
   return <section ref={atmosphere} className={`${styles.adventure} ${reduced?styles.quiet:""}`} data-stop={stop} data-ready={ready} data-destination={destination??""} data-motion={reduced?"reduced":"full"} data-camera={camera} aria-labelledby="adventure-title">
-    {authenticated&&stop==="relief"?<div className={styles.mapScene} data-map-scene>
+    {sceneAccess&&stop==="relief"?<div className={styles.mapScene} data-map-scene>
       <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.mapTitle}>Discovery Map</h1>
       <ArrivalReliefMap reducedMotion={reduced} onOrient={place=>travel(place==="desk"?"station":"camp")} onPassport={onPassport}/>
-      {authenticated&&<div className={styles.destinationDock}>{dock}</div>}
+      {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}
     </div>:<>
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
@@ -160,27 +160,27 @@ export function DydiAdventure({authenticated,arrivalStatus,onPassport,onProfile,
           <div className={styles.lanterns} aria-hidden="true" data-lanterns>{lanterns[scene].map(([x,y],i)=><i key={`${scene}-${i}`} data-candlelight={`${scene}-${i+1}`} data-light-kind={scene==="station"&&i===5?"wall-bar":"lantern"} style={{left:`${x}%`,top:`${y}%`,animationDelay:`${-i*1.7}s`}}/>)}</div>
           {/* The forward timber occludes the shutter light behind it. */}
           {scene==="camp"&&<img className={styles.stationSign} src="/brand/environments/ranger-hanging-sign.webp" alt="DYDD Ranger Station — weathered wood suspended from the upper roof-support crossbeam" width={370} height={300} draggable={false}/>}
-          {authenticated&&!walking&&stop==="camp"&&<button className={styles.stationEntrance} aria-label="Enter Ranger Station" onClick={()=>travel("station")}>Enter <span aria-hidden="true">→</span></button>}
-          {authenticated&&!walking&&stop==="station"&&<nav className={styles.objects} aria-label="Ranger Station actions">
+          {sceneAccess&&!walking&&stop==="camp"&&<button className={styles.stationEntrance} aria-label="Enter Ranger Station" onClick={()=>travel("station")}>Enter <span aria-hidden="true">→</span></button>}
+          {sceneAccess&&!walking&&stop==="station"&&<nav className={styles.objects} aria-label="Ranger Station actions">
             <button className={styles.mapObject} onClick={()=>travel("relief")}>Discovery Map</button>
             <button className={styles.deskObject} onClick={()=>travel("desk")}>Ranger Desk</button>
             <button className={styles.hallObject} onClick={()=>travel("classroom")}>Discovery Center <span aria-hidden="true">→</span></button>
           </nav>}
-          {authenticated&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore Courses</button>}
+          {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore Courses</button>}
         </div>
         <div className={styles.shade} aria-hidden="true"/>
-        {authenticated&&!walking&&stop==="station"&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
+        {sceneAccess&&!walking&&stop==="station"&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
         <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.title}>{titles[stop]}</h1>
 
-        {(!authenticated||(!walking&&stop==="camp"))&&<>
-          <BaseCampArrival status={arrivalStatus}/>
+        {(!sceneAccess||(!walking&&stop==="camp"))&&<>
+          {!sceneAccess&&<BaseCampArrival status={arrivalStatus}/>}
         </>}
-        {authenticated&&walking&&<div className={styles.arrival} role="status">{destination==="camp"?"Returning to Base Camp":destination==="station"?"Entering Ranger Station":destination==="classroom"?"Entering Discovery Center":destination==="desk"?"Approaching Ranger Desk":"Approaching Discovery Map"}<button onClick={()=>arrive(destination!,true)}>Skip movement</button></div>}
-        {authenticated&&<div className={styles.destinationDock}>{dock}</div>}
+        {sceneAccess&&walking&&<div className={styles.arrival} role="status">{destination==="camp"?"Returning to Base Camp":destination==="station"?"Entering Ranger Station":destination==="classroom"?"Entering Discovery Center":destination==="desk"?"Approaching Ranger Desk":"Approaching Discovery Map"}<button onClick={()=>arrive(destination!,true)}>Skip movement</button></div>}
+        {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}
       </div>
-      {authenticated&&stop==="desk"&&!walking&&<div className={styles.deskReturn}><details open className={styles.deskGuide}><summary>Ranger guide</summary><RangerDesk unhosted/></details></div>}
+      {sceneAccess&&stop==="desk"&&!walking&&<div className={styles.deskReturn}><details open className={styles.deskGuide}><summary>Ranger guide</summary><RangerDesk unhosted/></details></div>}
     </>}
-    {authenticated&&stop!=="camp"&&!walking&&<nav className={styles.roomReturns} aria-label="Return from destination">{stop!=="station"&&<button onClick={()=>travel("station")}>← Ranger Station</button>}<button onClick={()=>travel("camp")}>← Base Camp</button></nav>}
-    {authenticated&&book&&<CourseBook courses={courses} onClose={closeBook}/>}
+    {sceneAccess&&stop!=="camp"&&!walking&&<nav className={styles.roomReturns} aria-label="Return from destination">{stop!=="station"&&<button onClick={()=>travel("station")}>← Ranger Station</button>}<button onClick={()=>travel("camp")}>← Base Camp</button></nav>}
+    {sceneAccess&&book&&<CourseBook courses={courses} onClose={closeBook}/>}
   </section>;
 }

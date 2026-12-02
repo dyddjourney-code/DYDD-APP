@@ -22,9 +22,10 @@ export function ForestIcon({ name }: { name: string }) {
 }
 
 
-export function ForestNavigation({children,courses,arrivalStatus}:{children:ReactNode;courses:readonly CourseBookSummary[];arrivalStatus:ArrivalStatus|null}) {
+export function ForestNavigation({children,courses,arrivalStatus,sceneReviewEnabled}:{children:ReactNode;courses:readonly CourseBookSummary[];arrivalStatus:ArrivalStatus|null;sceneReviewEnabled:boolean}) {
  const pathname=usePathname(), params=useSearchParams(), router=useRouter();
  const status=useArrivalStatus(arrivalStatus), authenticated=isLearnerArrival(status);
+ const sceneAccess=authenticated||sceneReviewEnabled;
  const atCamp=["/hq","/base-camp","/"].includes(pathname);
  const [menu,setMenu]=useState(false);
  const [request,setRequest]=useState<SceneRequest|null>(null);
@@ -36,12 +37,12 @@ export function ForestNavigation({children,courses,arrivalStatus}:{children:Reac
  useEffect(()=>{function key(e:KeyboardEvent){if(e.key==="Escape"&&toggle.current?.getAttribute("aria-expanded")==="true")close(true);}function outside(e:PointerEvent){if(!header.current?.contains(e.target as Node))close();}document.addEventListener("keydown",key);document.addEventListener("pointerdown",outside);return()=>{document.removeEventListener("keydown",key);document.removeEventListener("pointerdown",outside);};},[]);
  useEffect(()=>{function legacy(){if(authenticated&&atCamp&&["#passport","#your-profile","#purchases"].includes(location.hash))router.replace(destination("/profile")+location.hash);}legacy();window.addEventListener("hashchange",legacy);return()=>window.removeEventListener("hashchange",legacy);},[pathname,params,authenticated]);
  return <div className={`game-world ${atCamp?"game-at-camp":"game-on-trail"}`}>
- {authenticated&&<><a className="forest-skip" href="#forest-content">Skip to content</a>
+ {sceneAccess&&<><a className="forest-skip" href="#forest-content">Skip to content</a>
  <header ref={header} className="camp-navigation">
  <ReviewAwareLink className="camp-escape" href={destination("/base-camp?scene=camp")} onClick={()=>close()}>Base Camp</ReviewAwareLink>
  <button ref={toggle} className="camp-menu-toggle" aria-expanded={menu} aria-controls="camp-primary" aria-label={menu?"Close navigation":"Open navigation"} onClick={()=>setMenu(!menu)}><ForestIcon name="menu"/><span>Menu</span></button>
- <nav id="camp-primary" className={menu?"is-open":""} aria-label="Main navigation">{entries.map(item=><ReviewAwareLink key={item.label} href={destination(item.href)} onClick={e=>{close();if(atCamp&&item.href.startsWith("/base-camp?scene=")){e.preventDefault();setRequest(previous=>({stop:item.label==="Base Camp"?"camp":"station",serial:(previous?.serial??0)+1}));}}} aria-current={pathname==="/profile"&&item.label==="Profile"||pathname==="/fireside"&&item.label==="Fireside"||atCamp&&item.href.endsWith("scene="+(params.get("scene")||"camp"))?"page":undefined}>{item.label}</ReviewAwareLink>)}</nav>
+ <nav id="camp-primary" className={menu?"is-open":""} aria-label="Main navigation">{entries.filter(item=>authenticated||item.href.startsWith("/base-camp")).map(item=><ReviewAwareLink key={item.label} href={destination(item.href)} onClick={e=>{close();if(atCamp&&item.href.startsWith("/base-camp?scene=")){e.preventDefault();setRequest(previous=>({stop:item.label==="Base Camp"?"camp":"station",serial:(previous?.serial??0)+1}));}}} aria-current={pathname==="/profile"&&item.label==="Profile"||pathname==="/fireside"&&item.label==="Fireside"||atCamp&&item.href.endsWith("scene="+(params.get("scene")||"camp"))?"page":undefined}>{item.label}</ReviewAwareLink>)}</nav>
  </header></>}
- {atCamp?<main id="forest-content" className="adventure-main" tabIndex={-1}><DydiAdventure authenticated={authenticated} arrivalStatus={status} request={request} courses={courses} onProfile={()=>router.push(destination("/profile"))} onPassport={()=>router.push(destination("/profile")+"#passport")}/></main>:<EnvironmentRoute pathname={pathname}><div className="game-route" id="forest-content" tabIndex={-1}><div className="game-reading">{pathname==="/profile"?<section aria-label="Profile and Passport" className="game-account-content">{children}</section>:children}</div><footer className="game-support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></footer></div></EnvironmentRoute>}
+ {atCamp?<main id="forest-content" className="adventure-main" tabIndex={-1}><DydiAdventure sceneAccess={sceneAccess} arrivalStatus={status} request={request} courses={courses} onProfile={()=>router.push(destination("/profile"))} onPassport={()=>router.push(destination("/profile")+"#passport")}/></main>:<EnvironmentRoute pathname={pathname}><div className="game-route" id="forest-content" tabIndex={-1}><div className="game-reading">{pathname==="/profile"?<section aria-label="Profile and Passport" className="game-account-content">{children}</section>:children}</div><footer className="game-support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></footer></div></EnvironmentRoute>}
  </div>;
 }

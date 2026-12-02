@@ -99,6 +99,7 @@ export function CourseBook({ onClose, courses }: { onClose: () => void; courses:
       <header className={styles.header}>
         <div>
           <p className={styles.imprint}>Learning Center · Field Library</p>
+          <ReviewAwareLink href="/hq?scene=camp">Base Camp</ReviewAwareLink>
           <h2 id={`${id}-title`}>Explore Courses</h2>
           <p id={`${id}-description`} className={styles.srOnly}>Use the course tabs to turn pages. Open a course or its connected assessment.</p>
         </div>

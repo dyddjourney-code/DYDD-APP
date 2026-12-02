@@ -7,13 +7,14 @@ export async function GET(request: Request) {
   const client = await createSupabaseServerClient();
   const { data: { user } } = await client.auth.getUser();
   const explicitPreview = Boolean(reviewToken && url.searchParams.get("key") === reviewToken && ["new", "owner"].includes(url.searchParams.get("review") || ""));
-  if (user && !explicitPreview) return NextResponse.redirect(new URL("/hq", url));
+  const destination = new URL(url); destination.pathname = "/hq";
+  if (user && !explicitPreview) return NextResponse.redirect(destination);
 
   if (!reviewToken) {
     return NextResponse.redirect(new URL("/login", url));
   }
 
-  return NextResponse.redirect(
-    new URL(`/hq?review=new&key=${encodeURIComponent(reviewToken)}`, url),
-  );
+  destination.searchParams.set("review", "new");
+  destination.searchParams.set("key", reviewToken);
+  return NextResponse.redirect(destination);
 }

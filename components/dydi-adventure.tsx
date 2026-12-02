@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrivalReliefMap } from "@/components/arrival-relief-map";
 import { RangerDesk } from "@/components/ranger-desk";
@@ -18,23 +19,30 @@ const lanterns = {camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],
 
 /** Presentation only: camera crops of approved art; no account/progress writes. */
 export function DydiAdventure({onPassport,onProfile,dock,request,onScene,courses}:{dock?:React.ReactNode;onProfile:()=>void;courses:readonly CourseBookSummary[];onPassport:()=>void;request?:SceneRequest|null;onScene?:(stop:SceneStop)=>void}) {
+  const params=useSearchParams();
+  const ownLocation=useRef<string|null>(null);
+  const bookHistory=useRef(false);
+  const restoreBookFocus=useRef(false);
+  const urlStop=params.get("scene");
+  const sceneFromUrl:SceneStop=["camp","station","desk","relief","classroom"].includes(urlStop??"")?urlStop as SceneStop:"camp";
+  function locate(next:SceneStop){const url=new URL(location.href);url.searchParams.set("scene",next);url.searchParams.delete("book");ownLocation.current=url.search;history.pushState(null,"",url.pathname+url.search+url.hash);}
   const atmosphere=useRef<HTMLElement>(null);
   const handoff=useRef<HTMLElement|null>(null);
   const settling=useRef<Animation[]>([]);
   const enterPending=useRef(false);
   const pendingAction=useRef<(()=>void)|null>(null);
-  const [stop,setStop]=useState<SceneStop>("camp");
-  const [camera,setCamera]=useState<Camera>("rest");
+  const [stop,setStop]=useState<SceneStop>(sceneFromUrl);
+  const [camera,setCamera]=useState<Camera>(sceneFromUrl==="desk"?"desk":"rest");
   const [destination,setDestination]=useState<SceneStop|null>(null);
   const [reduced,setReduced]=useState(false);
   const [ready,setReady]=useState(false);
-  const [book,setBook]=useState(false);
+  const [book,setBook]=useState(sceneFromUrl==="classroom"&&params.get("book")==="open");
   const heading=useRef<HTMLHeadingElement>(null);
   const opener=useRef<HTMLElement|null>(null);
   const timer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const version=useRef(0);
   const reducedRef=useRef(false);
-  const current=useRef<SceneStop>("camp");
+  const current=useRef<SceneStop>(sceneFromUrl);
   const pendingFocus=useRef(false);
   const requestSeen=useRef(0);
   const target=useRef<SceneStop|null>(null);
@@ -81,6 +89,7 @@ export function DydiAdventure({onPassport,onProfile,dock,request,onScene,courses
     // Coalesce rapid input until the visible arrival completes; never tear a
     // partially dissolved / zooming composite away from under the next trip.
     if(settling.current.length){pendingAction.current=()=>travel(next);return;}
+    locate(next);
     cancel();setBook(false);target.current=next;
     if(reducedRef.current||next===current.current){arrive(next);return;}
     const run=version.current;
@@ -97,7 +106,9 @@ export function DydiAdventure({onPassport,onProfile,dock,request,onScene,courses
     for(const src of Object.values(art)){const img=new Image();img.src=src;}
     return()=>{media.removeEventListener("change",update);cancel();};
   },[]);
+  useEffect(()=>{if(ownLocation.current===location.search){ownLocation.current=null;return;}if(sceneFromUrl!==current.current||target.current)arrive(sceneFromUrl,true);if(params.get("book")!=="open"){setBook(false);setCamera(sceneFromUrl==="desk"?"desk":"rest");if(bookHistory.current){bookHistory.current=false;restoreBookFocus.current=true;}}else if(sceneFromUrl==="classroom")setBook(true);},[sceneFromUrl,params]);
   useEffect(()=>{if(request&&request.serial!==requestSeen.current){requestSeen.current=request.serial;travel(request.stop);}},[request]);
+  useLayoutEffect(()=>{if(!book&&camera!=="book"&&restoreBookFocus.current){restoreBookFocus.current=false;requestAnimationFrame(()=>requestAnimationFrame(()=>opener.current?.focus({preventScroll:true})));}},[book,camera]);
   useLayoutEffect(()=>{if(!walking&&pendingFocus.current){heading.current?.focus({preventScroll:true});pendingFocus.current=false;}},[stop,walking]);
   useLayoutEffect(()=>{
     if(!enterPending.current)return;
@@ -113,20 +124,14 @@ export function DydiAdventure({onPassport,onProfile,dock,request,onScene,courses
   },[stop]);
   function openBook(){
     if(settling.current.length){pendingAction.current=openBook;return;}
+    bookHistory.current=true;
+    const url=new URL(location.href);url.searchParams.set("book","open");ownLocation.current=url.search;history.pushState(null,"",url.pathname+url.search+url.hash);
     opener.current=document.activeElement as HTMLElement;cancel();
     if(reducedRef.current){setBook(true);return;}
     setCamera("book");const run=version.current;cameraFrames(()=>setBook(true),run);
   }
-  function closeBook(){cancel();setBook(false);setCamera("rest");requestAnimationFrame(()=>opener.current?.focus({preventScroll:true}));}
+  function closeBook(){if(bookHistory.current){bookHistory.current=false;history.back();}else {const url=new URL(location.href);url.searchParams.delete("book");history.replaceState(null,"",url.pathname+url.search+url.hash);}restoreBookFocus.current=true;cancel();setBook(false);setCamera("rest");}
   return <section ref={atmosphere} className={`${styles.adventure} ${reduced?styles.quiet:""}`} data-stop={stop} data-destination={destination??""} data-motion={reduced?"reduced":"full"} data-camera={camera} aria-labelledby="adventure-title">
-    <header className={styles.sceneHeader}>
-      <nav aria-label="Your route" className={styles.route}>
-        <button disabled={!ready} onClick={()=>travel("camp")} aria-current={stop==="camp"?"page":undefined}>Base Camp</button>
-        <button disabled={!ready} onClick={onProfile}>Traveler Profile</button>
-        <button disabled={!ready} onClick={()=>travel("station")} aria-current={scene==="station"?"page":undefined}>Ranger Station</button>
-        <button disabled={!ready} onClick={()=>travel("classroom")} aria-current={stop==="classroom"?"page":undefined}>Learning Center</button>
-      </nav>
-    </header>
     {stop==="relief"?<div className={styles.mapScene} data-map-scene>
       <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.mapTitle}>Camp Map</h1>
       <ArrivalReliefMap reducedMotion={reduced} onOrient={place=>travel(place==="desk"?"station":"camp")} onPassport={onPassport}/>

@@ -1,22 +1,11 @@
 "use client";
-
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams, useRouter } from "next/navigation";
 import type { CourseBookSummary } from "@/components/course-book";
 import { DydiAdventure, type SceneRequest } from "@/components/dydi-adventure";
-import { DestinationRoom } from "@/components/destination-room";
 import { EnvironmentRoute } from "@/components/environment-route";
 import { ReviewAwareLink } from "@/components/review-aware-link";
-
-type Place = "map" | "ranger" | "trails" | "passport" | "kit" | "fireside" | "profile";
-const places: { key: Place; label: string; icon: string }[] = [
-  {key:"map",label:"Camp Map",icon:"compass"},
-  {key:"ranger",label:"Ranger Station",icon:"camp"},
-  {key:"trails",label:"Trailheads",icon:"trail"},
-  {key:"passport",label:"Passport",icon:"passport"},
-  {key:"kit",label:"Field Kit",icon:"kit"},
-  {key:"fireside",label:"Fireside",icon:"fire"},
-];
+const entries = [{label:"Profile",href:"/profile"},{label:"Base Camp",href:"/hq?scene=camp"},{label:"Ranger Station",href:"/hq?scene=station"},{label:"Fireside",href:"/fireside"}];
 export function ForestIcon({ name }: { name: string }) {
   const paths: Record<string, React.ReactNode> = {
     passport: <><path d="M5 3h14v18H5V3ZM8 3v18M11 8h5M11 12h5M11 16h3"/></>,
@@ -31,52 +20,26 @@ export function ForestIcon({ name }: { name: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name] ?? paths.compass}</svg>;
 }
 
-export function ForestNavigation({children,courses}:{children:ReactNode;courses:readonly CourseBookSummary[]}) {
-  const pathname = usePathname();
-  const atCamp = pathname === "/hq" || pathname === "/base-camp" || pathname === "/";
-  const [place,setPlace] = useState<Place|null>(null);
-  const [sceneRequest,setSceneRequest]=useState<SceneRequest|null>(null);
-  const dialog = useRef<HTMLDialogElement>(null);
-  const previousFocus = useRef<HTMLElement|null>(null);
-  const panelScroll = useRef<HTMLDivElement>(null);
 
-  function close() { dialog.current?.close();setPlace(null);previousFocus.current?.focus(); }
-  function open(key:Place) {
-    if(atCamp&&(key==="map"||key==="ranger")){dialog.current?.close();setPlace(null);setSceneRequest(previous=>({stop:key==="map"?"relief":"station",serial:(previous?.serial??0)+1}));return;}
-    if (!dialog.current?.open) previousFocus.current=document.activeElement as HTMLElement;
-    setPlace(key);
-    if (!dialog.current?.open) dialog.current?.showModal();
-    panelScroll.current?.scrollTo(0,0);
-  }
-  useEffect(()=>{ dialog.current?.close();setPlace(null); },[pathname]);
-  useEffect(()=>{
-    if(!place)return;
-    dialog.current?.querySelector<HTMLButtonElement>(".destination-return")?.focus();
-    const before=document.body.style.overflow;document.body.style.overflow="hidden";
-    return ()=>{document.body.style.overflow=before;};
-  },[place]);
-  useEffect(()=>{
-    function hash(){if(location.hash==="#passport")open("passport");else if(location.hash==="#your-profile"||location.hash==="#purchases")open("profile");}
-    hash();window.addEventListener("hashchange",hash);return ()=>window.removeEventListener("hashchange",hash);
-  },[pathname]);
-  const dock = <nav className="forest-dock game-dock" aria-label="Camp navigation">{places.map(item=><button className={item.key==="map"?"forest-menu":undefined} key={item.key} aria-haspopup={atCamp&&(item.key==="map"||item.key==="ranger")?undefined:"dialog"} aria-expanded={atCamp&&(item.key==="map"||item.key==="ranger")?undefined:place===item.key} aria-current={place===item.key?"true":undefined} onClick={()=>open(item.key)}><ForestIcon name={item.icon}/><span>{item.label}</span></button>)}</nav>;
-  return <div className={`game-world ${atCamp?"game-at-camp":"game-on-trail"}`}>
-    <a className="forest-skip" href="#forest-content">Skip to content</a>
-    {!atCamp&&<header className="game-top">
-      <ReviewAwareLink href="/base-camp" className="game-mark" aria-label="DYDD Base Camp"><img src="/brand/dydd-logo-white-correct.png" width={2500} height={785} alt="Discover Your Divine Design"/></ReviewAwareLink>
-      <div className="game-location"><ForestIcon name={atCamp?"camp":"journey"}/><span>{atCamp?"Base Camp":"On the trail"}</span></div>
-      <button className="game-profile" onClick={()=>open("profile")}>Traveler profile</button>
-    </header>}
-    {atCamp ? <main id="forest-content" className="adventure-main" tabIndex={-1}><DydiAdventure dock={dock} onProfile={()=>open("profile")} courses={courses} request={sceneRequest} onPassport={()=>open("passport")}/></main> : <EnvironmentRoute pathname={pathname}><div className="game-route" id="forest-content" tabIndex={-1}>
-      <ReviewAwareLink className="game-return" href="/base-camp">← Return to Base Camp</ReviewAwareLink>
-      <div className="game-reading">{children}</div>
-      <footer className="game-support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></footer>
-    </div></EnvironmentRoute>}
-    {!atCamp&&<footer className="game-bottom">{dock}</footer>}
-    <dialog ref={dialog} className="game-overlay" aria-modal="true" aria-labelledby="game-panel-title" onCancel={e=>{if(e.target===e.currentTarget)setPlace(null);}} onClose={e=>{if(e.target===e.currentTarget)setPlace(null);}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
-      <div ref={panelScroll} className="game-panel destination-room" data-place={place}>
-        {place&&<DestinationRoom key={place} place={place} onClose={close} onPlace={open} atCamp={atCamp}>{children}</DestinationRoom>}
-      </div>
-    </dialog>
-  </div>;
+export function ForestNavigation({children,courses}:{children:ReactNode;courses:readonly CourseBookSummary[]}) {
+ const pathname=usePathname(), params=useSearchParams(), router=useRouter();
+ const atCamp=["/hq","/base-camp","/"].includes(pathname);
+ const [menu,setMenu]=useState(false);
+ const [request,setRequest]=useState<SceneRequest|null>(null);
+ const header=useRef<HTMLElement>(null), toggle=useRef<HTMLButtonElement>(null);
+ function close(restore=false){setMenu(false);if(restore)toggle.current?.focus();}
+ function destination(href:string){const url=new URL(href,"https://dydd.local");for(const [key,value] of params)if(!url.searchParams.has(key)&&key!=="scene"&&key!=="book")url.searchParams.append(key,value);return url.pathname+url.search+url.hash;}
+ useEffect(()=>{setMenu(false);},[pathname,params]);
+ useEffect(()=>{setRequest(null);},[pathname]);
+ useEffect(()=>{function key(e:KeyboardEvent){if(e.key==="Escape"&&toggle.current?.getAttribute("aria-expanded")==="true")close(true);}function outside(e:PointerEvent){if(!header.current?.contains(e.target as Node))close();}document.addEventListener("keydown",key);document.addEventListener("pointerdown",outside);return()=>{document.removeEventListener("keydown",key);document.removeEventListener("pointerdown",outside);};},[]);
+ useEffect(()=>{function legacy(){if(atCamp&&["#passport","#your-profile","#purchases"].includes(location.hash))router.replace(destination("/profile")+location.hash);}legacy();window.addEventListener("hashchange",legacy);return()=>window.removeEventListener("hashchange",legacy);},[pathname,params]);
+ return <div className={`game-world ${atCamp?"game-at-camp":"game-on-trail"}`}>
+ <a className="forest-skip" href="#forest-content">Skip to content</a>
+ <header ref={header} className="camp-navigation">
+ <ReviewAwareLink className="camp-escape" href={destination("/hq?scene=camp")} onClick={()=>close()}>Base Camp</ReviewAwareLink>
+ <button ref={toggle} className="camp-menu-toggle" aria-expanded={menu} aria-controls="camp-primary" aria-label={menu?"Close navigation":"Open navigation"} onClick={()=>setMenu(!menu)}><ForestIcon name="menu"/><span>Menu</span></button>
+ <nav id="camp-primary" className={menu?"is-open":""} aria-label="Main navigation">{entries.map(item=><ReviewAwareLink key={item.label} href={destination(item.href)} onClick={e=>{close();if(atCamp&&item.href.startsWith("/hq?scene=")){e.preventDefault();setRequest(previous=>({stop:item.label==="Base Camp"?"camp":"station",serial:(previous?.serial??0)+1}));}}} aria-current={pathname==="/profile"&&item.label==="Profile"||pathname==="/fireside"&&item.label==="Fireside"||atCamp&&item.href.endsWith("scene="+(params.get("scene")||"camp"))?"page":undefined}>{item.label}</ReviewAwareLink>)}</nav>
+ </header>
+ {atCamp?<main id="forest-content" className="adventure-main" tabIndex={-1}><DydiAdventure request={request} courses={courses} onProfile={()=>router.push(destination("/profile"))} onPassport={()=>router.push(destination("/profile")+"#passport")}/></main>:<EnvironmentRoute pathname={pathname}><div className="game-route" id="forest-content" tabIndex={-1}><div className="game-reading">{pathname==="/profile"?<section aria-label="Profile and Passport" className="game-account-content">{children}</section>:children}</div><footer className="game-support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></footer></div></EnvironmentRoute>}
+ </div>;
 }

@@ -156,3 +156,12 @@ body:has(.game-world)::before { display:none!important; }
 @media(max-width:700px){.game-top .game-mark{width:146px;flex-shrink:0}.game-top .game-mark img{max-height:49px}}
 @media(max-width:700px){.game-top{flex-wrap:wrap;gap:8px 16px;padding:12px 4%}.game-top .game-location{display:flex;order:3;width:100%;margin:0;font-size:10px;letter-spacing:.5px;gap:7px}.game-location svg{width:17px;height:17px}.game-top .game-profile{margin-left:auto;padding:10px;font-size:9px;letter-spacing:.3px}.game-at-camp .game-bottom{justify-content:center}.game-at-camp .game-dock{width:100%}}
 .game-top .game-location{display:flex}
+
+/* Phase 2: one four-entry navigation, independent of the immersive camera. */
+.camp-navigation{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:68px;padding:10px 4%;background:#231e19;color:#f0e8d8;border-bottom:1px solid #b29a6840}
+.camp-navigation a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:10px 12px;font-size:14px}
+.camp-navigation a[aria-current]{text-decoration:underline;text-underline-offset:7px}.camp-escape{font-weight:700;white-space:nowrap}.camp-navigation nav{display:flex;gap:18px}.camp-menu-toggle{display:none}.camp-navigation a:focus-visible,.camp-menu-toggle:focus-visible{outline:2px solid #e0c491;outline-offset:3px}
+@media(max-width:700px){.camp-navigation{min-height:60px;gap:12px;padding:8px 4%;flex-wrap:wrap}.camp-menu-toggle{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid #b29a68;background:transparent;color:inherit}.camp-menu-toggle svg{width:22px;height:22px}.camp-navigation nav{display:none;width:100%;gap:0}.camp-navigation nav.is-open{display:grid;grid-template-columns:1fr}.camp-navigation nav a{min-height:48px;border-top:1px solid #b29a6830}}
+.game-world{--camp-navigation-height:68px}.game-world .lesson-pacing{top:var(--camp-navigation-height)}
+.game-world .journey-active-lesson [tabindex="-1"]{scroll-margin-top:calc(var(--camp-navigation-height) + 76px)}
+@media(max-width:700px){.game-world{--camp-navigation-height:64px}.camp-navigation{min-height:64px}}

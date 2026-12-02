@@ -60,6 +60,12 @@ export default function FiresidePage() {
           <ReviewAwareLink className="button" href="/live">Go to Live</ReviewAwareLink>
         </article>
       </section>
+      <section className="fireside-author-copy" aria-label="Camp Circles">
+        <h2>Camp Circles</h2>
+        <p>Find people to walk with, or return to your community.</p>
+        <ReviewAwareLink className="button" href="/camp-circle">Explore Camp Circles</ReviewAwareLink>{" "}
+        <ReviewAwareLink className="button secondary" href="/camp-circle/my-circles">My Circles</ReviewAwareLink>
+      </section>
       <FiresideOwnerEntry />
     </main>
   );

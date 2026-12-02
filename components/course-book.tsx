@@ -67,7 +67,13 @@ export function CourseBook({ onClose, courses: availableCourses }: { onClose: ()
       }
     };
     dialog.addEventListener("keydown",trap);
-    return () => { dialog.removeEventListener("keydown",trap);document.body.style.overflow=before;if (dialog.open) dialog.close(); };
+    return () => {
+      dialog.removeEventListener("keydown",trap);document.body.style.overflow=before;if (dialog.open) dialog.close();
+      // Browser Back can unmount the book while its canonical guide is open.
+      // Nested effect cleanup runs after this owner; restore its lock only once
+      // every descendant has settled, without unlocking another live modal.
+      queueMicrotask(()=>{if(!document.querySelector("dialog[open]"))document.body.style.overflow=before;});
+    };
   }, []);
 
   function closeBook() {

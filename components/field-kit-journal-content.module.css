@@ -48,3 +48,6 @@
 }
 .journal > nav { display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px;font:13px/1.5 Georgia,serif;color:#493d2c; }
 .journal > nav a { color:#405532;text-underline-offset:4px; }
+/* Course actions belong to the facing (right) page alongside downloads. */
+.journal :global(.fieldkit-collection-footer) { margin-left:calc(50% + clamp(14px,3vw,36px)); }
+@media(max-width:620px){.journal :global(.fieldkit-collection-footer){margin-left:0}}

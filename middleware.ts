@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
+import { isSandbox2SceneHost } from "./lib/basecamp/scene-host";
 import { getSupabaseConfig } from "./lib/supabase/config";
 
 export async function middleware(request: NextRequest) {
@@ -28,7 +29,10 @@ export async function middleware(request: NextRequest) {
     redirected.headers.set("Referrer-Policy","no-referrer");
     return redirected;
   }
-  if(pageRequest&&learnerPage&&!user){
+  // The Sandbox2 clearing is public artwork review, just like its Fireside
+  // and Waypoints scenes at Base Camp. This never authorizes APIs or accounts.
+  const publicLiveClearing=path==="/live"&&isSandbox2SceneHost(request.nextUrl.host);
+  if(pageRequest&&learnerPage&&!user&&!publicLiveClearing){
     const intended=request.nextUrl.clone();intended.searchParams.delete("review");
     if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");
     // Protected account destinations must open their actual sign-in flow, not

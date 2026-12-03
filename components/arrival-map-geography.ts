@@ -1,11 +1,12 @@
 // One source-image coordinate plane. Hiking and water adventures never share geometry.
+// Spiritual Gifts / DesignPD positions and route geometry exchanged December 3, 2026.
 // Vivid review palette; water and hiking trails retain independent geometry.
 export const mapTerrain = { width: 1672, height: 941, image: "/brand/adventure/realistic-ranger-traced-connectors-20261202.webp" };
 export const positions: Record<string, [number, number]> = {
  "start-here": [92,92.4], "base-camp": [80.2,49.7], "ranger-station": [83.2,43.3],
  "trailheads": [60.6,54.5], "fireside": [86.9,54.5], "camp-circles": [52.2,79],
- "waypoints": [16.8,49.1], "dydd-journey": [30.4,6.4], "spiritual-gifts": [21.6,39.1], "expedition": [44,3.8],
- "fruitlife-360": [87.4,37.8], "designpd": [70.6,64], "designid": [57.8,43.9], "field-kit": [74.2,51.3]
+ "waypoints": [16.8,49.1], "dydd-journey": [30.4,6.4], "spiritual-gifts": [70.6,64], "expedition": [44,3.8],
+ "fruitlife-360": [87.4,37.8], "designpd": [21.6,39.1], "designid": [57.8,43.9], "field-kit": [74.2,51.3]
 };
 // River centerline is reviewed independently against the actual native image.
 export const riverAdventure = "M74 13 L72 13.7 L69.5 14.6 L68.5 15.6 L68.1 16.6 L68.7 17.6 L69.7 18.5 L69.8 19.5 M65.7 21.3 L63.5 22.4 L62.5 23.8 L62.7 25 L63.8 26.6 L65.5 27.8 L66.1 29 L65.2 30.5 L64.8 32 L65.4 33.7 L66.4 35.1 L66.3 36.2 L65 37.4 L63 38.7 L62 40 L61.3 42 L59.5 43.4 L57.5 44.4 L55.3 45.4 L53.6 46.8 L53.2 48.3 L54 49.6 M55.7 55.3 L56.1 56.7 L55.4 58 L54.6 59.1 L55 60.4 L53.7 61.8 L52.8 63 L51.4 64 L49.6 65.3 L47.2 66.9 L44.5 68 L42 69.2 L40 70.3 L39.4 71.7 L40.1 73.4 L39.2 75 L37.2 76.1 L35.5 77.1 L33.7 78.1 L31.8 79.4 L30 80.9 L28.7 82.4 L27.1 83.9 L25.7 85.1 L24.5 86.3 L23.5 87.5 L22.2 89";
@@ -20,9 +21,9 @@ const junctionToPeak = "M29.3 32.5 L28.3 32 L26.8 31.6 L25.4 31.3 L24 31 L22.8 3
 const junctionToWaypoints = "C28.3 33.2 27.5 34.5 26.6 35.3 C25.6 36.3 24.3 36.5 23.1 36.8 C21.7 37.2 21.5 37.8 22.6 38.7 C23.8 39.4 24 40.1 22.9 40.8 C21.6 41.5 20.3 41.8 18.9 42.4 C17.5 43 17.2 43.6 17.8 44.3 C18.5 45.2 20.3 45.8 21.3 46.2 C22.7 46.9 22.7 47.6 21.8 48.3 C20.7 49.2 18.8 50 17.3 50.9 C16.4 51.5 16.1 52 16.8 52.5";
 export const trails = [
  { id: "dydd-journey", color: "#27f34f", hot: "#27f34f", kind: "hike", d: stationToJunction + " " + junctionToPeak },
- { id: "spiritual-gifts", color: "#1585ff", hot: "#1585ff", kind: "hike", d: stationToJunction + " " + junctionToWaypoints },
+ { id: "spiritual-gifts", color: "#1585ff", hot: "#1585ff", kind: "hike", d: "M80.8 49.2 L80.1 51 L79.1 52.2 L77.9 53 L76.4 53.8 L75.1 54.3 M73.5 55.5 L73 57.7 M72.1 60.2 L71.2 62 M70 64.5 L69 66.4 L67.8 68.4 M67.1 69.3 L66.5 70.8 L66.2 72.3 L65.4 73.7 M64.8 75 L64 76.5 L62.6 78 L60.7 79.2 L58.8 80 C57.1 80.5 55.3 80.5 54.3 80.2 C53.2 80 52.3 80.3 51.3 80.1 C50.1 79.8 49.2 79 48.6 78" },
  { id: "fruitlife-360", color: "#ff2929", hot: "#ff2929", kind: "hike", d: "M80.8 49.2 C82.3 49.5 83.8 49.4 85.4 49.2 C87.2 49 89.7 48.2 91.2 47.2 M90.05 46.7 C90.4 45.7 90.1 45 89.8 44.3 C89.4 43.3 89.1 42.5 88.8 41.8 C88.4 40.9 88.1 40.4 88 39.7 C87.9 39.3 87.7 39.2 87.9 38.8 C88.4 38.2 89.1 37.4 89.6 36.7 C90.1 35.9 90.3 35.1 90.1 34.3 C90 33.5 89.9 33 89.7 32.5" },
- { id: "designpd", color: "#ff6900", hot: "#ff6900", kind: "hike", d: "M80.8 49.2 L80.1 51 L79.1 52.2 L77.9 53 L76.4 53.8 L75.1 54.3 M73.5 55.5 L73 57.7 M72.1 60.2 L71.2 62 M70 64.5 L69 66.4 L67.8 68.4 M67.1 69.3 L66.5 70.8 L66.2 72.3 L65.4 73.7 M64.8 75 L64 76.5 L62.6 78 L60.7 79.2 L58.8 80 C57.1 80.5 55.3 80.5 54.3 80.2 C53.2 80 52.3 80.3 51.3 80.1 C50.1 79.8 49.2 79 48.6 78" },
+ { id: "designpd", color: "#ff6900", hot: "#ff6900", kind: "hike", d: stationToJunction + " " + junctionToWaypoints },
  { id: "designid", color: "#b62aff", hot: "#b62aff", kind: "water", d: riverAdventure }
 ];
 // Short whitecap glints are each registered to clear open water, not a scene filter.
@@ -40,8 +41,8 @@ export const riverFlow = [
 ];
 export const routeNotes: Record<string, string> = {
  "dydd-journey": "Leave Base Camp, cross the timber footbridge and follow the long winding northwest trail around the back of the mountain, then take the switchbacks toward the summit. Stop at the summit and return along the same trail.",
- "spiritual-gifts": "Leave Base Camp, cross the timber footbridge, then take the left branch at the hilltop junction toward Waypoints. Stop at Waypoints; return along the same trail.",
+ "spiritual-gifts": "Leave Base Camp past the emblem and turn sharply back-left onto the dirt trail. Guidance disappears behind the jungle, resumes around the edge of Camp Circles, then heads toward the water and stops at the trees.",
  "fruitlife-360": "Leave Base Camp to the right and head north above Ranger Station along the treeline and cliff, on this side of the river. Guidance stops at the trees; return along the same approach.",
- "designpd": "Leave Base Camp past the emblem and turn sharply back-left onto the dirt trail. Guidance disappears behind the jungle, resumes around the edge of Camp Circles, then heads toward the water and stops at the trees.",
+ "designpd": "Leave Base Camp, cross the timber footbridge, then take the left branch at the hilltop junction toward Waypoints. Stop at Waypoints; return along the same trail.",
  "designid": "A water adventure follows the actual turquoise river channel, winding through the valley and below the timber footbridge to the foreground pools. Purple guidance and whitecaps stay on water."
 };

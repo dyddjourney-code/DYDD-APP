@@ -12,7 +12,7 @@
 .links .circles:hover{transform:translate(-50%,calc(-50% - 1px))}
 .patch{position:absolute;pointer-events:none;user-select:none;object-fit:fill}
 .patch[data-fireside-patch=lantern]{transform-origin:50% 85%;animation:flame 2.73s ease-in-out infinite}
-.patch[data-fireside-patch=smoke]{opacity:.28;transform-origin:50% 100%;animation:smoke 6.7s ease-in-out infinite}
+.patch[data-fireside-patch=smoke]{clip-path:inset(0 0 17% 0);opacity:.28;transform-origin:50% 100%;animation:smoke 6.7s ease-in-out infinite}
 .patch[data-fireside-patch=right-vine]{transform-origin:65% 0;animation:vine 11.37s ease-in-out -2s infinite}
 .patch[data-fireside-patch=left-vine]{transform-origin:50% 0;animation:vine 13.91s ease-in-out -4s infinite reverse}
 .patch[data-fireside-patch=camp],.patch[data-fireside-patch=reflection]{animation:camp 3.7s ease-in-out -1.3s infinite}

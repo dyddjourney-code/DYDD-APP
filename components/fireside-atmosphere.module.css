@@ -12,27 +12,29 @@
 .links .circles:hover{transform:translate(-50%,calc(-50% - 1px))}
 .patch{position:absolute;pointer-events:none;user-select:none;object-fit:fill}
 .patch[data-fireside-patch=lantern]{transform-origin:50% 85%;animation:flame 2.73s ease-in-out infinite}
-.patch[data-fireside-patch=flame]{transform-origin:50% 90%;animation:flame 3.17s ease-in-out -.7s infinite;opacity:.6}
 .patch[data-fireside-patch=smoke]{opacity:.28;transform-origin:50% 100%;animation:smoke 6.7s ease-in-out infinite}
-.patch[data-fireside-patch=right-vine]{transform-origin:65% 0;animation:vine 7.6s ease-in-out -2s infinite}
-.patch[data-fireside-patch=left-vine]{transform-origin:50% 0;animation:vine 8.7s ease-in-out -4s infinite reverse}
+.patch[data-fireside-patch=right-vine]{transform-origin:65% 0;animation:vine 11.37s ease-in-out -2s infinite}
+.patch[data-fireside-patch=left-vine]{transform-origin:50% 0;animation:vine 13.91s ease-in-out -4s infinite reverse}
 .patch[data-fireside-patch=camp],.patch[data-fireside-patch=reflection]{animation:camp 3.7s ease-in-out -1.3s infinite}
 .patch[data-fireside-patch=group],.patch[data-fireside-patch=group-reflection]{animation:camp 4.3s ease-in-out -2.6s infinite}
 .patch[data-fireside-patch=reflection],.patch[data-fireside-patch=group-reflection]{opacity:.45}
-.firefly,.spark{position:absolute;display:block;width:2px;height:2px;border-radius:50%;opacity:0;animation:glint 3s ease-in-out infinite;background:#d9d6a0}
-.spark{width:1.5px;height:1.5px;background:#efbc71;animation-name:ember}
-.leaf{position:absolute;width:.8%;height:.48%;object-fit:fill;opacity:.48;filter:brightness(.65) saturate(.65);clip-path:inset(0 0 22%);animation:drift 5.5s ease-in-out infinite}
 @keyframes flame{0%,100%{opacity:.25;transform:skewX(-.8deg) scaleX(.98)}17%{opacity:.62}29%{opacity:.35;transform:skewX(1.2deg) scaleY(1.025)}43%{opacity:.77}61%{opacity:.42;transform:skewX(-1.3deg)}78%{opacity:.67;transform:scaleY(.98)}}
 @keyframes smoke{0%,100%{opacity:.12;transform:skewX(-1deg)}43%{opacity:.33;transform:translate(1px,-2px) skewX(1.4deg)}72%{opacity:.2;transform:translate(-1px,-1px)}}
-@keyframes vine{0%,100%{transform:rotate(-.12deg)}45%{transform:rotate(.25deg)}73%{transform:rotate(.04deg)}}
 @keyframes camp{0%,100%{opacity:.18}19%{opacity:.4}32%{opacity:.24}47%{opacity:.57}66%{opacity:.29}81%{opacity:.46}}
-@keyframes glint{0%,19%,61%,100%{opacity:0}32%{opacity:.57}43%{opacity:.14}49%{opacity:.36}55%{opacity:.07}}
-@keyframes ember{0%,22%,68%,100%{opacity:0}36%{opacity:.65}48%{opacity:.16}55%{opacity:.38}}
-@keyframes drift{0%{opacity:0;transform:translate(-4px,0) rotate(-6deg)}18%{opacity:.42}72%{opacity:.38;transform:translate(7px,1px) rotate(4deg)}100%{opacity:0;transform:translate(13px,2px) rotate(8deg)}}
 @media(max-width:700px),(max-aspect-ratio:6/5){.links a{font-size:13px;padding:10px 13px}.waypoints{left:18%;top:35%}.live{left:75%;top:38%}.circles{top:77%}}
-@media(prefers-reduced-motion:reduce){.ambient *{animation:none!important}.patch[data-fireside-patch]{opacity:0}.firefly,.spark,.leaf{display:none}.links a{transition:none}}
 /* Brightness is limited to small feathered source crops, never the full scene. */
 .patch[data-fireside-patch=lantern]{filter:brightness(1.3)}
-.patch[data-fireside-patch=flame]{filter:brightness(1.13)}
 .patch[data-fireside-patch=camp],.patch[data-fireside-patch=group]{filter:brightness(1.35)}
 .patch[data-fireside-patch=reflection],.patch[data-fireside-patch=group-reflection]{filter:brightness(1.18)}
+
+/* Points move in source-plane percentages so phone panning/scene sizing cannot
+   turn a short drift into a screen-sized journey. The artwork/fire stay static. */
+.firefly,.spark{position:absolute;display:block;pointer-events:none;width:2.5px;height:2.5px;border-radius:50%;opacity:0;background:#f4f1b7;box-shadow:0 0 3px 1px rgba(231,241,158,.55)}
+.firefly:nth-of-type(2n){width:2px;height:2px}
+.spark{width:1.6px;height:1.6px;background:#ffd697;box-shadow:0 0 2px rgba(255,181,80,.6)}
+.benchFly{width:2.7px!important;height:2.7px!important}
+@keyframes vine{0%,100%{transform:rotate(-.8deg)}19%{transform:rotate(-.35deg)}43%{transform:rotate(1.05deg)}61%{transform:rotate(.45deg)}79%{transform:rotate(.72deg)}92%{transform:rotate(-.55deg)}}
+/* Existing rear bench seat spans reference x690–890/y380–405. */
+@media(prefers-reduced-motion:reduce){.ambient *{animation:none!important}.patch[data-fireside-patch]{opacity:0}.firefly,.spark{display:none}.links a{transition:none}}
+
+.points{position:absolute;inset:0;pointer-events:none}

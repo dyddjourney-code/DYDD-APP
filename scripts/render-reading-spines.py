@@ -7,6 +7,8 @@ from pathlib import Path
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageFont
 import json
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'public/brand/adventure/reading-books';S=3
+(ROOT/'outputs').mkdir(exist_ok=True)
+OUT.mkdir(parents=True,exist_ok=True)
 
 def solve(A,B):
  m=[list(map(float,row))+[float(b)] for row,b in zip(A,B)]

@@ -51,3 +51,17 @@
 /* Course actions belong to the facing (right) page alongside downloads. */
 .journal :global(.fieldkit-collection-footer) { margin-left:calc(50% + clamp(14px,3vw,36px)); }
 @media(max-width:620px){.journal :global(.fieldkit-collection-footer){margin-left:0}}
+/* Forest-wide important rules style the standalone routes as dark rooms.
+   The embedded journal is a paper document; keep those rules out of its ink. */
+.journal :global(.fieldkit-hero[hidden]) { display: none !important; }
+.journal :global(.trail-showcase),
+.journal :global(.trail-guide-route) { background: transparent !important; padding: 0 !important; }
+.journal :global(h2), .journal :global(h3), .journal :global(h4), .journal :global(h5),
+.journal :global(p), .journal :global(li), .journal :global(dd), .journal :global(dt),
+.journal :global(small), .journal :global(summary) { color: var(--journal-ink) !important; }
+.journal :global(.fieldkit-collection) { background: #faf3e3 !important; border: 1px solid #c8b995 !important; }
+.journal :global(.trail-placard),
+.journal :global(.fieldkit-collection-columns > section),
+.journal :global(.fieldkit-report-row) { background: transparent !important; }
+.journal :global(a:not(.button)) { color: #405532 !important; }
+.journal :global(.button) { background: #405532 !important; color: #fff6de !important; border-color: #405532 !important; }

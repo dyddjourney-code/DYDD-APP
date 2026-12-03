@@ -4,7 +4,8 @@ export type RangerReadingBookScene = "station" | "classroom" | "fieldkit" | "des
 
 /** Mount directly inside the scene's positioned 1672 × 941 art plane, after its art.
  * Perspective, page blocks, wear and contact shadows are baked into transparent assets.
- * Source cover: public/brand/dydd-book-cover.webp; author link matches app/gear/page.tsx.
+ * Title-only cloth spines follow the approved cover palette; no verified spine source exists.
+ * Author link matches app/gear/page.tsx.
  */
 export function RangerReadingBook({ scene }: { scene: RangerReadingBookScene }) {
   return (

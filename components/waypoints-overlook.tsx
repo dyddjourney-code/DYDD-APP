@@ -1,24 +1,21 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import s from "./waypoints-overlook.module.css";
 
 /** Artwork layers are registered to the source plane; no data or account effects. */
 export function WaypointsAtmosphere() {
-  const [mounted,setMounted]=useState(false);
-  const [preference,setPreference]=useState<boolean|null>(null);
   const [reduced,setReduced]=useState(true);
-  useEffect(()=>{setMounted(true);const media=matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReduced(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
-  const playing=preference??!reduced;
-  return <>
-    <div className={s.atmosphere} data-waypoints-atmosphere data-wind={playing?"on":"off"} aria-hidden="true">
-      <div className={s.sky}><i className={s.cloud}/><i className={`${s.cloud} ${s.cloudBehind}`}/></div>
-      <img className={s.leaves} src="/brand/waypoints/leaves.webp" alt="" draggable={false}/><img className={`${s.leaves} ${s.trees}`} src="/brand/waypoints/trees.webp" alt="" draggable={false}/><div className={s.grasses}>{Array.from({length:7},(_,i)=><img key={i} data-wind-strip={i} className={s.grass} src={`/brand/waypoints/grass-${i}.webp`} alt="" draggable={false} style={{"--wind-delay":`${-12+i*.38}s`} as CSSProperties}/>)}</div>
-    </div>
-    {mounted&&createPortal(<button type="button" className={s.motionToggle} aria-pressed={playing} onClick={()=>setPreference(!playing)}>{playing?"Pause breeze":"Play breeze"}</button>,document.body)}
-  </>;
+  useEffect(()=>{const media=matchMedia("(prefers-reduced-motion: reduce)");const update=()=>setReduced(media.matches);update();media.addEventListener("change",update);return()=>media.removeEventListener("change",update);},[]);
+  return <div className={s.atmosphere} data-waypoints-atmosphere data-wind={reduced?"off":"on"} aria-hidden="true">
+    <div className={s.sky}><i className={s.cloud}/><i className={`${s.cloud} ${s.cloudBehind}`}/></div>
+    {(["leaf-a","leaf-b","leaf-c","fern"] as const).map((name,i)=><div key={name} data-local-plant={name} className={`${s.plant} ${[s.leafA,s.leafB,s.leafC,s.fern][i]}`}>
+      <img className={s.repair} src={`/brand/waypoints/${name}-repair.png`} alt="" draggable={false}/>
+      <img className={s.plantCutout} src={`/brand/waypoints/${name}.png`} alt="" draggable={false}/>
+    </div>)}
+    <div className={s.ashSmoke} data-ash-smoke><i/><i/><i/></div>
+  </div>;
 }
 
 /** The iframe mounts the original server route, preserving its authorization,

@@ -198,3 +198,14 @@
 
 /* Three tightly extracted generated finds, registered to untouched station art. */
 .curiosities{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+
+/* Original lakeside art: complete desktop source, native horizontal phone exploration. */
+.adventure[data-stop=fireside] .sceneFrame{min-height:calc(100dvh - 64px);height:auto;aspect-ratio:1200/675;background:#142129}
+.adventure[data-stop=fireside] .camera[data-art=fireside]{position:absolute;inset:0;width:100%;height:100%;translate:none;transform:none;aspect-ratio:auto}
+.adventure[data-stop=fireside] .art{object-fit:contain}
+.adventure[data-stop=fireside] .daylight{display:none}
+@media(max-width:700px),(max-aspect-ratio:6/5){
+ .adventure[data-stop=fireside] .sceneFrame{min-height:100dvh;height:100dvh;aspect-ratio:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .adventure[data-stop=fireside] .camera[data-art=fireside]{position:relative;inset:auto;left:0;top:0;width:177.778dvh;height:100%;translate:none;transform:none}
+ .adventure[data-stop=fireside] .roomPanHint{white-space:nowrap}
+}

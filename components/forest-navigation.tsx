@@ -6,7 +6,7 @@ import type { CourseBookSummary } from "@/components/course-book";
 import { DydiAdventure, type SceneRequest } from "@/components/dydi-adventure";
 import { EnvironmentRoute } from "@/components/environment-route";
 import { ReviewAwareLink } from "@/components/review-aware-link";
-const entries = [{label:"Profile",href:"/profile"},{label:"Base Camp",href:"/base-camp?scene=camp"},{label:"Ranger Station",href:"/base-camp?scene=station"},{label:"Fireside",href:"/fireside"}];
+const entries = [{label:"Profile",href:"/profile"},{label:"Ranger Station",href:"/base-camp?scene=station"},{label:"Fireside",href:"/base-camp?scene=fireside"}];
 export function ForestIcon({ name }: { name: string }) {
   const paths: Record<string, React.ReactNode> = {
     passport: <><path d="M5 3h14v18H5V3ZM8 3v18M11 8h5M11 12h5M11 16h3"/></>,
@@ -41,7 +41,7 @@ export function ForestNavigation({children,courses,arrivalStatus,sceneReviewEnab
  <header ref={header} className="camp-navigation">
  <ReviewAwareLink className="camp-escape" href={destination("/base-camp?scene=camp")} onClick={()=>close()}>Base Camp</ReviewAwareLink>
  <button ref={toggle} className="camp-menu-toggle" aria-expanded={menu} aria-controls="camp-primary" aria-label={menu?"Close navigation":"Open navigation"} onClick={()=>setMenu(!menu)}><ForestIcon name="menu"/><span>Menu</span></button>
- <nav id="camp-primary" className={menu?"is-open":""} aria-label="Main navigation">{entries.map(item=><ReviewAwareLink key={item.label} href={destination(item.href)} onClick={e=>{close();if(atCamp&&item.href.startsWith("/base-camp?scene=")){e.preventDefault();setRequest(previous=>({stop:item.label==="Base Camp"?"camp":"station",serial:(previous?.serial??0)+1}));}}} aria-current={pathname==="/profile"&&item.label==="Profile"||pathname==="/fireside"&&item.label==="Fireside"||atCamp&&item.href.endsWith("scene="+(params.get("scene")||"camp"))?"page":undefined}>{item.label}</ReviewAwareLink>)}</nav>
+ <nav id="camp-primary" className={menu?"is-open":""} aria-label="Main navigation">{entries.map(item=><ReviewAwareLink key={item.label} href={destination(item.href)} onClick={e=>{close();if(atCamp&&item.href.startsWith("/base-camp?scene=")){e.preventDefault();setRequest(previous=>({stop:item.label==="Fireside"?"fireside":"station",serial:(previous?.serial??0)+1}));}}} aria-current={pathname==="/profile"&&item.label==="Profile"||pathname==="/fireside"&&item.label==="Fireside"||atCamp&&item.href.endsWith("scene="+(params.get("scene")||"camp"))?"page":undefined}>{item.label}</ReviewAwareLink>)}</nav>
  </header></>}
  {atCamp?<main id="forest-content" className="adventure-main" tabIndex={-1}><DydiAdventure sceneAccess={sceneAccess} arrivalStatus={status} request={request} courses={courses} onProfile={()=>router.push(destination("/profile"))} onPassport={()=>router.push(destination("/profile")+"#passport")}/></main>:<EnvironmentRoute pathname={pathname}><div className="game-route" id="forest-content" tabIndex={-1}><div className="game-reading">{pathname==="/profile"?<section aria-label="Profile and Passport" className="game-account-content">{children}</section>:children}</div><footer className="game-support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></footer></div></EnvironmentRoute>}
  </div>;

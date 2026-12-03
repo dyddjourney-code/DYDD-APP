@@ -1,5 +1,5 @@
 """Small portrait paperbacks in the actual tabletop perspective.
-Authentic supplied full-jacket front and spine are perspective-mapped, never retyped.
+Authentic full-jacket cover and optical-size source-raster spine, never retyped.
 The four ordered corners are cover TL, TR, BR, BL; long binding is the LEFT
 edge, never the short edge facing the viewer. Native scene plane 1672x941.
 """
@@ -14,6 +14,14 @@ jacket=Image.open(OUT/'source-full-jacket.jpg').convert('RGBA')
 assert jacket.size==(1280,939)
 jacket.crop((657,0,1280,939)).save(OUT/'source-front.png')
 jacket.crop((620,0,657,939)).save(OUT/'source-spine.png')
+# Optical-size binding treatment: exact source lettering, with blank margins
+# reduced for a small illustrated prop. No generated or substituted type.
+optical=Image.new('RGBA',(37,939),(247,247,237,255))
+title=jacket.crop((629,230,648,533)).resize((29,685),Image.Resampling.LANCZOS)
+optical.alpha_composite(title,(4,45))
+author=jacket.crop((628,582,649,708)).resize((21,126),Image.Resampling.LANCZOS)
+optical.alpha_composite(author,(8,775))
+optical.save(OUT/'optical-spine.png')
 
 def solve(A,B):
  m=[list(map(float,row))+[float(b)] for row,b in zip(A,B)]
@@ -45,22 +53,26 @@ def book(im,q,thickness,bible=False):
   font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',49)
   fd.text((332,325),'HOLY BIBLE',anchor='mm',font=font,fill='#a3946c')
   fd.line((332,430,332,590),fill='#8c7d58',width=7);fd.line((285,480,379,480),fill='#8c7d58',width=7)
- else:face=ImageEnhance.Brightness(Image.open(OUT/'source-front.png').convert('RGBA')).enhance(.88)
+ else:face=ImageEnhance.Brightness(Image.open(OUT/'source-front.png').convert('RGBA')).enhance(.98)
  warp(im,face,q)
  draw.line([(x*S,y*S) for x,y in q+[q[0]]],fill='#6d694a',width=2)
  # Full-jacket left binding: source top-to-bottom follows the cover's long LEFT edge.
  if not bible:
-  spine=ImageEnhance.Brightness(Image.open(OUT/'source-spine.png').convert('RGBA')).enhance(.78)
+  spine=ImageEnhance.Brightness(Image.open(OUT/'optical-spine.png').convert('RGBA')).enhance(1.0)
   warp(im,spine,[lower[0],a,d,lower[3]])
 placements={
- 'station':{'cover':[(656,609),(752,610),(762,651),(649,650)],'thickness':5,'bible':True},
- 'classroom':{'cover':[(1221,598),(1298,606),(1342,655),(1241,646)],'thickness':5,'bible':False},
- 'fieldkit':{'cover':[(245,718),(345,711),(354,801),(225,812)],'thickness':7,'bible':False},
- 'desk':{'cover':[(180,620),(251,622),(259,661),(172,660)],'thickness':4,'bible':True}}
+ 'station':{'cover':[(656,609),(752,610),(762,651),(649,650)],'thickness':10,'bible':True},
+ 'classroom':{'cover':[(1221,598),(1298,606),(1342,655),(1241,646)],'thickness':10,'bible':False},
+ 'fieldkit':{'cover':[(245,718),(345,711),(354,801),(225,812)],'thickness':13,'bible':False},
+ 'desk':{'cover':[(180,620),(251,622),(259,661),(172,660)],'thickness':9,'bible':True}}
 css=[]
 background={'station':'ranger','classroom':'archive-closed-trails-20261202','fieldkit':'fieldkit-window-corner','desk':'ranger-desk-counter'}
 for scene,p in placements.items():
  im=Image.new('RGBA',(1672*S,941*S));q=p['cover'];h=p['thickness']
+ # A 25% larger trade paperback remains supported by the same tabletop,
+ # with its front contact edge anchored. Thickness is 6–8% of binding length.
+ cx=sum(x for x,y in q)/4;bottom_y=max(y for x,y in q)
+ q=[(cx+(x-cx)*1.25,bottom_y+(y-bottom_y)*1.25) for x,y in q]
  under=None
  if p['bible']:
   # Shared contact plane: paperback underside q+h is the Bible top.
@@ -69,12 +81,12 @@ for scene,p in placements.items():
  bottom=shifted(under,7) if under else shifted(q,h)
  shadow=Image.new('RGBA',im.size);poly(shadow,shifted(bottom,1),(32,23,12,90));im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(1.6*S)))
  if under:book(im,under,7,True)
- # Turn the paperback on the same tabletop footprint so its authentic long binding
- # faces the viewer. Bible underlayer geometry is deliberately unchanged.
+ # Turn the paperback so its authentic long binding faces the viewer.
+ # Both books share the enlarged supported tabletop footprint.
  q=[q[3],q[0],q[1],q[2]]
  book(im,q,h)
- # Slight optical softness matches photographed room rather than vector art.
- im=im.filter(ImageFilter.GaussianBlur(.22*S))
+ # Preserve small source lettering through native downsampling.
+ im=im.filter(ImageFilter.UnsharpMask(radius=.35*S,percent=70,threshold=2))
  box=im.getbbox();small=im.crop(box).resize((round((box[2]-box[0])/S),round((box[3]-box[1])/S)),Image.Resampling.LANCZOS);small.save(OUT/f'{scene}.webp',lossless=True)
  left,top=box[0]/S,box[1]/S
  css.append(f'.{scene} {{ left: {left/1672*100:.8f}%; top: {top/941*100:.8f}%; width: {small.width/1672*100:.8f}%; height: {small.height/941*100:.8f}%; }}')

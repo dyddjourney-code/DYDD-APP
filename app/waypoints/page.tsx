@@ -3,6 +3,8 @@ import { isOwnerCoursePreview } from "@/lib/trails/course-preview";
 import { getSavedWaypointPrimary } from "@/lib/waypoints/user-context";
 import { FruitLifeMiniNav } from "@/components/fruitlife-mini-nav";
 import { FruitLifeMiniFooter } from "@/components/fruitlife-mini-footer";
+import overlook from "@/components/waypoints-overlook.module.css";
+import { WaypointsLanding } from "@/components/waypoints-overlook";
 import { WaypointExplorer } from "@/components/waypoint-explorer";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -17,7 +19,7 @@ import { reviewQuery, type ReviewSearchParams } from "@/lib/review/heather";
 
 export const dynamic = "force-dynamic";
 
-type WaypointsPageProps = { searchParams?: Promise<ReviewSearchParams & { lane?: string }> };
+type WaypointsPageProps = { searchParams?: Promise<ReviewSearchParams & { lane?: string; view?: string }> };
 
 async function getWaypointSubscriptionState() {
   const serverClient = await createSupabaseServerClient();
@@ -105,8 +107,8 @@ export default async function WaypointsPage({ searchParams }: WaypointsPageProps
   const { savedPrimary, ...waypointSubscriptionState } = await getWaypointSubscriptionState();
   const personalizedWaypoints = releasedWaypointArchive.map(waypoint => personalizeWaypoint(waypoint, savedPrimary));
 
-  return (
-    <main className={`journey-shell hq-standalone-page fireside-page${fruitLifeLane ? " fruitlife-release-shell" : ""}`}>
+  const library = (
+    <main data-waypoints-library className={`${!fruitLifeLane ? overlook.library : ""} journey-shell hq-standalone-page fireside-page${fruitLifeLane ? " fruitlife-release-shell" : ""}`}>
       {fruitLifeLane ? <FruitLifeMiniNav reviewQuery={fruitLifeReviewQuery} /> : null}
       <section
         className="fireside-waypoints-feature"
@@ -143,4 +145,5 @@ export default async function WaypointsPage({ searchParams }: WaypointsPageProps
       {fruitLifeLane ? <FruitLifeMiniFooter /> : null}
     </main>
   );
+  return fruitLifeLane || params?.view === "book" ? library : <WaypointsLanding>{library}</WaypointsLanding>;
 }

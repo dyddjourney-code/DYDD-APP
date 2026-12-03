@@ -10,14 +10,14 @@ const patches = [
   ["reflection",982,323,25,31], ["group",809,240,37,19],
   ["group-reflection",810,328,32,57],
 ] as const;
-export function FiresideAtmosphere({navigable=true}:{navigable?:boolean}) {
+export function FiresideAtmosphere({navigable=true,onWaypoints}:{navigable?:boolean;onWaypoints?:()=>void}) {
  return <div className={s.scene} data-fireside-atmosphere>
   <div className={s.ambient} aria-hidden="true">
    {patches.map(([name,x,y,w,h])=><img key={name} className={s.patch} data-fireside-patch={name} src={`/brand/fireside/${name}.webp`} alt="" draggable={false} style={{left:`${x/12}%`,top:`${y/6.75}%`,width:`${w/12}%`,height:`${h/6.75}%`}}/>)}
    <FiresidePoints/>
   </div>
   {navigable&&<nav className={s.links} aria-label="Explore Fireside">
-   <ReviewAwareLink className={s.waypoints} href="/waypoints"><span aria-hidden="true">↖</span> Waypoints</ReviewAwareLink>
+   <ReviewAwareLink className={s.waypoints} href="/base-camp?scene=waypoints" onClick={onWaypoints?(event)=>{event.preventDefault();onWaypoints();}:undefined}><span aria-hidden="true">↖</span> Waypoints</ReviewAwareLink>
    <ReviewAwareLink className={s.live} href="/live">Live Fireside <span aria-hidden="true">↘</span></ReviewAwareLink>
    <ReviewAwareLink className={s.circles} href="/camp-circle">Camp Circles <span aria-hidden="true">→</span></ReviewAwareLink>
   </nav>}

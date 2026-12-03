@@ -93,6 +93,7 @@ function environmentFor(pathname: string): Environment | null {
 }
 
 export function EnvironmentRoute({ pathname, children }: { pathname: string; children: ReactNode }) {
+  if(pathname === "/waypoints")return <>{children}</>;
   const environment = environmentFor(pathname);
   if (!environment) return <>{children}</>;
 

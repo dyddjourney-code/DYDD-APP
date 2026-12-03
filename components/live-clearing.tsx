@@ -31,8 +31,9 @@ export function LiveClearing({ children }: { children: ReactNode }) {
         </div>
       </div>
     </div>
-    <div className={s.copy}><p>There is a place for you here.</p><h1>Live Fireside</h1><p>Gather for Scripture, conversation,<br/>and the next faithful step.</p><button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Fireside <span aria-hidden="true">↗</span></button></div>
-    <ReviewAwareLink className={s.back} href="/base-camp?scene=fireside">← Fireside</ReviewAwareLink>
+    <div className={`${s.plane} ${s.actionPlane}`}>
+      <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Fireside</button>
+    </div>
     {entered&&<dialog ref={dialog} className={s.dialog} data-live-fireside-dialog aria-labelledby="live-fireside-dialog-title" onKeyDownCapture={e=>{if(e.key==="Escape"&&dialog.current?.querySelector('[role="dialog"]'))e.preventDefault();}} onCancel={e=>{e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
       <header className={s.header}><div><p>Connection for the journey</p><h2 id="live-fireside-dialog-title">Live Fireside</h2></div><button autoFocus onClick={close} aria-label="Close Fireside and return to clearing">Close <span aria-hidden="true">×</span></button></header>
       <div className={s.content} data-fireside-original>{children}<nav className={s.support} aria-label="Fireside support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></nav></div>

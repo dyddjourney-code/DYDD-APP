@@ -4,7 +4,7 @@
 .art { display: block; width: 100%; height: 100%; pointer-events: none; user-select: none; }
 .link { position: absolute; left: 50%; top: 50%; width: 100%; height: 100%; min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); pointer-events: auto; border-radius: 3px; cursor: pointer; -webkit-tap-highlight-color: #edce8140; }
 .link:focus-visible { outline: 2px solid #fff0bb; outline-offset: 3px; box-shadow: 0 0 0 5px #382615bb; }
-.station { left: 34.61423445%; top: 64.29330499%; width: 18.00239234%; height: 12.32731137%; }
-.classroom { left: 65.71471292%; top: 60.36131775%; width: 20.09569378%; height: 12.22104145%; }
-.fieldkit { left: 8.59748804%; top: 78.63974495%; width: 15.61004785%; height: 12.43358130%; }
-.desk { left: 9.49461722%; top: 57.38575983%; width: 17.10526316%; height: 13.92136026%; }
+.station { left: 38.37719298%; top: 64.64753808%; width: 7.65550239%; height: 6.48246546%; }
+.classroom { left: 72.82695375%; top: 63.47856890%; width: 7.59569378%; height: 7.12008502%; }
+.fieldkit { left: 13.25757576%; top: 75.48707049%; width: 8.13397129%; height: 12.00850159%; }
+.desk { left: 9.90829346%; top: 65.81650726%; width: 5.98086124%; height: 6.26992561%; }

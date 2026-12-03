@@ -1,0 +1,143 @@
+{
+  "lantern": {
+    "referenceBox": [
+      910,
+      389,
+      929,
+      418
+    ],
+    "nativeBox": [
+      1268,
+      542,
+      1294,
+      583
+    ]
+  },
+  "flame": {
+    "referenceBox": [
+      585,
+      378,
+      638,
+      457
+    ],
+    "nativeBox": [
+      815,
+      527,
+      889,
+      637
+    ]
+  },
+  "smoke": {
+    "referenceBox": [
+      588,
+      292,
+      652,
+      391
+    ],
+    "nativeBox": [
+      819,
+      407,
+      908,
+      545
+    ]
+  },
+  "right-vine": {
+    "referenceBox": [
+      1160,
+      137,
+      1199,
+      357
+    ],
+    "nativeBox": [
+      1616,
+      191,
+      1671,
+      498
+    ]
+  },
+  "left-vine": {
+    "referenceBox": [
+      252,
+      43,
+      274,
+      232
+    ],
+    "nativeBox": [
+      351,
+      60,
+      382,
+      323
+    ]
+  },
+  "camp": {
+    "referenceBox": [
+      977,
+      287,
+      1009,
+      305
+    ],
+    "nativeBox": [
+      1361,
+      400,
+      1406,
+      425
+    ]
+  },
+  "reflection": {
+    "referenceBox": [
+      982,
+      323,
+      1007,
+      354
+    ],
+    "nativeBox": [
+      1368,
+      450,
+      1403,
+      494
+    ]
+  },
+  "group": {
+    "referenceBox": [
+      809,
+      240,
+      846,
+      259
+    ],
+    "nativeBox": [
+      1127,
+      335,
+      1179,
+      361
+    ]
+  },
+  "group-reflection": {
+    "referenceBox": [
+      810,
+      328,
+      842,
+      385
+    ],
+    "nativeBox": [
+      1129,
+      457,
+      1173,
+      537
+    ]
+  },
+  "leaf": {
+    "referenceBox": [
+      1001,
+      623,
+      1036,
+      656
+    ],
+    "nativeBox": [
+      1395,
+      869,
+      1443,
+      915
+    ]
+  },
+  "sourceSHA256": "6ea426e761c1a6a011c28efcb338d0adf9325c8f2bf7ec1428e41eeeac91e813"
+}

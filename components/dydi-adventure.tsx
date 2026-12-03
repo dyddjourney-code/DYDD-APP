@@ -11,13 +11,14 @@ import { useNaturalLampFlicker } from "./use-natural-lamp-flicker";
 import { BaseCampArrival, type ArrivalStatus } from "./base-camp-arrival";
 import { FieldKitJournal } from "./field-kit-journal";
 import { DiscoveryWaterfall } from "./discovery-waterfall";
+import { FiresideAtmosphere } from "./fireside-atmosphere";
 import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit" | "fireside";
 export type SceneRequest = { stop: SceneStop; serial: number };
 type Camera = "rest" | "steps" | "hallway" | "leftHall" | "map" | "book" | "journal" | "fieldtable" | "depart";
 const titles: Record<SceneStop,string> = {camp:"Welcome to Base Camp",station:"Ranger Station",desk:"Ranger Desk",relief:"Discovery Map",classroom:"Discovery Center",fieldkit:"Field Kit",fireside:"Fireside"};
-const art = {fireside:"/brand/environments/fireside.webp",desk:"/brand/environments/ranger-desk-counter.webp",camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
+const art = {fireside:"/brand/fireside/clearing.webp",desk:"/brand/environments/ranger-desk-counter.webp",camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
 // Coordinates are percentages of the approved 1672 × 941 artwork, not the viewport.
 const lanterns = {fireside:[],desk:[[50.4,12],[34.3,22],[75.3,22],[12.3,56.5]],fieldkit:[[48.8,17.4],[74.3,20.1],[85.8,7.6],[69.6,24.3]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
 
@@ -161,6 +162,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {scene==="station"&&<div inert={walking} style={{display:"contents"}}><RangerReadingBook scene="station"/></div>}
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>
           {scene==="camp"&&<BaseCampNature/>}
+          {scene==="fireside"&&<FiresideAtmosphere navigable={sceneAccess&&!walking}/>}
           {(scene==="classroom"||scene==="fieldkit")&&<DiscoveryWaterfall scene={scene}/>}
           <div className={styles.emission} data-lamp-emission aria-hidden="true">{scene!=="fieldkit"&&scene!=="desk"&&lanterns[scene].map(([x,y],i)=><img key={i} src={`/brand/lighting/${scene==="camp"?"camp":scene==="station"?"ranger":"archive"}-${i+1}.webp`} alt="" draggable={false} style={{left:`${x}%`,top:`${y}%`,width:`${2*(scene==="camp"?[.65,.5,.45,.7,.45,.4,.4,3.3][i]:scene==="station"&&i===5?1.6:scene==="classroom"&&i===5?.8:i===0?.8:.5)}%`,height:`${2*(scene==="camp"?[1.6,1.4,1.2,1.9,1.3,.95,1.2,2.3][i]:scene==="station"&&i===5?.32:scene==="classroom"&&i===5?.3:i===0?1.8:1.1)}%`,animationDelay:`${-i*.39}s`}}/>)}</div>
           <div className={styles.lanterns} aria-hidden="true" data-lanterns>{lanterns[scene].map(([x,y],i)=><i key={`${scene}-${i}`} data-candlelight={`${scene}-${i+1}`} data-light-kind={scene==="station"&&i===5?"wall-bar":"lantern"} style={{left:`${x}%`,top:`${y}%`,animationDelay:`${-i*1.7}s`}}/>)}</div>

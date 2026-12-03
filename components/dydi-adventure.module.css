@@ -220,3 +220,8 @@
  .adventure[data-stop=camp][data-camera=steps] .camera[data-art=camp]{transform:scale(1.65)}
  .adventure[data-stop=camp] .roomPanHint{display:flex;white-space:nowrap}
 }
+
+/* Keep atmosphere geometry on the actual uncropped art, including desktop letterboxing. */
+.adventure[data-stop=fireside] .camera[data-art=fireside]{top:50%;bottom:auto;height:auto;aspect-ratio:1672/941;translate:0 -50%}
+@media(max-width:700px),(max-aspect-ratio:6/5){.adventure[data-stop=fireside] .camera[data-art=fireside]{top:0;height:100%;aspect-ratio:auto;translate:none}}
+.adventure[data-stop=fireside] .sceneFrame{width:100%;max-width:100%;min-width:0}

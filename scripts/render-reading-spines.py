@@ -57,33 +57,42 @@ def book(im,q,thickness,bible=False):
  warp(im,face,q)
  draw.line([(x*S,y*S) for x,y in q+[q[0]]],fill='#6d694a',width=2)
  # Full-jacket left binding: source top-to-bottom follows the cover's long LEFT edge.
- if not bible:
-  spine=ImageEnhance.Brightness(Image.open(OUT/'optical-spine.png').convert('RGBA')).enhance(1.0)
+ if bible:
+  spine=Image.new('RGBA',(90,1000),'#30271f'); label=Image.new('RGBA',(1000,90));ld=ImageDraw.Draw(label);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',56);ld.text((500,44),'HOLY BIBLE',anchor='mm',font=font,fill='#d4bf80',stroke_width=0);spine.alpha_composite(label.rotate(90,expand=True));warp(im,spine,[lower[0],a,d,lower[3]])
+ else:
+  spine=ImageEnhance.Brightness(Image.open(OUT/'optical-spine.png').convert('RGBA')).enhance(1.0).rotate(180)
   warp(im,spine,[lower[0],a,d,lower[3]])
+# Portrait 623:939 jackets on each tabletop. Binding is the long outward edge
+# (a -> d); all stacked covers use exactly the same orientation and projection.
 placements={
- 'station':{'cover':[(656,609),(752,610),(762,651),(649,650)],'thickness':10,'bible':True},
- 'classroom':{'cover':[(1221,598),(1298,606),(1342,655),(1241,646)],'thickness':10,'bible':False},
- 'fieldkit':{'cover':[(245,718),(345,711),(354,801),(225,812)],'thickness':13,'bible':False},
- 'desk':{'cover':[(180,620),(251,622),(259,661),(172,660)],'thickness':9,'bible':True}}
+ 'station':{'cover':[(790,647),(812,616),(677,612),(646,643)],'thickness':6,'bible':True},
+ 'classroom':{'cover':[(1270,662),(1250,637),(1160,629),(1178,654)],'thickness':6,'bible':False},
+ 'fieldkit':{'cover':[(348,794),(365,730),(250,738),(226,803)],'thickness':7,'bible':False},
+ 'desk':{'cover':[(283,650),(300,612),(185,609),(164,647)],'thickness':6,'bible':True}}
 css=[]
 background={'station':'ranger','classroom':'archive-closed-trails-20261202','fieldkit':'fieldkit-window-corner','desk':'ranger-desk-counter'}
 for scene,p in placements.items():
  im=Image.new('RGBA',(1672*S,941*S));q=p['cover'];h=p['thickness']
- # A 25% larger trade paperback remains supported by the same tabletop,
- # with its front contact edge anchored. Thickness is 6–8% of binding length.
+ if scene=='station':
+  # Remove the conflicting baked leather journal with adjacent, same-plane
+  # wood before laying down the coherent Bible/paperback stack.
+  bg=Image.open(ROOT/'public/brand/environments/ranger.webp').convert('RGBA')
+  patch=bg.crop((762,600,824,653)).resize((134*S,53*S),Image.Resampling.BICUBIC)
+  matte=Image.new('L',patch.size);ImageDraw.Draw(matte).rectangle((2*S,2*S,132*S,51*S),fill=255);patch.putalpha(matte.filter(ImageFilter.GaussianBlur(1.3*S)));im.alpha_composite(patch,(623*S,600*S))
+ # Thin paperback construction, with an explicit physical tabletop footprint.
  cx=sum(x for x,y in q)/4;bottom_y=max(y for x,y in q)
- q=[(cx+(x-cx)*1.25,bottom_y+(y-bottom_y)*1.25) for x,y in q]
+ # Native geometry is explicit, not an arbitrary enlargement.
+ q=list(q)
  under=None
  if p['bible']:
   # Shared contact plane: paperback underside q+h is the Bible top.
   cx=sum(x for x,y in q)/4;cy=sum(y for x,y in q)/4
-  under=[(cx+(x-cx)*1.07,cy+(y-cy)*1.07+h) for x,y in q]
- bottom=shifted(under,7) if under else shifted(q,h)
+  under=[(cx+(x-cx)*1.13,cy+(y-cy)*1.13+h+1) for x,y in q]
+ bottom=shifted(under,10) if under else shifted(q,h)
  shadow=Image.new('RGBA',im.size);poly(shadow,shifted(bottom,1),(32,23,12,90));im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(1.6*S)))
- if under:book(im,under,7,True)
- # Turn the paperback so its authentic long binding faces the viewer.
- # Both books share the enlarged supported tabletop footprint.
- q=[q[3],q[0],q[1],q[2]]
+ if under:book(im,under,10,True)
+ # Paperback and Bible share the exact same long-edge binding direction.
+ # Do not rotate the top independently of its Bible support.
  book(im,q,h)
  # Preserve small source lettering through native downsampling.
  im=im.filter(ImageFilter.UnsharpMask(radius=.35*S,percent=70,threshold=2))

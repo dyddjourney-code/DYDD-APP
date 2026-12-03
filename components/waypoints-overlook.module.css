@@ -9,20 +9,20 @@
 .leafB{left:30.50239234%;top:6.05738576%;width:2.27272727%;height:2.97555792%;--plant-delay:-3.6s}
 .leafC{left:35.10765550%;top:0.42507970%;width:2.81100478%;height:2.55047821%;--plant-delay:-6s}
 .fern{left:74.94019139%;top:76.72688629%;width:11.96172249%;height:15.83421892%;--plant-delay:-2.8s}.fern .plantCutout{transform-origin:50% 96%}
-.atmosphere[data-wind=on] .plantCutout{animation:plantDip 8.6s ease-in-out var(--plant-delay) infinite}
-.atmosphere[data-wind=on] .fern .plantCutout{animation-name:fernDip;animation-duration:9.7s}
-.atmosphere[data-wind=on] .cloud{animation:cloudTravel 52s linear -13s infinite alternate!important}
-.atmosphere[data-wind=on] .cloudBehind{animation-duration:67s!important;animation-delay:-31s!important}
+.atmosphere[data-wind=on] .plantCutout{animation:plantDip 6.8s ease-in-out var(--plant-delay) infinite}
+.atmosphere[data-wind=on] .fern .plantCutout{animation-name:fernDip;animation-duration:7.7s}
+.atmosphere[data-wind=on] .cloud{animation:cloudTravel 40s linear -10s infinite normal!important}
+.atmosphere[data-wind=on] .cloudBehind{animation-duration:48s!important;animation-delay:-30s!important}
 .atmosphere[data-wind=off] *{animation:none!important;transform:none!important}
-@keyframes plantDip{0%,100%{transform:rotate(-.35deg)}44%{transform:rotate(1.25deg)}73%{transform:rotate(.2deg)}}
-@keyframes fernDip{0%,100%{transform:skewX(-.25deg)}48%{transform:skewX(.5deg)}76%{transform:skewX(.05deg)}}
-@keyframes cloudTravel{from{transform:translateX(-23%)}to{transform:translateX(67%)}}
+@keyframes plantDip{0%,100%{transform:rotate(-5deg)}44%{transform:rotate(15deg)}73%{transform:rotate(3deg)}}
+@keyframes fernDip{0%,100%{transform:rotate(-2deg) skewX(-2deg)}48%{transform:rotate(2.4deg) skewX(3deg)}76%{transform:rotate(.3deg) skewX(.4deg)}}
+@keyframes cloudTravel{0%{transform:translateX(-110%);opacity:0}15%{opacity:.85}78%{opacity:.85}100%{transform:translateX(175%);opacity:0}}
 /* Only cool, faint smoke: origin is between the existing ash-ring logs, with
    the lowest pixels occluded so the stones themselves remain untouched. */
 .ashSmoke{position:absolute;left:34.6%;top:66%;width:5.8%;height:13%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(transparent,#000 25%,#000 88%,transparent)}
-.ashSmoke i{position:absolute;left:34%;bottom:0;width:28%;height:56%;border-radius:48%;background:radial-gradient(ellipse,#c4c3b9 0%,#c4c3b955 35%,transparent 70%);filter:blur(2px);opacity:0;transform-origin:50% 100%}
+.ashSmoke i{position:absolute;left:34%;bottom:0;width:28%;height:56%;border-radius:48%;background:radial-gradient(ellipse,#d4d3c9 0%,#c4c3b999 35%,transparent 70%);filter:blur(2px);opacity:0;transform-origin:50% 100%}
 .atmosphere[data-wind=on] .ashSmoke i{animation:ashRise 9s ease-out -2s infinite}.atmosphere[data-wind=on] .ashSmoke i:nth-child(2){animation-delay:-5s;left:30%}.atmosphere[data-wind=on] .ashSmoke i:nth-child(3){animation-delay:-8s;left:40%}
-@keyframes ashRise{0%{opacity:0;transform:translate(0,28%) scale(.55,.7)}18%{opacity:.17}65%{opacity:.1}100%{opacity:0;transform:translate(14%,-110%) scale(1.6,1.2)}}
+@keyframes ashRise{0%{opacity:0;transform:translate(0,28%) scale(.55,.7)}18%{opacity:.58}65%{opacity:.34}100%{opacity:0;transform:translate(14%,-110%) scale(1.6,1.2)}}
 .book{position:fixed;inset:0;margin:auto;width:min(1100px,86vw);height:min(790px,85dvh);max-width:none;max-height:none;padding:12px;border:1px solid #e2d4ac80;border-radius:10px;background:#d4c6a2c4;box-shadow:0 24px 80px #14251c66,inset 0 1px #fff9;backdrop-filter:blur(9px);color:#26382b;overflow:hidden;outline:none}
 .book::backdrop{background:#15291c24}.book[open]{display:flex;flex-direction:column}.bookHeader{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:10px 22px 15px;background:#f1e8d6f5;border-radius:4px 4px 0 0;border-bottom:1px solid #b5a582}.bookHeader h2{font:500 28px/1.1 Georgia,serif;margin:3px 0 0;color:#253b2b}.bookHeader p{margin:0;font:400 12px/1.5 "DM Sans",sans-serif;color:#5a604e}.bookHeader button{min-height:44px;background:#e5dac1;border:1px solid #a79570;border-radius:3px;color:#30412f;padding:9px 14px;font:600 13px/1.4 "DM Sans",sans-serif;cursor:pointer}.bookHeader button span{font-size:20px;margin-left:12px}.book button:focus-visible{outline:3px solid #425c41;outline-offset:3px}.frameWrap{position:relative;flex:1;min-height:0;background:#f4eedf}.libraryFrame{display:block;width:100%;height:100%;border:0;background:#f4eedf}.loading{position:absolute;inset:20px;pointer-events:none;font:16px/1.7 Georgia,serif;color:#45543c}.pages{overflow:auto;overscroll-behavior:contain;flex:1;min-height:0;background:linear-gradient(90deg,#e4d9c1,#f5efdf 3%,#f5efdf 49%,#e1d5ba 50%,#f5efdf 51%,#f5efdf 97%,#e4d9c1);padding:24px 30px}
 .landing{position:relative;height:100dvh;min-height:520px;overflow:hidden;background:#354634}.landscape{position:absolute;left:50%;top:50%;width:max(100%,177.778dvh);aspect-ratio:16/9;translate:-50% -50%}.landscape>img{display:block;width:100%;height:100%;object-fit:fill}.open{position:absolute;left:44%;top:72%;min-height:48px;padding:12px 22px;border:1px solid #e1d5b5aa;border-radius:4px;background:#253c2ed9;color:#fff1d1;font:600 16px/1.4 "DM Sans",sans-serif;box-shadow:inset 0 1px #fff2,0 3px 14px #172b2355;cursor:pointer}.open:hover{background:#364f3e}.open:active{transform:translateY(1px)}.srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

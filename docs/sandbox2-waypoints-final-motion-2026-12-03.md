@@ -1,0 +1,11 @@
+# Waypoints final motion correction
+
+Only Sandbox2 is authorized: project prj_OIFpZrQcv3uqs14PEiBD1lVngXrH and canonical dydd-online-school-sandbox-2.vercel.app. Baseline 8e7a1ac9. Only atmosphere CSS changes; all assets, content, authentication, search, subscription, navigation and other scene code preserved.
+
+Cloud overlays now use linear normal (never alternate) left-to-right travel from -110% to175% of their own width with opacity zero at both endpoints.40/48second periods and negative phases keep the two wisps independent. Existing source sky, cloud asset, clip and edge feather untouched. The original artwork contains static cloud texture; only separate decorative wisps travel.
+
+Three existing isolated terminal leaf cutouts dip -5 to15degrees on6.8second eased cycles. The actual front-right fern rotates -2 to2.4degrees with -2 to3degree skew on7.7seconds. Static repair patches remain fixed; no broad masks, rocks, soil, timber, shelter or landscape motion. Smoke peak opacity .58/.34 with cool pale-gray core improves contrast while remaining feathered and flame-free. No breeze control; live system reduced motion stops all decoration.
+
+Production build139pages/types/access-boundary/scene-scope/book-metadata/Scripture checks pass. Content test uses WAYPOINT_BASELINE_REF=8e7a1ac9 because the test default predates an already approved Fruitful Life360 tag rename; all35 content records are byte-identical to this live baseline. Local actual native desktop/phone motion, rightward native phone swipes, live reduced-motion, and exact-zero terrain pixel changes pass. Source-only geometry differences are not accepted as visibility proof: actual normal-size temporal leaf/fern crops and smoke contrast reviewed before release.
+
+Evidence and final hosted full-loop proof in outputs/waypoints-final. Full-loop harness records real-time computed transforms at200ms intervals and full screenshots every~1second for>50seconds: both clouds must cross their wrap once, never reverse between wraps, and remain<.08opacity around every reset. Original book and guest/learner read-only UI acceptance runs at1440/390/320/844 widths. Chromium touch emulation is not physical Safari certification. No customer or subscription writes.

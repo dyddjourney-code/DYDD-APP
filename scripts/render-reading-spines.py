@@ -1,5 +1,5 @@
 """Small portrait paperbacks in the actual tabletop perspective.
-Only the authentic front cover is mapped. Unverified spines remain UNLETTERED.
+Authentic supplied full-jacket front and spine are perspective-mapped, never retyped.
 The four ordered corners are cover TL, TR, BR, BL; long binding is the LEFT
 edge, never the short edge facing the viewer. Native scene plane 1672x941.
 """
@@ -9,6 +9,11 @@ import json
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'public/brand/adventure/reading-books';S=3
 (ROOT/'outputs').mkdir(exist_ok=True)
 OUT.mkdir(parents=True,exist_ok=True)
+# Verified full-jacket panel boundaries in the user-supplied 1280x939 raster.
+jacket=Image.open(OUT/'source-full-jacket.jpg').convert('RGBA')
+assert jacket.size==(1280,939)
+jacket.crop((657,0,1280,939)).save(OUT/'source-front.png')
+jacket.crop((620,0,657,939)).save(OUT/'source-spine.png')
 
 def solve(A,B):
  m=[list(map(float,row))+[float(b)] for row,b in zip(A,B)]
@@ -40,10 +45,13 @@ def book(im,q,thickness,bible=False):
   font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',49)
   fd.text((332,325),'HOLY BIBLE',anchor='mm',font=font,fill='#a3946c')
   fd.line((332,430,332,590),fill='#8c7d58',width=7);fd.line((285,480,379,480),fill='#8c7d58',width=7)
- else:face=ImageEnhance.Brightness(Image.open(ROOT/'public/brand/dydd-book-cover.webp').convert('RGBA')).enhance(.78)
+ else:face=ImageEnhance.Brightness(Image.open(OUT/'source-front.png').convert('RGBA')).enhance(.88)
  warp(im,face,q)
  draw.line([(x*S,y*S) for x,y in q+[q[0]]],fill='#6d694a',width=2)
- # No title, lettering, invented publisher mark or decorative ribs on any spine.
+ # Full-jacket left binding: source top-to-bottom follows the cover's long LEFT edge.
+ if not bible:
+  spine=ImageEnhance.Brightness(Image.open(OUT/'source-spine.png').convert('RGBA')).enhance(.78)
+  warp(im,spine,[lower[0],a,d,lower[3]])
 placements={
  'station':{'cover':[(656,609),(752,610),(762,651),(649,650)],'thickness':5,'bible':True},
  'classroom':{'cover':[(1221,598),(1298,606),(1342,655),(1241,646)],'thickness':5,'bible':False},
@@ -61,6 +69,9 @@ for scene,p in placements.items():
  bottom=shifted(under,7) if under else shifted(q,h)
  shadow=Image.new('RGBA',im.size);poly(shadow,shifted(bottom,1),(32,23,12,90));im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(1.6*S)))
  if under:book(im,under,7,True)
+ # Turn the paperback on the same tabletop footprint so its authentic long binding
+ # faces the viewer. Bible underlayer geometry is deliberately unchanged.
+ q=[q[3],q[0],q[1],q[2]]
  book(im,q,h)
  # Slight optical softness matches photographed room rather than vector art.
  im=im.filter(ImageFilter.GaussianBlur(.22*S))

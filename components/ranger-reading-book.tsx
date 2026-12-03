@@ -4,7 +4,7 @@ export type RangerReadingBookScene = "station" | "classroom" | "fieldkit" | "des
 
 /** Mount directly inside the scene's positioned 1672 × 941 art plane, after its art.
  * Perspective, page blocks, wear and contact shadows are baked into transparent assets.
- * Authentic portrait front cover; subtle unlettered edges until actual spine art is verified.
+ * Authentic supplied full-jacket front and binding, mapped in the tabletop perspective.
  * Author link matches app/gear/page.tsx.
  */
 export function RangerReadingBook({ scene }: { scene: RangerReadingBookScene }) {

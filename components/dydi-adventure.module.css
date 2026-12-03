@@ -209,3 +209,14 @@
  .adventure[data-stop=fireside] .camera[data-art=fireside]{position:relative;inset:auto;left:0;top:0;width:177.778dvh;height:100%;translate:none;transform:none}
  .adventure[data-stop=fireside] .roomPanHint{white-space:nowrap}
 }
+
+/* Base Camp uses the same native, image-registered phone exploration as rooms.
+   Keep desktop artwork/camera unchanged; center the initial view on the stairs. */
+.adventure[data-stop=camp] .roomPanHint{display:none}
+@media(max-width:700px){
+ .adventure[data-stop=camp] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+ .adventure[data-stop=camp] .sceneFrame::-webkit-scrollbar{display:none}
+ .adventure[data-stop=camp] .camera[data-art=camp]{position:relative;left:0;top:0;width:max(1137.17px,177.683dvh);height:100%;translate:none;transform:none}
+ .adventure[data-stop=camp][data-camera=steps] .camera[data-art=camp]{transform:scale(1.65)}
+ .adventure[data-stop=camp] .roomPanHint{display:flex;white-space:nowrap}
+}

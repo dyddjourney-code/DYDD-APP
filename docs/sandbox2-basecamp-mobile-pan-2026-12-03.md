@@ -1,0 +1,7 @@
+# Base Camp phone exploration — December 3, 2026
+
+Sandbox2 only; baseline `9ce73db`. Base Camp now reuses the rooms' native horizontal scroll frame at <=700px. Its full original 1672:941 artwork, lighting, nature overlays, hanging sign and staircase hotspot share one unchanged image-coordinate plane. Initial scroll centers x=73.8%, the existing staircase/Enter target. Native browser touch scrolling reaches both original image edges without document-wide overflow; no custom pointer gesture handler or duplicate hotspot.
+
+The phone-only camera changes from a clipped translated plane to a relative full-width plane, using the existing Station room sizing. Existing steps zoom remains available during travel. Centering resets on scene entry or viewport resize, following existing rooms. Camp's discreet swipe hint is phone-only. Wider viewports and all other scenes retain their prior styles and behavior.
+
+Verification: optimized webpack build, typecheck and existing scene-review/learner-arrival/book-metadata/environment-isolation/BaseCamp-admin fixtures. Read-only Chromium native CDP touch harness covers390/320 both swipe directions, both edges, actual Enter tap→Station, Fireside swipe regression, reduced motion and zero document overflow;1440 desktop baseline geometry equality. Screenshots/harness/receipts under workspace `outputs/dydd-basecamp-mobile-pan-2026-12-03/`. Touch emulation, not physical Safari certification. Deploy only with guarded `scripts/deploy-sandbox2.mjs` after exact branch commit/push; verify canonical alias SHA plus protected aliases.

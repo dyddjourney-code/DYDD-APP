@@ -117,11 +117,11 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
   // Portrait rooms keep the original immersive crop, with native horizontal
   // exploration rather than shrinking the whole room into a thumbnail.
   useLayoutEffect(()=>{
-    if(!["station","classroom","fieldkit","desk","fireside"].includes(stop))return;
+    if(!["camp","station","classroom","fieldkit","desk","fireside"].includes(stop))return;
     const frame=atmosphere.current?.querySelector<HTMLElement>("[data-scene-frame]");
     const plane=frame?.querySelector<HTMLElement>("[data-scene-plane]");
     if(!frame||!plane)return;
-    const position=()=>{frame.scrollLeft=matchMedia("(max-width:700px), (max-aspect-ratio:6/5)").matches?plane.offsetWidth*(stop==="classroom"?.46:stop==="fieldkit"?.35:stop==="desk"?.6:stop==="fireside"?.48:.55)-frame.clientWidth/2:0;};
+    const position=()=>{frame.scrollLeft=matchMedia(stop==="camp"?"(max-width:700px)":"(max-width:700px), (max-aspect-ratio:6/5)").matches?plane.offsetWidth*(stop==="camp"?.738:stop==="classroom"?.46:stop==="fieldkit"?.35:stop==="desk"?.6:stop==="fireside"?.48:.55)-frame.clientWidth/2:0;};
     position();window.addEventListener("resize",position);
     return()=>window.removeEventListener("resize",position);
   },[stop]);
@@ -177,7 +177,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {sceneAccess&&!walking&&stop==="desk"&&<RangerCounter onMap={()=>travel("relief")}/>}{sceneAccess&&!walking&&stop==="fieldkit"&&<button className={styles.journalObject} data-open-journal disabled={camera==="journal"} aria-haspopup="dialog" onClick={openBook}>Open your journal</button>}
         </div>
         <div className={styles.shade} aria-hidden="true"/>
-        {sceneAccess&&!walking&&["station","classroom","fieldkit","desk","fireside"].includes(stop)&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
+        {sceneAccess&&!walking&&["camp","station","classroom","fieldkit","desk","fireside"].includes(stop)&&<p className={styles.roomPanHint}>Scroll or swipe to look around <span aria-hidden="true">↔</span></p>}
         <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.title}>{titles[stop]}</h1>
 
         {(!sceneAccess||(!walking&&stop==="camp"))&&<>

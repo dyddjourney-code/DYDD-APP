@@ -139,5 +139,43 @@
       915
     ]
   },
+  "cleanupMasks": [
+    {
+      "referenceBox": [
+        1113,
+        157,
+        1140,
+        184
+      ],
+      "nativeBox": [
+        1551,
+        219,
+        1588,
+        257
+      ],
+      "sourceOffsetReference": [
+        25,
+        0
+      ]
+    },
+    {
+      "referenceBox": [
+        1113,
+        376,
+        1144,
+        454
+      ],
+      "nativeBox": [
+        1551,
+        524,
+        1594,
+        633
+      ],
+      "sourceOffsetReference": [
+        -45,
+        0
+      ]
+    }
+  ],
   "sourceSHA256": "6ea426e761c1a6a011c28efcb338d0adf9325c8f2bf7ec1428e41eeeac91e813"
 }

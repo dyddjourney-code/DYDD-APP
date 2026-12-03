@@ -11,10 +11,10 @@ def box(b):return tuple(round(v*(w/1200 if i%2==0 else h/675)) for i,v in enumer
 # The isolated right-hand amber glimmer and its water streak, not the distant
 # group of camp lights (810..845 / 240..260) or the tent at 990 / 296.
 base=im.copy()
-for b,offset in [((1118,291,1139,316),(-35,0)),((1113,376,1144,454),(-45,0))]:
+for b,offset in [((1113,157,1140,184),(25,0)),((1113,376,1144,454),(-45,0))]:
     b=box(b);dx=round(offset[0]*w/1200);dy=round(offset[1]*h/675)
     patch=im.crop((b[0]+dx,b[1]+dy,b[2]+dx,b[3]+dy))
-    mask=Image.new('L',patch.size);ImageDraw.Draw(mask).ellipse((2,2,patch.width-3,patch.height-3),fill=255);mask=mask.filter(ImageFilter.GaussianBlur(5))
+    mask=Image.new('L',patch.size);ImageDraw.Draw(mask).ellipse((2,2,patch.width-3,patch.height-3),fill=255);mask=mask.filter(ImageFilter.GaussianBlur(3))
     base.paste(patch,b[:2],mask)
 base.save(out/'clearing.webp',lossless=True)
 items={
@@ -36,5 +36,6 @@ for name,(b,kind,points) in items.items():
     mask=mask.filter(ImageFilter.GaussianBlur(1 if 'vine' in name or name=='leaf' else 3));crop.putalpha(mask)
     crop.save(out/(name+'.webp'),lossless=True)
     receipt[name]={'referenceBox':b,'nativeBox':native}
+receipt['cleanupMasks']=[{'referenceBox':[1113,157,1140,184],'nativeBox':box((1113,157,1140,184)),'sourceOffsetReference':[25,0]},{'referenceBox':[1113,376,1144,454],'nativeBox':box((1113,376,1144,454)),'sourceOffsetReference':[-45,0]}]
 receipt['sourceSHA256']=hashlib.sha256(source.read_bytes()).hexdigest()
 (root/'docs/sandbox2-fireside-motion-patches.json').write_text(json.dumps(receipt,indent=2)+'\n')

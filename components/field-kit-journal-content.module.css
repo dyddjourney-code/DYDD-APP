@@ -65,3 +65,4 @@
 .journal :global(.fieldkit-report-row) { background: transparent !important; }
 .journal :global(a:not(.button)) { color: #405532 !important; }
 .journal :global(.button) { background: #405532 !important; color: #fff6de !important; border-color: #405532 !important; }
+.journal :global(.trail-main-route) { background: transparent !important; border: 0 !important; padding: 0 !important; }

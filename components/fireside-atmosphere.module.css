@@ -29,10 +29,11 @@
 
 /* Points move in source-plane percentages so phone panning/scene sizing cannot
    turn a short drift into a screen-sized journey. The artwork/fire stay static. */
-.firefly,.spark{position:absolute;display:block;pointer-events:none;width:2.5px;height:2.5px;border-radius:50%;opacity:0;background:#f4f1b7;box-shadow:0 0 3px 1px rgba(231,241,158,.55)}
-.firefly:nth-of-type(2n){width:2px;height:2px}
-.spark{width:1.6px;height:1.6px;background:#ffd697;box-shadow:0 0 2px rgba(255,181,80,.6)}
-.benchFly{width:2.7px!important;height:2.7px!important}
+.firefly,.spark{position:absolute;display:block;pointer-events:none;width:3.4px;height:3.4px;border-radius:50%;opacity:0;background:#fffbd2;box-shadow:0 0 4px 1.4px rgba(237,250,157,.9)}
+.spark{width:2.1px;height:2.1px;background:#ffe59d;box-shadow:0 0 3px 1px rgba(255,189,64,.85)}
+.spark[data-tone="1"]{background:#ffb052;box-shadow:0 0 3px 1px rgba(255,133,35,.9)}
+.spark[data-tone="2"]{background:#ff7251;box-shadow:0 0 3px 1px rgba(255,77,35,.85)}
+.spark[data-piece="ember"]{width:2.3px;height:3.8px;border-radius:35% 65% 40% 55%}
 @keyframes vine{0%,100%{transform:rotate(-.8deg)}19%{transform:rotate(-.35deg)}43%{transform:rotate(1.05deg)}61%{transform:rotate(.45deg)}79%{transform:rotate(.72deg)}92%{transform:rotate(-.55deg)}}
 /* Existing rear bench seat spans reference x690–890/y380–405. */
 @media(prefers-reduced-motion:reduce){.ambient *{animation:none!important}.patch[data-fireside-patch]{opacity:0}.firefly,.spark{display:none}.links a{transition:none}}

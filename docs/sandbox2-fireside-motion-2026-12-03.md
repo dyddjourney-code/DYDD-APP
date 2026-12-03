@@ -22,3 +22,10 @@ The animated flame crop is no longer mounted: the original painted fire is stati
 Live reduced-motion changes clear every pending timer and WebAnimation, hide light points, disable source-patch motion, and retain navigation; toggling back starts fresh independent events. Unmount cleans up all owned timers/animations. All extra points are decorative/aria-hidden and pointer-transparent. Evidence and exact release receipt: workspace outputs/dydd-fireside-refinement-2026-12-03/. Parent owns visible Telegram checkpoints/final delivery.
 
 Final crop-boundary review also clips the bottom17% of the moving smoke crop: its source rectangle otherwise overlapped the top13referenceunits of the flame rectangle. Smoke animation now ends above the original flame, so no animated patch can move actual flame-tip pixels. Original artwork and approved lantern/tent flicker remain unchanged.
+
+
+## Approved visibility/activity refinement — December 3, 17:30UTC
+
+All fireflies now share a brighter 3.4px cream core and soft yellow-green halo, including the original rock visitor and preserved rear-bench landing visitor. Five additional forest/path companions bring the independent drifting points to eleven. The original rear-bench trajectory/timing and uneven vine CSS are unchanged. A separate fixed-position light on the closer left bench blanket (source x286/y458) flashes independently with random durations and long waits; it does not travel or add drawn insects.
+
+Four banks of six warm particles permit irregular four-to-six-point rising bursts every2.6–4.2s, with random5.8–7.6s quiet intervals. Twenty-four pooled nodes include both small sparks and elongated ember pieces in yellow/orange/red; brighter irregular opacity and random90–165source-unit ascent retain true fire anchoring. Ember movement uses transform/opacity only. Lantern/tent/reflection/vines, frozen actual flame artwork, all navigation and public artwork remain unchanged; no water objects. Live reduced-motion cleanup covers every new timer/animation. Exact release evidence: workspace outputs/dydd-fireside-brighter-2026-12-03/.

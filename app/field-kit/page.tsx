@@ -123,6 +123,11 @@ export default async function FieldKitPage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  // The embedded personal journal always requires this request's genuine
+  // provider session, independently of layout caches or review configuration.
+  if (rawParams?.journal === "1" && !user) {
+    redirect("/login?next=%2Ffield-kit%3Fjournal%3D1");
+  }
   const { data: profile } = user
     ? await supabase
         .from("school_profiles")

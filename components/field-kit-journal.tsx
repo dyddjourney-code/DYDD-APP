@@ -21,18 +21,20 @@ function ReviewJournal({expired,onClose}:{expired:boolean;onClose:()=>void}) {
   <nav className={styles.pagination} aria-label="Journal pages"><button type="button" disabled={page===0} onClick={()=>select(page-1)}>← Previous</button><span>Page {page+1} of {reviewPages.length}</span><button type="button" disabled={page===reviewPages.length-1} onClick={()=>select(page+1)}>Next →</button></nav>
  </div>;
 }
-/** Scene review never mounts the server-authorized personal route. */
+/** Same-origin server authorization is authoritative; a denied session shows an honest review. */
 export function FieldKitJournal({arrivalStatus,onClose}:{arrivalStatus:ArrivalStatus|null;onClose:()=>void}){
- const ref=useRef<HTMLDialogElement>(null),id=useId();const [loaded,setLoaded]=useState(false);const [expired,setExpired]=useState(false);
- const personal=!expired&&(arrivalStatus==="verified"||arrivalStatus==="unverified");
+ const ref=useRef<HTMLDialogElement>(null),frameRef=useRef<HTMLIFrameElement>(null),wired=useRef(new WeakSet<Document>()),id=useId();const [loaded,setLoaded]=useState(false);const [expired,setExpired]=useState(false);
+ // The protected same-origin route, not a cached layout projection, decides
+ // whether the current cookie session can read personal records.
+ const personal=!expired;
  useEffect(()=>{const d=ref.current;if(!d)return;d.showModal();const before=document.body.style.overflow;document.body.style.overflow="hidden";return()=>{d.close();document.body.style.overflow=before;};},[]);
- return <dialog ref={ref} className={styles.dialog} data-fieldkit-journal aria-labelledby={id} onCancel={e=>{e.preventDefault();onClose();}}>
-  <header className={styles.header}><div><p>Discovery Center · Personal journal</p><h2 id={id}>Your Field Kit</h2></div><button type="button" aria-label="Close journal and return to Field Kit table" onClick={onClose} autoFocus>×</button></header>
-  {personal?<div className={styles.personal}>{!loaded&&<p className={styles.loading} role="status">Opening your saved discoveries…</p>}<iframe title="Your saved Field Kit reports, reflections and course actions" src="/field-kit?journal=1" onLoad={event=>{
-    setLoaded(true);const frame=event.currentTarget;
+ function inspectFrame(frame:HTMLIFrameElement){
+    if(frame.contentWindow?.location.href==="about:blank")return;
+    setLoaded(true);
     try{
      if(frame.contentWindow?.location.pathname!=="/field-kit"){setExpired(true);return;}
      const doc=frame.contentDocument;
+     if(!doc||wired.current.has(doc))return;wired.current.add(doc);
      doc?.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();onClose();}});
      // Existing downloads retain their new-tab behavior. Course/workbook links
      // leave the journal at top level, never nest the whole app in the book.
@@ -41,6 +43,13 @@ export function FieldKitJournal({arrivalStatus,onClose}:{arrivalStatus:ArrivalSt
       e.preventDefault();e.stopPropagation();window.location.assign(anchor.href);
      },true);
     }catch{setExpired(true);}
-   }}/></div>:<ReviewJournal expired={expired} onClose={onClose}/>}
+
+ }
+ // A fast same-origin document can finish before React hydrates the SSR iframe.
+ // Inspect the already-loaded document as well as future load events.
+ useEffect(()=>{const frame=frameRef.current;if(personal&&frame?.contentDocument?.readyState==="complete")inspectFrame(frame);},[personal]);
+ return <dialog ref={ref} className={styles.dialog} data-fieldkit-journal aria-labelledby={id} onCancel={e=>{e.preventDefault();onClose();}}>
+  <header className={styles.header}><div><p>Discovery Center · Personal journal</p><h2 id={id}>Your Field Kit</h2></div><button type="button" aria-label="Close journal and return to Field Kit table" onClick={onClose} autoFocus>×</button></header>
+  {personal?<div className={styles.personal}>{!loaded&&<p className={styles.loading} role="status">Opening your saved discoveries…</p>}<iframe title="Your saved Field Kit reports, reflections and course actions" src="/field-kit?journal=1" ref={frameRef} onLoad={event=>inspectFrame(event.currentTarget)}/></div>:<ReviewJournal expired={expired&&(arrivalStatus==="verified"||arrivalStatus==="unverified")} onClose={onClose}/>}
  </dialog>;
 }

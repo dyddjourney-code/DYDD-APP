@@ -31,7 +31,9 @@ export async function middleware(request: NextRequest) {
   if(pageRequest&&learnerPage&&!user){
     const intended=request.nextUrl.clone();intended.searchParams.delete("review");
     if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");
-    const checkpoint=new URL("/base-camp",request.url);
+    // Protected account destinations must open their actual sign-in flow, not
+    // the public art review (which intentionally permits anonymous exploration).
+    const checkpoint=new URL(path==="/profile"||path==="/field-kit"?"/login":"/base-camp",request.url);
     checkpoint.searchParams.set("next",intended.pathname+intended.search);
     return forward(checkpoint);
   }

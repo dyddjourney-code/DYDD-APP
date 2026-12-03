@@ -43,11 +43,16 @@ def shifted(q,dy):return [(x,y+dy) for x,y in q]
 def book(im,q,thickness,bible=False):
  # Contact at the bottom face; front short edge is paper, left long edge binding.
  a,b,c,d=q;lower=shifted(q,thickness)
+ # Both exposed fore-edge/page faces, plus a continuous lower cover lip.
+ # This approved projection faces the viewer along a->b (right) and a->d
+ # (binding), not the hidden d->c edge of a conventional screen rectangle.
+ poly(im,shifted(q,thickness+1.2),'#30271f' if bible else '#454c35')
+ poly(im,[a,b,lower[1],lower[0]],'#d3c6a4' if bible else '#e2d7b8')
  poly(im,[d,c,lower[2],lower[3]],'#b6a586' if bible else '#c3b18e')
  poly(im,[a,d,lower[3],lower[0]],'#322b22' if bible else '#33402e')
  draw=ImageDraw.Draw(im)
  for t in [2,4,6]:
-  if t<thickness:draw.line([(d[0]*S,(d[1]+t)*S),(c[0]*S,(c[1]+t)*S)],fill='#86795e',width=1)
+  if t<thickness:draw.line([(a[0]*S,(a[1]+t)*S),(b[0]*S,(b[1]+t)*S)],fill='#ad9f7e',width=1)
  if bible:
   face=Image.new('RGBA',(664,1000),'#332b23');fd=ImageDraw.Draw(face);fd.rounded_rectangle((10,10,653,989),radius=16,outline='#736447',width=3)
   font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',49)
@@ -58,17 +63,15 @@ def book(im,q,thickness,bible=False):
  draw.line([(x*S,y*S) for x,y in q+[q[0]]],fill='#6d694a',width=2)
  # Full-jacket left binding: source top-to-bottom follows the cover's long LEFT edge.
  if bible:
-  spine=Image.new('RGBA',(90,1000),'#30271f'); label=Image.new('RGBA',(1000,90));ld=ImageDraw.Draw(label);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',56);ld.text((500,44),'HOLY BIBLE',anchor='mm',font=font,fill='#d4bf80',stroke_width=0);spine.alpha_composite(label.rotate(90,expand=True));warp(im,spine,[lower[0],a,d,lower[3]])
+  spine=Image.new('RGBA',(90,1000),'#30271f'); label=Image.new('RGBA',(1000,90));ld=ImageDraw.Draw(label);font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf',56);ld.text((500,44),'HOLY BIBLE',anchor='mm',font=font,fill='#d4bf80',stroke_width=0);warp(im,label,[d,a,lower[0],lower[3]])
  else:
-  spine=ImageEnhance.Brightness(Image.open(OUT/'optical-spine.png').convert('RGBA')).enhance(1.0).rotate(180)
-  warp(im,spine,[lower[0],a,d,lower[3]])
+  spine=ImageEnhance.Brightness(Image.open(OUT/'optical-spine.png').convert('RGBA')).enhance(1.0).rotate(90,expand=True)
+  warp(im,spine,[d,a,lower[0],lower[3]])
 # Portrait 623:939 jackets on each tabletop. Binding is the long outward edge
 # (a -> d); all stacked covers use exactly the same orientation and projection.
 placements={
- 'station':{'cover':[(790,647),(812,616),(677,612),(646,643)],'thickness':6,'bible':True},
- 'classroom':{'cover':[(1270,662),(1250,637),(1160,629),(1178,654)],'thickness':6,'bible':False},
- 'fieldkit':{'cover':[(348,794),(365,730),(250,738),(226,803)],'thickness':7,'bible':False},
- 'desk':{'cover':[(283,650),(300,612),(185,609),(164,647)],'thickness':6,'bible':True}}
+ 'station':{'cover':[(790,647),(812,616),(677,612),(646,643)],'thickness':6,'bible':True}}
+
 css=[]
 background={'station':'ranger','classroom':'archive-closed-trails-20261202','fieldkit':'fieldkit-window-corner','desk':'ranger-desk-counter'}
 for scene,p in placements.items():
@@ -88,9 +91,9 @@ for scene,p in placements.items():
   # Shared contact plane: paperback underside q+h is the Bible top.
   cx=sum(x for x,y in q)/4;cy=sum(y for x,y in q)/4
   under=[(cx+(x-cx)*1.13,cy+(y-cy)*1.13+h+1) for x,y in q]
- bottom=shifted(under,10) if under else shifted(q,h)
+ bottom=shifted(under,16) if under else shifted(q,h)
  shadow=Image.new('RGBA',im.size);poly(shadow,shifted(bottom,1),(32,23,12,90));im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(1.6*S)))
- if under:book(im,under,10,True)
+ if under:book(im,under,16,True)
  # Paperback and Bible share the exact same long-edge binding direction.
  # Do not rotate the top independently of its Bible support.
  book(im,q,h)

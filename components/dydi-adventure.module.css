@@ -234,3 +234,6 @@
 .waypointsOpen{position:absolute;left:44%;top:73%;min-height:48px;padding:12px 22px;border:1px solid #e1d5b5aa;border-radius:4px;background:#253c2ed9;color:#fff1d1;font:600 16px/1.4 "DM Sans",sans-serif;box-shadow:inset 0 1px #fff2,0 3px 14px #172b2355;cursor:pointer;white-space:nowrap}.waypointsOpen:hover{background:#364f3e}.waypointsOpen:active{transform:translateY(1px)}
 .adventure[data-stop=waypoints] .daylight{display:none}
 @media(max-width:700px),(max-aspect-ratio:6/5){.adventure[data-stop=waypoints] .sceneFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom}.adventure[data-stop=waypoints] .camera[data-art=waypoints]{position:relative;left:0;top:0;width:max(1137.17px,177.683dvh);height:100%;aspect-ratio:1672/941;translate:none;transform:none}.adventure[data-camera=uphill] .camera{transform-origin:17% 34%;transform:scale(2.1)}}
+
+/* Waypoints has no overlaid heading: retain the artwork’s continuous daylight. */
+.adventure[data-stop=waypoints] .shade{display:none}

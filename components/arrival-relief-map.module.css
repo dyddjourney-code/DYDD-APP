@@ -233,3 +233,7 @@ to{opacity:1;transform:none}
 /* On phone overviews the summit name sits west of its fixed summit dot,
    leaving Expedition's eastward word fully owned and readable. */
 @media(max-width:700px){.hotspot[data-place=dydd-journey] .label{position:absolute;right:calc(100% - 3px);top:14px}}
+/* The longer Live Fireside name clears Field Kit on phone overviews;
+   the source-registered stone-ring dot remains exactly where it was. */
+@media(max-width:700px){.hotspot[data-place=fireside] .label{transform:translateY(20px)}}
+@media(max-width:360px){.hotspot[data-place=fireside] .label{transform:translate(14px,20px)}}

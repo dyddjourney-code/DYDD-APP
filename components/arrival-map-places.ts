@@ -95,7 +95,7 @@ export const mapPoints: MapPoint[] = [
     body:
       "Camp Circles are the shared journey spaces for people walking together. They can support cohorts, classes, marriages, leadership groups, and facilitated conversations.",
     bullets: ["Group progress and shared rhythm", "Leader or facilitator support", "Space for couples, classes, cohorts, and teams"],
-    cta: "Preview Camp Circles",
+    cta: "Open Camp Circles",
     href: "/camp-circle",
     id: "camp-circles",
     image: "/brand/dydd-camp-circle-campfire-banner.png",

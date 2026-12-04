@@ -31,7 +31,7 @@ export async function middleware(request: NextRequest) {
   }
   // The Sandbox2 clearing is public artwork review, just like its Fireside
   // and Waypoints scenes at Base Camp. This never authorizes APIs or accounts.
-  const publicLiveClearing=path==="/live"&&isSandbox2SceneHost(request.nextUrl.host);
+  const publicLiveClearing=(path==="/live"||path==="/camp-circle")&&isSandbox2SceneHost(request.nextUrl.host);
   if(pageRequest&&learnerPage&&!user&&!publicLiveClearing){
     const intended=request.nextUrl.clone();intended.searchParams.delete("review");
     if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");

@@ -1,0 +1,86 @@
+[
+  {
+    "path": "public/brand/camp-circles/flame.png",
+    "width": 80,
+    "height": 95,
+    "sha256": "557cda5b55f9c6e74b3b1de209c0a01ce5ef8a9880be1a3c4f4de292290fecbd"
+  },
+  {
+    "path": "public/brand/camp-circles/leaf-a-repair.png",
+    "width": 41,
+    "height": 49,
+    "sha256": "f5e28272d3c4eea06c42404bd2a2608466bf9827e6c8bd7b4815326e3b434aa0"
+  },
+  {
+    "path": "public/brand/camp-circles/leaf-a.png",
+    "width": 41,
+    "height": 49,
+    "sha256": "d20d80729262e87d7e411152132f86bbf7b116a30d96dbc111b8534f717db095"
+  },
+  {
+    "path": "public/brand/camp-circles/leaf-b-repair.png",
+    "width": 25,
+    "height": 39,
+    "sha256": "9d3ca44a44dced226ff9871428f7dd15d4c94d4fb97d8f522f34817800343284"
+  },
+  {
+    "path": "public/brand/camp-circles/leaf-b.png",
+    "width": 25,
+    "height": 39,
+    "sha256": "1e3b56c6717f2a6af558394a40f8fcbed1a135c29bee18f4252dd526816f6704"
+  },
+  {
+    "path": "public/brand/camp-circles/phone-flame.png",
+    "width": 73,
+    "height": 113,
+    "sha256": "fa6c387d4bf5a320fff65629a845220c899567884d44ce5595b3c9414efa3ff7"
+  },
+  {
+    "path": "public/brand/camp-circles/phone-leaf-repair.png",
+    "width": 47,
+    "height": 76,
+    "sha256": "04a6c20c6393468d6ae2fe01658fe3279418a69738e3adf45e8a6d44b42a18ee"
+  },
+  {
+    "path": "public/brand/camp-circles/phone-leaf.png",
+    "width": 47,
+    "height": 76,
+    "sha256": "b583e64f1901c2b14b4e6f9e8e02acf97d9895e010bcaf7bd7d5890ec491764c"
+  },
+  {
+    "path": "public/brand/camp-circles/phone-river-mask.png",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "227477ba75bd065f5fb3d36d38003ebacb36216437f1852a9a08af95084c05a3"
+  },
+  {
+    "path": "public/brand/camp-circles/phone-river-texture.webp",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "b22949025905119ff7ee80501b26b0d92a36a339f86ded7f13b17605a9495033"
+  },
+  {
+    "path": "public/brand/camp-circles/plateau.webp",
+    "width": 1672,
+    "height": 941,
+    "sha256": "ad34ee462905a276539ad685da660d9dd2a9aaee1d5f6acf9509a00915e27629"
+  },
+  {
+    "path": "public/brand/camp-circles/portrait.webp",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "4a52c68a72c4b1908d75e523299fe9dba1bfc7b2aa7d0d88f923d3ce1a48717f"
+  },
+  {
+    "path": "public/brand/camp-circles/river-mask.png",
+    "width": 1672,
+    "height": 941,
+    "sha256": "46f97a8381b706686e5463e94847d1350e66de4ba53eee3071bf9fbf2b04030a"
+  },
+  {
+    "path": "public/brand/camp-circles/river-texture.webp",
+    "width": 1672,
+    "height": 941,
+    "sha256": "1569843c1969c49a2349e6d57698bec553c05104eb458ae37ab7f1a3a2bf98b5"
+  }
+]

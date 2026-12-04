@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
 import { ReviewAwareLink } from "./review-aware-link";
 import s from "./camp-circles-clearing.module.css";
@@ -9,6 +9,17 @@ import s from "./camp-circles-clearing.module.css";
  * children here; membership, consent, purchases and APIs retain their gates. */
 export function CampCirclesClearing({children}:{children:ReactNode}) {
   const pathname=usePathname();
+  const scene=useRef<HTMLDivElement>(null);
+  // One native scroll plane keeps artwork and atmosphere registered while a
+  // phone explores the complete landscape, as in Waypoints / Live Fireside.
+  useLayoutEffect(()=>{
+    const frame=scene.current;
+    if(!frame)return;
+    const center=()=>{frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;};
+    center();
+    const resize=new ResizeObserver(center);resize.observe(frame);
+    return()=>resize.disconnect();
+  },[]);
   const [open,setOpen]=useState(pathname!=="/camp-circle");
   const [entered,setEntered]=useState(open);
   const dialog=useRef<HTMLDialogElement>(null),opener=useRef<HTMLButtonElement>(null);
@@ -33,14 +44,14 @@ export function CampCirclesClearing({children}:{children:ReactNode}) {
     else if(!e.shiftKey&&(active===last||!scope?.contains(active))){e.preventDefault();first?.focus();}
   }
   return <section className={s.clearing} data-camp-circles-clearing aria-label="Camp Circles river plateau">
-    <div className={s.scene} aria-hidden="true"><div className={s.plane} data-circles-plane>
-      <picture><source media="(max-width:700px)" srcSet="/brand/camp-circles/portrait.webp"/><img className={s.art} src="/brand/camp-circles/plateau.webp" alt="" fetchPriority="high" draggable={false}/></picture>
+    <div ref={scene} className={s.scene} data-circles-pan role="region" aria-label="Camp Circles landscape — scroll or swipe left and right to explore" tabIndex={0}><div className={s.plane} data-circles-plane aria-hidden="true">
+      <picture><img className={s.art} src="/brand/camp-circles/plateau.webp" alt="" fetchPriority="high" draggable={false}/></picture>
       <div className={s.atmosphere} data-circles-motion>
         <div className={s.firelight}/>
-        <div className={s.fire} data-circles-flame><picture><source media="(max-width:700px)" srcSet="/brand/camp-circles/phone-flame.png"/><img src="/brand/camp-circles/flame.png" alt=""/></picture></div>
+        <div className={s.fire} data-circles-flame><picture><img src="/brand/camp-circles/flame.png" alt=""/></picture></div>
         <div className={s.smoke} data-circles-smoke>{Array.from({length:5},(_,i)=><i key={i} style={{animationDelay:`${-i*2.1}s`}}/>)}</div>
         <div className={s.river} data-river-flow="right-to-left"><div className={s.riverSurface}/></div>
-        {["leaf-a","leaf-b","phone-leaf"].map(name=><div key={name} className={s.plant} data-circles-plant={name}><img className={s.repair} src={`/brand/camp-circles/${name}-repair.png`} alt=""/><img className={s.cutout} src={`/brand/camp-circles/${name}.png`} alt=""/></div>)}
+        {["leaf-a","leaf-b"].map(name=><div key={name} className={s.plant} data-circles-plant={name}><img className={s.repair} src={`/brand/camp-circles/${name}-repair.png`} alt=""/><img className={s.cutout} src={`/brand/camp-circles/${name}.png`} alt=""/></div>)}
       </div>
     </div></div>
     <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Camp Circles</button>

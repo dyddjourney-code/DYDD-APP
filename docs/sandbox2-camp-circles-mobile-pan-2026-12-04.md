@@ -1,0 +1,11 @@
+# Camp Circles mobile exploration correction
+
+Sandbox2 only: `dydd-online-school-sandbox-2.vercel.app/camp-circle`, project `prj_OIFpZrQcv3uqs14PEiBD1lVngXrH`.
+
+The previous phone presentation chose a portrait derivative and hid the scene's horizontal overflow. Swiping could not reveal the full landscape. The clearing now uses the complete approved landscape source in a native horizontal scroll viewport, matching Waypoints / Live Fireside. Its artwork, fire, smoke, river alpha mask and leaf cutouts share one source-registered plane. Phone arrival and viewport resize center the plane; actual scrolling is browser-native, bounded and retains pinch/vertical gestures. The focusable region provides an accessible exploration label. The single Open Camp Circles action remains viewport-fixed and usable at either edge; modal close preserves the explored position.
+
+Original Circle children, actions, authorization, account data, routes and navigation are unchanged. No artwork assets or other scene implementations changed. OS reduced-motion remains live. The phone-only portrait assets remain available in the repository but are no longer rendered by this clearing.
+
+Verification: optimized production webpack build and TypeScript; six safe mocked access/operations/consent/Field Guide/curriculum/subscription fixtures. Native Chromium touch-emulated drag sequences at 390×844,320×844 and 844×390 must move the actual visible source plane to both horizontal endpoints; desktop 1440×1000 and CTA/original overlay/Escape/focus/live reduced motion checks. Existing full scene harness also covers genuine map/Fireside/menu navigation, guarded routes, FAQ/modal focus and authenticated original empty workspace/unsaved planner/calendar retention. Read-only browser interception blocks all non-GET/HEAD/OPTIONS calls. This is Chromium emulation, not physical Safari certification.
+
+Evidence and screenshots: `outputs/camp-circles/pan-local-qa.json`, `pan-hosted-qa.json`, `pan-hosted-phone-{left,center,right,overlay}.png`, `mobile-pan-build.log`, `mobile-pan-typecheck.log`. Release identity and stable alias must be checked with the guarded Sandbox2 deployment script and release receipt; protected project deployments/aliases/environment and Sandbox2 environment hashes are compared before/after.

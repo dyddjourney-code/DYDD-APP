@@ -1,0 +1,11 @@
+# Live Fireside native landscape exploration and local vine sway
+
+Authorized target only: Sandbox2 `prj_OIFpZrQcv3uqs14PEiBD1lVngXrH`, https://dydd-online-school-sandbox-2.vercel.app/live . Protected projects, customer data, authorization and hub functions remain unchanged.
+
+The arrival previously selected a portrait crop and hid overflow, with a separate full-screen action plane above the artwork. It now uses the successful Camp Circles 8e3730b pattern: full original 1672×941 approved landscape in a native horizontal scroll region, centered on arrival/resize, browser-bounded touch scrolling. Artwork/fire/smoke/individual source leaves/vine share one plane. The single subtle Open Fireside CTA stays reachable below the rocks on center arrival and at either explored edge. No added visible text. Full-width landscape/desktop require no horizontal swipe where the whole source fits.
+
+Original artwork files remain byte-identical. A new narrow transparent source cutout follows the actual hanging multi-leaf vine to the right of the mountain opening, with a tiny static repair beneath it. Only that vine and the existing individual source leaves sway; ground, benches, trunks and scene do not. Reproducible `scripts/live-clearing-vines.py`, source-registered geometry `public/brand/live-clearing/vines.json`; distinct gentle 8.9-second vine pendulum. Live OS reduced-motion disables animations without hiding navigation. Phones can pan to reveal the source vine at the right side rather than receiving invented center foliage.
+
+Original hub children, four tabs, requests, auth, menu, map handoffs and protected routes are unchanged. Browser QA intercepts all non-GET/HEAD/OPTIONS requests to prevent customer writes. Exact Sandbox2 commit/alias verification and protected targets/aliases/env snapshots use the existing guarded deployment script and local evidence harness.
+
+Evidence: `outputs/live-pan-vines/` with build/types, native pointer/touch phone390/320 and landscape844/desktop1440 screenshots + scroll/source-plane measurements, hub/menu/map/auth regression, actual48frame/12second desktop/phone motion captures, outside-support and static-prop pixel proofs, release receipt and HANDOFF. Chromium touch emulation is not physical Safari certification. Parent owns visible Telegram checkpoint/final delivery.

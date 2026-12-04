@@ -1,11 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ReviewAwareLink } from "./review-aware-link";
 import s from "./live-clearing.module.css";
 
 /** Presentation-only arrival. The original hub, requests and authorization remain unchanged. */
 export function LiveClearing({ children }: { children: ReactNode }) {
+  const scene = useRef<HTMLDivElement>(null);
+  // Browser-native bounded scrolling keeps the full approved source and all
+  // local motion registered. No overlay or touch handler owns the gesture.
+  useLayoutEffect(() => {
+    const frame = scene.current;
+    if (!frame) return;
+    const center = () => { frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; };
+    center();
+    const resize = new ResizeObserver(center); resize.observe(frame);
+    return () => resize.disconnect();
+  }, []);
   const [open, setOpen] = useState(false);
   const [entered, setEntered] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -19,21 +30,19 @@ export function LiveClearing({ children }: { children: ReactNode }) {
   }, [open]);
   function close() { dialog.current?.close(); setOpen(false); }
   return <section className={s.clearing} data-live-clearing aria-label="Live Fireside jungle clearing">
-    <div className={s.scene} aria-hidden="true">
-      <div className={s.plane} data-clearing-plane>
-        <picture><source media="(max-width:700px)" srcSet="/brand/live-clearing/portrait.webp"/><img className={s.art} src="/brand/live-clearing/clearing.webp" alt="" fetchPriority="high" draggable={false}/></picture>
+    <div ref={scene} className={s.scene} data-live-pan role="region" aria-label="Live Fireside landscape — scroll or swipe left and right to explore" tabIndex={0}>
+      <div className={s.plane} data-clearing-plane aria-hidden="true">
+        <picture><img className={s.art} src="/brand/live-clearing/clearing.webp" alt="" fetchPriority="high" draggable={false}/></picture>
         <div className={s.atmosphere} data-clearing-motion>
           <div className={s.firelight} data-local-firelight/>
-          <div className={s.fire} data-clearing-flame><picture><source media="(max-width:700px)" srcSet="/brand/live-clearing/phone-flame.png"/><img src="/brand/live-clearing/flame.png" alt=""/></picture></div>
+          <div className={s.fire} data-clearing-flame><picture><img src="/brand/live-clearing/flame.png" alt=""/></picture></div>
           <div className={s.smoke} data-clearing-smoke>{Array.from({length:6},(_,i)=><i key={i} style={{animationDelay:`${-i*1.6}s`}}/>)}</div>
           <div className={s.embers}><i/><i/></div>
-          {["leaf-a","leaf-b","phone-leaf-a","phone-leaf-b"].map(name=><div key={name} className={s.plant} data-clearing-plant={name}><img className={s.repair} src={`/brand/live-clearing/${name}-repair.png`} alt=""/><img className={s.cutout} src={`/brand/live-clearing/${name}.png`} alt=""/></div>)}
+          {["leaf-a","leaf-b","vine-a"].map(name=><div key={name} className={s.plant} data-clearing-plant={name}><img className={s.repair} src={`/brand/live-clearing/${name}-repair.png`} alt=""/><img className={s.cutout} src={`/brand/live-clearing/${name}.png`} alt=""/></div>)}
         </div>
       </div>
     </div>
-    <div className={`${s.plane} ${s.actionPlane}`}>
-      <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Fireside</button>
-    </div>
+    <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Fireside</button>
     {entered&&<dialog ref={dialog} className={s.dialog} data-live-fireside-dialog aria-labelledby="live-fireside-dialog-title" onKeyDownCapture={e=>{if(e.key==="Escape"&&dialog.current?.querySelector('[role="dialog"]'))e.preventDefault();}} onCancel={e=>{e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
       <header className={s.header}><div><p>Connection for the journey</p><h2 id="live-fireside-dialog-title">Live Fireside</h2></div><button autoFocus onClick={close} aria-label="Close Fireside and return to clearing">Close <span aria-hidden="true">×</span></button></header>
       <div className={s.content} data-fireside-original>{children}<nav className={s.support} aria-label="Fireside support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></nav></div>

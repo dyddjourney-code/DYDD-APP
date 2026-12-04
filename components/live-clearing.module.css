@@ -33,3 +33,15 @@
 .plant[data-clearing-plant=phone-leaf-a]{left:73.73046875%;top:45.05208333333333%;width:4.1015625%;height:3.059895833333333%;}
 .plant[data-clearing-plant=phone-leaf-b]{left:18.1640625%;top:9.5703125%;width:5.859375%;height:3.7760416666666665%;}
 @media(min-width:701px) and (max-height:520px){.enter{top:72%}}
+
+/* Same native full-source exploration accepted for Camp Circles (8e3730b).
+   The single subtle action remains viewport-reachable at either scene edge. */
+.scene{z-index:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain}
+.scene::-webkit-scrollbar{display:none}.scene:focus-visible{outline:2px solid #fff0cb;outline-offset:-4px}
+.scene>.plane{position:relative;left:0;top:50%;width:max(100vw,177.6833dvh);height:max(56.2811vw,100dvh);transform:translateY(-50%)}
+.art{object-fit:fill}.enter{z-index:1;white-space:nowrap}
+.plant[data-clearing-plant=vine-a]{left:67.40430622009569%;top:5.951115834218916%;width:2.0334928229665072%;height:20.297555791710945%}
+.plant[data-clearing-plant=vine-a] .cutout{transform-origin:48% 0;animation:vineSway 8.9s ease-in-out -2.1s infinite}
+@keyframes vineSway{0%,100%{transform:rotate(-1.4deg)}28%{transform:rotate(.3deg)}56%{transform:rotate(1.7deg)}79%{transform:rotate(.6deg)}}
+@media(max-width:700px),(max-aspect-ratio:6/5){.scene>.plane{top:0;transform:none;height:100%;width:max(100%,calc((100dvh - var(--camp-navigation-height,68px))*1.77683316))}.plant:not([data-clearing-plant^=phone]){display:block}.fire{left:48.0833%;top:56.5926%;width:4%;height:8%}.smoke{left:49%;top:35%;width:10%;height:30%}.firelight{left:44%;top:63%;width:12%;height:9%}.embers{left:49.8%;top:60%;width:5%;height:7%}.enter{top:77%}}
+@media(prefers-reduced-motion:reduce){.plant[data-clearing-plant=vine-a] .cutout{transform:none}}

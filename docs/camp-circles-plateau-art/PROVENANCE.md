@@ -27,6 +27,7 @@ Rebuild with `python3 scripts/camp-circles-atmosphere.py`. Individual terminal l
 alpha cutouts have static nearest-surrounding repairs to prevent doubled source
 edges; source fire alpha flickers, small translucent smoke puffs rise and drift
 left. Water texture drifts only right-to-left behind a fixed conservative inner-water
-mask; opacity zero at each reset hides wrap. Banks, rocks, hut, seats, logs, trunks,
+RGBA-alpha mask on a stationary parent; only the child texture transform/opacity
+animate, with opacity zero at each reset hiding wrap. Banks, rocks, hut, seats, logs, trunks,
 ground and sky never animate. All continuous animations disable under live system
 reduced-motion preference. CSS/2.5D atmospheric effects, not a physical simulation.

@@ -1,0 +1,5 @@
+# Base Camp readable paint and bridge plaque
+
+Sandbox2 only. Restore approved pre-stone source `386cdbf:public/brand/sandbox2-jungle.webp`; rejected stone inscription removed exactly. Existing engraved glyphs on original front-left boards filled with muted weathered warm-white paint, keeping original board silhouettes, grain, nails and moss. Small textured aged bronze EST. / 2024 plaque with green edge patina and four visible slotted screws mounted to the nearest right foreground bridge post below its rope knot. Slight perspective and contact shadow retained. Deterministic raster compositing, not regenerated scene or UI text.
+
+Reproduce: extract the above git blob then run `python3 scripts/sandbox2-readable-sign-plaque.py SOURCE public/brand/sandbox2-jungle.webp`. All decoded pixels outside paint bounds (320,470)–(435,559) and plaque/shadow (1334,699)–(1409,758) remain exact to approved source. All code, navigation, auth, data, other artwork and motion unchanged. Use ONLY `node scripts/deploy-sandbox2.mjs` after exact branch push. Protected three projects/aliases guarded. Evidence in workspace outputs/basecamp-readable-sign-plaque-2026-12-06.

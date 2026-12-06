@@ -30,11 +30,7 @@ for y in range(3*S,44*S):
   edge=min(x/S-2,62-x/S,y/S-2,44-y/S); n=rng.gauss(0,5); pat=max(0,1-edge/8)*(.3+.7*rng.random())
   col=(106+n-30*pat,84+n+4*pat,49+n+12*pat)
   plate.putpixel((x,y),tuple(int(max(0,min(255,c))) for c in col)+(255,))
-q=ImageDraw.Draw(plate);font='/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'
-for text,y,size in [('EST.',7,11),('2024',22,14)]:
- f=ImageFont.truetype(font,size*S);box=q.textbbox((0,0),text,font=f);x=(W*S-(box[2]-box[0]))/2
- q.text((x+.55*S,y*S+.7*S),text,font=f,fill=(35,30,21),stroke_width=1)
- q.text((x,y*S),text,font=f,fill=(207,188,139))
+q=ImageDraw.Draw(plate)
 for x,y in [(7,7),(57,7),(7,39),(57,39)]:
  q.ellipse(((x-2)*S,(y-2)*S,(x+2)*S,(y+2)*S),fill=(32,31,21))
  q.ellipse(((x-1.6)*S,(y-1.6)*S,(x+1.6)*S,(y+1.6)*S),fill=(143,126,84),outline=(170,151,103),width=2)
@@ -42,6 +38,18 @@ for x,y in [(7,7),(57,7),(7,39),(57,39)]:
 for _ in range(110):
  x=rng.randrange(4*S,60*S);y=rng.randrange(4*S,43*S)
  q.line((x,y,x+rng.randrange(1,8),y+1),fill=(81,79,52,170),width=1)
+# Readability pass: clean dark-bronze field and simple, broad sans glyphs.
+# Crop actual font ink bounds (not line metrics); allocate most of plate to letters.
+# Render AFTER patina/scratches, so glyph cores remain perfectly clean. No relief,
+# shadow, glow or stroke. Preserve rim, bolts, exact quad and all exterior pixels.
+q.rectangle((10*S,5*S,54*S,40*S),fill=(45,34,21,255))
+font='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+for text,box in [('EST.',(12,6,53,19)),('2024',(10,23,55,39))]:
+ f=ImageFont.truetype(font,32*S)
+ ink=Image.new('L',(180*S,50*S)); z=ImageDraw.Draw(ink)
+ z.text((0,0),text,font=f,fill=255)
+ ink=ink.crop(ink.getbbox()).resize(((box[2]-box[0])*S,(box[3]-box[1])*S),Image.Resampling.LANCZOS)
+ plate.paste((255,242,198,255),(box[0]*S,box[1]*S),ink)
 # Small plaque on the visible FLAT front plane of the SQUARE post ABOVE rope.
 # Inset from all four face edges; the subtle quadrilateral follows its right-angle
 # perspective. Preserve the old lower mounting area exactly from approved source.

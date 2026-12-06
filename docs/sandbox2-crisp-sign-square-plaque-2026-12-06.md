@@ -11,3 +11,6 @@ Deploy only guarded scripts/deploy-sandbox2.mjs after branch push. Evidence: wor
 
 ## Plaque readability correction
 Same exact plaque quad/rim/bolts. Replaced tiny serif relief with larger clean sans ink, cropped actual glyph bounds to maximize plate area; dark bronze text field and flat ivory lettering. Text applied after scratches, no emboss/shadow/glow/patina on glyphs. Delta versus d3b7dd8 is ONLY (1364,618)-(1387,638); approved purpose boards and every exterior pixel exactly unchanged. At shallow landscape this fixed physical plate remains tiny; no claim of comfortable microtext reading. Evidence: outputs/basecamp-readable-plaque-2026-12-06.
+
+## Actual enlargement / quality correction
+Plate quad now [(1358,612),(1392,614),(1394,645),(1359,641)]: width +13%, height +25% (average sides). Still inset on the same flat front face, above rope; no exterior shadow. Full destination rendered at 4x then Lanczos downsampled, giving clean anti-aliased glyph edges instead of native-grid stair steps. Native artwork remains1672x941; no invented detail/upscale claims. Delta versus dc2b39b confined to (1356,610)-(1396,646); every other decoded pixel exact including purpose lettering. No application/motion changes. Evidence workspace outputs/basecamp-larger-sharper-2026-12-06/.

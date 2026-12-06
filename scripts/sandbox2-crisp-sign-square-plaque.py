@@ -53,7 +53,7 @@ for text,box in [('EST.',(12,6,53,19)),('2024',(10,23,55,39))]:
 # Small plaque on the visible FLAT front plane of the SQUARE post ABOVE rope.
 # Inset from all four face edges; the subtle quadrilateral follows its right-angle
 # perspective. Preserve the old lower mounting area exactly from approved source.
-quad=[(1360,615),(1390,617),(1392,642),(1361,638)]
+quad=[(1358,612),(1392,614),(1394,645),(1359,641)]
 # Solve output->plate projective transform (eight unknowns), at native resolution.
 def solve(A,b):
  for i in range(8):
@@ -67,13 +67,16 @@ A=[];B=[]
 for (x,y),(u,v) in zip(quad,[(0,0),(W*S,0),(W*S,H*S),(0,H*S)]):
  A.extend([[x,y,1,0,0,0,-u*x,-u*y],[0,0,0,x,y,1,-v*x,-v*y]]);B.extend([u,v])
 coef=solve(A,B)
-layer=plate.transform(im.size,Image.Transform.PERSPECTIVE,coef,Image.Resampling.BICUBIC)
+# Supersample destination too: native direct bicubic quantized diagonal glyph edges.
+D=4
+hi_coef=[coef[0]/D,coef[1]/D,coef[2],coef[3]/D,coef[4]/D,coef[5],coef[6]/D,coef[7]/D]
+layer=plate.transform((im.width*D,im.height*D),Image.Transform.PERSPECTIVE,hi_coef,Image.Resampling.BICUBIC).resize(im.size,Image.Resampling.LANCZOS)
 # No floating exterior shadow: dark inset edge is part of the physical plate.
 im=Image.alpha_composite(im.convert('RGBA'),layer).convert('RGB')
 im.save(sys.argv[2],lossless=True,method=6)
 # Reject collateral edits, and confirm the rejected stone is exactly the approved original.
 diff=ImageChops.difference(before,im);clean=diff.copy();d=ImageDraw.Draw(clean)
-for box in [(320,470,435,559),(1358,613,1395,645)]:d.rectangle(box,fill=(0,0,0))
+for box in [(320,470,435,559),(1354,608,1398,649)]:d.rectangle(box,fill=(0,0,0))
 assert clean.getbbox() is None
 assert ImageChops.difference(before.crop((1124,655,1195,677)),im.crop((1124,655,1195,677))).getbbox() is None
-print(json.dumps({'source':'386cdbf pre-inscription approved scene','support':[[320,470,435,559],[1358,613,1395,645]],'outside_support_exact':True,'rejected_stone_restored_exact':True,'size':im.size}))
+print(json.dumps({'source':'386cdbf pre-inscription approved scene','support':[[320,470,435,559],[1354,608,1398,649]],'outside_support_exact':True,'rejected_stone_restored_exact':True,'size':im.size}))

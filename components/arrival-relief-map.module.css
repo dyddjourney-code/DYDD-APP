@@ -237,3 +237,9 @@ to{opacity:1;transform:none}
    the source-registered stone-ring dot remains exactly where it was. */
 @media(max-width:700px){.hotspot[data-place=fireside] .label{transform:translateY(20px)}}
 @media(max-width:360px){.hotspot[data-place=fireside] .label{transform:translate(14px,20px)}}
+/* Dec7 summit: anchor the white dot on the true peak; keep the name below it
+   within the image even at320px, rather than lifting text out of the viewport. */
+.hotspot[data-place=expedition],.map .hotspot[data-place=expedition]:active:not(:disabled){transform:translate(-10px,-10px) scale(var(--inverse-zoom));transform-origin:10px 10px;align-items:flex-start}
+.hotspot[data-place=expedition] .pin{margin-top:6px;background:#fff;border-color:#fff}
+.hotspot[data-place=expedition] .label{transform:translateY(7px);color:#fff}
+@media(max-width:700px){.hotspot[data-place=expedition] .label{transform:translateY(9px)}}

@@ -1,34 +1,77 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RangerDesk } from "./ranger-desk";
 import styles from "./ranger-counter.module.css";
 
-/** Scenic help only. Uses the existing authored FAQ, not a conversational agent. */
+export function RangerPortrait() {
+  return <img className={styles.deedee} data-deedee src="/brand/adventure/ranger/deedee.webp" alt="Deedee, your ranger, welcoming you from behind the desk" width={270} height={360} draggable={false}/>;
+}
+
+/** A physical rear display; the authored answers remain in RangerDesk. */
 export function RangerCounter({ onMap }: { onMap: () => void }) {
+  const anchor = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [open, setOpen] = useState(false);
+  const [phase, setPhase] = useState("parked");
+  useLayoutEffect(() => {
+    const target = anchor.current, board = dialog.current;
+    if (!target || !board) return;
+    const position = () => {
+      const r = target.getBoundingClientRect();
+      board.style.setProperty("--board-left", `${r.left}px`);
+      board.style.setProperty("--board-top", `${r.top}px`);
+      board.style.setProperty("--board-width", `${r.width}px`);
+      board.style.setProperty("--board-height", `${r.height}px`);
+    };
+    position();
+    const observer = new ResizeObserver(position);
+    observer.observe(target);
+    window.addEventListener("resize", position);
+    window.addEventListener("scroll", position, true);
+    return () => { observer.disconnect(); window.removeEventListener("resize", position); window.removeEventListener("scroll", position, true); };
+  }, []);
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else if (dialog.current?.open) dialog.current.close();
+    if (!open) return;
+    const board = dialog.current;
+    if (!board?.open) board?.showModal();
+    let inner = 0;
+    const frame = requestAnimationFrame(() => { inner = requestAnimationFrame(() => setPhase("ready")); });
+    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(inner); };
   }, [open]);
-  function close() { setOpen(false); requestAnimationFrame(() => opener.current?.focus({ preventScroll: true })); }
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  function close() {
+    if (phase === "leaving") return;
+    setPhase("leaving");
+    const finish = () => { dialog.current?.close(); setOpen(false); setPhase("parked"); opener.current?.focus({ preventScroll: true }); };
+    timer.current = setTimeout(finish, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 480);
+  }
   return <>
+    <div ref={anchor} className={styles.boardAnchor} aria-hidden="true"/>
     <div className={styles.counterActions} data-ranger-counter>
       <button type="button" className={styles.map} onClick={onMap}>Unfold the Discovery Map <span aria-hidden="true">↗</span></button>
-      <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" onClick={() => setOpen(true)}>Ask the Ranger</button>
+      <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" aria-expanded={open} onClick={() => { setPhase("parked"); setOpen(true); }}>Ask the Ranger</button>
     </div>
-    <dialog ref={dialog} className={styles.guide} data-ranger-guide aria-labelledby="ranger-counter-title" onKeyDown={e => {
+    <dialog ref={dialog} className={styles.guide} data-ranger-guide data-phase={phase} aria-labelledby="ranger-counter-title" onKeyDown={e => {
       if(e.key!=="Tab")return;
       const items=[...e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]')].filter(el=>el.getClientRects().length>0);
       const first=items[0],last=items[items.length-1];
       if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
-    }} onCancel={e => { e.preventDefault(); e.stopPropagation(); close(); }} onClose={() => { if (open) close(); }} onClick={e => { if (e.target === e.currentTarget) { const r=e.currentTarget.getBoundingClientRect(); if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close(); } }}>
-      <header className={styles.header}><div><p>Ranger Desk · Quick answers</p><h2 id="ranger-counter-title">A little guidance for the trail.</h2></div><button type="button" autoFocus onClick={close} aria-label="Close Ranger guidance">Close <span aria-hidden="true">×</span></button></header>
-      <div className={styles.answers}>{open && <RangerDesk unhosted/>}</div>
-      <footer>Choose a question, then follow the sign when you’re ready.</footer>
+    }} onCancel={e => { e.preventDefault(); e.stopPropagation(); close(); }} onClick={e => {
+      if(e.target !== e.currentTarget)return;
+      const r=e.currentTarget.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
+    }}>
+      <img className={styles.frame} src="/brand/adventure/ranger/board-frame.webp" alt="" aria-hidden="true" draggable={false}/>
+      <span className={styles.supportLeft} aria-hidden="true"/><span className={styles.supportRight} aria-hidden="true"/>
+      <div className={styles.slate}>
+        <header className={styles.header}><h2 id="ranger-counter-title">Ask the Ranger</h2><button type="button" autoFocus onClick={close} aria-label="Close Ranger guidance">Close <span aria-hidden="true">×</span></button></header>
+        <div className={styles.answers}>{open && <RangerDesk unhosted/>}</div>
+        <footer><span>10 questions · Scroll to explore.</span><button type="button" onClick={close}>Back to the desk <span aria-hidden="true">→</span></button></footer>
+      </div>
     </dialog>
   </>;
 }

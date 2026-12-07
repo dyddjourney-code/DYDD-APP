@@ -5,7 +5,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ReviewAwareLink } from "@/components/review-aware-link";
 import { ArrivalReliefMap } from "@/components/arrival-relief-map";
 import { RangerReadingBook } from "@/components/ranger-reading-book";
-import { RangerCounter } from "@/components/ranger-counter";
+import { RangerCounter, RangerPortrait } from "@/components/ranger-counter";
 import { CourseBook, type CourseBookSummary } from "@/components/course-book";
 import styles from "./dydi-adventure.module.css";
 import { useNaturalLampFlicker } from "./use-natural-lamp-flicker";
@@ -160,6 +160,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
           <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="waypoints"?"A quiet hillside overlook with a three-sided trail shelter, cold stone fire ring and a winding path toward Discover Your Divine Design peak":scene==="fireside"?"The original lakeside Fireside clearing, with a campfire, seats, water and forest":scene==="desk"?"A welcoming timber Ranger Desk counter in the same forest station, with maps spread out and folded maps ready to take":scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, back-left Ranger Desk hallway, back-right Discovery Center passage and a relief map table":"Discovery Center with a closed Trails book on the reading desk"} width={scene==="fireside"?1200:1672} height={scene==="fireside"?675:941} fetchPriority="high" draggable={false}/>
+          {scene==="desk"&&<RangerPortrait/>}
           {scene==="station"&&<img className={styles.curiosities} data-ranger-curiosities src="/brand/environments/ranger-natural-history-overlay.webp" alt="" aria-hidden="true" draggable={false} width={1672} height={941}/>}
           {scene==="station"&&<div inert={walking} style={{display:"contents"}}><RangerReadingBook scene="station"/></div>}
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>

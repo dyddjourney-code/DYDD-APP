@@ -1,7 +1,7 @@
 "use client";
 
 import { ReviewAwareLink as Link } from "@/components/review-aware-link";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 const questions = [
   {
@@ -59,6 +59,14 @@ const questions = [
 export function RangerDesk({ unhosted = false }: { unhosted?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = questions[activeIndex];
+  const answerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (unhosted && answerRef.current) {
+      answerRef.current.scrollTop = 0;
+      const copy = answerRef.current.querySelector("p");
+      if (copy) copy.scrollTop = 0;
+    }
+  }, [activeIndex, unhosted]);
 
   return (
     <section className="ranger-desk-section ranger-desk-guided" id="ranger-desk" aria-label="Ranger desk">
@@ -83,16 +91,16 @@ export function RangerDesk({ unhosted = false }: { unhosted?: boolean }) {
                 onClick={() => setActiveIndex(index)}
                 onFocus={() => setActiveIndex(index)}
                 onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse") setActiveIndex(index);
+                  if (!unhosted && event.pointerType === "mouse") setActiveIndex(index);
                 }}
               >
                 {item.question}
               </button>
             ))}
           </div>
-          <div className="ranger-faq-answer" id="ranger-desk-answer" role="region" aria-label={unhosted ? "Ranger guidance" : "Dydi's answer"} aria-live="polite" aria-atomic="true">
+          <div ref={answerRef} className="ranger-faq-answer" id="ranger-desk-answer" role="region" aria-label={unhosted ? "Ranger guidance" : "Dydi's answer"} aria-live="polite" aria-atomic="true">
             <h3>{active.question}</h3>
-            <p>{active.answer}</p>
+            <p tabIndex={unhosted ? 0 : undefined}>{active.answer}</p>
             <Suspense fallback={<a href={active.href}>{active.action}<span aria-hidden="true"> &rarr;</span></a>}><Link href={active.href}>{active.action}<span aria-hidden="true"> &rarr;</span></Link></Suspense>
           </div>
         </div>

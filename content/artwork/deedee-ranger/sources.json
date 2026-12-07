@@ -1,0 +1,19 @@
+{
+  "deedeeSource": "deedee-clean-hair-and-slate-faq-preview---870434fc-4320-40e6-bb09-6116da3c2b6c.png",
+  "approvedBoardSource": "deedee-chalkboard-behind-desk-review---2e6a0f26-09e5-4b5d-9afc-5a366a07e281.png",
+  "originalDeskPreserved": true,
+  "textBakedIntoBoard": false,
+  "cutoutOrigin": [
+    1080,
+    210
+  ],
+  "cutoutSize": [
+    270,
+    360
+  ],
+  "matte": "Reviewed source-only alpha silhouette in deedee-matte.png; source RGB unchanged",
+  "sourceCropNativeSize": [
+    270,
+    360
+  ]
+}

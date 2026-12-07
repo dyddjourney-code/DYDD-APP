@@ -3,7 +3,7 @@
 // Vivid review palette; water and hiking trails retain independent geometry.
 export const mapTerrain = { width: 1672, height: 941, image: "/brand/adventure/realistic-ranger-traced-connectors-20261202.webp" };
 export const positions: Record<string, [number, number]> = {
- "two-oaks": [77.801, 45.902],
+ "two-oaks": [69.809, 14.936],
  "start-here": [92,92.4], "base-camp": [80.2,49.7], "ranger-station": [83.2,43.3],
  "trailheads": [60.6,54.5], "fireside": [86.9,54.5], "camp-circles": [52.2,79],
  "waypoints": [16.8,49.1], "dydd-journey": [30.4,6.4], "spiritual-gifts": [70.6,64], "expedition": [43.17,1.82],

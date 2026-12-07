@@ -18,6 +18,13 @@ for name,path,box,polys in items:
   for poly,crop in zip(polys,crops):
    x0,y0=poly[0];x1,y1=poly[2]
    tile=source.crop(crop).resize(((x1-x0)*4,(y1-y0)*4),Image.Resampling.LANCZOS)
+   # Lift the reference band within the SAME timber inset so portrait framing
+   # does not cut its letters; botanical upper relief and full original frame stay.
+   band=tile.crop((0,round(tile.height*.77),tile.width,tile.height))
+   top=tile.crop((0,0,tile.width,round(tile.height*.77))).resize((tile.width,round(tile.height*.64)),Image.Resampling.LANCZOS)
+   tile.paste(top,(0,0));tile.paste(band,(0,round(tile.height*.64)))
+   bottom=band.crop((0,band.height-9,band.width,band.height)).resize((tile.width,tile.height-round(tile.height*.64)-band.height),Image.Resampling.LANCZOS)
+   tile.paste(bottom,(0,round(tile.height*.64)+band.height))
    gen.paste(tile,((x0-box[0])*4,(y0-box[1])*4))
  mask=Image.new('L',gen.size);d=ImageDraw.Draw(mask)
  for poly in polys:d.polygon([((x-box[0])*4,(y-box[1])*4) for x,y in poly],fill=255)

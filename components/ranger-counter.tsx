@@ -21,18 +21,24 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
     if (!target || !board) return;
     const position = () => {
       const r = target.getBoundingClientRect();
-      board.style.setProperty("--board-left", `${r.left}px`);
-      board.style.setProperty("--board-top", `${r.top}px`);
-      board.style.setProperty("--board-width", `${r.width}px`);
-      board.style.setProperty("--board-height", `${r.height}px`);
+      for (const [name, value] of Object.entries({ left: r.left, top: r.top, width: r.width, height: r.height })) {
+        const property = `--board-${name}`, next = `${value}px`;
+        if (board.style.getPropertyValue(property) !== next) board.style.setProperty(property, next);
+      }
     };
+    // The scene's arrival scale changes viewport bounds without resizing the
+    // anchor. Remeasure before opening, then follow transforms while visible;
+    // otherwise the first board keeps the arrival scale until a FAQ scroll.
     position();
+    let frame = 0;
+    const follow = () => { position(); frame = requestAnimationFrame(follow); };
+    if (open) frame = requestAnimationFrame(follow);
     const observer = new ResizeObserver(position);
     observer.observe(target);
     window.addEventListener("resize", position);
     window.addEventListener("scroll", position, true);
-    return () => { observer.disconnect(); window.removeEventListener("resize", position); window.removeEventListener("scroll", position, true); };
-  }, []);
+    return () => { cancelAnimationFrame(frame); observer.disconnect(); window.removeEventListener("resize", position); window.removeEventListener("scroll", position, true); };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     const board = dialog.current;

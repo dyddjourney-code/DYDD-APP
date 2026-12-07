@@ -243,3 +243,6 @@
 .sceneSupport a{display:inline-flex;align-items:center;min-height:32px;color:inherit;text-decoration:none;font:400 10px/1.4 "DM Sans",sans-serif}
 .sceneSupport a:hover{text-decoration:underline;text-underline-offset:3px}
 .sceneSupport a:focus-visible{outline:2px solid #ddc796;outline-offset:2px}
+
+/* Fallback fullscreen must escape this scene stacking context above the sticky header. */
+.adventure:has([data-arrival-map][data-expanded="true"]){z-index:31}

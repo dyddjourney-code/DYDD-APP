@@ -109,7 +109,7 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
   function down(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
     // Legend/guide controls are UI, not drag handles on the terrain plane.
-    if ((e.target as HTMLElement).closest("details")) return;
+    if ((e.target as HTMLElement).closest("details")) { moved.current = false; return; }
     touchActivation.current = null;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     origins.current.set(e.pointerId, { x: e.clientX, y: e.clientY });

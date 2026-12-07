@@ -26,6 +26,7 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
   const current = useRef(view);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const moved = useRef(false);
+  const touchActivation = useRef<number | null>(null);
   const origins = useRef(new Map<number, { x: number; y: number }>());
   const active = destinations.find(place => place.id === selected);
   function update(next: View) {
@@ -109,6 +110,7 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
     if (e.pointerType === "mouse" && e.button !== 0) return;
     // Legend/guide controls are UI, not drag handles on the terrain plane.
     if ((e.target as HTMLElement).closest("details")) return;
+    touchActivation.current = null;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     origins.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     moved.current = pointers.current.size > 1;
@@ -143,11 +145,18 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
     // a moved/multi-pointer gesture never selects a destination.
     const marker=(e.target as HTMLElement).closest<HTMLButtonElement>("button[data-place]");
     if(e.type === "pointerup" && e.pointerType === "touch" && marker && pointers.current.has(e.pointerId) && pointers.current.size === 1 && !moved.current){
-      e.preventDefault();choose(marker.dataset.place!,marker);
+      e.preventDefault();touchActivation.current=e.pointerId;choose(marker.dataset.place!,marker);
     }
     pointers.current.delete(e.pointerId);origins.current.delete(e.pointerId);setDragging(pointers.current.size > 0);
   }
-  return <section ref={host} className={`${styles.map} ${reducedMotion ? styles.quiet : ""} ${expanded ? styles.expanded : ""}`} aria-label="Interactive relief landscape" data-arrival-map data-expanded={expanded}>
+  return <section ref={host} onClickCapture={event => {
+    // Opening a modal during touch pointerup can retarget Chromium's following
+    // compatibility click onto its backdrop. Consume that SAME pointer's click
+    // once, so a real marker tap cannot immediately close its own destination.
+    if ((event.nativeEvent as globalThis.PointerEvent).pointerId === touchActivation.current) {
+      touchActivation.current = null; event.preventDefault(); event.stopPropagation();
+    }
+  }} className={`${styles.map} ${reducedMotion ? styles.quiet : ""} ${expanded ? styles.expanded : ""}`} aria-label="Interactive relief landscape" data-arrival-map data-expanded={expanded}>
     <div className={styles.mapHeading}><span>THE DYDD PARK</span><p>A place to discover. A trail to follow.</p></div>
     <div className={styles.table}>
       <div className={styles.tools}>

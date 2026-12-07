@@ -193,7 +193,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
         {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}
       </div>
     </>}
-    {sceneAccess&&["station","desk"].includes(stop)&&!walking&&<footer className={styles.sceneSupport} aria-label="Ranger Station support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms of Service</ReviewAwareLink></footer>}
+    {sceneAccess&&["station","desk"].includes(stop)&&!walking&&<footer className={styles.sceneSupport} aria-label="Ranger Station support"><ReviewAwareLink href="https://app.discoverdivine.design/contact">Contact</ReviewAwareLink><ReviewAwareLink href="https://app.discoverdivine.design/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="https://app.discoverdivine.design/terms">Terms of Service</ReviewAwareLink></footer>}
     {sceneAccess&&stop!=="camp"&&stop!=="station"&&stop!=="desk"&&!walking&&<nav className={styles.roomReturns} aria-label="Return from destination">{stop==="waypoints"&&<button onClick={()=>travel("fireside")}>← Fireside</button>}{stop==="fieldkit"&&<button onClick={()=>travel("classroom")}>← Discovery Center</button>}<button onClick={()=>travel("station")}>← Ranger Station</button><button onClick={()=>travel("camp")}>← Base Camp</button></nav>}
     {sceneAccess&&book&&(stop==="waypoints"?<WaypointsBook onClose={closeBook} signedIn={isLearnerArrival(arrivalStatus)}/>:stop==="fieldkit"?<FieldKitJournal arrivalStatus={arrivalStatus} onClose={closeBook}/>:<CourseBook courses={courses} onClose={closeBook}/>)}
   </section>;

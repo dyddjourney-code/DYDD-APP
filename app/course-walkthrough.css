@@ -115,3 +115,12 @@
 .course-cabin:has(.dydd-journey-class) .game-route{width:min(1320px,94%)!important;}
 .course-cabin:has(.dydd-journey-class) .course-cabin-arrival{width:min(1320px,94%);}
 @media(max-width:600px){.course-cabin:has(.dydd-journey-class) .game-route{width:100%!important;}.course-cabin:has(.dydd-journey-class) .course-cabin-arrival{width:calc(100% - 36px);}}
+
+/* Sandbox2 Spiritual Gifts prototype: compact course title, no duplicate image/dot hero. */
+.sg-expedition-shell .sg-course-heading{padding:14px 0 20px;margin:0;background:none;min-height:0;}
+.sg-expedition-shell .sg-course-heading h1{font-family:"DM Sans",sans-serif!important;font-weight:500!important;max-width:none!important;font-size:clamp(25px,3vw,38px);line-height:1.14;margin:5px 0 8px;}
+.sg-expedition-shell .sg-course-heading>p:last-child{font-size:14px;max-width:72ch;margin:0;}
+.sg-expedition-shell .assessment-active-lesson{padding-top:0;}
+.sg-expedition-shell .assessment-active-lesson>header h2:focus{outline:none;}
+.sg-expedition-shell .assessment-active-lesson>header h2:focus-visible{outline:2px solid #647653;outline-offset:5px;}
+@media(max-width:600px){.course-cabin .sg-expedition-shell .sg-course-heading{padding:12px 22px 18px;}}

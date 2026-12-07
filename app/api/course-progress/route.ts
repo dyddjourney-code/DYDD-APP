@@ -1,3 +1,4 @@
+import { hasSandbox2OwnerAccess } from "@/lib/commerce/sandbox2-owner-access";
 import { membershipBackedCourse, personalMembershipExpired, personalRenewalPath } from "@/lib/commerce/account-access";
 import { NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -28,7 +29,7 @@ export async function GET(request:Request){
  const user=await actor();if(!user)return reply({signedIn:false,completed:[],awards:[]},401);
  const slug=new URL(request.url).searchParams.get('courseSlug')??'';
  if(!passportCurriculum.some(c=>c.slug===slug))return reply({error:'Unknown course.'},400);
- try{return reply({signedIn:true,...courseView(await syncPassportAwards(user),slug)});}catch(e){return reply({error:(e as Error).message},503);}
+ try{return reply({signedIn:true,reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...courseView(await syncPassportAwards(user),slug)});}catch(e){return reply({error:(e as Error).message},503);}
 }
 export async function POST(request:Request){
  const origin=request.headers.get('origin');

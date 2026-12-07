@@ -1,3 +1,4 @@
+import { hasSandbox2OwnerAccess, sandbox2OwnerRuntime } from '@/lib/commerce/sandbox2-owner-access';
 import { testBillingEnabled } from "@/lib/commerce/test-billing-config";
 import { membershipBackedCourse, requirePersonalMembershipContent } from "@/lib/commerce/account-access";
 import { getLearningLesson } from "@/lib/courses/course-catalog";
@@ -28,6 +29,12 @@ export async function requireTrailCourseAssessment({
   const trail = trailDefinitions.find((t) => t.courseSlug === slug);
   if (!trail) return;
   if (isOwnerCoursePreview(params)) return;
+  // Re-authenticate the real owner; caller booleans/email/preview data are not authority.
+  if (signedIn && sandbox2OwnerRuntime()) {
+    const db = await createSupabaseServerClient();
+    const { data: { user } } = await db.auth.getUser();
+    if (user && await hasSandbox2OwnerAccess(user.id)) return;
+  }
   if (signedIn && testBillingEnabled() && membershipBackedCourse(slug)) {
     const db = await createSupabaseServerClient();
     const { data: { user } } = await db.auth.getUser();

@@ -1,3 +1,4 @@
+import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { courseCardHref, courseOrigin } from "@/lib/trails/course-origin";
 import { designIdCourseReviewParams } from "@/lib/trails/course-preview";
 import { ReflectionCourseShell } from "@/components/reflection-course-shell";
@@ -71,6 +72,7 @@ export default async function LearningCoursePage({
   const origin = (courseSlug === "fruitlife-360-formation" || courseSlug === "spiritual-gifts-service") ? "field-kit" : courseOrigin(reviewParams?.origin);
   const cardHref = withReviewQuery(tracksOrigin ? courseCardHref(courseSlug, origin) : fruitLifeLane ? "/trailheads?lane=fruitlife" : "/trailheads", reviewParams);
   const isSpiritualGifts = course?.slug === "spiritual-gifts-service";
+  const spiritualPrototype = Boolean(isSpiritualGifts && await sandbox2SceneReviewEnabled());
   const isFruitLife = course?.slug === "fruitlife-360-formation";
   const isDesignPd = course?.slug === "designpd-alignment";
   const hasIllustratedHeader = isSpiritualGifts || isFruitLife || isDesignPd;
@@ -117,7 +119,7 @@ export default async function LearningCoursePage({
 
   return (
     <main
-      className={`course-shell course-shell-${course.accent}${hasIllustratedHeader ? ` journey-shell ${headerClass}-shell` : ""}${fruitLifeLane ? " fruitlife-release-shell" : ""}`}
+      className={`course-shell course-shell-${course.accent}${hasIllustratedHeader ? ` journey-shell ${headerClass}-shell` : ""}${fruitLifeLane ? " fruitlife-release-shell" : ""}${spiritualPrototype ? " sg-expedition-shell" : ""}`}
     >
       {fruitLifeLane ? (
         <FruitLifeMiniNav reviewQuery={fruitLifeReviewQuery} />
@@ -132,7 +134,9 @@ export default async function LearningCoursePage({
           Return to My Journey
         </a>
       </nav>
-      {hasIllustratedHeader ? (
+      {spiritualPrototype ? (
+        <header className="sg-course-heading"><p className="section-label">A trail of grace & service</p><h1>{course.title}</h1><p>{course.tagline}</p></header>
+      ) : hasIllustratedHeader ? (
         <>
           <header className={`journey-hero ${headerClass}-hero`}>
             <div>
@@ -189,7 +193,8 @@ export default async function LearningCoursePage({
       <div id={`${course.slug}-course-player`}>
         <ReflectionCourseShell courseSlug={course.slug} inlineEntry>
           <AssessmentCourseNavigator
-            immersive={!fruitLifeLane}
+            spiritualPrototype={spiritualPrototype}
+            immersive={spiritualPrototype || !fruitLifeLane}
             accent={course.accent}
             assessmentLabel={course.title}
             connected={insights.connected}

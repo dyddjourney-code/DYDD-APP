@@ -1,4 +1,5 @@
 "use client";
+import { SpiritualGiftsTrail, SpiritualGiftsScene } from "@/components/spiritual-gifts-expedition";
 import { CourseTrailNavigation, LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls } from "@/components/course-progress";
 import {
@@ -16,6 +17,7 @@ type AssessmentInsightRow = {
 };
 
 type AssessmentCourseNavigatorProps = {
+  spiritualPrototype?: boolean;
   immersive?: boolean;
   accent: string;
   assessmentLabel: string;
@@ -98,6 +100,7 @@ function renderLessonBodyBlock(
 }
 
 export function AssessmentCourseNavigator({
+  spiritualPrototype = false,
   immersive = true,
   accent,
   assessmentLabel,
@@ -180,6 +183,7 @@ export function AssessmentCourseNavigator({
     );
     window.setTimeout(() => {
       activeLessonRef.current?.scrollIntoView({ block: "start" });
+      if (spiritualPrototype) activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
     }, 0);
   };
 
@@ -196,6 +200,11 @@ export function AssessmentCourseNavigator({
       className={`journey-course-walkthrough assessment-course-walkthrough assessment-course-${accent}`}
       aria-label={`${assessmentLabel} course walkthrough`}
     >
+      {spiritualPrototype ? <SpiritualGiftsTrail modules={modules} activeModule={active.moduleIndex} progress={checklist} onSelect={index => {
+        const module = modules[index];
+        const target = flatLessons.find(item => item.module.slug === module.slug && !checklist.done(item.lesson.slug) && checklist.canVisit(item.lesson.slug)) ?? flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
+        if (target) void setLesson(target);
+      }} /> : null}
       <CourseTrailNavigation immersive={immersive} current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
       <aside className="journey-course-index assessment-course-index">
         <div className="journey-course-index-heading">
@@ -276,12 +285,13 @@ export function AssessmentCourseNavigator({
         className={`journey-active-lesson assessment assessment-active-lesson assessment-active-${accent}`}
         ref={activeLessonRef}
       >
+        {spiritualPrototype ? <SpiritualGiftsScene moduleIndex={active.moduleIndex} /> : null}
         <header>
           <div>
             <p className="section-label">
               Module {active.moduleIndex + 1} / Lesson {active.lessonIndex + 1}
             </p>
-            <h2>{active.lesson.title}</h2>
+            <h2 tabIndex={spiritualPrototype ? -1 : undefined}>{active.lesson.title}</h2>
           </div>
         </header>
 

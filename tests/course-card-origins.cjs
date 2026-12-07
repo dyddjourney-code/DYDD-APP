@@ -33,6 +33,7 @@ const realUseState=React.useState,realUseEffect=React.useEffect,realUseMemo=Reac
 React.useState=initial=>[typeof initial==='string'?'':initial,()=>{}];React.useEffect=()=>{};React.useMemo=f=>f();React.useRef=v=>({current:v});
 try{
  const {AssessmentCourseNavigator}=load('components/assessment-course-navigator.tsx',{
+  '@/components/spiritual-gifts-expedition':{SpiritualGiftsTrail:()=>null,SpiritualGiftsScene:()=>null},
   '@/components/course-progress':{useCourseProgress:()=>({canVisit:s=>s===slug,state:{completed:[]},done:s=>s!==slug,percent:0}),CourseCompletionControls:()=>null},
   '@/components/reflection-session':{useReflectionPosition:()=>({}),ReflectionAnswer:()=>React.createElement('textarea',{'aria-label':'Preserved authored reflection'})},
   '@/components/companion-audio-card':{CompanionAudioCard:()=>null},

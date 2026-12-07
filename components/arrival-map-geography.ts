@@ -22,7 +22,7 @@ const junctionToWaypoints = "C28.3 33.2 27.5 34.5 26.6 35.3 C25.6 36.3 24.3 36.5
 export const trails = [
  { id: "dydd-journey", color: "#27f34f", hot: "#27f34f", kind: "hike", d: stationToJunction + " " + junctionToPeak },
  { id: "spiritual-gifts", color: "#1585ff", hot: "#1585ff", kind: "hike", d: "M80.8 49.2 L80.1 51 L79.1 52.2 L77.9 53 L76.4 53.8 L75.1 54.3 M73.5 55.5 L73 57.7 M72.1 60.2 L71.2 62 M70 64.5 L69 66.4 L67.8 68.4 M67.1 69.3 L66.5 70.8 L66.2 72.3 L65.4 73.7 M64.8 75 L64 76.5 L62.6 78 L60.7 79.2 L58.8 80 C57.1 80.5 55.3 80.5 54.3 80.2 C53.2 80 52.3 80.3 51.3 80.1 C50.1 79.8 49.2 79 48.6 78" },
- { id: "fruitlife-360", color: "#ff2929", hot: "#ff2929", kind: "hike", d: "M80.8 49.2 C82.3 49.5 83.8 49.4 85.4 49.2 C87.2 49 89.7 48.2 91.2 47.2 M90.05 46.7 C90.4 45.7 90.1 45 89.8 44.3 C89.4 43.3 89.1 42.5 88.8 41.8 C88.4 40.9 88.1 40.4 88 39.7 C87.9 39.3 87.7 39.2 87.9 38.8 C88.4 38.2 89.1 37.4 89.6 36.7 C90.1 35.9 90.3 35.1 90.1 34.3 C90 33.5 89.9 33 89.7 32.5" },
+ { id: "fruitlife-360", color: "#ff2929", hot: "#ff2929", kind: "hike", d: "M80.8 49.2 C82.3 49.5 83.8 49.4 85.4 49.2 C87.2 49 89.7 48.2 91.2 47.2 M90.05 46.7 C90.4 45.7 90.1 45 89.8 44.3 C89.4 43.3 89.1 42.5 88.8 41.8 C88.4 40.9 88.1 40.4 88 39.7 C87.9 39.3 87.7 39.2 87.9 38.8 C88.4 38.2 89.1 37.4 89.6 36.7 C90.1 35.9 90.3 35.1 90.1 34.3 C90 33.5 89.9 33 89.7 32.5 M89.1 28.8 C88.5 28.6 87.9 28.9 87.4 29.5 C86.9 30.1 86.5 30.9 86.1 31.4 C85.9 31.7 85.6 32 85.4 32.4" },
  { id: "designpd", color: "#ff6900", hot: "#ff6900", kind: "hike", d: stationToJunction + " " + junctionToWaypoints },
  { id: "designid", color: "#b62aff", hot: "#b62aff", kind: "water", d: riverAdventure }
 ];
@@ -42,7 +42,7 @@ export const riverFlow = [
 export const routeNotes: Record<string, string> = {
  "dydd-journey": "Leave Base Camp, cross the timber footbridge and follow the long winding northwest trail around the back of the mountain, then take the switchbacks toward the summit. Stop at the summit and return along the same trail.",
  "spiritual-gifts": "Leave Base Camp past the emblem and turn sharply back-left onto the dirt trail. Guidance disappears behind the jungle, resumes around the edge of Camp Circles, then heads toward the water and stops at the trees.",
- "fruitlife-360": "Leave Base Camp to the right and head north above Ranger Station along the treeline and cliff, on this side of the river. Guidance stops at the trees; return along the same approach.",
+ "fruitlife-360": "Leave Base Camp to the right and head north above Ranger Station along the treeline and cliff, on this side of the river. Guidance passes behind the first trees, then weaves a short way down the left-hand slope on the other side. Return along the same approach.",
  "designpd": "Leave Base Camp, cross the timber footbridge, then take the left branch at the hilltop junction toward Waypoints. Stop at Waypoints; return along the same trail.",
  "designid": "A water adventure follows the actual turquoise river channel, winding through the valley and below the timber footbridge to the foreground pools. Purple guidance and whitecaps stay on water."
 };

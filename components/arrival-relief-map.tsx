@@ -107,12 +107,14 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
   }
   function down(e: PointerEvent<HTMLDivElement>) {
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    // Legend/guide controls are UI, not drag handles on the terrain plane.
+    if ((e.target as HTMLElement).closest("details")) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     origins.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     moved.current = pointers.current.size > 1;
     // Capture on the actual button when present: retain native clicks while
     // still receiving drag/end events outside the image or marker.
-    const capture=(e.target as HTMLElement).closest("button, summary") ? e.target as HTMLElement : e.currentTarget;
+    const capture=(e.target as HTMLElement).closest<HTMLElement>("button[data-place]") ?? e.currentTarget;
     capture.setPointerCapture(e.pointerId);
     setDragging(true);
   }

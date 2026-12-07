@@ -237,3 +237,9 @@
 
 /* Waypoints has no overlaid heading: retain the artwork’s continuous daylight. */
 .adventure[data-stop=waypoints] .shade{display:none}
+
+/* Station support stays secondary; Base Camp remains in the persistent header. */
+.sceneSupport{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 24px;padding:3px 16px;background:#14251c;color:#bfc7bb}
+.sceneSupport a{display:inline-flex;align-items:center;min-height:32px;color:inherit;text-decoration:none;font:400 10px/1.4 "DM Sans",sans-serif}
+.sceneSupport a:hover{text-decoration:underline;text-underline-offset:3px}
+.sceneSupport a:focus-visible{outline:2px solid #ddc796;outline-offset:2px}

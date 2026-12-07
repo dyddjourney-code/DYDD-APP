@@ -17,7 +17,7 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
   return <>
     <div className={styles.counterActions} data-ranger-counter>
       <button type="button" className={styles.map} onClick={onMap}>Unfold the Discovery Map <span aria-hidden="true">↗</span></button>
-      <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" onClick={() => setOpen(true)}><span className={styles.eyebrow}>At the ranger’s desk</span>Find your bearings <span aria-hidden="true">→</span></button>
+      <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" onClick={() => setOpen(true)}>Ask the Ranger</button>
     </div>
     <dialog ref={dialog} className={styles.guide} data-ranger-guide aria-labelledby="ranger-counter-title" onKeyDown={e => {
       if(e.key!=="Tab")return;

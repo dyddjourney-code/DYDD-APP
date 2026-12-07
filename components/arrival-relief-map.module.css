@@ -243,3 +243,10 @@ to{opacity:1;transform:none}
 .hotspot[data-place=expedition] .pin{margin-top:6px;background:#fff;border-color:#fff}
 .hotspot[data-place=expedition] .label{transform:translateY(7px);color:#fff}
 @media(max-width:700px){.hotspot[data-place=expedition] .label{transform:translateY(9px)}}
+
+/* Two Oaks label stays west of its source-registered approach crossing. */
+.hotspot[data-place=two-oaks] .label{position:absolute;left:auto;right:calc(100% - 2px);top:50%;transform:translateY(-70%)}
+/* Seven legend rows must scroll within a small embedded map, not above it. */
+@media(max-width:700px){.map:not(.expanded) .legend nav{max-height:clamp(60px,28vw,150px);overflow-y:auto}}
+
+@media(max-width:360px){.hotspot[data-place=two-oaks] .label{right:calc(100% - 2px);transform:translateY(calc(-50% + 18px))}}

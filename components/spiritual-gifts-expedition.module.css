@@ -31,3 +31,8 @@
 .trail{position:sticky;top:0;z-index:4}.backScene{padding:6px 9px!important;border:1px solid #849278!important;background:#f7f2e5!important;color:#2f4730!important;font-size:12px!important;border-radius:4px;cursor:pointer;margin-left:auto;min-height:34px}
 :global(.sg-workbook-open) .fullMap{display:none}:global(.sg-workbook-open) .trailHeading{padding-top:8px}:global(.sg-workbook-open) .stop{min-height:70px!important}
 @media(max-width:767px){.stop strong{font-size:12px!important}.stop small{font-size:11px!important}.stop{min-height:58px!important}:global(.sg-workbook-open) .stop{min-height:44px!important}:global(.sg-workbook-open) .stop small{display:none}:global(.sg-workbook-open) .stop .marker{grid-row:1}:global(.sg-workbook-open) .trailHeading strong{font-size:12px}:global(.sg-workbook-open) .trailHeading>span{font-size:11px}.backScene{font-size:11px!important;padding:5px 7px!important}.route ol{gap:2px 5px!important}}
+
+/* Terrain is the first, always-visible Map content; checklist stays below it. */
+.terrainViewport{overflow-x:auto;overscroll-behavior-x:contain;background:#ddd3a1;scrollbar-width:thin}.terrainViewport .mapArt{width:100%!important;min-width:900px;max-width:none!important;height:auto!important;display:block!important}.terrainViewport:focus-visible{outline:3px solid #795c25;outline-offset:-3px}
+:global(.sg-scene-map) .trail{position:static!important;margin:0!important;border:0}
+@media(max-width:767px){.terrainViewport .mapArt{min-width:900px}.trailHeading strong{font-size:12px}}

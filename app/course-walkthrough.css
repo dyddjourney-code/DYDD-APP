@@ -177,3 +177,6 @@ body:has(.sg-expedition-shell) .camp-navigation{display:none!important}
 @media(min-width:768px){.sg-scene-art{background-position:center 37%}}
 
 .sg-immersive-environment .course-location>span{color:#52634e!important}
+
+/* Direct terrain map: supporting saved progress/results never overlay artwork. */
+.sg-scene-map{width:min(1120px,calc(100vw - 16px));padding:12px;max-height:92dvh}.sg-scene-map>button{margin-bottom:10px}.sg-scene-map .sg-assessment-connection{font-size:13px;margin-top:12px}

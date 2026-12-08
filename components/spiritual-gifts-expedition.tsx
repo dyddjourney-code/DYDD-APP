@@ -21,6 +21,7 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
   const current = useRef<HTMLButtonElement>(null);
 
   return <nav className={styles.trail} aria-label="Spiritual Gifts six-stop trail">
+    <div className={styles.terrainViewport} tabIndex={0} role="region" aria-label="Topographic trail map; scroll horizontally to explore"><img className={styles.mapArt} src="/brand/spiritual-gifts-approved/descending-map.webp" alt="Topographic elevation contours follow the forest trail from the Ranger Station down to the river" /></div>
     <div className={styles.trailHeading}><strong>Your Spiritual Gifts trail</strong><span aria-live="polite">{progress.state ? `${modules.flatMap(m => m.lessons).filter(l => progress.done(l.slug)).length} of ${modules.flatMap(m => m.lessons).length} lessons completed` : progress.error ? "Checklist unavailable" : "Loading your saved trail…"}</span>{workbookOpen && <button type="button" className={styles.backScene} onClick={onClose}>Back to scene</button>}</div>
     <div className={styles.progressTrack} role="progressbar" aria-label="Saved lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><span style={{width:`${progress.percent}%`}} /></div>
     <div className={styles.route}>
@@ -32,12 +33,12 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
         const status = !progress.state ? (progress.error ? "Unavailable" : "Loading") : completed ? "Completed" : available ? (progress.state.reviewAllLessons ? "Review" : "Ready") : "Locked";
         return <li key={module.slug} style={{ "--stop-y": [0, 0, 0, 0, 0, 0][index] + "px" } as React.CSSProperties}>
           <button ref={selected ? current : undefined} type="button" className={`${styles.stop} ${selected ? styles.current : ""} ${completed ? styles.completed : ""}`} disabled={!available || progress.busy} aria-current={selected ? "step" : undefined} aria-label={`Stop ${index + 1}, ${stop.short}. ${module.title}. ${selected ? "Current. " : ""}${status}${status === "Locked" ? ". Complete your assessment and earlier lessons to unlock." : ""}`} onClick={() => onSelect(index)}>
-            <span className={styles.marker}>{completed ? <><span aria-hidden="true">✓</span><span className={styles.srOnly}>Stop {index + 1}</span></> : index + 1}</span><strong>{stop.short}</strong><small>{selected ? `Current · ${status.toLowerCase()}` : status}</small>
+            <span className={styles.marker}>{completed ? <><span aria-hidden="true">✓</span><span className={styles.srOnly}>Stop {index + 1}</span></> : <span aria-hidden="true">•</span>}</span><strong>{stop.short}</strong><small>{selected ? `Current · ${status.toLowerCase()}` : status}</small>
           </button>
         </li>;
       })}</ol>
     </div>
-    <details className={styles.fullMap}><summary>View descending terrain map · 600 → 100</summary><img className={styles.mapArt} src="/brand/spiritual-gifts-approved/descending-map.webp" alt="Flat topographic map: Ranger Station at 600, descending through the forest to the river at 100" /></details>
+
   </nav>;
 }
 

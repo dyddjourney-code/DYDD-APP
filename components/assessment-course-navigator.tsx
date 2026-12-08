@@ -245,7 +245,7 @@ export function AssessmentCourseNavigator({
               const target = flatLessons.find(item => item.module.slug === module.slug && !checklist.done(item.lesson.slug) && checklist.canVisit(item.lesson.slug)) ?? flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
               if (target) { sceneMapRef.current?.close(); returnToScene(); void setLesson(target); }
             }} />
-            <SpiritualGiftsResults progress={checklist} compact={false} />
+            <SpiritualGiftsResults progress={checklist} compact={true} />
           </>}
         </dialog>
         <SpiritualGiftsScene moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={() => { if(workbookOpen) { returnToScene(); return; } setSceneView("reader"); window.setTimeout(() => { activeLessonRef.current?.scrollIntoView({block:"start"}); activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, 0); }} />

@@ -21,7 +21,7 @@ try{
  for(const width of [320,390,1280]){
  await page.setViewport({width,height:width>700?900:844,isMobile:width<700,hasTouch:width<700});await open(course.modules[0].lessons[0].slug);await checkScene(1);await journal();
  const map=await page.$eval('nav img',async e=>{await e.decode();const r=e.getBoundingClientRect(),v=e.parentElement.getBoundingClientRect(),d=e.closest('dialog').getBoundingClientRect();return {loaded:e.naturalWidth>0,top:r.top,bottom:r.bottom,height:r.height,viewportBottom:v.bottom,dialogTop:d.top,disclosure:!!e.closest('details'),beforeChecklist:e.compareDocumentPosition(e.closest('nav').querySelector('ol'))&Node.DOCUMENT_POSITION_FOLLOWING}});
- assert(map.loaded&&!map.disclosure&&map.beforeChecklist);assert(map.top>=map.dialogTop&&map.bottom<844&&map.height>100);assert.equal(await page.$('nav summary'),null);assert(!/descending trail|\d+:\d+/.test(await page.$eval('dialog[open]',e=>e.innerText.toLowerCase())));await snap(width+'-direct-map');results.push({width,map});await page.keyboard.press('Escape');assert(await page.$eval('.sg-scene-map-opener',e=>e===document.activeElement));
+ assert(map.loaded&&!map.disclosure&&map.beforeChecklist);assert(map.top>=map.dialogTop&&map.bottom<844&&map.height>100);assert.equal(await page.$('.sg-scene-map summary'),null);assert(!/descending trail|\d+:\d+/.test(await page.$eval('dialog[open]',e=>e.innerText.toLowerCase())));await snap(width+'-direct-map');results.push({width,map});await page.keyboard.press('Escape');assert(await page.$eval('.sg-scene-map-opener',e=>e===document.activeElement));
  for(let index=1;index<=6;index++){if(index>1)await select(index);await checkScene(index);await start();await close(index)}
  results.push({width,allDestinationsStartClose:true});
  }

@@ -28,6 +28,10 @@ const mocks={
  participantRows=[{id:'legacy-exact',user_id:null,normalized_email:user.email}];
  resultRows=[{id:'draft',assessment_type:'spiritual_gifts',scores:{status:'draft',topGifts:[{label:'Faith'}]},created_at:'2026-12-07'},{id:'saved',assessment_type:'spiritual_gifts',scores:{topGifts:[{label:'Teaching',score:11}]},created_at:'2026-12-06'}];
  let state=await reader.spiritualGiftsCourseState(user);assert.equal(state.assessmentComplete,true);assert.equal(state.assessmentSnapshotId,'saved');assert.equal(state.gifts[0].name,'Teaching');assert.equal(writes,0);assert(queries.some(q=>q.or?.includes('normalized_email.eq."learner@example.invalid",user_id.is.null')));assert(queries.some(q=>q.or?.includes('and(participant_id.eq.legacy-exact,user_id.is.null)')));
+ const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
+ const {CourseCompletionControls}=load('components/course-progress.tsx',mocks);
+ const controls=renderToStaticMarkup(React.createElement(CourseCompletionControls,{progress:{state:{assessmentRequired:true,assessmentComplete:false,completed:['welcome-to-spiritual-gifts']},done:()=>true,canComplete:()=>true,canVisit:()=>true,busy:false,error:''},lessonSlug:'welcome-to-spiritual-gifts',nextTitle:'What You See'}));
+ assert(controls.includes('Your introduction is saved. Stay at the Ranger Station'));assert(controls.includes('/spiritual-gifts?channel=app&amp;lane=fruitlife'),'Actual completed introduction offers authenticated assessment, not departure');
  const route=load('app/api/course-progress/route.ts',mocks);const post=slug=>route.POST(new Request('https://school.invalid/api/course-progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({courseSlug:'spiritual-gifts-service',action:'complete-lesson',lessonSlug:slug})}));
  completed=['welcome-to-spiritual-gifts'];
  let response=await post('what-you-see');assert.equal(response.status,403);assert.equal(writes,0,'No completion write before assessment, even owner-review');

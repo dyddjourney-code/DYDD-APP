@@ -1,0 +1,4 @@
+/* Same unobstructed scene-first interface, with the actual five-module circuit. */
+.trail [class*="route"] ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px!important;padding:16px 12px!important}
+.trail [class*="stop"]{min-height:105px!important}
+@media(max-width:767px){.trail [class*="route"] ol{grid-template-columns:1fr;gap:4px!important;padding:10px!important}.trail [class*="stop"]{grid-template-columns:28px minmax(0,1fr);min-height:54px!important;padding:7px!important}.trail [class*="stop"] strong{font-size:13px!important}.trail [class*="stop"] small{font-size:11px!important}}

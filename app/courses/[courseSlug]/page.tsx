@@ -75,6 +75,8 @@ export default async function LearningCoursePage({
   const isSpiritualGifts = course?.slug === "spiritual-gifts-service";
   const spiritualPrototype = Boolean(isSpiritualGifts && await sandbox2SceneReviewEnabled());
   const isFruitLife = course?.slug === "fruitlife-360-formation";
+  const fruitfulImmersive = Boolean(isFruitLife && await sandbox2SceneReviewEnabled());
+  const sceneEnabled = spiritualPrototype || fruitfulImmersive;
   const isDesignPd = course?.slug === "designpd-alignment";
   const hasIllustratedHeader = isSpiritualGifts || isFruitLife || isDesignPd;
   const headerClass = isDesignPd ? "designpd-course" : isFruitLife ? "fruitlife-course" : "spiritual-gifts-course";
@@ -125,7 +127,7 @@ export default async function LearningCoursePage({
 
   return (
     <main
-      className={`course-shell course-shell-${course.accent}${hasIllustratedHeader ? ` journey-shell ${headerClass}-shell` : ""}${fruitLifeLane ? " fruitlife-release-shell" : ""}${spiritualPrototype ? " sg-expedition-shell" : ""}`}
+      className={`course-shell course-shell-${course.accent}${hasIllustratedHeader ? ` journey-shell ${headerClass}-shell` : ""}${fruitLifeLane ? " fruitlife-release-shell" : ""}${sceneEnabled ? " sg-expedition-shell" : ""}`}
     >
       {fruitLifeLane ? (
         <FruitLifeMiniNav reviewQuery={fruitLifeReviewQuery} />
@@ -140,8 +142,8 @@ export default async function LearningCoursePage({
           Return to My Journey
         </a>
       </nav>
-      {spiritualPrototype ? (
-        <header className="sg-course-heading"><p className="section-label">A trail of grace & service</p><h1>{course.title}</h1><p>{course.tagline}</p></header>
+      {sceneEnabled ? (
+        <header className="sg-course-heading"><p className="section-label">{fruitfulImmersive ? "A trail of grace & growth" : "A trail of grace & service"}</p><h1>{course.title}</h1><p>{course.tagline}</p></header>
       ) : hasIllustratedHeader ? (
         <>
           <header className={`journey-hero ${headerClass}-hero`}>
@@ -200,7 +202,8 @@ export default async function LearningCoursePage({
         <ReflectionCourseShell courseSlug={course.slug} inlineEntry>
           <AssessmentCourseNavigator
             spiritualPrototype={spiritualPrototype}
-            immersive={spiritualPrototype || !fruitLifeLane}
+            fruitfulImmersive={fruitfulImmersive}
+            immersive={sceneEnabled || !fruitLifeLane}
             accent={course.accent}
             assessmentLabel={course.title}
             connected={insights.connected}

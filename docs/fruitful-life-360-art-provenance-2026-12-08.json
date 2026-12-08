@@ -1,0 +1,52 @@
+[
+  {
+    "source": "01-topographic-module-map.jpg",
+    "sourceSHA256": "27d4be2d07a72b5707674e9aaa52224af543a15fdfdc7535101ee241251f4c90",
+    "output": "public/brand/fruitful-life-360/trail-map.webp",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "baf3ff2af54bdc1ce0baf25c70806b1d1109d07bb3d228d4872237246d4bf29a"
+  },
+  {
+    "source": "module-2-field-kit.png",
+    "sourceSHA256": "c3f259b19ea934ac1ef4c23131c1ec2656b9c53753d71784ef035d1195e45930",
+    "output": "public/brand/fruitful-life-360/scene-2.webp",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "3a624b6555085ce0e23bc68c30f5eabdd29e334023462c510dfba8a425fd7b60"
+  },
+  {
+    "source": "module-3-fruit-grove.png",
+    "sourceSHA256": "2139e309db22fb6d66e1be884ee628448c4b9fbb1715325ea593a20783f200cd",
+    "output": "public/brand/fruitful-life-360/scene-3.webp",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "bd61ebab33723e9d55402ed681bb2e6e6ab1a89b14bc20abaf949a6fc0478f59"
+  },
+  {
+    "source": "module-4-practice-shelf.png",
+    "sourceSHA256": "38bc4c02546d58c749e130bba2f4bfb02a26d677921401e09c298f34b411cfde",
+    "output": "public/brand/fruitful-life-360/scene-4.webp",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "sha256": "e9ce44c1decc3d48aac3cf87286d334a75b652aa36e14ccef3f6038a12446f38"
+  },
+  {
+    "source": "module-5-ranger-porch.png",
+    "sourceSHA256": "4c5edf0fc35b5ac1b7ec6517da567f0d1aed9ea989446a1b03a29cdec3c22b3f",
+    "output": "public/brand/fruitful-life-360/scene-5.webp",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "sha256": "18406b0e7ce6018b5a23e66d9faa2d584f778123e57d6a33fcd0c81d0121c215"
+  }
+]

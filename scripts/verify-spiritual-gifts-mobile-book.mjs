@@ -13,8 +13,8 @@ try{
  await page.waitForSelector('dialog[data-fieldkit-journal][open] iframe',{timeout:45000});
  const iframe=await page.$('dialog[data-fieldkit-journal] iframe');const frame=await iframe.contentFrame();assert(frame);
  const selector='#collection-spiritual-gifts .fieldkit-desktop-details .fieldkit-collection-footer a[href*="/courses/spiritual-gifts-service"]';await frame.waitForSelector(selector,{timeout:45000});
- const target=await frame.$(selector);await target.evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:out+'/'+width+'-personal-book.jpg',type:'jpeg',quality:85});
- if(width<700)await target.tap();else await target.click();
+ await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));await frame.$eval(selector,e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:out+'/'+width+'-personal-book.jpg',type:'jpeg',quality:85});
+ const inner=await frame.$eval(selector,e=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}});const outer=await page.$eval('dialog[data-fieldkit-journal] iframe',e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,clientWidth:e.clientWidth,clientHeight:e.clientHeight}});const x=outer.x+inner.x*outer.width/outer.clientWidth,y=outer.y+inner.y*outer.height/outer.clientHeight;if(width<700)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
  await page.waitForSelector('.sg-expedition-shell',{timeout:45000});assert.equal(new URL(page.url()).pathname,'/courses/'+course.slug);await page.waitForSelector('nav[aria-label="Spiritual Gifts six-stop trail"] li:nth-child(6) button:not([disabled])',{timeout:45000});
  results.push({width,personalBookLoaded:true,realCourseOpenedAtTopLevel:true,lastStopReviewAvailable:true});await page.screenshot({path:out+'/'+width+'-course-from-book.jpg',type:'jpeg',quality:85});
  }

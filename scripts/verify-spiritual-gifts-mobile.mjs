@@ -32,10 +32,10 @@ try{
  for(const width of [1280,390]){
    await page.setViewport({width,height:844,isMobile:width<700,hasTouch:width<700});
    await page.goto(base+'/field-kit#collection-spiritual-gifts',{waitUntil:'domcontentloaded',timeout:90000});
-   const container='#collection-spiritual-gifts';await page.waitForSelector(container);await page.waitForNetworkIdle({idleTime:500,timeout:30000});
+   const container='#collection-spiritual-gifts';await page.waitForSelector(container);await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    if(width<700){const summary=container+' details.fieldkit-mobile-details>summary';await page.$eval(summary,e=>e.scrollIntoView({block:'center'}));await page.tap(summary);}
    const selector=container+(width<700?' .fieldkit-mobile-details':' .fieldkit-desktop-details')+' .fieldkit-collection-footer a[href*="/courses/spiritual-gifts-service"]';
-   await page.$eval(selector,e=>e.scrollIntoView({block:'center'}));if(width<700)await page.tap(selector);else await page.locator(selector).click();
+   await page.$eval(selector,e=>e.scrollIntoView({block:'center'}));const point=await page.$eval(selector,e=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}});if(width<700)await page.touchscreen.tap(point.x,point.y);else await page.mouse.click(point.x,point.y);
    await page.waitForSelector('nav[aria-label="Spiritual Gifts six-stop trail"]');assert.equal(new URL(page.url()).pathname,'/courses/'+course.slug);results.push({fieldKitCardEntry:width,passed:true});
  }
  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);assert.equal(await page.$eval('.sg-immersive-environment',e=>getComputedStyle(e).animationName),'none');results.push({reducedMotion:true});

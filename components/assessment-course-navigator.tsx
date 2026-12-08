@@ -197,7 +197,12 @@ export function AssessmentCourseNavigator({
     if (spiritualPrototype && checklist.state?.assessmentRequired && !checklist.state.assessmentComplete && item.moduleIndex > 0) return;
     if (!completedAdvance && !checklist.canVisit(item.lesson.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
-    if (spiritualPrototype && item.moduleIndex !== active.moduleIndex) returnToScene();
+    if (spiritualPrototype && item.moduleIndex !== active.moduleIndex) {
+      // Enter transition atomically with the destination; never expose a transient
+      // "arrival" render before the module effect has installed its hold timer.
+      setSceneView("transition");
+      document.querySelector(".sg-immersive-environment")?.scrollTo({top:0});
+    }
     setActiveSlug(item.lesson.slug);
     savedPosition.recordPosition?.(item.lesson.slug);
     try {

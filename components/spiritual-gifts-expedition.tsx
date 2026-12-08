@@ -44,11 +44,9 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
 export function SpiritualGiftsScene({ moduleIndex, open, onToggle }: { moduleIndex: number; open: boolean; onToggle: () => void }) {
  const stop = spiritualGiftsStops[moduleIndex];
  if (!stop) return null;
- return <section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`}>
-  <p className={styles.eyebrow}>Spiritual Gifts · Stop {moduleIndex + 1} of 6</p>
-  <h3>{stop.place}</h3>
-  {!open && <p>{stop.invitation}</p>}
-  <button className="sg-workbook-toggle" type="button" aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close workbook · return to the scene" : stop.action}</button>
+ return <section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
+  {open && <h3>{stop.place}</h3>}
+  <button className="sg-workbook-toggle" type="button" aria-label={open ? "Close lesson and return to current place" : `Start · ${stop.place}`} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : "Start"}</button>
  </section>;
 }
 

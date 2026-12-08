@@ -113,7 +113,11 @@ export function AssessmentCourseNavigator({
   showPersonalization = true,
   showStandaloneLessonLink = true,
 }: AssessmentCourseNavigatorProps) {
-  const [workbookOpen, setWorkbookOpen] = useState(false);
+  const [sceneView, setSceneView] = useState<"arrival" | "transition" | "reader">("arrival");
+  const workbookOpen = sceneView === "reader";
+  const [sceneMapOpen, setSceneMapOpen] = useState(false);
+  const sceneMapRef = useRef<HTMLDialogElement | null>(null);
+  const sceneMapOpener = useRef<HTMLButtonElement | null>(null);
   const flatLessons = useMemo(() => flattenModules(modules), [modules]);
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
@@ -165,18 +169,35 @@ export function AssessmentCourseNavigator({
     activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
   const progress = checklist.percent;
 
+  // Every module entry is a new place, including restored routes and boundary Next.
+  // A transition only resolves to arrival: it can never open teaching automatically.
+  useEffect(() => {
+    if (!spiritualPrototype) return;
+    setSceneView("transition");
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
+    const timer = window.setTimeout(() => {
+      setSceneView("arrival");
+      window.requestAnimationFrame(() => {
+        if (!document.querySelector("dialog[open]")) document.querySelector<HTMLButtonElement>(".sg-workbook-toggle")?.focus({preventScroll:true});
+      });
+    }, duration);
+    document.querySelector(".sg-immersive-environment")?.scrollTo({top:0});
+    return () => window.clearTimeout(timer);
+  }, [spiritualPrototype, active?.moduleIndex]);
+
   if (!active) {
     return null;
   }
 
   const returnToScene = () => {
-    setWorkbookOpen(false);
+    setSceneView("arrival");
     window.requestAnimationFrame(() => document.querySelector(".sg-immersive-environment")?.scrollTo({top:0}));
   };
   const setLesson = async (item: FlatLesson, completedAdvance = false) => {
     if (spiritualPrototype && checklist.state?.assessmentRequired && !checklist.state.assessmentComplete && item.moduleIndex > 0) return;
     if (!completedAdvance && !checklist.canVisit(item.lesson.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
+    if (spiritualPrototype && item.moduleIndex !== active.moduleIndex) returnToScene();
     setActiveSlug(item.lesson.slug);
     savedPosition.recordPosition?.(item.lesson.slug);
     try {
@@ -204,18 +225,25 @@ export function AssessmentCourseNavigator({
   return (
     <section
       className={`journey-course-walkthrough assessment-course-walkthrough assessment-course-${accent}${spiritualPrototype ? ` sg-immersive-environment ${workbookOpen ? "sg-workbook-open" : "sg-arrived"}` : ""}`}
-      style={spiritualPrototype ? { "--sg-art": `linear-gradient(180deg,rgba(17,31,21,.12),rgba(17,31,21,.38)),url("${spiritualGiftsStops[active.moduleIndex].image}")` } as React.CSSProperties : undefined}
+      data-scene-state={spiritualPrototype ? sceneView : undefined}
+      data-scene-module={spiritualPrototype ? active.moduleIndex + 1 : undefined}
       aria-label={`${assessmentLabel} course walkthrough`}
     >
       {spiritualPrototype ? <>
-        <div className="sg-environment-bar"><a href="/field-kit#collection-spiritual-gifts">← Field Kit</a><span>Spiritual Gifts · a journey of discovery</span><span className="sg-stop-location">Stop {active.moduleIndex + 1} of 6</span></div>
-        <SpiritualGiftsTrail workbookOpen={workbookOpen} onClose={returnToScene} modules={modules} activeModule={active.moduleIndex} progress={checklist} onSelect={index => {
-          const module = modules[index];
-          const target = flatLessons.find(item => item.module.slug === module.slug && !checklist.done(item.lesson.slug) && checklist.canVisit(item.lesson.slug)) ?? flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
-          if (target) { returnToScene(); void setLesson(target); }
-        }} />
-        <SpiritualGiftsScene moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={() => { if(workbookOpen) { returnToScene(); return; } setWorkbookOpen(true); window.setTimeout(() => { activeLessonRef.current?.scrollIntoView({block:"start"}); activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, 0); }} />
-        <SpiritualGiftsResults progress={checklist} compact={workbookOpen} />
+        <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${spiritualGiftsStops[active.moduleIndex].image}")`}} />
+        <div className="sg-environment-bar"><a href="/field-kit#collection-spiritual-gifts" aria-label="Back to Field Kit">←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
+        <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
+          <button type="button" className="sg-map-close" onClick={() => sceneMapRef.current?.close()}>Return to place</button>
+          {sceneMapOpen && <>
+            <SpiritualGiftsTrail modules={modules} activeModule={active.moduleIndex} progress={checklist} onSelect={index => {
+              const module = modules[index];
+              const target = flatLessons.find(item => item.module.slug === module.slug && !checklist.done(item.lesson.slug) && checklist.canVisit(item.lesson.slug)) ?? flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
+              if (target) { sceneMapRef.current?.close(); returnToScene(); void setLesson(target); }
+            }} />
+            <SpiritualGiftsResults progress={checklist} compact={false} />
+          </>}
+        </dialog>
+        <SpiritualGiftsScene moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={() => { if(workbookOpen) { returnToScene(); return; } setSceneView("reader"); window.setTimeout(() => { activeLessonRef.current?.scrollIntoView({block:"start"}); activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, 0); }} />
       </> : null}
       <CourseTrailNavigation immersive={immersive} current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
       <aside className="journey-course-index assessment-course-index">
@@ -299,6 +327,7 @@ export function AssessmentCourseNavigator({
         id={spiritualPrototype ? "sg-learning-workbook" : undefined}
         hidden={spiritualPrototype && !workbookOpen}
       >
+        {spiritualPrototype && <SpiritualGiftsResults progress={checklist} compact={true} />}
         <header>
           <div>
             <p className="section-label">

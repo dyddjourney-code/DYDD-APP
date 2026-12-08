@@ -18,7 +18,9 @@ export async function requireTrailCourseAssessment({
   signedIn,
   preview,
   params,
+  allowIntroduction = false,
 }: {
+  allowIntroduction?: boolean;
   slug: string;
   snapshots: AssessmentSnapshotSummary[];
   email: string;
@@ -54,6 +56,9 @@ export async function requireTrailCourseAssessment({
     redirect(`/login?next=${encodeURIComponent(loginReturn)}`);
   if (!signedIn && !preview)
     redirect(`/login?next=${encodeURIComponent(loginReturn)}`);
+  // Sandbox2 introduction is accessible before the assessment; later lessons are
+  // gated by exact saved-result state in the page, navigator and progress API.
+  if (allowIntroduction && signedIn && slug === "spiritual-gifts-service" && sandbox2OwnerRuntime()) return;
   let completed = isTrailAssessmentComplete(trail.assessmentType, snapshots);
   if (trail.id === "fruitlife-360" && signedIn) {
     // Re-authenticate here rather than accepting a caller's email or preview snapshots.

@@ -1,3 +1,5 @@
+import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
+import { spiritualGiftsCourseState } from "@/lib/spiritual-gifts/course-state";
 import { hasSandbox2OwnerAccess } from "@/lib/commerce/sandbox2-owner-access";
 import { membershipBackedCourse, personalMembershipExpired, personalRenewalPath } from "@/lib/commerce/account-access";
 import { NextResponse } from 'next/server';
@@ -25,18 +27,21 @@ function courseView(state:Awaited<ReturnType<typeof readPassportState>>,slug:str
 }
 export async function GET(request:Request){
  const preview=previewParams(new URL(request.url));
- if(preview && isSandbox())return previewProgressRequest(request,preview);
+ if(preview && isSandbox() && !(sandbox2OwnerRuntime() && new URL(request.url).searchParams.get('courseSlug')==='spiritual-gifts-service'))return previewProgressRequest(request,preview);
  const user=await actor();if(!user)return reply({signedIn:false,completed:[],awards:[]},401);
  const slug=new URL(request.url).searchParams.get('courseSlug')??'';
  if(!passportCurriculum.some(c=>c.slug===slug))return reply({error:'Unknown course.'},400);
- try{return reply({signedIn:true,reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...courseView(await syncPassportAwards(user),slug)});}catch(e){return reply({error:(e as Error).message},503);}
+ try{
+  const gifts=slug==='spiritual-gifts-service' && sandbox2OwnerRuntime();
+  return reply({signedIn:true,reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(gifts?await spiritualGiftsCourseState(user):{})});}catch(e){return reply({error:(e as Error).message},503);}
 }
 export async function POST(request:Request){
  const origin=request.headers.get('origin');
  if(origin && origin!==new URL(request.url).origin)return reply({error:'Open your course on this site before saving.'},403);
  if(request.headers.get('sec-fetch-site')==='cross-site')return reply({error:'Cross-site request refused.'},403);
  const preview=previewParams(new URL(request.url));
- if(preview && isSandbox())return previewProgressRequest(request,preview);
+ const previewBody=preview && isSandbox() ? await request.clone().json().catch(()=>null) : null;
+ if(preview && isSandbox() && !(sandbox2OwnerRuntime() && previewBody?.courseSlug==='spiritual-gifts-service'))return previewProgressRequest(request,preview);
  const user=await actor();if(!user)return reply({error:'Sign in to save your lesson checklist.'},401);
  const b=await request.json().catch(()=>null);
  if(!b || !passportCurriculum.some(c=>c.slug===b.courseSlug))return reply({error:'Unknown course.'},400);
@@ -54,12 +59,14 @@ export async function POST(request:Request){
    if(missing.length)return reply({error:'Save all required Pathfinder pieces and your working niche declaration before marking Niche Declared.',missing},409);
    await awardBadges(user.id,[{key:'Niche Declared',evidence:{roundId:round.data!.id,promptIds:nicheRequiredPromptIds,source:'explicit_declaration_completion'}}]);
   } else if(b.action==='complete-lesson'){
+   const gifts=b.courseSlug==='spiritual-gifts-service' && sandbox2OwnerRuntime();
+   if(gifts && !(await spiritualGiftsCourseState(user)).assessmentComplete && b.lessonSlug!==passportCurriculum.find(c=>c.slug===b.courseSlug)!.lessons[0].slug)return reply({error:'Complete your Spiritual Gifts assessment at the Ranger Station before leaving for the trail.'},403);
    const view=courseView(state,b.courseSlug);
    const exists=passportCurriculum.find(c=>c.slug===b.courseSlug)!.lessons.some(l=>l.slug===b.lessonSlug);
    if(!exists)return reply({error:'Unknown lesson.'},400);
    if(!view.legacyComplete && !lessonAvailable(b.courseSlug,b.lessonSlug,view.completed))return reply({error:'Complete the earlier lessons before moving forward.'},409);
    const trail=trailDefinitions.find(t=>t.courseSlug===b.courseSlug);
-   if(trail){
+   if(trail && !(gifts && b.lessonSlug===passportCurriculum.find(c=>c.slug===b.courseSlug)!.lessons[0].slug)){
     const snapshots=trail.assessmentType==='fruit_360' ? {all:[]} : await getAssessmentSnapshotsForUser(user.id,user.email??'');
     const {ready}=await courseAssessmentEligibility(trail.assessmentType,user,snapshots.all);
     // Keep the sandbox owner's already-approved universal teaching preview;
@@ -69,6 +76,6 @@ export async function POST(request:Request){
    const saved=await db.from('passport_lesson_completions').upsert({user_id:user.id,course_slug:b.courseSlug,lesson_slug:b.lessonSlug},{onConflict:'user_id,course_slug,lesson_slug',ignoreDuplicates:true});
    if(saved.error)throw Error('Your lesson could not be saved. Please try again.');
   } else return reply({error:'Unknown progress action.'},400);
-  return reply({signedIn:true,...courseView(await syncPassportAwards(user),b.courseSlug)});
+  return reply({signedIn:true,...courseView(await syncPassportAwards(user),b.courseSlug),...(b.courseSlug==='spiritual-gifts-service' && sandbox2OwnerRuntime()?{reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...await spiritualGiftsCourseState(user)}:{})});
  }catch(e){return reply({error:(e as Error).message},503);}
 }

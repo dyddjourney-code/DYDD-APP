@@ -1,3 +1,4 @@
+import { spiritualGiftsCourseState, spiritualGiftsTeachingModules } from "@/lib/spiritual-gifts/course-state";
 import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { courseCardHref, courseOrigin } from "@/lib/trails/course-origin";
 import { designIdCourseReviewParams } from "@/lib/trails/course-preview";
@@ -105,6 +106,7 @@ export default async function LearningCoursePage({
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
       : assessmentReport;
   await requireTrailCourseAssessment({
+    allowIntroduction: spiritualPrototype,
     slug: course.slug,
     snapshots: accessReport.all,
     email: normalizeEmail(user?.email),
@@ -112,6 +114,10 @@ export default async function LearningCoursePage({
     preview: Boolean(reviewReport),
     params: reviewParams,
   });
+  const spiritualState = spiritualPrototype && user ? await spiritualGiftsCourseState(user) : null;
+  if (spiritualState && !spiritualState.assessmentComplete && reviewParams?.lesson && reviewParams.lesson !== course.modules[0].lessons[0].slug) {
+    redirect(`/courses/${course.slug}?lesson=${course.modules[0].lessons[0].slug}`);
+  }
   const insights = buildAssessmentCourseInsights(
     assessmentReport,
     course.assessmentType,
@@ -201,7 +207,7 @@ export default async function LearningCoursePage({
             completionHref={cardHref}
             courseSlug={course.slug}
             insights={insights.rows}
-            modules={course.modules}
+            modules={spiritualState ? spiritualGiftsTeachingModules(course.modules, spiritualState.assessmentComplete) : course.modules}
             reviewQuery={courseQuery}
             showPersonalization={false}
             showStandaloneLessonLink={false}

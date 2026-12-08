@@ -37,7 +37,8 @@ export async function middleware(request: NextRequest) {
     if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");
     // Protected account destinations must open their actual sign-in flow, not
     // the public art review (which intentionally permits anonymous exploration).
-    const checkpoint=new URL(path==="/profile"||path==="/field-kit"?"/login":"/base-camp",request.url);
+    const sandbox2Course = isSandbox2SceneHost(request.nextUrl.host) && /^\/(?:courses|learn)(?:\/|$)/.test(path);
+    const checkpoint=new URL(path==="/profile"||path==="/field-kit"||sandbox2Course?"/login":"/base-camp",request.url);
     checkpoint.searchParams.set("next",intended.pathname+intended.search);
     return forward(checkpoint);
   }

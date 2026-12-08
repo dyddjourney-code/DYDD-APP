@@ -23,8 +23,8 @@ export function useArrivalStatus(initialStatus:ArrivalStatus|null) {
         if(active)setStatus(data.status);
       } catch {if(active)setStatus(null);}
     }
-    void refresh();window.addEventListener("focus",refresh);
-    return()=>{active=false;controller.abort();window.removeEventListener("focus",refresh);};
+    void refresh();window.addEventListener("focus",refresh);window.addEventListener("pageshow",refresh);
+    return()=>{active=false;controller.abort();window.removeEventListener("focus",refresh);window.removeEventListener("pageshow",refresh);};
   },[initialStatus]);
   return status;
 }

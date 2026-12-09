@@ -270,11 +270,11 @@ export function JourneyCourseNavigator({
     return null;
   }
 
-  const setLesson = async (item: FlatUnit, completedAdvance = false, openReader = false) => {
+  const setLesson = async (item: FlatUnit, completedAdvance = false, openReader = false, enterScene = false) => {
     if (!completedAdvance && !checklist.canVisit(item.unit.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
     const crossingModule = item.module.slug !== active.module.slug;
-    const shouldRead = openReader || !crossingModule;
+    const shouldRead = !enterScene && (openReader || !crossingModule);
     setReaderOpen(shouldRead);
     const sectionKey = `${item.module.slug}-${item.section}`;
     setActiveSlug(item.unit.slug);
@@ -315,7 +315,7 @@ export function JourneyCourseNavigator({
   };
 
   const scene = journeyScenes[active.moduleIndex] ?? journeyScenes[0];
-  const firstModuleLesson = flatUnits.find(item => item.module.slug === active.module.slug);
+
   const closeReader = async () => {
     if (savedPosition.flush && !await savedPosition.flush()) return;
     activeLessonRef.current?.querySelectorAll("audio").forEach(audio => audio.pause());
@@ -329,6 +329,7 @@ export function JourneyCourseNavigator({
       className={`${styles.classroom} journey-course-walkthrough dydd-journey-walkthrough${usesApprovedLessonFormat || isPathfinder ? " journey-who-whose-walkthrough" : ""}${active.unit.slug === "identity-the-designid-lens-what-is-in-the-report-19" ? " journey-designid-lens-walkthrough" : ""}`}
       aria-label="Guided course walkthrough"
     >
+      <div className={styles.readerScene} aria-hidden="true" style={{backgroundImage:`url("${scene.image}")`}} />
       {!readerOpen && <a className={styles.backToKit} href="/field-kit" aria-label="Back to Field Kit">←</a>}
       <div className={styles.trailToolbar}>
         <div className={styles.trailProgress} aria-label={`Your trail ${activeIndex + 1} of ${flatUnits.length}`}>
@@ -338,6 +339,10 @@ export function JourneyCourseNavigator({
         </div>
         <button ref={curriculumToggleRef} type="button" className={styles.mapButton} disabled={!curriculumReady} aria-controls={curriculumId} aria-expanded={curriculumOpen} onClick={() => setCurriculumOpen(open => !open)}>Map</button>
       </div>
+      {!readerOpen && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
+        {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.unit.title}</button>}
+        {next && checklist.canVisit(next.unit.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.unit.title}</button>}
+      </nav>}
       {!readerOpen ? <section ref={arrivalRef} tabIndex={-1} className={styles.arrival} aria-label={`${active.module.title} arrival`} data-journey-scene={active.moduleIndex + 1}>
         <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>
         <div className={styles.sceneLight} aria-hidden="true" />
@@ -346,7 +351,7 @@ export function JourneyCourseNavigator({
           <p>DYDD Journey · Stop {active.moduleIndex + 1} of {modules.length}</p>
           <h2>{scene.place}</h2>
           <p>{scene.description}</p>
-          <button ref={continueRef} type="button" disabled={!curriculumReady || checklist.busy || !firstModuleLesson || !checklist.canVisit(firstModuleLesson.unit.slug)} onClick={() => { if (firstModuleLesson) void setLesson(firstModuleLesson, false, true); }}>Continue with {active.module.title}</button>
+          <button ref={continueRef} type="button" disabled={!curriculumReady || checklist.busy || !checklist.canVisit(active.unit.slug)} onClick={() => { void setLesson(active, false, true); }}>Continue with {active.module.title}</button>
         </div>
       </section> : null}
       <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey curriculum" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
@@ -355,7 +360,10 @@ export function JourneyCourseNavigator({
           <span aria-hidden="true">{curriculumOpen ? "−" : "+"}</span>
         </button>
       <aside id={curriculumId} className={`journey-course-index ${styles.index}`} data-mobile-open={curriculumOpen}>
-        <TrailContourMap trail="journey" />
+        <TrailContourMap trail="journey" activeModule={active.moduleIndex} modules={modules.map(module => ({title: module.title, available: flatUnits.some(item => item.module.slug === module.slug && checklist.canVisit(item.unit.slug)) && !checklist.busy}))} onSelect={index => {
+          const target = flatUnits.find(item => item.moduleIndex === index && !checklist.done(item.unit.slug) && checklist.canVisit(item.unit.slug)) ?? flatUnits.find(item => item.moduleIndex === index && checklist.canVisit(item.unit.slug));
+          if(target) void setLesson(target, false, false, true);
+        }} />
         <div className="journey-course-index-heading">
           <p className="section-label">Your Journey curriculum</p>
           <h2>Modules &amp; lessons</h2>
@@ -520,6 +528,7 @@ export function JourneyCourseNavigator({
 
             {isAppliedCapacity ? <JourneyAppliedCapacity scores={capacityScores} /> : null}
             {!isAppliedCapacity && !isDesignIdLens ? <div className={`assessment-lesson-content${isCareIntroduction ? " journey-care-introduction-layout" : " with-image"}${wrapLessonImage ? " journey-wrap-pilot" : ""}`}>
+              {!isCareIntroduction && !wrapLessonImage ? lessonArtwork : null}
               <section
                 className="lesson-source readable-lesson-body"
                 aria-label="Lesson body"
@@ -540,7 +549,6 @@ export function JourneyCourseNavigator({
                   </p>
                 ))}
               </section>
-              {!isCareIntroduction && !wrapLessonImage ? lessonArtwork : null}
             </div> : null}
 
             {active.unit.companionMomentPosition === "after-teaching" ? (

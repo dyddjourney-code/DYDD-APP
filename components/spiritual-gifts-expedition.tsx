@@ -1,4 +1,6 @@
 "use client";
+import { FieldKitHutNature } from "./field-kit-hut-nature";
+import { TrailArtworkTargets } from "./trail-artwork-targets";
 
 import { useRef } from "react";
 import type { CourseModule } from "@/lib/courses/course-catalog";
@@ -21,7 +23,7 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
   const current = useRef<HTMLButtonElement>(null);
 
   return <nav className={styles.trail} aria-label="Spiritual Gifts six-stop trail">
-    <div className={styles.terrainViewport} tabIndex={0} role="region" aria-label="Topographic trail map; scroll horizontally to explore"><img className={styles.mapArt} src="/brand/spiritual-gifts-approved/descending-map.webp" alt="Topographic elevation contours follow the forest trail from the Ranger Station down to the river" /></div>
+    <div className={styles.terrainViewport} tabIndex={0} role="region" aria-label="Topographic trail map; scroll horizontally to explore"><div style={{position:"relative",width:"max-content",minWidth:"100%"}}><img className={styles.mapArt} src="/brand/spiritual-gifts-approved/descending-map.webp" alt="Topographic elevation contours follow the forest trail from the Ranger Station down to the river" /><TrailArtworkTargets modules={modules} progress={progress} activeModule={activeModule} onSelect={onSelect} points={[[200,33],[352,78],[543,98],[705,109],[860,125],[1036,141]]} viewBox="0 0 1200 174" /></div></div>
     <div className={styles.trailHeading}><strong>Your Spiritual Gifts trail</strong><span aria-live="polite">{progress.state ? `${modules.flatMap(m => m.lessons).filter(l => progress.done(l.slug)).length} of ${modules.flatMap(m => m.lessons).length} lessons completed` : progress.error ? "Checklist unavailable" : "Loading your saved trail…"}</span>{workbookOpen && <button type="button" className={styles.backScene} onClick={onClose}>Back to scene</button>}</div>
     <div className={styles.progressTrack} role="progressbar" aria-label="Saved lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><span style={{width:`${progress.percent}%`}} /></div>
     <div className={styles.route}>
@@ -46,10 +48,10 @@ export function SpiritualGiftsScene({ moduleIndex, open, onToggle, moduleTitle, 
  const stop = spiritualGiftsStops[moduleIndex];
  const label = moduleIndex === 2 ? "Start Spiritual Gifts Module" : `Continue with ${(moduleTitle || ["Welcome and Orientation", "Unpacking Your Report", "Spiritual Gifts", "Learned by Doing", "Further Study", "What’s Next"][moduleIndex]).replace(/^Module\s+\d+:\s*/, "")}`;
  if (!stop) return null;
- return <section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
+ return <>{moduleIndex===1 && !open && <FieldKitHutNature/>}<section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
   {open && <h3>{stop.place}</h3>}
   <button className="sg-workbook-toggle" type="button" disabled={disabled} aria-label={open ? "Close lesson and return to current place" : label} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : label}</button>
- </section>;
+ </section></>;
 }
 
 export function SpiritualGiftsResults({ progress, compact }: {progress:CourseProgress;compact:boolean}) {

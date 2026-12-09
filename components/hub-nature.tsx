@@ -18,7 +18,7 @@ const box = (x:number,y:number,w:number,h:number):CSSProperties => ({left:`${x/1
 export function HubNature({scene}:{scene:Scene}) {
  return <div className={s.nature} data-hub-nature={scene} aria-hidden="true">
   {(scene==="desk"||scene==="fieldkit")&&<div className={s.glass} data-lamp-emission>{glass[scene].map(([x,y,w,h],i)=><img key={i} src={`/brand/hub-nature/${scene}-glass-${i}.png`} alt="" style={{left:`${x-w/2}%`,top:`${y-h/2}%`,width:`${w}%`,height:`${h}%`}}/>)}</div>}
-  {butterflies[scene]?.map(([x,y,index])=><span key={index} data-hub-butterfly className={s.butterfly} style={{left:`${x}%`,top:`${y}%`,"--period":`${13.7+index*2.83}s`,"--phase":`${-index*3.7}s`,"--flap":`${.29+index*.037}s`} as CSSProperties}><i/><b/></span>)}
+  {butterflies[scene]?.map(([x,y,index])=><span key={index} data-hub-butterfly className={s.butterfly} style={{left:`${x}%`,top:`${y}%`,"--period":`${13.7+index*2.83}s`,"--phase":`${-index*3.7}s`,"--flap":`${.29+index*.037}s`} as CSSProperties}><img src="/brand/trail-nature/woodland-butterfly.svg" alt="" draggable={false}/></span>)}
   {scene==="camp"&&<>
    {[[14,76],[19,82],[24,72],[28,87],[20,91],[31,77],[9,85]].map(([x,y],i)=><i key={i} data-camp-firefly className={s.firefly} style={{left:`${x}%`,top:`${y}%`,"--period":`${5.3+i*.831}s`,"--phase":`${-i*1.927}s`} as CSSProperties}/>)}
    {[["camp-stream",450,665,145,145],["camp-stream-low",474,802,105,139]].map(([name,x,y,w,h],i)=><div key={name} className={s.waterMask} data-camp-stream style={{...box(+x,+y,+w,+h),maskImage:`url('/brand/hub-nature/${name}.png')`}}>{[0,1].map(n=><img key={n} src={`/brand/hub-nature/${name}.png`} alt="" draggable={false} style={{animationDelay:`${-n*2.1-i*.7}s`}}/>)}</div>)}

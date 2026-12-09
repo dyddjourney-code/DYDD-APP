@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./trail-classroom.module.css";
+import { useNaturalLampFlicker } from "./use-natural-lamp-flicker";
 /** Display only. Profile names are never used as access or assessment evidence. */
 export function useTrailLearnerName(fallback="") {
  const [name,setName]=useState(fallback);
@@ -8,6 +9,8 @@ export function useTrailLearnerName(fallback="") {
  return name;
 }
 export function TrailClassroomWelcome({trail:_trail}:{trail:string}) {
+ const ambient=useRef<HTMLDivElement>(null);
+ useNaturalLampFlicker(ambient,"discovery-classroom");
  const name=useTrailLearnerName().split(/\s+/)[0];
- return <><div className={styles.ambient}><div><svg viewBox="0 0 1200 675" aria-hidden="true"><g className={styles.cupSteam}><path d="M319 441Q310 429 319 418T319 393"/><path d="M330 441Q340 427 331 415T330 396"/></g></svg><p className={styles.welcome}>Welcome{name?`, ${name}`:""}</p></div></div></>;
+ return <><div ref={ambient} className={styles.ambient} aria-hidden="true"><div><i className={`${styles.lampGlass} ${styles.lampOne}`} data-candlelight="classroom-left"/><i className={`${styles.lampGlass} ${styles.lampTwo}`} data-candlelight="classroom-shelf"/><span className={styles.windowButterfly}><svg viewBox="0 0 30 24"><g className={styles.leftWing}><path d="M15 13C2 -4 -4 5 4 14C-1 23 10 26 15 14" fill="#cf9d4f" stroke="#483622" strokeWidth="1.2"/><path d="M13 12L4 6M13 15L6 20" stroke="#6a4b28" strokeWidth=".8"/></g><g className={styles.rightWing}><path d="M15 13C28 -4 34 5 26 14C31 23 20 26 15 14" fill="#deb267" stroke="#483622" strokeWidth="1.2"/><path d="M17 12L26 6M17 15L24 20" stroke="#6a4b28" strokeWidth=".8"/></g><path d="M15 8V21M15 9L12 5M15 9L18 5" stroke="#3c3022" strokeWidth="1.1" fill="none"/></svg></span><div className={styles.cupVapour}>{[0,1,2].map(i=><img key={i} src="/brand/trail-nature/soft-vapour.png" alt="" style={{animationDelay:`${-i*2.3}s`}}/>)}</div><p className={styles.welcome}>Welcome{name?`, ${name}`:""}</p></div></div></>;
 }

@@ -1,0 +1,8 @@
+.layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}.canvas{position:absolute;left:50%;top:50%;width:max(100vw,177.6833dvh);height:max(100dvh,56.281vw);transform:translate(-50%,-50%)}.books,.patch,.patch img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}.patch{mask-size:100% 100%;mask-repeat:no-repeat}.patch img{transform-origin:var(--origin);animation:rustle var(--period) ease-in-out var(--phase) infinite}.patch[data-hut-foliage=hut-vine] img{animation-name:vineSway}
+/* Actual leaf silhouettes mask the source copy; no timber or circular cutouts move. */
+@keyframes rustle{0%,100%{transform:rotate(-.08deg) translate(0,0)}37%{transform:rotate(.14deg) translate(.55px,-.25px)}71%{transform:rotate(-.025deg) translate(-.2px,.2px)}}
+@keyframes vineSway{0%,100%{transform:rotate(-.1deg)}42%{transform:rotate(.22deg) translate(.4px,.1px)}76%{transform:rotate(.03deg)}}
+@media(prefers-reduced-motion:reduce){.patch{display:none}.patch img{animation:none}}
+/* Centre the existing report inscription within its source-traced cover. Text,
+   title, learner name and the book's perspective remain owned by scene details. */
+:global(body):has(.layer) :global([data-trail="gifts"][data-stop="2"] foreignObject > div){display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}

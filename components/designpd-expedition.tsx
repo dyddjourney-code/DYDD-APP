@@ -41,7 +41,7 @@ export function DesignPdStatus({ activeLesson, totalLessons, progress, connected
 export function DesignPdTrail({ modules, activeModule, progress, onSelect }: { modules: readonly CourseModule[]; activeModule: number; progress: CourseProgress; onSelect: (index: number) => void }) {
   return <nav className={styles.trail} aria-label="DesignPD eight-module trail">
     <h2>Your DesignPD trail</h2>
-        <TrailContourMap trail="designpd" />
+        <TrailContourMap trail="designpd" activeModule={activeModule} modules={modules.map(module => ({title:module.title,available:!progress.busy && module.lessons.some(lesson => progress.canVisit(lesson.slug))}))} onSelect={onSelect} />
     <ol>{modules.map((module, index) => {
       const available = module.lessons.some(lesson => progress.canVisit(lesson.slug));
       const complete = module.lessons.every(lesson => progress.done(lesson.slug));

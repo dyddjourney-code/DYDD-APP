@@ -161,7 +161,7 @@ body:has(.sg-expedition-shell) .camp-navigation{display:none!important}
 .sg-immersive-environment.sg-arrived .sg-workbook-toggle{width:auto!important;min-width:100px;min-height:48px;padding:12px 26px!important;background:#20382ce0!important;color:#fff6e1!important;border:1px solid #e6dcc188!important;border-radius:28px!important;font-size:15px!important;box-shadow:0 4px 24px #15281a33!important;margin:0!important;cursor:pointer}
 .sg-immersive-environment[data-scene-state="transition"] .sg-workbook-toggle{visibility:hidden}
 .sg-immersive-environment.sg-workbook-open{padding:76px 16px 28px!important;background:#eae4d7!important}
-.sg-immersive-environment.sg-workbook-open>.sg-scene-art{opacity:.12;animation:none}
+.sg-immersive-environment.sg-workbook-open>.sg-scene-art{opacity:1;animation:none}
 .sg-immersive-environment.sg-workbook-open>section[aria-label^="Stop"]{position:sticky!important;top:0!important;z-index:5;margin:0 auto 14px!important;width:100%;max-width:1080px!important;min-height:64px;background:#263e30!important;box-sizing:border-box}
 .sg-immersive-environment.sg-workbook-open>section[aria-label^="Stop"] h3{font-size:18px!important;margin:0!important}
 .sg-immersive-environment.sg-workbook-open>section[aria-label^="Stop"] button{font-size:13px!important;min-height:44px!important;width:auto!important;margin-left:auto!important}
@@ -191,3 +191,9 @@ body:has([data-journey-reader-open]) .camp-navigation,body:has([data-designid-st
 
 .sg-scene-retry{position:fixed;z-index:8;left:50%;bottom:calc(7dvh + 75px);transform:translateX(-50%);width:min(420px,calc(100vw - 32px));padding:14px 18px;border-radius:7px;background:#f4eddc;color:#273c30;text-align:center;box-sizing:border-box}.sg-scene-retry p{font-size:14px;line-height:1.5;margin:0 0 10px}.sg-scene-retry button{min-height:44px;padding:8px 16px;border:1px solid #61745a;border-radius:5px;background:#243e30;color:#fff4df;cursor:pointer}
 @media(prefers-reduced-motion:reduce){html:has([data-journey-reader-open]),html:has(.sg-immersive-environment),html:has([data-designid-stop]),.sg-immersive-environment{scroll-behavior:auto!important}}
+
+/* Navigation remains reachable while a new module's arrival is held. */
+.trail-scene-pagination{position:fixed;left:16px;right:16px;bottom:12px;z-index:7;display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.trail-scene-pagination button{pointer-events:auto;max-width:48%;min-height:44px;padding:8px 12px;border:1px solid #e6dcc188;border-radius:8px;background:#20382cf2;color:#fff6e1;font:inherit;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+
+.sg-immersive-environment.sg-arrived:has(>.trail-scene-pagination)>section[aria-label^="Stop"]{bottom:max(15dvh,110px)!important}

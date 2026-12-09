@@ -1,9 +1,6 @@
 .nature{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.butterfly{position:absolute;width:13px;height:9px;animation:butterflyDrift var(--period) ease-in-out var(--phase) infinite;filter:drop-shadow(0 1px 1px #192d2470)}
-.butterfly::after{content:"";position:absolute;left:6px;top:2px;width:1px;height:7px;background:#392d20;border-radius:50%;transform:rotate(-12deg)}
-.butterfly i,.butterfly b{position:absolute;top:0;width:7px;height:8px;border-radius:80% 35% 70% 35%;background:radial-gradient(ellipse at 55% 40%,#f3d58b 8%,#ce8c46 50%,#735332 84%);border:.5px solid #4b4931;animation:wing var(--flap) ease-in-out infinite alternate;transform-origin:100% 70%}
-.butterfly b{left:6px;transform-origin:0 70%;animation-direction:alternate-reverse;border-radius:35% 80% 35% 70%}
-.butterfly:nth-child(2){filter:hue-rotate(24deg) drop-shadow(0 1px 1px #192d2470)}
+.butterfly{position:absolute;width:17px;height:14px;animation:butterflyDrift var(--period) ease-in-out var(--phase) infinite;filter:drop-shadow(0 .5px .5px #192d2470)}
+.butterfly img{display:block;width:100%;height:100%;object-fit:contain;animation:wing var(--flap) ease-in-out infinite alternate;transform-origin:center}
 .firefly{position:absolute;width:3.2px;height:3.2px;border-radius:50%;background:#f3ffc1;box-shadow:0 0 6px 1.2px #d3f58ab0;opacity:0;animation:firefly var(--period) ease-in-out var(--phase) infinite}
 .waterMask,.leafMask{position:absolute;mask-size:100% 100%;mask-repeat:no-repeat;isolation:isolate;overflow:hidden}
 .waterMask img,.leafMask img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}

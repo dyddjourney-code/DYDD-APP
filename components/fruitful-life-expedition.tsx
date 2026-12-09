@@ -1,4 +1,5 @@
 "use client";
+import { TrailArtworkTargets } from "./trail-artwork-targets";
 
 import type { CourseModule } from "@/lib/courses/course-catalog";
 import type { CourseProgress } from "@/components/course-progress";
@@ -17,7 +18,7 @@ export const fruitfulLifeStops = [
 export function FruitfulLifeTrail({modules, activeModule, progress, onSelect}: {modules:readonly CourseModule[];activeModule:number;progress:CourseProgress;onSelect:(index:number)=>void}) {
  const lessons=modules.flatMap(m=>m.lessons);
  return <nav className={`${shared.trail} ${styles.trail}`} aria-label="Fruitful Life 360 five-module trail">
-  <div className={shared.terrainViewport} tabIndex={0} role="region" aria-label="Circular east-bank topographic trail; scroll horizontally to explore"><img className={shared.mapArt} src="/brand/trail-world/fruitful-map-elevations.webp" alt="The five authored modules follow a circular dry-land trail east of the river, from the shared classroom through the Field Kit, fruit grove and low practice shelf, returning to the Ranger Station porch. Illustrative contour elevations 600 to 680 feet above sea level." /></div>
+  <div className={shared.terrainViewport} tabIndex={0} role="region" aria-label="Circular east-bank topographic trail; scroll horizontally to explore"><div style={{position:"relative",width:"max-content",minWidth:"100%"}}><img className={shared.mapArt} src="/brand/trail-world/fruitful-map-elevations.webp" alt="The five authored modules follow a circular dry-land trail east of the river, from the shared classroom through the Field Kit, fruit grove and low practice shelf, returning to the Ranger Station porch. Illustrative contour elevations 600 to 680 feet above sea level." /><TrailArtworkTargets modules={modules} progress={progress} activeModule={activeModule} onSelect={onSelect} points={[[590,618],[815,576],[845,344],[591,234],[646,618]]} viewBox="0 0 1200 800" /></div></div>
   <div className={shared.trailHeading}><strong>Your Fruitful Life 360 trail</strong><span aria-live="polite">{progress.state ? `${lessons.filter(l=>progress.done(l.slug)).length} of ${lessons.length} lessons completed` : progress.error ? "Checklist unavailable" : "Loading your saved trail…"}</span></div>
   <div className={shared.progressTrack} role="progressbar" aria-label="Saved lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}><span style={{width:`${progress.percent}%`}} /></div>
   <div className={shared.route}><ol>{modules.map((module,index)=>{

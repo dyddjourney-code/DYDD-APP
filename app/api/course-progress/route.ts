@@ -33,7 +33,13 @@ export async function GET(request:Request){
  if(!passportCurriculum.some(c=>c.slug===slug))return reply({error:'Unknown course.'},400);
  try{
   const gifts=slug==='spiritual-gifts-service' && sandbox2OwnerRuntime();
-  return reply({signedIn:true,reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(gifts?await spiritualGiftsCourseState(user):{})});}catch(e){return reply({error:(e as Error).message},503);}
+  const reviewAllLessons=await hasSandbox2OwnerAccess(user.id);
+  // Teaching preview is not a completed report. Project the existing report
+  // eligibility so an owner without Fruitful evidence uses read-only Next,
+  // instead of repeatedly POSTing a completion the unchanged server rejects.
+  const completionAllowed=slug==='fruitlife-360-formation' && reviewAllLessons
+    ? (await courseAssessmentEligibility('fruit_360',user,[])).ready : undefined;
+  return reply({signedIn:true,reviewAllLessons,...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(completionAllowed===undefined?{}:{completionAllowed}),...(gifts?await spiritualGiftsCourseState(user):{})});}catch(e){return reply({error:(e as Error).message},503);}
 }
 export async function POST(request:Request){
  const origin=request.headers.get('origin');

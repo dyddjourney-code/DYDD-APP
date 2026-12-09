@@ -10,6 +10,7 @@ import "./game.css";
 import "./environments.css";
 import "./destination-rooms.css";
 import "./course-walkthrough.css";
+import "./lesson-reading-review.css";
 
 export const metadata: Metadata = {
   title: "DYDD — Sandbox 2",

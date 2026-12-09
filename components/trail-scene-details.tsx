@@ -23,7 +23,25 @@ const fruitPages:Record<number,[Page,Page]> = {
   3:[page(469,398,62,-14,26,48),page(541,383,59,-3,35,52)],
   4:[page(873,627,100,-2,-42,67),page(992,632,119,17,-32,77)],
 };
-const giftsPractice:[Page,Page]=[page(99,716,185,-30,72,195),page(316,687,169,9,104,175)];
+const giftsPractice:[Page,Page]=[page(101,718,181,-28,69,183),page(312,692,165,9,101,165)];
+// Crops retain the painted source texture and a foliage-only alpha channel.
+// Coordinates use the same art-space as the book; architecture never moves.
+const foliage: Record<string, readonly (readonly [number, number, number, number])[]> = {
+  "gifts-2": [[585,28,106,239],[74,150,100,94],[684,785,112,132]],
+  "gifts-3": [[78,35,143,145],[39,1008,118,99],[651,702,120,113]],
+  "gifts-4": [[25,0,138,220],[1000,20,152,130],[1042,542,140,116]],
+  "gifts-5": [[75,20,110,163],[400,0,112,100],[74,363,134,123]],
+  "fruitful-1": [[37,94,106,126],[1007,42,103,120],[1010,685,145,107]],
+  "fruitful-2": [[95,25,103,104],[172,273,92,133],[1080,538,110,154]],
+  "fruitful-3": [[377,42,98,140],[1020,92,100,113],[72,467,123,138]],
+  "fruitful-4": [[264,10,118,95],[1052,20,104,134],[842,461,72,72]],
+};
+function Ants({x,y,angle=0}:{x:number;y:number;angle?:number}) {
+  return <g transform={`translate(${x} ${y}) rotate(${angle})`} aria-hidden="true">{[0,1,2].map(i=><g key={i} transform={`translate(${i*13} ${i%2*2})`}><g className={styles.ant} style={{"--delay":`${-i*3.7}s`} as CSSProperties}><path d="M-2-1L-4-3M0-1L1-3M2-1L4-3M-2 1L-4 3M0 1L1 3M2 1L4 3M3-1L5-2M3 0L5 1" fill="none" stroke="currentColor" strokeWidth=".55"/><ellipse cx="-2" rx="1.6" ry="1.15"/><ellipse rx="1.1" ry=".7"/><circle cx="2.1" r=".9"/></g></g>)}</g>;
+}
+function Vapour({x,y,width,height,smoke=false}:{x:number;y:number;width:number;height:number;smoke?:boolean}) {
+  return <g aria-hidden="true">{[0,1,2].map(i=><image key={i} href="/brand/trail-nature/soft-vapour.png" x={x} y={y} width={width} height={height} className={smoke?styles.fireSmoke:styles.steam} style={{"--delay":`${-i*2.3}s`} as CSSProperties}/>)}</g>;
+}
 function plainBody(body:readonly unknown[] = []) {
   return body.flatMap(block=>{
     if(typeof block==='string')return [block];
@@ -53,12 +71,13 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
   const landscapeGifts=trail==="gifts" && [1,4,5].includes(moduleIndex);
   const w=artwork?.width ?? (fruitful||landscapeGifts?1200:800);
   const h=artwork?.height ?? (fruitful?(moduleIndex===3?675:800):landscapeGifts?675:moduleIndex===2?800/.75:1200);
-  const pages=artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[page(501,735,99,-7,-40,90),page(622,741,106,15,-50,93)]:moduleIndex===4?[page(2,539,68,-20,9,102),page(89,521,133,12,89,110)]:undefined);
-  const source=artwork?.source ?? (fruitful?`/brand/fruitful-life-360/scene-${moduleIndex+1}.webp`: (trail==="gifts"&&moduleIndex===2?"/brand/trail-world/gifts-3.webp":`/brand/spiritual-gifts-mobile/scene-${moduleIndex+1}.webp`));
+  const pages=artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[page(505,737,92,-6,-37,82),page(618,741,98,14,-44,84)]:moduleIndex===4?[page(4,538,67,-20,9,101),page(88,520,130,13,87,109)]:undefined);
+
   const ratio=artwork ? artwork.width/artwork.height : fruitful?(moduleIndex===3?1672/941:1.5):landscapeGifts?1672/941:moduleIndex===2?.75:2/3;
+  const natureKey=`${trail}-${moduleIndex}`;
   const canvasStyle={"--art-ratio":ratio,"--art-inverse":1/ratio} as CSSProperties;
   return <div className={styles.layer} data-trail={trail} data-stop={moduleIndex+1} style={canvasStyle}>
-    <div className={styles.canvas}>
+    <div className={styles.canvas} data-trail-scene-canvas>
       <svg className={styles.svg} viewBox={`0 0 ${w} ${h}`} aria-label={`${title} scene book`}>
         {((landscapeGifts && moduleIndex!==4)||artwork?.cover) && <g className={styles.book} role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}>
           <BookPage geometry={artwork?.cover ?? (moduleIndex===1?page(453,448,222,-19,108,135):page(242,526,66,-14,68,55))} inscription><span className={styles.eyebrow}>DYDD · FIELD NOTES</span><span className={styles.coverMark}>❧</span><h3>{reportTitle || (moduleIndex===1?"Spiritual Gifts":"A Faithful Next Step")}</h3><p>{learnerName||"Receive · Serve · Grow"}</p></BookPage>
@@ -71,20 +90,24 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
             {report?<><span className={styles.eyebrow}>DYDD · FIELD REPORT</span><span className={styles.coverMark}>❧</span><h3>{title}</h3><span className={styles.coverRule}/><p>{learnerName||"Your personal formation journey"}</p><small>REFLECT · RECEIVE · GROW</small></>:vine?<><h3>John 15:5</h3><p>{vineVerse}</p><small>Abide before striving.</small></>:verse?<><h3>{moduleIndex===4?"Today, I will remain.":"Keep in step with the Spirit"}</h3><p>{moduleIndex===4?"Let love become visible in the ordinary moments of this day.":"Against such things there is no law."}</p><small>Galatians 5:22–23</small></>:<><h3>{title}</h3><p>{text.slice(520,1040)||text.slice(0,520)}</p><small>Practice with humility. Notice the fruit.</small></>}
           </BookPage>
         </g>}
-        {fruitful&&moduleIndex===2&&<><text x="231" y="323" transform="rotate(-64 231 323)" className={styles.engraving}>Galatians 5:22–23</text><g className={styles.ants}>{[0,1,2].map(i=><g key={i} className={styles.ant} style={{"--delay":`${i*-2.7}s`} as CSSProperties} transform={`translate(${530+i*17} ${555-i*2})`}><ellipse rx="1.5" ry="1"/><circle cx="2" r=".8"/><path d="M-2 -2L1 2M-2 2L1 -2" stroke="currentColor" strokeWidth=".5"/></g>)}</g></>}
-        {trail==="gifts"&&moduleIndex===2&&<g>{[0,1,2].map(i=><g key={i} className={styles.ant} style={{"--delay":`${-i*3}s`} as CSSProperties} transform={`translate(${736+i*5} ${640+i*13})`}><ellipse rx="2" ry="1.1"/><circle cx="2.6" r="1"/><path d="M-2 -3L1 3M-2 3L1 -3" stroke="currentColor" strokeWidth=".6"/></g>)}</g>}
-        {practice&&<><g className={styles.ladybug} transform="translate(190 1105) rotate(-25)"><ellipse rx="4" ry="6" fill="#a42e1f"/><path d="M0 -5V6" stroke="#1e1a15"/><circle cy="-6" r="2.6"/>{[-2,2].map(x=><circle key={x} cx={x} cy="1" r="1"/>)}</g>{[0,1].map(i=><g key={i} className={styles.butterfly} style={{"--delay":`${-i*4}s`} as CSSProperties} transform={`translate(${470+i*130} ${600-i*30})`}><ellipse rx="4" ry="2.5" fill="#caa75c"/><ellipse cx="6" rx="4" ry="2.5" fill="#f1cd80"/></g>)}</>}
-        {fruitful&&moduleIndex===4&&<><g className={styles.steam} stroke="#f5ecd5" strokeWidth="2" fill="none"><path d="M885 564Q873 547 885 534T884 508"/><path d="M897 563Q910 548 898 535T899 512"/></g><g transform="translate(1150 665)"><ellipse cx="2" cy="19" rx="22" ry="5" fill="#302b1477"/><circle r="19" fill="#c88b35"/><circle cx="-5" cy="-6" r="9" fill="#dfa449"/><path d="M0 -17Q1 -24 6 -27" stroke="#53482a" strokeWidth="3"/><path d="M4 -21Q19 -31 20 -20Q10 -14 4 -21" fill="#6b7936"/></g></>}
-        {trail==="gifts"&&moduleIndex===4&&<g className={styles.fireSmoke} fill="none" stroke="#efe4c2" strokeWidth="2"><path d="M615 420Q598 392 611 365T609 320"/><path d="M627 420Q643 387 625 359"/><circle className={styles.spark} cx="615" cy="425" r="1.5" fill="#f2b960"/></g>}
-        {/* Three isolated leaf windows. Only these small clipped source patches move. */}
-        {(fruitful||practice||moduleIndex===2)&&[0,1,2].map(i=>{
-          const boxes=fruitful?[[w*.08,h*.08,56,38],[w*.78,h*.14,62,44],[w*.89,h*.72,57,40]]:[[75,170,60,55],[180,250,46,70],[710,350,44,65]];
-          const [x,y,bw,bh]=boxes[i]; const id=`leaf-${trail}-${moduleIndex}-${i}`;
-          return <g key={id}><defs><clipPath id={id}><ellipse cx={x+bw/2} cy={y+bh/2} rx={bw/2} ry={bh/2}/></clipPath></defs><g clipPath={`url(#${id})`}><g className={styles.leaf} style={{"--delay":`${i*-3.1}s`,"--duration":`${7+i*2.3}s`,transformOrigin:`${x+bw/2}px ${y+bh}px`} as CSSProperties}><image href={source} x="0" y="0" width={w} height={h}/></g></g></g>;
-        })}
+        {fruitful&&moduleIndex===1&&<Ants x={771} y={681} angle={-9}/>}
+        {fruitful&&moduleIndex===2&&<><text x="225" y="337" transform="rotate(-64 225 337)" className={styles.engraving}>Galatians 5:22–23</text><Ants x={554} y={574} angle={-5}/></>}
+        {trail==="gifts"&&moduleIndex===2&&<Ants x={721} y={817} angle={38}/>}
+        {practice&&<>
+          <g transform="translate(190 1105) rotate(-25)" aria-hidden="true"><ellipse rx="4" ry="6" fill="#a42e1f"/><path d="M0 -5V6" stroke="#1e1a15"/><circle cy="-6" r="2.6"/>{[-2,2].map(x=><circle key={x} cx={x} cy="1" r="1"/>)}</g>
+          {[0,1].map(i=><g key={i} transform={`translate(${490+i*123} ${514-i*39})`} aria-hidden="true"><g className={styles.butterfly} style={{"--delay":`${-i*4.7}s`,"--duration":`${11.7+i*2.6}s`} as CSSProperties}><image href="/brand/trail-nature/woodland-butterfly.svg" x="-9" y="-7" width="18" height="14" className={styles.wings}/></g></g>)}
+        </>}
+        {fruitful&&moduleIndex===4&&<>
+          <Vapour x={869} y={495} width={35} height={73}/>
+          <g aria-hidden="true"><ellipse cx="1167" cy="768" rx="13" ry="3" fill="#302b14" opacity=".26"/><image href="/brand/trail-nature/painted-mango.png" x="1155" y="741" width="24" height="28"/></g>
+        </>}
+        {trail==="gifts"&&moduleIndex===4&&<Vapour x={574} y={303} width={80} height={130} smoke/>}
+        {trail==="gifts"&&moduleIndex===5&&<g className={styles.river} aria-hidden="true"><image href="/brand/trail-nature/river-water.png" x="550" y="379" width="570" height="180"/></g>}
+        {/* Alpha-masked source foliage, not circular moving background windows. */}
+        {!artwork&&foliage[natureKey]?.map(([x,y,width,height],i)=><image key={`${natureKey}-${i}`} aria-hidden="true" href={`/brand/trail-nature/${natureKey}-leaf-${i}.png`} x={x} y={y} width={width} height={height} className={styles.leaf} style={{"--delay":`${-i*3.1}s`,"--duration":`${8.3+i*2.7}s`,transformOrigin:`${x+width/2}px ${y}px`} as CSSProperties}/>)}
       </svg>
     </div>
-    {trail==="gifts"&&[4,5].includes(moduleIndex)&&<button className={styles.mobileBook} type="button" aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()}>▤</button>}
+    {(trail==="gifts"||fruitful)&&<button className={styles.mobileBook} type="button" aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()}><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 6Q7 3 3 5V19Q7 17 12 20Q17 17 21 19V5Q17 3 12 6ZM12 6V20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg></button>}
     <dialog ref={dialog} className={styles.reader} aria-label={title} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}><button type="button" onClick={()=>dialog.current?.close()} aria-label="Close scene book">×</button><p className={styles.eyebrow}>{report?"PERSONAL FIELD REPORT":fruitful&&moduleIndex===4?"PORCH JOURNAL":"TRAIL BOOK"}</p><h2>{title}</h2>{report&&learnerName&&<p>{learnerName}</p>}{vine&&<svg viewBox="0 0 160 120" width="120" aria-label="Hand-drawn cross on a hill"><path d="M5 115Q80 60 155 115M80 93V12M56 36H104" stroke="currentColor" fill="none" strokeWidth="2"/></svg>}<p>{text}</p>{verse&&<p>Against such things there is no law.</p>}{(verse||vine)&&<small>{title}</small>}{practice&&<p>Source: the currently selected lesson in Learned by Doing.</p>}</dialog>
   </div>;
 }

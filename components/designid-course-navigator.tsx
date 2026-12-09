@@ -1,4 +1,5 @@
 "use client";
+import { TrailContourMap } from "./trail-contour-map";
 import { TrailReportBook } from "@/components/trail-report-book";
 import { useTrailLearnerName } from "@/components/trail-classroom-welcome";
 import styles from "./designid-river-scenes.module.css";
@@ -234,7 +235,7 @@ export function DesignIdCourseNavigator({
           {reportFocus.length ? reportFocus.map(item => <p key={item}>{item}</p>) : <p>Open your Field Kit to view your saved results. No report values are assumed here.</p>}
           <a href={reportHref}>Open my report</a>
         </section>
-        <figure className={styles.geography}><img src="/brand/designid-river/source-route.png" alt="Original DesignID topographic route through the river valley, bridge and Camp Circles" /><p>Classroom 600 ft · Launch 400 ft · Bridge 250 ft · Downstream exit 100 ft</p></figure>
+        <TrailContourMap trail="designid" />
         <ol className={styles.stopList} aria-label="Nine scene stops">{designIdRiverStops.map((scene, index) => {
           const first = flatLessons.find(item => item.lesson.slug === scene.lessons[0]);
           const done = scene.lessons.every(slug => checklist.done(slug));

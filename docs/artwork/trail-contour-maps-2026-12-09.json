@@ -1,0 +1,110 @@
+{
+  "medium": "AI-generated illustrated cartography; not photography or surveyed geography",
+  "reference": "public/brand/spiritual-gifts-approved/descending-map.webp",
+  "geography": "docs/trail-world-geography-2026-12-09.json",
+  "orientation": "Route-oriented left-to-right strip diagrams, not north-up literal site surveys. Same station, bank crossing and slopes; no route geography changes.",
+  "labels": "Exact SVG typography/number/elevation overlay in components/trail-contour-map.tsx; coordinates traced from native artwork. Original generated Journey numeral remnants covered by opaque ivory numbered markers.",
+  "preserved": [
+    "All original source/reference maps retained byte-for-byte, including original Journey/ID/PD planning images.",
+    "Spiritual Gifts descending-map.webp unchanged",
+    "Fruitful Life360 circular fruitful-map-elevations.webp unchanged",
+    "All lesson/report/progress/access/assessment semantics unchanged"
+  ],
+  "assets": [
+    {
+      "trail": "journey",
+      "path": "public/brand/trail-world/journey-contour-map.webp",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "1c76c2a64accac1fa0db6da9d9ae510bbb0e88236aabed59f2791dc69512853f",
+      "generation": {
+        "ok": true,
+        "capability": "image.edit",
+        "transport": "local",
+        "provider": "openai",
+        "model": "gpt-image-2",
+        "attempts": [],
+        "outputs": [
+          {
+            "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/trail-world/journey-contour-map-1.webp",
+            "mimeType": "image/webp",
+            "size": 2478292,
+            "width": 2172,
+            "height": 724,
+            "revisedPrompt": "Create a finished illustrated hiking progression map, wide landscape exactly 3:1 aspect ratio. Use the supplied reference image as the precise aesthetic guide: flat parchment yellow paper, muted olive greens, thin brown densely nested topographic contour lines, tiny hand-drawn trees, restrained warm ochre footpath, rustic tiny timber architecture, overhead gently oblique cartographic illustration. NOT a photorealistic diorama, not 3D rendering. No text whatsoever: NO letters, NO numbers, NO labels, NO UI, NO red dots. Edge-to-edge map artwork.\nComposition: one quiet thin continuous winding ochre hiking path runs from LEFT TO RIGHT through EXACTLY EIGHT evenly horizontally spaced ivory circular station markers, each with a small dark green central dot and subtle thin brown outline. All eight markers clearly visible and distinct. Place at approximately 7%, 19%, 31%, 43%, 55%, 67%, 79%, 91% of image width. Markers must be consistent in size and resemble the reference. Terrain progression and landmarks: station 1 beside a small rustic ranger timber classroom at a moderate lowland elevation equivalent to 600 feet; station 2 beside a separate tiny Field Kit timber hut on the same 600-foot terrace (do not write any names or elevations). Route then visibly descends to station 3, a small timber footbridge across a gently meandering blue river in a low valley equivalent to 250 feet. River is ONLY in this bridge valley around the third station, flowing roughly vertically across the map, and the footpath crosses it exactly once on the bridge. Place station 3 beside the bridge without obscuring its structure. After the bridge the route turns inland to the right and remains completely dry. Station 4 on a forested western slope, equivalent to 950 feet, lush tiny olive trees. Station 5 first rocky viewpoint equivalent to 1500 feet. Station 6 a mountain switchback bend equivalent to 2200 feet. Station 7 a climbing rocky ledge equivalent to 2700 feet. Station 8 final Journey summit at far right equivalent to 3200 feet. These elevations are visual terrain directions ONLY, never print them. Make the ascent from station 4 to station 8 absolutely clear through increasingly dense nested contour bands, rocky ridges, and sparse high-altitude trees, in flat fine-ink map language. A taller craggy Expedition mountain equivalent to 4400 feet rises behind the final summit in the upper-right background; its tight contour summit is clearly separate from the final walking destination, with NO path and NO station on that taller mountain. Keep the route coherent and easy to follow, all eight evenly distributed left to right, slight vertical winding. Warm restrained fine-ink cartographic aesthetic matching reference, delicate brown linework, pale ivory round markers with small dark green centers, quiet thin ochre route. No waterfall, no additional river after crossing, no icons beyond requested rustic landmarks and eight markers, no legend, no border, absolutely no text or lettering."
+          },
+          {
+            "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/trail-world/journey-contour-map-2.webp",
+            "mimeType": "image/webp",
+            "size": 1106004,
+            "width": 2172,
+            "height": 724,
+            "revisedPrompt": "Edit the just generated hiking map. Preserve the entire artwork, exact wide 3:1 framing, all terrain, path, bridge, buildings, mountains, trees and all eight ivory station circles exactly as is. Make just one essential correction: remove ALL numerals from inside the ivory station circles. Replace each numeral with a plain small solid dark olive green circular dot identical to the dot inside the leftmost circle. All EIGHT station markers must have exactly the same simple round dark green dot in the center, NO numbers and NO letters, no text anywhere. In particular replace 2, 3, 4, 5, 6, and 7 with simple circular dots. Keep the first and last round dots. No other changes."
+          }
+        ],
+        "ignoredOverrides": []
+      },
+      "encoding": "Pillow WebP quality94 method6; native dimensions retained"
+    },
+    {
+      "trail": "designpd",
+      "path": "public/brand/trail-world/designpd-contour-map.webp",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "ea6203e77aed7d0af4f0e8eb266d18c894eb4e377b1b75a789d275ddbabc1340",
+      "generation": {
+        "ok": true,
+        "capability": "image.edit",
+        "transport": "local",
+        "provider": "openai",
+        "model": "gpt-image-2",
+        "attempts": [],
+        "outputs": [
+          {
+            "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/trail-world/designpd-contour-map.webp",
+            "mimeType": "image/webp",
+            "size": 2719702,
+            "width": 2172,
+            "height": 724,
+            "revisedPrompt": "Create a finished illustrated topographic hiking progression map using the attached reference as the strict visual style reference: warm parchment yellow paper, muted olive-green tiny hand-drawn trees, very fine brown ink densely nested contour lines, quiet warm ochre trail with subtle pale edging, little rustic timber landmarks, overhead gently oblique drawn cartographic view. Wide landscape 3:1 composition. Illustration only, not a photorealistic diorama. Absolutely NO text, letters, numerals, elevation labels, legend, UI, red dots, or waterfall. Preserve the reference's delicate inkwork and warm restrained palette.\nCompose a SINGLE continuous winding ochre hiking route traveling LEFT TO RIGHT through EXACTLY EIGHT clearly visible evenly spaced station markers across the width. Every marker is a small ivory circle with a dark olive-green center dot and fine dark outline, like the reference. No additional station-like dots. Arrange eight stations at roughly 7%,19%,31%,43%,55%,67%,79%,91% of image width. Route connects all in that order without branching or doubling back. Landmarks remain visible beside markers, never hidden under them.\nStation 1: small welcoming rustic timber ranger classroom cabin on a low terrace (conceptual elevation 600 ft, do not write it). Station 2: noticeably smaller timber field-kit hut at the same terrace elevation (600 ft, no label). Station 3: small wooden footbridge crossing a narrow blue river in a low valley (250 ft, no label); station marker adjacent to bridge without obscuring it. River is confined to this left-third valley and runs from upper edge to lower edge. The route crosses water ONLY ONCE, on this bridge; the entire route after the bridge remains on dry land, with NO other water crossings. Station 4: steep jungle ascent with tightly packed contours and dense miniature olive-green foliage. Station 5: forested local rounded summit, conceptual 1000 ft, expressed with nested closed contours. Station 6: a clearly winding descent corner on the dry right-hand slope. Station 7: a SEPARATE distinct alignment descent corner farther right, clearly distinct from station 6. Station 8: a rustic timber waypoint arch straddling the trail on the final gently descending dry terrace, conceptual 750 ft, no label. Densely nested contour rings should unambiguously communicate descent from first terrace to bridge, ascent through jungle to the local hill, then gentle descent through two separate corners to arch.\nIn upper background BEHIND the local forested hill, depict two substantially higher mountain masses using dense fine nested contours, one conceptually 3200 ft and a taller one 4400 ft, with no words or numbers. These are distant contextual mountains only: NO hiking path or station goes up them. Keep the eight-station trail visually foremost in the lower and middle region, with all stations distinguishable and evenly spaced horizontally. Tiny trees cluster naturally around landforms, with open areas allowing delicate contours to show. Edge-to-edge parchment cartography, fine hand-inked linework, no frame, no typography anywhere."
+          }
+        ],
+        "ignoredOverrides": []
+      },
+      "encoding": "Pillow WebP quality94 method6; native dimensions retained"
+    },
+    {
+      "trail": "designid",
+      "path": "public/brand/trail-world/designid-contour-map.webp",
+      "dimensions": [
+        2172,
+        724
+      ],
+      "sha256": "c405979491efb7438a444e854dbbc5c05b5c56f309b422a14dbfdfde056dbad8",
+      "generation": {
+        "ok": true,
+        "capability": "image.edit",
+        "transport": "local",
+        "provider": "openai",
+        "model": "gpt-image-2",
+        "attempts": [],
+        "outputs": [
+          {
+            "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/trail-world/designid-contour-map.webp",
+            "mimeType": "image/webp",
+            "size": 2445876,
+            "width": 2172,
+            "height": 724,
+            "revisedPrompt": "Create a finished illustrated topographic trail progression map, wide landscape 3:1 aspect ratio. Use supplied reference as precise visual style guide: aged parchment yellow background, subdued olive greens, very fine brown ink densely nested smooth contour lines, hand-drawn tiny clustered trees, quiet warm ochre accents, small rustic architecture, overhead gently oblique cartographic drawing. Flat illustrated map, NOT a photoreal diorama. Absolutely NO text, letters, numbers, labels, legend, UI, red dots or screenshots. Adapt the reference into a gently downstream canoe journey from LEFT TO RIGHT along a long winding blue-green river across a broad LOW forested valley. River runs continuously from near left side to right edge; meanders do not reverse station order. Terrain has broad smooth low gradual shelves, no rugged mountains, waterfalls, rapids drops or cliffs. EXACTLY NINE station markers total, spaced legibly left to right; every marker is a small ivory round disk with thin dark olive outline and a dark green central dot, matching the reference. Do not add any other station circles. Station positions in order: 1 on dry safe bank at far left beside tiny rustic wooden classroom cabin; 2 IN river water at launch near left, connected to classroom by a SHORT warm ochre walking path; 3 IN river water on broad quiet overview reach; 4 IN river water at a gentle bend; 5 IN river water beneath a small timber footbridge crossing river (keep ivory marker visible at bridge underside); 6 IN river water on calm reach; 7 IN river water alongside a tiny campfire clearing on raised bank, in final third; 8 IN river water in modest low whitewater ripples, no waterfall; 9 IN river water at final canoe exit near right edge. ONLY station 1 is on dry land; stations 2 through 9 visibly centered in water with blue-green water around disks. Maintain exactly nine ivory circles with dark green centers. Canoe route is a thin muted ochre DASHED line following river center through markers 2\u20139, never traveling on land. Walking path terminates at station 2 launch; water route begins there. Classroom stays entirely ashore. No field kit hut station and no additional buildings required. Tiny rustic campfire clearing near station 7 with a few little logs, ashore, not an additional marker. Hydrology looks slow and gradually descending over a long low valley: classroom nominally 600 ft, launch 400 ft, remaining stations 360, 320, 250, 230, 200, 160, 100 ft, but DO NOT print any elevations or any text. Preserve reference delicate hand-ink linework, dense graceful contours, muted blue-green river, tiny scattered olive trees and warm parchment palette. Clean finished map filling wide 3:1 composition."
+          }
+        ],
+        "ignoredOverrides": []
+      },
+      "encoding": "Pillow WebP quality94 method6; native dimensions retained"
+    }
+  ]
+}

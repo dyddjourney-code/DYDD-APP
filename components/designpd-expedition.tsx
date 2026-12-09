@@ -1,4 +1,5 @@
 "use client";
+import { TrailContourMap } from "./trail-contour-map";
 
 import { TrailReportBook } from "@/components/trail-report-book";
 import type { CourseModule } from "@/lib/courses/course-catalog";
@@ -40,7 +41,7 @@ export function DesignPdStatus({ activeLesson, totalLessons, progress, connected
 export function DesignPdTrail({ modules, activeModule, progress, onSelect }: { modules: readonly CourseModule[]; activeModule: number; progress: CourseProgress; onSelect: (index: number) => void }) {
   return <nav className={styles.trail} aria-label="DesignPD eight-module trail">
     <h2>Your DesignPD trail</h2>
-    <figure className={styles.relief}><img src="/brand/designpd-expedition/relief-route.png" alt="Source relief map showing the eight DesignPD stops: classroom and Field Kit near the station, bridge crossing, jungle ascent to the local high point, two winding corners and Waypoint" /><figcaption>River / exit 100 ft · Bridge 250 ft · Station 600 ft · DesignPD high point 1,000 ft · Waypoint 750 ft. Beyond: Journey 3,200 ft and Expedition 4,400 ft.</figcaption></figure>
+        <TrailContourMap trail="designpd" />
     <ol>{modules.map((module, index) => {
       const available = module.lessons.some(lesson => progress.canVisit(lesson.slug));
       const complete = module.lessons.every(lesson => progress.done(lesson.slug));

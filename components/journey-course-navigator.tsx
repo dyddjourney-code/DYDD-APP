@@ -1,4 +1,5 @@
 "use client";
+import { TrailContourMap } from "./trail-contour-map";
 import { TrailClassroomWelcome } from "@/components/trail-classroom-welcome";
 import { LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls, NicheDeclarationCompletion } from "@/components/course-progress";
@@ -354,10 +355,7 @@ export function JourneyCourseNavigator({
           <span aria-hidden="true">{curriculumOpen ? "−" : "+"}</span>
         </button>
       <aside id={curriculumId} className={`journey-course-index ${styles.index}`} data-mobile-open={curriculumOpen}>
-        <figure className={styles.routeMap}>
-          <img src="/brand/journey-scenes/route-reference.webp" alt="DYDD Journey relief route: station, Field Kit, bridge, jungle trail, high point, mountain corner, final climb and Journey summit." />
-          <figcaption>River 100 ft · Bridge 250 ft · Station 600 ft · Journey 3,200 ft · Expedition 4,400 ft</figcaption>
-        </figure>
+        <TrailContourMap trail="journey" />
         <div className="journey-course-index-heading">
           <p className="section-label">Your Journey curriculum</p>
           <h2>Modules &amp; lessons</h2>

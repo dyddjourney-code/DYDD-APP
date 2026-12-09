@@ -116,7 +116,7 @@ export function CourseBook({ onClose, courses: availableCourses }: { onClose: ()
     >
       <header className={styles.header}>
         <div>
-          <h2 id={`${id}-title`}>Explore trails</h2>
+          <h2 id={`${id}-title`}>DYDD Trails</h2>
           <p id={`${id}-description`} className={styles.srOnly}>Use the trail tabs to turn pages. Review each trail’s access, difficulty, and guide before following its course or assessment.</p>
         </div>
         <button type="button" className={styles.close} onClick={closeBook} aria-label="Close trails book and return to Discovery Center" autoFocus>

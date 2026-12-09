@@ -18,14 +18,14 @@ export function useNaturalLampFlicker(root: RefObject<HTMLElement | null>, scene
       if (media.matches || stopped || !enabled) return;
       const lamps = [...host.querySelectorAll<HTMLElement>("[data-candlelight], [data-room-lamp]")].filter(e => !e.closest("[data-travel-ghost]"));
       const glass = [...host.querySelectorAll<HTMLElement>("[data-lamp-emission] img, [data-room-emission] img")].filter(e => !e.closest("[data-travel-ghost]"));
-      // One precomputed, independently phased multi-minute track per fixture.
+      // One precomputed, independently phased long track per fixture.
       // A minimum intensity difference avoids the old near-identical random
       // targets (and invisible seconds); native infinite playback never waits
       // on an onfinish callback/main-thread work to schedule its next segment.
       const wander = (element: HTMLElement, emission: boolean, index: number) => {
         const keyframes: Keyframe[] = [];
-        const low = emission ? .78 : .38, high = emission ? 1.23 : .96;
-        const difference = emission ? .12 : .18;
+        const low = emission ? .65 : .25, high = emission ? 1.55 : 1;
+        const difference = emission ? .22 : .27;
         let previous = emission ? 1 : .65;
         for (let i = 0; i < 49; i++) {
           const choices = Array.from({ length: 17 }, (_, n) => low + (high - low) * n / 16)
@@ -36,7 +36,7 @@ export function useNaturalLampFlicker(root: RefObject<HTMLElement | null>, scene
             offset: i / 49, easing: "ease-in-out" });
         }
         keyframes.push({ ...keyframes[0], offset: 1 });
-        active.add(element.animate(keyframes, { duration: (132 + index * 7.31) * 1000,
+        active.add(element.animate(keyframes, { duration: (83.9 + index * 9.173 + (emission ? 13.41 : 0)) * 1000,
           delay: -(index * 11.37 + (emission ? 1.6 : 0)) * 1000, iterations: Infinity }));
       };
       lamps.forEach((element, index) => wander(element, false, index));

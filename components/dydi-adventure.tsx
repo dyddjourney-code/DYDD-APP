@@ -14,6 +14,7 @@ import { FieldKitJournal } from "./field-kit-journal";
 import { DiscoveryWaterfall } from "./discovery-waterfall";
 import { FiresideAtmosphere } from "./fireside-atmosphere";
 import { WaypointsAtmosphere, WaypointsBook } from "./waypoints-overlook";
+import { HubNature } from "./hub-nature";
 import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit" | "fireside" | "waypoints";
@@ -22,7 +23,7 @@ type Camera = "rest" | "steps" | "hallway" | "leftHall" | "map" | "book" | "jour
 const titles: Record<SceneStop,string> = {camp:"Welcome to Base Camp",station:"Ranger Station",desk:"Ranger Desk",relief:"Discovery Map",classroom:"Discovery Center",fieldkit:"Field Kit",fireside:"Fireside",waypoints:"Waypoints"};
 const art = {waypoints:"/brand/waypoints/overlook.webp",fireside:"/brand/fireside/clearing.webp",desk:"/brand/environments/ranger-desk-counter.webp",camp:"/brand/sandbox2-jungle.webp",station:"/brand/environments/ranger.webp",classroom:"/brand/environments/archive-closed-trails-20261202.webp",fieldkit:"/brand/environments/fieldkit-window-corner.webp"};
 // Coordinates are percentages of the approved 1672 × 941 artwork, not the viewport.
-const lanterns = {waypoints:[],fireside:[],desk:[[50.4,12],[34.3,22],[75.3,22],[12.3,56.5]],fieldkit:[[48.8,17.4],[74.3,20.1],[85.8,7.6],[69.6,24.3]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
+const lanterns = {waypoints:[],fireside:[],desk:[[50.4,15.4],[34.3,22],[75.3,22],[12.3,56.5]],fieldkit:[[48.65,15.0],[58.23,27.43],[85.84,10.44],[77.57,27.61]],camp:[[65.4,39.8],[69.2,39],[70.8,42.1],[81,36.8],[86.3,38.7],[75.96,42.24],[40.2,51.4],[77,28.4]],station:[[49.8,16.1],[21.5,30.5],[37.2,25.5],[61.5,25.5],[89.8,50.5],[11.3,13.5]],classroom:[[64,14.5],[55,23.8],[49.2,33.2],[63.8,33.2],[81.2,18],[41,45]]};
 
 /** Presentation only: camera crops of approved art; no account/progress writes. */
 export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,dock,request,onScene,courses}:{sceneAccess:boolean;arrivalStatus:ArrivalStatus|null;dock?:React.ReactNode;onProfile:()=>void;courses:readonly CourseBookSummary[];onPassport:()=>void;request?:SceneRequest|null;onScene?:(stop:SceneStop)=>void}) {
@@ -165,6 +166,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {scene==="station"&&<div inert={walking} style={{display:"contents"}}><RangerReadingBook scene="station"/></div>}
           <div className={styles.daylight} data-daylight={scene} aria-hidden="true"/>
           {scene==="camp"&&<BaseCampNature/>}
+          <HubNature scene={scene}/>
           {scene==="waypoints"&&<WaypointsAtmosphere/>}
           {scene==="fireside"&&<FiresideAtmosphere navigable={sceneAccess&&!walking} onWaypoints={()=>travel("waypoints")}/>}
           {(scene==="classroom"||scene==="fieldkit")&&<DiscoveryWaterfall scene={scene}/>}

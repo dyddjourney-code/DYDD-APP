@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ReviewAwareLink } from "./review-aware-link";
+import { HubNature } from "./hub-nature";
 import s from "./live-clearing.module.css";
 
 /** Presentation-only arrival. The original hub, requests and authorization remain unchanged. */
@@ -34,6 +35,7 @@ export function LiveClearing({ children }: { children: ReactNode }) {
       <div className={s.plane} data-clearing-plane aria-hidden="true">
         <picture><img className={s.art} src="/brand/live-clearing/clearing.webp" alt="" fetchPriority="high" draggable={false}/></picture>
         <div className={s.atmosphere} data-clearing-motion>
+          <HubNature scene="live"/>
           <div className={s.firelight} data-local-firelight/>
           <div className={s.fire} data-clearing-flame><picture><img src="/brand/live-clearing/flame.png" alt=""/></picture></div>
           <div className={s.smoke} data-clearing-smoke>{Array.from({length:6},(_,i)=><i key={i} style={{animationDelay:`${-i*1.6}s`}}/>)}</div>

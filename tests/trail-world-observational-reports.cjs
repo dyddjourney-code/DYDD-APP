@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict'),load=require('../scripts/fruitlife-test-load.cjs');
+let data={},calls=[];
+const db={from(table){calls.push({table});const q={select(columns){calls.push({columns});return q},or(filter){calls.push({filter});return q},order(){return q},then(resolve,reject){return Promise.resolve({data:data[table]||[],error:null}).then(resolve,reject)}};return q}};
+const mocks={'server-only':{},'@/lib/supabase/admin':{createSupabaseAdminClient:()=>db},'@/lib/identity/email':{normalizeEmail:x=>(x||'').toLowerCase()},'@/lib/trails/course-eligibility':{fruitCourseSessionComplete:s=>s.report_status==='ready'&&Boolean(s.self_completed_at)},'@/lib/assessments/report-storage':{storedReportUrl:async()=> 'https://storage.example/owned.pdf'}};
+const {readOnlyTrailReports,readOnlyFruitSessionReport}=load('lib/trails/saved-reports.ts',mocks);const user={id:'u',email:'Learner@example.com'};
+(async()=>{
+ data={assessment_participants:[{id:'p'}],assessment_snapshots:[{id:'s'}]};assert.deepEqual((await readOnlyTrailReports(user)).all,[{id:'s'}]);assert(calls.some(c=>c.filter==='user_id.eq.u,and(participant_id.eq.p,user_id.is.null)'));assert(calls.some(c=>c.filter?.includes('normalized_email.eq."learner@example.com",user_id.is.null')));
+ const session={id:'session',report_snapshot_id:null,self_completed_at:'2026-01-01',report_status:'ready',artifacts:[{artifact_type:'pdf',artifact_status:'ready',metadata:{storage:{path:'fruit_360/session/report.pdf'}}}]};data.fruitlife_360_sessions=[session];calls=[];assert.equal(await readOnlyFruitSessionReport(user),'https://storage.example/owned.pdf');assert(calls.some(c=>c.filter==='created_by_user_id.eq.u,and(participant_id.eq.p,created_by_user_id.is.null)'));
+ session.artifacts[0].metadata.storage.path='fruit_360/foreign/report.pdf';assert.equal(await readOnlyFruitSessionReport(user),null);
+ session.artifacts[0].external_url='https://provider.example/saved.pdf';assert.equal(await readOnlyFruitSessionReport(user),'https://provider.example/saved.pdf');session.artifacts[0].artifact_status='pending';assert.equal(await readOnlyFruitSessionReport(user),null);
+ session.artifacts[0].artifact_status='ready';session.report_status='pending';assert.equal(await readOnlyFruitSessionReport(user),null);session.report_status='ready';session.artifacts[0].external_url='javascript:bad';assert.equal(await readOnlyFruitSessionReport(user),null);
+ console.log('PASS observational owned/unclaimed identity predicates, exact archive paths, ready completed session artifacts, HTTPS-only saved fallback; no write method exists.');
+})().catch(e=>{console.error(e);process.exitCode=1});

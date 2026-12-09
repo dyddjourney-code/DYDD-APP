@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-09",
+  "source": "public/brand/fruitful-life-360/trail-map.webp",
+  "output": "public/brand/trail-world/fruitful-map-elevations.webp",
+  "method": "Source-faithful generated typography-only edit, native1536x1024, optimized WebP91",
+  "relabeling": {
+    "280": 600,
+    "300": 620,
+    "320": 640,
+    "340": 660,
+    "360": 680
+  },
+  "note": "Station600 high east-bank gentle loop; approved Fruitful scene compositions unchanged",
+  "sha256": "f5523d7c21682935be99f67e4f4ce661a0ad0fe3b17cf5a5bb5c340d5adc4bfb"
+}

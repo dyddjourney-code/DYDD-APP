@@ -180,3 +180,14 @@ body:has(.sg-expedition-shell) .camp-navigation{display:none!important}
 
 /* Direct terrain map: supporting saved progress/results never overlay artwork. */
 .sg-scene-map{width:min(1120px,calc(100vw - 16px));padding:12px;max-height:92dvh}.sg-scene-map>button{margin-bottom:10px}.sg-scene-map .sg-assessment-connection{font-size:13px;margin-top:12px}
+/* Trail world: the landscape is stationary; arrivals fade without camera scaling. */
+@media(prefers-reduced-motion:no-preference){@keyframes sg-place-arrival{from{opacity:.1}to{opacity:1}}}
+/* Scene/typography layers share centered image-space registration on all devices. */
+.sg-scene-art{background-position:center!important}
+/* Fullscreen course scenes own their navigation, including Journey/DesignID. */
+body:has([data-journey-reader-open]) .camp-navigation,body:has([data-designid-stop]) .camp-navigation{display:none!important}
+
+@media(max-width:600px){.sg-immersive-environment[data-scene-module="1"]>.sg-scene-art{background-image:url("/brand/trail-world/classroom-mobile.webp")!important}}
+
+.sg-scene-retry{position:fixed;z-index:8;left:50%;bottom:calc(7dvh + 75px);transform:translateX(-50%);width:min(420px,calc(100vw - 32px));padding:14px 18px;border-radius:7px;background:#f4eddc;color:#273c30;text-align:center;box-sizing:border-box}.sg-scene-retry p{font-size:14px;line-height:1.5;margin:0 0 10px}.sg-scene-retry button{min-height:44px;padding:8px 16px;border:1px solid #61745a;border-radius:5px;background:#243e30;color:#fff4df;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html:has([data-journey-reader-open]),html:has(.sg-immersive-environment),html:has([data-designid-stop]),.sg-immersive-environment{scroll-behavior:auto!important}}

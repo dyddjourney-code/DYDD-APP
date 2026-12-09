@@ -1,3 +1,4 @@
+import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { hasSandbox2OwnerAccess, sandbox2OwnerRuntime } from '@/lib/commerce/sandbox2-owner-access';
 import { testBillingEnabled } from "@/lib/commerce/test-billing-config";
 import { membershipBackedCourse, requirePersonalMembershipContent } from "@/lib/commerce/account-access";
@@ -70,6 +71,8 @@ export async function requireTrailCourseAssessment({
   if (
     !completed ||
     (trail.id === "designpd" && !hasDesignPdCourseAccess(email, snapshots))
-  )
+  ) {
+    if (signedIn && sandbox2OwnerRuntime() && await sandbox2SceneReviewEnabled()) redirect(`/courses/arrival/${trail.id}`);
     redirect(trailHref);
+  }
 }

@@ -102,3 +102,66 @@
 @media (prefers-reduced-transparency: reduce) {
   .curriculum { background: #f4f0e5; backdrop-filter: none; }
 }
+
+/* Journey-specific held arrivals. The map remains a deliberate, compact drawer. */
+.classroom.classroom.classroom {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+}
+.trailToolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px; background: #f4f0e9; color: #243b2c; }
+.trailProgress { display: grid; gap: 5px; width: min(320px, 75%); }
+.trailProgress strong { font-size: .9rem; }
+.trailProgress span { font-size: .75rem; }
+.trailProgress progress { width: 100%; height: 7px; accent-color: #3f7445; }
+.mapButton, .closeReader { min-height: 44px; border: 1px solid #65775c; border-radius: 6px; padding: 10px 18px; color: #243b2c; background: #f5f1e6; cursor: pointer; font: inherit; }
+.classroom .curriculum { position: absolute; top: 84px; right: 0; width: min(420px, 100%); max-height: calc(100dvh - 110px); z-index: 20; background: #f4f0e5; box-shadow: 0 18px 40px #14251c40; }
+.classroom .curriculum[hidden], .classroom > article[hidden] { display: none !important; }
+.classroom .mobileToggle { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 60px; padding: 12px 18px; border: 0; border-radius: 8px 8px 0 0; color: #273c30; background: #e9e7d9; text-align: left; cursor: pointer; }
+.mobileToggle strong, .mobileToggle small { display: block; }
+.mobileToggle small { margin-top: 4px; font-size: .72rem; }
+.classroom .index.index { max-height: calc(100dvh - 210px) !important; }
+.routeMap { margin: 0; }
+.routeMap img { display: block !important; width: 100%; height: auto; border-radius: 5px; }
+.routeMap figcaption { margin-top: 6px; font-size: .7rem; line-height: 1.5; color: #3f543f; }
+.arrival { position: relative; isolation: isolate; min-height: min(740px, 79dvh); overflow: hidden; border-radius: 10px; background: #233d31; display: flex; align-items: flex-end; }
+.sceneImage { display: block !important; position: absolute; z-index: -3; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arrival::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, #10261fee 0%, #10261f80 25%, transparent 65%); pointer-events: none; }
+.sceneLight { position: absolute; inset: 8% 12% 65% 70%; border-radius: 50%; background: #fff6cf; opacity: .05; filter: blur(18px); animation: journey-dapple 9s ease-in-out infinite alternate; pointer-events: none; z-index: -2; }
+@keyframes journey-dapple { to { opacity: .14; transform: translate3d(-8px, 6px, 0); } }
+.arrivalCopy { max-width: 680px; padding: clamp(20px, 4vw, 48px); color: #fff9e9; }
+.arrivalCopy h2 { color: #fff9e9 !important; margin: 8px 0; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.12; }
+.arrivalCopy p { color: #fff9e9 !important; line-height: 1.6; margin: 8px 0 16px; }
+.arrivalCopy > p:first-child { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
+.arrivalCopy button { min-height: 48px; max-width: 100%; padding: 13px 20px; border: 1px solid #d9e1b8; border-radius: 6px; background: #eef0d6; color: #203b28; font: inherit; font-weight: 650; cursor: pointer; }
+.arrivalCopy button:disabled { opacity: .6; cursor: wait; }
+.classroom button:focus-visible, .arrival:focus-visible { outline: 3px solid #cfac56; outline-offset: 4px; }
+.closeReader { display: block; margin: 0 0 18px auto; }
+.classroom .lessonImage.lessonImage { display: block !important; float: right; width: min(34%, 340px); margin: 0 0 18px 24px; }
+.classroom .lessonImage.lessonImage img { display: block !important; width: 100%; height: auto; border-radius: 6px; }
+@media (max-width: 900px) {
+  .classroom .curriculum { margin: 0; }
+  .classroom .index[data-mobile-open="false"] { display: none !important; }
+}
+@media (max-width: 600px) {
+  .arrival { min-height: 72dvh; border-radius: 6px; }
+  .arrivalCopy { padding: 22px 18px; }
+  .trailToolbar { padding: 10px 12px; }
+  .classroom .lessonImage.lessonImage { float: none; width: 100%; margin: 14px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .sceneLight { animation: none; } }
+/* Final shared scene-first contract: artwork and compact controls only on arrival. */
+.classroom[data-journey-reader-open="false"]{position:fixed!important;inset:0;z-index:40;margin:0!important;padding:0!important;width:100%!important;height:100dvh;overflow:hidden}
+.classroom[data-journey-reader-open="false"] .trailToolbar{position:fixed;top:12px;right:16px;left:16px;z-index:6;background:transparent;padding:0;justify-content:flex-end;pointer-events:none}
+.classroom[data-journey-reader-open="false"] .trailProgress{display:none}
+.mapButton{width:50px;height:50px;padding:0;border-radius:50%;background:#1e332cd9;color:#fff7e5;border-color:#f3ead34d;font-size:13px;pointer-events:auto}
+.classroom[data-journey-reader-open="false"] .arrival{position:absolute;inset:0;min-height:100dvh;border-radius:0;display:block}
+.classroom[data-journey-reader-open="false"] .arrival::after{display:none}
+.classroom[data-journey-reader-open="false"] .arrivalCopy{position:absolute;left:50%;bottom:max(7dvh,30px);transform:translateX(-50%);padding:0;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.classroom[data-journey-reader-open="false"] .arrivalCopy p,.classroom[data-journey-reader-open="false"] .arrivalCopy h2{display:none}
+.classroom[data-journey-reader-open="false"] .arrivalCopy button{border-radius:28px;background:#20382ce8;color:#fff6e1;border-color:#e6dcc188;box-shadow:0 4px 24px #15281a33;font-size:15px;padding:14px 25px}
+.classroom .curriculum{position:fixed!important;top:78px;right:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 95px);overflow:hidden;z-index:45;margin:0!important}
+.classroom .index.index{max-height:calc(100dvh - 173px)!important}
+@media(max-width:600px){.classroom[data-journey-reader-open="false"] .arrivalCopy button{font-size:14px}.classroom .curriculum{right:10px;width:calc(100vw - 20px)}}
+.backToKit{position:fixed;left:16px;top:12px;z-index:46;width:46px;height:46px;display:grid;place-items:center;background:#1e332cd9;color:#fff7e5;border:1px solid #f3ead34d;border-radius:50%;text-decoration:none;font-size:24px}
+.index :global(.journey-course-progress)>span{background:#3c6947!important}

@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/expertise.webp",
+      "mimeType": "image/webp",
+      "size": 2655564,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Create ONE photoreal cinematic landscape image, widescreen 16:9, based closely on the supplied reference image's specific tropical mountain world, but photographed from a NEW CAMERA LOCATION, not an edited version of the bridge-view composition. First-person eye-level camera standing on a smooth, comfortably walkable compacted warm ochre earth jungle trail, about 30 feet past the far end of the reference bridge and around a small bend, looking BACK OBLIQUELY across the gorge. Foreground MUST predominantly be solid jungle trail ground, not bridge planks; no visible human body. The path curves from the bottom foreground toward the bridge entrance in the middle distance. Through layered foliage the SAME recognizable straight rustic timber bridge is clearly visible behind, seen in three-quarter side view receding diagonally across the gorge: weathered honey-brown plank deck, thick squared wooden top rails, substantial vertical posts, repeating diagonal timber braces, black iron plates and round bolts, exactly matching the reference's materials and construction, no suspension cables. Its two ends are securely anchored into opposing warm stone hillsides, realistic timber engineering and grounded abutments. Beyond the bridge, farther behind on the opposite hillside, a small simple timber ranger station with a modest pitched roof sits firmly on a natural 600-foot-elevation terrace reached by a believable ascending trail. Bridge deck and current arrival trail about 250 feet elevation; turquoise whitewater river down in the rocky ravine at 100 feet elevation, giving a believable 150-foot depth below deck. Show some river through gaps in foliage, not dominating the foreground. Rising behind are forest-clad warm tawny rocky mountains in the same distinctive jagged tropical geology as the reference, the nearer Journey summit 3200 feet and farther taller Expedition summit 4400 feet, with coherent continuous slopes, overlapping ridgelines and small wisps of cloud. No written elevation labels or summit labels. Preserve the reference's real natural late-afternoon golden sunlight from frame right, warm stone terrain, weathered timber architecture, lush varied tropical foliage: large canopy trees, vines, ferns, banana-like leaves, glossy monstera foliage and subtle red tropical flowers. Rich realistic textures, atmospheric depth, natural color and photographic exposure, cinematic but physically plausible. Strong sense of arriving on solid ground and glancing back toward the crossing and distant station. Absolutely no people, no interface, no map graphics, no text, no floating structures, no fantastical terrain. The bridge is in midground behind the foreground trail and screened in places by foliage, not an on-bridge camera view."
+    }
+  ],
+  "ignoredOverrides": []
+}

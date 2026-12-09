@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-09",
+  "medium": "AI-generated source-faithful recompositions, not photography",
+  "provider": "openai",
+  "imageModel": "gpt-image-2",
+  "transport": "local CLI, synchronous image edit",
+  "requestedResolution": "2K",
+  "resolutionHintIgnored": true,
+  "actualDimensions": [
+    1672,
+    941
+  ],
+  "encoding": "Pillow WebP quality=94 method=6",
+  "assets": [
+    {
+      "source": "public/brand/spiritual-gifts-mobile/scene-2.webp",
+      "sourceSha256": "941e91519363cd8c476110e41f9e18d7bfbfcdf6525c9f35d3c83ad673449e86",
+      "output": "public/brand/trail-world/gifts-2.webp",
+      "sha256": "f15f3839cf378f80dd5c446f9f5d76dfd3cb9c5f76d7e224993953fcfd3ed811",
+      "prompt": "Recompose into a crisp photorealistic immersive timber DESIGN Field Kit hut interior in this same lush jungle world. A large cut tree stump table dominates lower foreground with a closed elegant dark green Spiritual Gifts field report on it, unlettered cover for later typography. Back wall has natural artisan carved wood acronym DESIGN and smaller carved Identity Expertise Story Desire Gifts Niche. Open hut windows reveal nearby jungle. No people. Natural realistic lighting rich sharp timber details. Keep landscape 16:9 composition.",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "source": "public/brand/spiritual-gifts-mobile/scene-5.webp",
+      "sourceSha256": "4b29015cbf559412270bcbbf4a733622418f610c9710313b1ffc7b39693a5915",
+      "output": "public/brand/trail-world/gifts-5.webp",
+      "sha256": "c7d3d9e58833f4ec5f9dccde29183afaf9bea737e205671c830fb344e2588cc2",
+      "prompt": "Recompose this scene at actual Camp Circles near a jungle river. Crisp photorealistic cinematic forest at sunset, seated eye level at intimate small campfire foreground, two rustic log benches across the fire in middle ground; beyond them a broad gently flowing river and a timber footbridge clearly visible behind. Jungle banks rise only slightly. Foreground journal stays near viewer lower left, no writing necessary. Thin natural smoke and tiny sparks. No people. Retain warm green forest palette and no cartoon illustration. Landscape 16:9.",
+      "dimensions": [
+        1672,
+        941
+      ]
+    },
+    {
+      "source": "public/brand/spiritual-gifts-mobile/scene-6.webp",
+      "sourceSha256": "ad613b738f1e042db23c2a7f6904e9249e1792e7488cd8e9caf4f16261af2e30",
+      "output": "public/brand/trail-world/gifts-6.webp",
+      "sha256": "2056eae4400f4a16d28eadd8e57b1f333130375d46e5cf83f1c4961e0f7ceb49",
+      "prompt": "Keep this river-overlook perspective but lower the camera to a low rocky river bank just ten feet above water, not a mountain overlook. River is close and broad, distant small timber bridge behind, lush jungle banks and distant mountains. Very crisp photorealistic forest photography style, natural warm daylight, realistic rocks foliage and water, no cartoon appearance. A small closed leather next-step field notebook on foreground rock, no text needed. No people. Landscape 16:9.",
+      "dimensions": [
+        1672,
+        941
+      ]
+    }
+  ],
+  "preserved": [
+    {
+      "path": "public/brand/fruitful-life-360/scene-2.webp",
+      "sha256": "3a624b6555085ce0e23bc68c30f5eabdd29e334023462c510dfba8a425fd7b60"
+    },
+    {
+      "path": "public/brand/fruitful-life-360/scene-3.webp",
+      "sha256": "bd61ebab33723e9d55402ed681bb2e6e6ab1a89b14bc20abaf949a6fc0478f59"
+    },
+    {
+      "path": "public/brand/fruitful-life-360/scene-4.webp",
+      "sha256": "e9ce44c1decc3d48aac3cf87286d334a75b652aa36e14ccef3f6038a12446f38"
+    },
+    {
+      "path": "public/brand/fruitful-life-360/scene-5.webp",
+      "sha256": "18406b0e7ce6018b5a23e66d9faa2d584f778123e57d6a33fcd0c81d0121c215"
+    },
+    {
+      "path": "public/brand/spiritual-gifts-mobile/scene-3.webp",
+      "sha256": "adb97f5c6bb5825d2d9257108333feb6de417329c2ce2fccb1d79a471b130c05"
+    },
+    {
+      "path": "public/brand/spiritual-gifts-mobile/scene-4.webp",
+      "sha256": "cf50ab6581ef98444d1b97e01ee935ed7ac098d4b9f050fa19c520bcb739f656"
+    }
+  ],
+  "enhancement": {
+    "source": "public/brand/spiritual-gifts-mobile/scene-3.webp",
+    "output": "public/brand/trail-world/gifts-3.webp",
+    "sourceSha256": "adb97f5c6bb5825d2d9257108333feb6de417329c2ce2fccb1d79a471b130c05",
+    "sha256": "e9dce904c0d0065887c24ea4af3ff7362899a01700b0ee168eb4f434f77a6ed9",
+    "method": "Pillow UnsharpMask radius=1.05 percent=115 threshold=3; native resolution; WebP quality96 method6"
+  }
+}

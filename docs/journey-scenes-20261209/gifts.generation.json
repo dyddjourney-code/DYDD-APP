@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/gifts.webp",
+      "mimeType": "image/webp",
+      "size": 2456580,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Create ONE photoreal cinematic landscape image, wide 16:9, using the supplied reference image as the exact visual-world reference: same tropical mountain geography, warm ochre/tan jagged natural rock, extremely lush tropical green forest, weathered timber building style wherever architecture is visible, and believable late-afternoon golden sunlight from upper right, softly clouded blue sky and delicate valley mist. This is a completely NEW camera location, NOT a bridge-photo edit. First-person arrival viewpoint at standing eye height on a natural rocky staging ledge at approximately 2700 ft elevation at the base of the final difficult ascent of Journey mountain. Main view looks slightly upward toward the imposing steep Journey summit at 3200 ft, only about 500 vertical feet above the camera: credible rugged climbing face with fissures, ledges, small shrubs and tropical trees clinging to rock. The foreground is a broad realistic warm stone platform, clearly showing neatly laid-out real climbing equipment ready for use: one carefully coiled climbing rope with believable rope thickness and woven sheath, one vented climbing helmet with chin strap, a properly constructed climbing harness with waist belt and two leg loops, several separate realistic metal locking carabiners, and a robust hiking pack with shoulder straps. Gear must have physically accurate shapes, sensible relative sizes, lie naturally on rock, not floating or tangled, no logos or text. Eye-level immersive first-person view without visible body, hands, or people. Composition should reveal the immense lush jungle valley dropping far below through the side of the ledge and beside the ridge, conveying the valley behind and below the arrival location while the climb rises ahead. Preserve geographically consistent relative elevations: river 100 ft, bridge 250 ft, station 600 ft, current camera 2700 ft, Journey summit 3200 ft, distant Expedition summit 4400 ft. Expedition is a higher distant jagged mountain glimpsed off to the side beyond the valley, not confused with the close Journey summit. The river may appear as a very thin turquoise winding glint far below, with at most extremely tiny distant weathered timber infrastructure at the proper low elevations; absolutely no bridge occupying the foreground. Maintain credible vertical scale and atmospheric perspective. Photographic natural lighting, detailed rock grain, botanically believable tropical foliage, cinematic but not fantasy or overprocessed, realistic photographic depth and rich natural colors. No people, no hands, no UI, no map elements, no graphics, no numbers, no labels, no text, no collage."
+    }
+  ],
+  "ignoredOverrides": []
+}

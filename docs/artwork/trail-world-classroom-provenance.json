@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "kind": "Generated source-faithful photorealistic illustrative edit, not photography",
+  "provider": "openai/gpt-image-2 via configured OAuth image capability",
+  "source": "public/brand/spiritual-gifts-mobile/scene-1.webp",
+  "output": "public/brand/trail-world/classroom.webp",
+  "sha256": "ec489c73e3e364049283321786c84d60dbc007265c24510a0665827051edb8b7",
+  "nativeDimensions": [
+    1672,
+    941
+  ],
+  "requestedDimensions": [
+    2048,
+    1152
+  ],
+  "upscaled": false,
+  "approvedChanges": "No instructor, first-person desk, Discovery Classroom wording, crisp natural materials",
+  "deliveryEncoding": "Pillow WebP quality94 at native dimensions",
+  "mobile": {
+    "output": "public/brand/trail-world/classroom-mobile.webp",
+    "nativeDimensions": [
+      941,
+      1672
+    ],
+    "sha256": "16035d9ba5429fb707d3c0442aebe599c57c447ab792fa1c851aabea4b6caab8",
+    "upscaled": false,
+    "purpose": "Portrait camera preserves the complete classroom board, desk and first-person continuity on phones",
+    "deliveryEncoding": "Pillow WebP quality94 native"
+  }
+}

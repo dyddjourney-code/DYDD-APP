@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/field-kit.webp",
+      "mimeType": "image/webp",
+      "size": 2365776,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Generate ONE photoreal cinematic image in landscape 16:9, using the attached reference as the exact tropical mountain world, lighting, vegetation, stone and timber material reference, but an entirely DIFFERENT camera location, not a modification of the bridge view. First-person eye-level arrival perspective INSIDE a small rustic DESIGN Field Kit hut on the ranger station terrace at elevation 600 ft. No people or body parts. Interior is the primary subject: beautifully handcrafted heavy timber posts, exposed mortise-and-tenon joinery and wooden pegs, natural rich brown grain, warm stone foundation and floor, a small simple stump table in foreground. The back wall is clearly visible and has a newly hand-carved wooden learning installation, NOT a printed sign, NOT a graphic overlay. Carve the acronym DESIGN vertically as six large deeply incised wood letters D E S I G N, one per row, with these exact companion words carved beside them in order: 'D   Identity', 'E   Expertise', 'S   Story', 'I   Desire', 'G   Gifts', 'N   Niche'. Preserve that exact intentional letter-word association even where initials do not match. Lettering is legible authentic fresh chisel work directly in solid timber, lighter fresh-cut recesses, realistic bevels, wood fibers, recessed shadows, understated artisan workmanship. A modest wooden lintel can have 'DESIGN Field Kit' incised into it. Open doorway to the right offers a partial glimpse of the same lush tropical jungle with banana leaves, ferns, broadleaf canopy, warm ochre stone terrace and distant jagged golden granite mountains as reference. Geography consistent with station 600ft, bridge 250ft, river 100ft, Journey summit 3200ft and Expedition summit 4400ft; these are spatial context ONLY, do not print elevations or show maps. Bridge and river need not be visible. Real natural warm late-afternoon sunlight enters doorway and gaps, soft bounced indoor light, convincing interior exposure and natural shadow detail, not theatrical artificial lighting. Carefully match reference's real timber architecture, lush foliage and warm rocky terrain. Cinematic immersive architectural photography, 28mm lens, tangible material detail, elegant balanced composition emphasizing carved back wall and stump table with doorway jungle glimpse. No interface, no map graphics, no report page, no paper documents, no people, no pasted typography, no collage."
+    }
+  ],
+  "ignoredOverrides": []
+}

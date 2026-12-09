@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/niche.webp",
+      "mimeType": "image/webp",
+      "size": 2416016,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Create ONE photoreal cinematic landscape image, wide 16:9. Use the supplied reference image as the exact tropical mountain world and visual continuity reference: realistic warm late-afternoon sunlight from right, golden weathered stone crags, lush layered tropical rainforest, turquoise rocky river, rustic weathered timber architecture. This is a completely NEW camera location, NOT an edited bridge viewpoint. First-person standing arrival view at the rocky pinnacle of Journey summit, elevation 3200 feet, LOOKING BACK DOWN across the huge jungle valley just traversed. Eye-level grounded camera on summit, angled downward into immense depth, not drone photography or aerial map. Bare rough ochre summit rock ledge across immediate bottom foreground with cracks and a few low tropical shrubs; steep forested slopes plunge away below it. Far far below, a narrow winding turquoise river on valley floor at elevation 100 feet. A tiny yet identifiable rustic timber bridge at elevation 250 feet crosses the river's narrow gorge, with wooden deck and X-braced timber railings matching the reference, correctly distant and small. A modest rustic timber ranger station with pitched roof sits clearly much lower than camera, on a distant forest valley terrace at elevation 600 feet, sufficiently visible as a small building in a clearing, not a summit structure. Compose bridge and station in open sightlines below camera with coherent connecting terrain and a subtle trail through the valley. To one side beyond the valley rises Expedition peak at 4400 feet, noticeably above this camera's summit elevation, rugged serrated warm stone with jungle-covered lower slopes, matching the original mountain geology. Crucial elevation order: river 100, bridge 250, station 600, camera Journey pinnacle 3200, side peak Expedition 4400 feet. Elevation numbers are conceptual geography ONLY, absolutely no writing or labels. Convey enormous true elevation difference through precipitous foreground drop, receding ridgelines, tiny valley landmarks, natural atmospheric haze and spatially coherent perspective. Preserve the reference's natural golden lighting, blue sky with scattered pale clouds, luminous green broadleaf canopy and weathered golden brown stone, realistic photographic textures and restrained cinematic color. No people, no body parts, no interface, no map graphics, no text, no signs, no altitude labels, no foreground bridge, no oversized buildings, no fantasy structures."
+    }
+  ],
+  "ignoredOverrides": []
+}

@@ -155,11 +155,10 @@
 .environment-route--fireside .fireside-overview-card { background: transparent !important; border-radius: 0 !important; padding: 0 0 32px !important; }
 .environment-route--fireside .fireside-overview-card:nth-child(even) { margin-top: 90px; }
 .environment-route--fireside .fireside-preview-image { overflow: hidden; border-radius: 2px !important; }
-/* Course interiors: a quiet reading desk. Only authored decorative art is
-   suppressed; no blanket img/audio rule can hide companion portraits or players. */
+/* Course interiors: retain authored lesson imagery and visible companion audio. */
 .environment-route--journey :is(.journey-active-lesson, .journey-active-lesson:is(.orientation,.normal,.designid,.pathfinder,.assessment,.completion), .assessment-teaching-card, .journey-teaching-card, .journey-active-workbook) { background: var(--environment-surface) !important; border-radius: 2px !important; box-shadow: none !important; }
 .environment-route--journey .journey-active-body > section { background: transparent !important; }
-.environment-route--journey :is(.journey-lesson-images, .assessment-lesson-image, .designid-lesson-artwork, .designid-authored-artwork, .designid-welcome-artwork, .journey-inline-book, .lesson-body-image) { display: none !important; }
+.environment-route--journey :is(.journey-lesson-images, .assessment-lesson-image, .designid-lesson-artwork, .designid-authored-artwork, .designid-welcome-artwork, .journey-inline-book, .lesson-body-image) { visibility: visible; }
 .environment-route--journey :is(.assessment-lesson-content.with-image, .designid-lesson-content.with-image, .journey-wrap-pilot, .designid-authored-body, .designid-welcome-body) { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
 .environment-route--journey :is(.readable-lesson-body, .lesson-source, .designid-semantic-body) { max-width: 70ch; }
 .environment-route--journey .readable-lesson-body :is(p, li) { font-size: 1.04rem; line-height: 1.9; }

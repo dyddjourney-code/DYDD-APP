@@ -1,4 +1,8 @@
 "use client";
+import { TrailSceneDetails } from "@/components/trail-scene-details";
+import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
+import { DesignPdScene, DesignPdTrail, DesignPdResults, DesignPdStatus, designPdStops } from "@/components/designpd-expedition";
+import designPdStyles from "./designpd-expedition.module.css";
 import { FruitfulLifeTrail, FruitfulLifeScene, FruitfulLifeResults, fruitfulLifeStops } from "@/components/fruitful-life-expedition";
 import { SpiritualGiftsTrail, SpiritualGiftsScene, SpiritualGiftsResults, spiritualGiftsStops } from "@/components/spiritual-gifts-expedition";
 import { CourseTrailNavigation, LessonPacing } from "@/components/course-trail-navigation";
@@ -18,6 +22,8 @@ type AssessmentInsightRow = {
 };
 
 type AssessmentCourseNavigatorProps = {
+  learnerName?: string;
+  designPdPrototype?: boolean;
   spiritualPrototype?: boolean;
   fruitfulImmersive?: boolean;
   immersive?: boolean;
@@ -102,6 +108,8 @@ function renderLessonBodyBlock(
 }
 
 export function AssessmentCourseNavigator({
+  learnerName,
+  designPdPrototype = false,
   spiritualPrototype = false,
   fruitfulImmersive = false,
   immersive = true,
@@ -116,10 +124,12 @@ export function AssessmentCourseNavigator({
   showPersonalization = true,
   showStandaloneLessonLink = true,
 }: AssessmentCourseNavigatorProps) {
-  const sceneEnabled = spiritualPrototype || fruitfulImmersive;
-  const Scene = fruitfulImmersive ? FruitfulLifeScene : SpiritualGiftsScene;
-  const Trail = fruitfulImmersive ? FruitfulLifeTrail : SpiritualGiftsTrail;
-  const sceneStops = fruitfulImmersive ? fruitfulLifeStops : spiritualGiftsStops;
+  const displayName = useTrailLearnerName(learnerName);
+  const designPdImmersive = designPdPrototype && courseSlug === "designpd-alignment";
+  const sceneEnabled = spiritualPrototype || fruitfulImmersive || designPdImmersive;
+  const Scene = designPdImmersive ? DesignPdScene : fruitfulImmersive ? FruitfulLifeScene : SpiritualGiftsScene;
+  const Trail = designPdImmersive ? DesignPdTrail : fruitfulImmersive ? FruitfulLifeTrail : SpiritualGiftsTrail;
+  const sceneStops = designPdImmersive ? designPdStops : fruitfulImmersive ? fruitfulLifeStops : spiritualGiftsStops;
   const [sceneView, setSceneView] = useState<"arrival" | "transition" | "reader">("arrival");
   const workbookOpen = sceneView === "reader";
   const [sceneMapOpen, setSceneMapOpen] = useState(false);
@@ -129,7 +139,7 @@ export function AssessmentCourseNavigator({
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
   const checklist = useCourseProgress(courseSlug, checklistSlugs);
-  const results = (compact = true) => fruitfulImmersive ? <FruitfulLifeResults connected={connected} insights={insights} compact={compact} /> : <SpiritualGiftsResults progress={checklist} compact={true} />;
+  const results = (compact = true) => designPdImmersive ? <DesignPdResults connected={connected} insights={insights} compact={compact} reviewQuery={reviewQuery} /> : fruitfulImmersive ? <FruitfulLifeResults connected={connected} insights={insights} compact={compact} /> : <SpiritualGiftsResults progress={checklist} compact={true} />;
   useEffect(() => {
     if (!savedPosition.roundId) return;
     const requested =
@@ -197,14 +207,16 @@ export function AssessmentCourseNavigator({
     return null;
   }
 
-  const returnToScene = () => {
+  const returnToScene = async () => {
+    if (savedPosition.flush && !await savedPosition.flush()) return false;
     setSceneView("arrival");
     window.requestAnimationFrame(() => document.querySelector(".sg-immersive-environment")?.scrollTo({top:0}));
+    return true;
   };
   const setLesson = async (item: FlatLesson, completedAdvance = false) => {
-    if (spiritualPrototype && checklist.state?.assessmentRequired && !checklist.state.assessmentComplete && item.moduleIndex > 0) return;
-    if (!completedAdvance && !checklist.canVisit(item.lesson.slug)) return;
-    if (savedPosition.flush && !await savedPosition.flush()) return;
+    if (spiritualPrototype && checklist.state?.assessmentRequired && !checklist.state.assessmentComplete && item.moduleIndex > 0) return false;
+    if (!completedAdvance && !checklist.canVisit(item.lesson.slug)) return false;
+    if (savedPosition.flush && !await savedPosition.flush()) return false;
     if (sceneEnabled && item.moduleIndex !== active.moduleIndex) {
       // Enter transition atomically with the destination; never expose a transient
       // "arrival" render before the module effect has installed its hold timer.
@@ -225,6 +237,7 @@ export function AssessmentCourseNavigator({
       activeLessonRef.current?.scrollIntoView({ block: "start" });
       if (sceneEnabled) { const heading = activeLessonRef.current?.querySelector<HTMLElement>("h2"); (activeLessonRef.current?.hidden ? document.querySelector<HTMLElement>(".sg-workbook-toggle") : heading)?.focus({ preventScroll: true }); }
     }, 0);
+    return true;
   };
 
   const toggleModule = (moduleSlug: string) => {
@@ -237,26 +250,44 @@ export function AssessmentCourseNavigator({
 
   return (
     <section
-      className={`journey-course-walkthrough assessment-course-walkthrough assessment-course-${accent}${sceneEnabled ? ` sg-immersive-environment ${workbookOpen ? "sg-workbook-open" : "sg-arrived"}` : ""}`}
+      className={`journey-course-walkthrough assessment-course-walkthrough assessment-course-${accent}${designPdImmersive ? ` ${designPdStyles.environment}` : ""}${sceneEnabled ? ` sg-immersive-environment ${workbookOpen ? "sg-workbook-open" : "sg-arrived"}` : ""}`}
       data-scene-state={sceneEnabled ? sceneView : undefined}
       data-scene-module={sceneEnabled ? active.moduleIndex + 1 : undefined}
       aria-label={`${assessmentLabel} course walkthrough`}
     >
       {sceneEnabled ? <>
         <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${sceneStops[active.moduleIndex].image}")`}} />
-        <div className="sg-environment-bar"><a href={fruitfulImmersive ? "/field-kit#collection-fruitlife-360" : "/field-kit#collection-spiritual-gifts"} aria-label="Back to Field Kit">←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
+        {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
+        {!designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
+        <div className="sg-environment-bar"><a href={designPdImmersive ? completionHref ?? "/trailheads#designpd" : fruitfulImmersive ? "/field-kit#collection-fruitlife-360" : "/field-kit#collection-spiritual-gifts"} aria-label={designPdImmersive ? "Back to DesignPD trailhead" : "Back to Field Kit"}>←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
           <button type="button" className="sg-map-close" onClick={() => sceneMapRef.current?.close()}>Return to place</button>
           {sceneMapOpen && <>
-            <Trail modules={modules} activeModule={active.moduleIndex} progress={checklist} onSelect={index => {
+            <Trail modules={modules} activeModule={active.moduleIndex} progress={checklist} onSelect={async index => {
               const module = modules[index];
               const target = flatLessons.find(item => item.module.slug === module.slug && !checklist.done(item.lesson.slug) && checklist.canVisit(item.lesson.slug)) ?? flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
-              if (target) { sceneMapRef.current?.close(); returnToScene(); void setLesson(target); }
+              if (target && await setLesson(target)) { sceneMapRef.current?.close(); await returnToScene(); }
             }} />
             {results(false)}
           </>}
         </dialog>
-        <Scene moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={() => { if(workbookOpen) { returnToScene(); return; } setSceneView("reader"); window.setTimeout(() => { activeLessonRef.current?.scrollIntoView({block:"start"}); activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true }); }, 0); }} />
+        {designPdImmersive && workbookOpen && <DesignPdStatus activeLesson={activeIndex + 1} totalLessons={flatLessons.length} progress={checklist} connected={connected} insights={insights} reviewQuery={reviewQuery} />}
+        {!checklist.state && checklist.error && <div className="sg-scene-retry" role="alert"><p>{checklist.error}</p><button type="button" onClick={()=>void checklist.reload()}>Retry loading trail</button></div>}
+        <Scene disabled={!checklist.state || checklist.busy} moduleTitle={active.module.title} learnerName={displayName} moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={async () => {
+          if (workbookOpen) { await returnToScene(); return; }
+          if (spiritualPrototype && checklist.state && !checklist.state.assessmentComplete && active.moduleIndex === 0) { window.location.assign("/courses/arrival/spiritual-gifts?desk=1"); return; }
+          if (sceneEnabled) {
+            const first = flatLessons.find(item => item.moduleIndex === active.moduleIndex);
+            if (first && first.lesson.slug !== active.lesson.slug && checklist.canVisit(first.lesson.slug)) {
+              if (!await setLesson(first)) return;
+            }
+          }
+          setSceneView("reader");
+          window.setTimeout(() => {
+            activeLessonRef.current?.scrollIntoView({block:"start"});
+            activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({preventScroll:true});
+          }, 0);
+        }} />
       </> : null}
       <CourseTrailNavigation immersive={immersive} current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
       <aside className="journey-course-index assessment-course-index">
@@ -371,7 +402,7 @@ export function AssessmentCourseNavigator({
               ))}
             </div>
 
-            <CompanionAudioCard collapsible={immersive} moment={active.lesson.companionMoment} />
+            <CompanionAudioCard collapsible={false} moment={active.lesson.companionMoment} />
             {courseSlug === "designpd-alignment" &&
               (["unpacking-your-report", "planning", "deciding", "doing"].includes(active.module.slug)) ? (
               <section className="personal-walkthrough assessment-personal-walkthrough designpd-lesson-tendencies" aria-label="Your saved DesignPD tendencies">

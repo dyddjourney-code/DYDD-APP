@@ -1,0 +1,23 @@
+{
+  "units": "feet above sea level",
+  "kind": "Illustrative shared terrain, not survey data",
+  "locked": {"downstreamRiverExit":100,"rangerStation":600,"waypointArch":750,"journeySummit":3200,"expeditionSummit":4400},
+  "working": {"riverLaunch":400,"riverBridge":250,"designPdHighPoint":1000},
+  "river": [
+    {"scene":"launch","elevation":400,"distanceMiles":0},
+    {"scene":"overview","elevation":360,"distanceMiles":0.8},
+    {"scene":"profile","elevation":320,"distanceMiles":1.5},
+    {"scene":"capacity","elevation":250,"distanceMiles":2.8},
+    {"scene":"integrated","elevation":230,"distanceMiles":3.2},
+    {"scene":"learning","elevation":200,"distanceMiles":3.8},
+    {"scene":"shadow","elevation":160,"distanceMiles":4.4},
+    {"scene":"exit","elevation":100,"distanceMiles":5.5}
+  ],
+  "riverNotes": "Distances establish a plausible overall illustrative gradient (~55 feet/mile); local rapids are short modest shelves and rock channels, never mountain waterfall drops. Distances are art direction, not learner timing or a surveyed trail mileage claim.",
+  "continuity": {
+    "dydd": "Station to Field Kit, bridge crossing toward western mountains, jungle ascent, first viewpoint, sheer Journey face, final gear/climb, summit looking back to station much lower",
+    "designpd": "Same station/Field Kit/bridge approach, west-bank jungle up to1000-foot local viewpoint facing Journey3200/Expedition4400, winding descent via distinct corners to Waypoint750",
+    "gifts": "Station and hut then descending jungle, low service/practice clearing, Camp Circles on raised bank with river/bridge behind, final overlook close to river",
+    "fruitful": "Preserved high east-bank valley scenes near station, compact gentle loop from station600 through clearing/fruit grove/practice shelf, return porch. No mountain summit or new river crossing."
+  }
+}

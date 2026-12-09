@@ -1,3 +1,4 @@
+import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState, spiritualGiftsTeachingModules } from "@/lib/spiritual-gifts/course-state";
 import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { courseCardHref, courseOrigin } from "@/lib/trails/course-origin";
@@ -76,8 +77,9 @@ export default async function LearningCoursePage({
   const spiritualPrototype = Boolean(isSpiritualGifts && await sandbox2SceneReviewEnabled());
   const isFruitLife = course?.slug === "fruitlife-360-formation";
   const fruitfulImmersive = Boolean(isFruitLife && await sandbox2SceneReviewEnabled());
-  const sceneEnabled = spiritualPrototype || fruitfulImmersive;
   const isDesignPd = course?.slug === "designpd-alignment";
+  const designPdPrototype = Boolean(isDesignPd && sandbox2OwnerRuntime() && await sandbox2SceneReviewEnabled());
+  const sceneEnabled = spiritualPrototype || fruitfulImmersive || designPdPrototype;
   const hasIllustratedHeader = isSpiritualGifts || isFruitLife || isDesignPd;
   const headerClass = isDesignPd ? "designpd-course" : isFruitLife ? "fruitlife-course" : "spiritual-gifts-course";
   const trackClass = isDesignPd ? "designpd-top-racetrack" : isFruitLife ? "fruitlife-top-racetrack" : "spiritual-gifts-top-racetrack";
@@ -95,6 +97,7 @@ export default async function LearningCoursePage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
+  const learnerName = String(user?.user_metadata?.full_name || user?.user_metadata?.name || "").trim().slice(0,80);
   const reviewReport =
     (await getHeatherReviewReport(reviewParams)) ??
     (await getNewReviewReport(reviewParams));
@@ -201,6 +204,8 @@ export default async function LearningCoursePage({
       <div id={`${course.slug}-course-player`}>
         <ReflectionCourseShell courseSlug={course.slug} inlineEntry>
           <AssessmentCourseNavigator
+            learnerName={learnerName}
+            designPdPrototype={designPdPrototype}
             spiritualPrototype={spiritualPrototype}
             fruitfulImmersive={fruitfulImmersive}
             immersive={sceneEnabled || !fruitLifeLane}

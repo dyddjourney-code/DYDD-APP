@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/story.webp",
+      "mimeType": "image/webp",
+      "size": 2469228,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Generate ONE photoreal cinematic landscape image, wide 16:9, using the supplied reference image as strict visual-world reference, but with a genuinely different camera location and composition, NOT an edited bridge photograph. First-person eye-height arrival at the first high point of a jungle hiking trail at approximately 1500 feet elevation. Foreground: grounded irregular dusty warm tan stone trail arriving on a natural rocky overlook, detailed real rough rock, small roots, leaf litter and lush tropical foliage framing the edges, believable human eye-level hiking scale, without showing a person or body parts. Absolutely no bridge or bridge railings in foreground. Look out and down across a vast lush tropical valley toward TWO distinct jagged warm-stone mountain peaks: nearer Journey summit 3200 ft on the LEFT, taller Expedition summit 4400 ft farther behind toward center-right. Preserve the reference's recognizable angular golden sandstone-like rocky ridges, dense green rainforest covering lower slopes, real natural late-afternoon warm sunlight from upper right, soft atmospheric depth, scattered clouds in blue sky, and wisps of valley mist. Elevation geography is coherent: river 100 feet deep down in valley, bridge 250 feet and station 600 feet, far below camera 1500 feet; if visible these are extremely small distant details only, with station built of weathered rustic timber consistent with reference, not a dominant building. The river is a distant narrow turquoise winding feature, not immediately below the foreground. Peaks rise substantially above viewpoint and are clearly separated, nearer left peak and taller farther peak behind. Match reference lush broadleaf tropical trees, vines, ferns and banana-like leaves, warm exposed stone terrain, natural restrained colors and authentic photographic lighting. Immersive cinematic photographic landscape, realistic geology and vegetation, fine natural textures, expansive sense of arrival and height. No people, no text, no labels, no numbers, no interface, no map graphics, no illustration, no foreground wooden construction."
+    }
+  ],
+  "ignoredOverrides": []
+}

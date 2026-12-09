@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-09",
+  "source": "public/brand/journey-scenes/identity.webp",
+  "output": "public/brand/trail-world/pd-bridge-coherent.webp",
+  "provider": "openai/gpt-image-2",
+  "kind": "Source-faithful photoreal generated near-bank viewpoint of SAME timber bridge, no suspension cables",
+  "dimensions": [
+    1672,
+    941
+  ],
+  "sha256": "d3ee0397098f770090ae83a5df44c36d0919283f08dbe676994168e1a856e636"
+}

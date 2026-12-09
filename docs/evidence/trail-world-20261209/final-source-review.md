@@ -1,0 +1,55 @@
+# Independent final source review — 2026-12-09
+
+Scope: read-only product source review against `579c1c6`, including untracked integrated components/routes and authorized brief. No build, browser session, network mutation or product edits performed. This file is the only review write. Browser/artwork pixel verification remains with parent.
+
+## Actionable release findings
+
+### 1. P2 — DesignID reader lost the required existing trail count/green progress bar
+
+`components/designid-course-navigator.tsx:229-258` puts **both** the new count/bar and the old course-index count/bar inside the closed map dialog. `:322-342` renders the reader without `CourseTrailNavigation` (removed in this diff) or an equivalent visible count/bar. Consequently reader mode has lesson/module metadata but no persistent lesson trail count/green progress indicator. This directly misses the explicit “reader + drawer” preserved contract. Restore an equivalent compact reader status while retaining the small Map button; do not expand the drawer permanently.
+
+### 2. P2 — Assessment scene Close/Map can conceal unsaved failures without flushing
+
+`components/assessment-course-navigator.tsx:210-213,263-266,272-273`: Close calls `returnToScene()` without awaiting `savedPosition.flush`; map selection closes the dialog and hides the reader **before** `setLesson()` performs its guarded flush at `:217`. A failed flush leaves the learner at an arrival with the old active lesson and hides the save error inside the reader. Continue then awaits `setLesson(first)` but unconditionally opens reader at `:278-281` even when the attempted reset returned early on save failure. Keep the reader visible until flush succeeds, and make selection/opening depend on a success result.
+
+Historical distinction: unguarded `returnToScene` and map-before-flush order already exist in baseline `579c1c6`; this is inherited for Gifts/Fruitful, newly propagated to DesignPD by this release. Unlike DesignID/Journey Close, this path does not meet the preserved flush behavior. Hidden assessment reader remains mounted, so this is **not proven draft deletion**; it is an error-visibility/flush-contract risk.
+
+### 3. P2 — New report resolver chooses a quick snapshot instead of an available full Gifts/Fruitful report
+
+`app/courses/report/[trail]/page.tsx:17-22` immediately sends every eligible Gifts/Fruitful snapshot to `...?view=snapshot`. `app/api/artifacts/[snapshotId]/download/route.ts:135-148` explicitly labels that page “a quick summary … not your full PDF report.” For Fruitful this also bypasses the ready-session/full-report fallback whenever any snapshot exists. The target is genuine owned result data, not fabricated results, but “Open my report” no longer opens the saved full report even where one is available. If full report opening is intended by acceptance, prefer the owned full artifact/native report and retain snapshot as an honest fallback. No authorization bypass was found in the target handlers.
+
+## Security and side-effect findings (not new critical blockers)
+
+- **Report GET is not strictly read-only at the database layer.** New route `app/courses/report/[trail]/page.tsx:15` (also arrival `:16`) calls `getAssessmentSnapshotsForUser`, which calls `findOrAttachParticipant` at `lib/assessments/student-context.ts:302`; the helper claims an unowned exact-email participant using an UPDATE at `:282-291`. This is an inherited, conditional identity-attachment behavior exposed through another GET, not assessment submission, report generation, or email. Use a non-claiming lookup if the new route must be observational. Report DesignID/PD target uses the existing owned saved HTML preview; Gifts/Fruitful `view=snapshot` returns before PDF recovery. Following the separate Download PDF link can reach inherited archive/persist/provider recovery behavior; do not describe that downstream path as universally mutation-free.
+- **Profile authorization/display:** `components/trail-classroom-welcome.tsx:5-12` fetches `/api/profile` without preview query credentials and displays only a trimmed name via React text. `app/api/profile/route.ts:14-22` authenticates and filters by `user_id`. No display-name-to-authorization coupling or HTML injection found. Blank profile display_name overwrites the metadata fallback (`:7`), so a learner with no saved profile name may lose a legitimate welcome name; cosmetic only. Preview learners may correctly get no personal name, not a fabricated preview identity.
+- **Host isolation:** new arrival/report routes call `sandbox2SceneReviewEnabled` before auth/data lookup; DesignPD scene additionally requires `sandbox2OwnerRuntime`. `lib/basecamp/scene-host.ts:3-7` checks sandbox environment, rejects a mismatched configured Vercel project, and limits host to exact Sandbox2 or non-Vercel loopback. DesignID/Journey navigator presentation changes themselves are unconditional in their existing routes; isolation therefore also relies on the authorized Sandbox2-only deployment, not universal component feature gates. No production deployment or cross-project writes were performed during review.
+- **Fruitful fallback ownership caution:** new report route `:20-22` uses inherited email-only `getFruitLifeDashboardSessions` (`lib/fruitlife360/dashboard.ts:173-174`), unlike the stricter creator/participant ownership logic in course eligibility. Resolver only redirects and downstream report must independently authorize; no report-byte exposure established here. Prefer returning the exact already-authorized completed session from eligibility rather than selecting another email match.
+
+## Preservation and source checks
+
+- DesignID defines nine stops covering 13 stable lesson slugs, including three launch foundations and three exit lessons (`components/designid-course-navigator.tsx:21-31`). No curriculum source file changes appear in the reviewed diff. Reader still includes authored lesson body, original lesson-image paths, reflections and completion controls.
+- Journey preserves source body/reflection rendering and restores original media in the reader; first module lesson is explicitly selected by arrival Continue (`components/journey-course-navigator.tsx:316,347`). DesignID Continue chooses the first lesson represented by the stop (`:199-201`). Assessment Continue explicitly resets to the represented module’s first accessible lesson (`:275-279`). This also intentionally rewinds on reopening a multi-lesson scene; confirm that is the accepted first-lesson-arrival rule, not a newly promised resume behavior.
+- DesignID and Journey Close await flush (`:194-197` and `components/journey-course-navigator.tsx:318-322`). Completed assessment arrival bypass checks eligibility, plus DesignPD course access, before rendering the classroom (`app/courses/arrival/[trail]/page.tsx:17-18`). Desk Start merely changes local stage; no assessment completion is invented.
+- Map drawers are initially closed, not permanent overlays. DesignID uses a modal dialog and round Map; Journey uses initially-hidden curriculum drawer and round Map. Journey toolbar currently says module position (`components/journey-course-navigator.tsx:332-335`) while its drawer gives lesson position (`:374-375`); if exact existing lesson-count semantics are required, change toolbar to lesson position as well.
+
+## Scene-art registration review limits / concrete source concern
+
+- DesignID scene source plane and contained report-book layer share one positioned image plane; masks remain clipped to stationary plane with only flow layers animated. The overview additionally renders a **second**, independent `reportCover` SVG at `components/designid-course-navigator.tsx:217`, while `:215` already renders `TrailReportBook`. One uses a 1536×1024 coordinate system, the other 1200×800 with different transform values (`components/trail-report-book.tsx:6`). This is a concrete duplicate cover-lettering registration risk: verify the overview crop at desktop/mobile and retain one intended lettering treatment if they collide. Not declared a visual blocker without parent pixel QA.
+- `components/trail-scene-details.tsx:47-51` represents landscape Gifts sources as a 1200×675 SVG but sizes its canvas to 1672/941. These ratios are nearly, not exactly, equal; likely subpixel rather than a material defect. Its generic `source` still points to old mobile Gifts image for modules 1/4/5, but those stops do not enter the moving-leaf branch, so this does not currently cause stale source-patch animation. No speculative blocker raised.
+- Shared classroom asset is referenced consistently; no instructor can be validated solely from source filenames/alt text. Exact desk lettering, cover registration, leaf/ant placement and fixed-rock animation require the parent’s active browser/art QA.
+
+## Verdict
+
+No new critical security bypass or proven curriculum/reflection deletion found. Resolve DesignID missing reader progress and decide full-report versus snapshot behavior before calling all explicit acceptance contracts complete. Address the inherited assessment hide-before-flush behavior now shared with DesignPD, or explicitly retain it as an acknowledged regression risk. This review does not replace parent browser QA.
+
+
+## Parent resolutions, before release
+
+- Added visible compact DesignID reader lesson count and green saved-progress bar; drawer remains initially closed.
+- Assessment Close now awaits flush and stays in reader on failure. Map selection awaits successful guarded setLesson before closing/hiding. Continue resets first lesson only after success.
+- Report resolver now prefers existing exact-owned archived full PDF through read-only signed URL. Existing full DesignID/PD saved HTML and clearly labeled genuine snapshot quick-view remain honest fallback when no archived PDF exists; full-PDF action retained.
+- New arrival/report GETs use new observational readOnlyTrailReports helper, matching userowned/unclaimedexactemailparticipant predicates WITHOUT claiming/updating participants. Removed email-only Fruitful session fallback.
+- Removed duplicate DesignID cover SVG; one source-registered leather cover remains. Blank profile no longer overwrites legitimate metadata fallback. Journey toolbar now uses lesson position (outof71), matching established count semantics.
+- Separate actual-owner validation confirmed reflectionroundlatestupdate17:15:33 andparticipantSep14 unchanged during first18:36–18:41QA; all6earlierrecordhashesexactmatch. Subsequent QA also intercepts reflectionGET to avoid legacy metadata recovery, alongside progressGET and every nonGET.
+
+Final hardening: Gifts Further Study and What's Next now use selected authored lesson notes, with native phone book access for physically cropped props. Exact-owned completed session-only Fruitful reports use ready saved artifacts directly, without calling provider-refresh/recovery routes. Observational report identity/path/status/HTTPS regression fixture PASS; no write method is available in that fixture. Clean classroom/book rerun626 checks PASS.

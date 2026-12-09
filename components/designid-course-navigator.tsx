@@ -1,5 +1,9 @@
 "use client";
-import { CourseTrailNavigation, LessonPacing } from "@/components/course-trail-navigation";
+import { TrailReportBook } from "@/components/trail-report-book";
+import { useTrailLearnerName } from "@/components/trail-classroom-welcome";
+import styles from "./designid-river-scenes.module.css";
+import { TrailClassroomWelcome } from "@/components/trail-classroom-welcome";
+import { LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls } from "@/components/course-progress";
 import { DesignIdAuthoredBody } from "@/components/designid-authored-body";
 import { DesignIdWelcomeBody } from "@/components/designid-welcome-body";
@@ -12,6 +16,21 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CompanionMoment } from "@/lib/courses/companion-moments";
 import { CompanionAudioCard } from "@/components/companion-audio-card";
+
+
+/** Nine arrivals, never a replacement curriculum: all thirteen stable lessons remain. */
+export const designIdRiverStops = [
+  { id: "classroom", title: "Welcome to DesignID", image: "/brand/trail-world/classroom.webp", alt: "A clear, welcoming Discovery Classroom with an empty learner desk and no instructor", elevation: 600, lessons: ["welcome-to-designid"] },
+  { id: "launch", title: "The river launch", image: "/brand/designid-river/launch.webp", alt: "Yellow rafts, paddles, helmets and life vests prepared beside the turquoise jungle river", elevation: 400, lessons: ["biblical-foundation", "saved-by-grace", "on-purpose-for-purpose"] },
+  { id: "overview", title: "A quiet place to unpack your report", image: "/brand/designid-river/overview.webp", alt: "A representative report cover rests on a raft seat on calm water between jungle and mountains", elevation: 360, lessons: ["what-is-in-the-report"] },
+  { id: "profile", title: "The first river bend", image: "/brand/designid-river/profile.webp", alt: "The raft approaches gentle category one rapids around the first bend", elevation: 320, lessons: ["your-design-profile"] },
+  { id: "capacity", title: "Beneath the bridge", image: "/brand/designid-river/capacity.webp", alt: "Category two whitewater beneath the valley's timber footbridge", elevation: 250, lessons: ["reflection-capacity"] },
+  { id: "integrated", title: "Calm beyond the bridge", image: "/brand/designid-river/integrated.webp", alt: "Quiet river with the bridge and its rapids now behind the raft", elevation: 230, lessons: ["integrative-reflections"] },
+  { id: "learning", title: "Beside Camp Circles", image: "/brand/designid-river/learning.webp", alt: "Side view of a raft beneath Camp Circles on the higher jungle bank", elevation: 200, lessons: ["learning-and-contribution"] },
+  { id: "shadow", title: "Through the whitewater", image: "/brand/designid-river/shadow.webp", alt: "A raft navigates technical category four whitewater over a modest river drop, not a mountain waterfall", elevation: 160, lessons: ["shadow-reflections"] },
+  { id: "exit", title: "The river opens ahead", image: "/brand/designid-river/exit.webp", alt: "Calm downstream water with the distant bridge, mountains on the left and jungle on the right", elevation: 100, lessons: ["beautiful-journey", "exploring-the-dydd-ecosystem", "call-to-arms"] },
+] as const;
+function riverStop(slug: string) { return designIdRiverStops.find(stop => (stop.lessons as readonly string[]).includes(slug)) ?? designIdRiverStops[0]; }
 
 type DesignIdLessonView = {
   authored?: boolean;
@@ -64,6 +83,19 @@ export function DesignIdCourseNavigator({
   reflectionQuestions,
   reviewQuery,
 }: DesignIdCourseNavigatorProps) {
+  const [readerOpen, setReaderOpen] = useState(false);
+  const [reportFocus, setReportFocus] = useState<string[]>([]);
+  const mapDialog = useRef<HTMLDialogElement>(null);
+  const continueButton = useRef<HTMLButtonElement>(null);
+  // This is the already-personalized, authenticated source, not invented scores.
+  useEffect(() => {
+    const welcome = modules.flatMap(module => module.lessons).find(lesson => lesson.slug === "welcome-to-designid");
+    const doc = new DOMParser().parseFromString(welcome?.bodyHtml ?? "", "text/html");
+    setReportFocus(Array.from(doc.querySelectorAll(".designid-welcome-snapshot dl > div"))
+      .map(row => `${row.querySelector("dt")?.textContent ?? ""}: ${row.querySelector("dd")?.textContent ?? ""}`)
+      .filter(text => !/not available|{{|pending/i.test(text)));
+  }, [modules]);
+  const displayName = useTrailLearnerName();
   const flatLessons = useMemo(() => flattenModules(modules), [modules]);
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
@@ -118,14 +150,18 @@ export function DesignIdCourseNavigator({
   const next =
     activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
   const progress = checklist.percent;
+  const stop = riverStop(active?.lesson.slug ?? "");
 
   if (!active) {
     return null;
   }
 
-  const setLesson = async (item: FlatDesignIdLesson, completedAdvance = false) => {
+  const setLesson = async (item: FlatDesignIdLesson, completedAdvance = false, openAtStop = false, holdArrival = false) => {
     if (!completedAdvance && !checklist.canVisit(item.lesson.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
+    const changesScene = riverStop(item.lesson.slug).id !== stop.id;
+    setReaderOpen(!holdArrival && (openAtStop || (!changesScene && readerOpen)));
+    mapDialog.current?.close();
     setActiveSlug(item.lesson.slug);
     savedPosition.recordPosition?.(item.lesson.slug);
     try {
@@ -140,7 +176,10 @@ export function DesignIdCourseNavigator({
         : [...current, item.module.slug],
     );
     window.setTimeout(() => {
-      activeLessonRef.current?.scrollIntoView({ block: "start" });
+      if (!holdArrival && (openAtStop || (!changesScene && readerOpen))) {
+        activeLessonRef.current?.scrollIntoView({ block: "start" });
+        activeLessonRef.current?.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
+      } else continueButton.current?.focus({ preventScroll: true });
     }, 0);
   };
 
@@ -152,12 +191,58 @@ export function DesignIdCourseNavigator({
     );
   };
 
+  const closeReader = async () => {
+    if (savedPosition.flush && !await savedPosition.flush()) return;
+    setReaderOpen(false);
+    window.setTimeout(() => continueButton.current?.focus({ preventScroll: true }), 0);
+  };
+  const openReader = () => {
+    const first = flatLessons.find(item => item.lesson.slug === stop.lessons[0]);
+    if (first) void setLesson(first, false, true);
+  };
+  const reportHref = "/courses/report/designid";
+
   return (
     <section
-      className={`journey-course-walkthrough designid-course-walkthrough ${active.lesson.slug === "welcome-to-designid" || active.lesson.authored ? "designid-welcome-walkthrough" : ""}`}
+      className={`${styles.course} journey-course-walkthrough designid-course-walkthrough ${active.lesson.slug === "welcome-to-designid" || active.lesson.authored ? "designid-welcome-walkthrough" : ""}`}
       aria-label="DesignID course walkthrough"
+      data-designid-stop={stop.id}
+      data-reader-open={readerOpen}
     >
-      <CourseTrailNavigation current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
+      <div className={styles.world}>
+        <div className={styles.imagePlane} key={stop.id}>
+          <picture>{stop.id === "classroom" ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={stop.image} alt="" fetchPriority="high" /></picture>
+          {!readerOpen && stop.id === "overview" && <TrailReportBook trail="designid" learnerName={displayName} contained />}
+          {stop.id === "classroom" && <TrailClassroomWelcome trail="DesignID" />}
+          {stop.id !== "classroom" && <div className={styles.waterMask} data-water={stop.id}><div className={styles.waterFlow} /><div className={styles.foam} /></div>}
+        </div>
+      </div>
+      <a className={styles.back} href="/field-kit#collection-designid" aria-label="Back to Field Kit">←</a>
+      <button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button>
+      {!readerOpen && <section className={styles.arrival} aria-label={stop.title} aria-description={stop.alt}>
+        <p>DesignID · {stop.title}</p>
+        <button ref={continueButton} className={styles.continueButton} type="button" disabled={!checklist.state || checklist.busy || !checklist.canVisit(stop.lessons[0])} onClick={openReader}>Continue with {stop.id === "launch" || stop.id === "exit" ? active.module.title.replace(/^Module\s+\d+:\s*/i, "") : flatLessons.find(item => item.lesson.slug === stop.lessons[0])?.lesson.title}</button>
+        {!checklist.state && <span role="status">{checklist.error || "Loading your saved trail…"}</span>}
+        {checklist.error && <button type="button" onClick={() => void checklist.reload()}>Retry loading trail</button>}
+      </section>}
+      <dialog ref={mapDialog} id="designid-river-map" className={styles.mapDialog} aria-labelledby="designid-map-title" onClick={event => { if (event.target === event.currentTarget) mapDialog.current?.close(); }}>
+        <header className={styles.mapHeading}><h2 id="designid-map-title">Your DesignID river trail</h2><button type="button" aria-label="Close map" onClick={() => mapDialog.current?.close()}>×</button></header>
+        <p>Your trail {activeIndex + 1}/{flatLessons.length} · {checklistSlugs.filter(slug => checklist.done(slug)).length} completed</p>
+        <div className={styles.progress} role="progressbar" aria-label="Saved lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div>
+        <section className={styles.results} aria-label="Your connected DesignID results">
+          <strong>{reportFocus.length ? "Assessment completed · results connected" : "Your DesignID results"}</strong>
+          {reportFocus.length ? reportFocus.map(item => <p key={item}>{item}</p>) : <p>Open your Field Kit to view your saved results. No report values are assumed here.</p>}
+          <a href={reportHref}>Open my report</a>
+        </section>
+        <figure className={styles.geography}><img src="/brand/designid-river/source-route.png" alt="Original DesignID topographic route through the river valley, bridge and Camp Circles" /><p>Classroom 600 ft · Launch 400 ft · Bridge 250 ft · Downstream exit 100 ft</p></figure>
+        <ol className={styles.stopList} aria-label="Nine scene stops">{designIdRiverStops.map((scene, index) => {
+          const first = flatLessons.find(item => item.lesson.slug === scene.lessons[0]);
+          const done = scene.lessons.every(slug => checklist.done(slug));
+          const available = Boolean(first && checklist.canVisit(first.lesson.slug));
+          const status = !checklist.state ? checklist.error ? "Unavailable" : "Loading" : done ? "Completed" : available ? checklist.state.reviewAllLessons ? "Review" : "Ready" : "Locked";
+          return <li key={scene.id}><button type="button" aria-current={scene.id === stop.id ? "step" : undefined} disabled={!available || checklist.busy} onClick={() => { if (first) { void setLesson(first, false, false, true); } }}><span>{index + 1}. {scene.title}</span><small>{status} · {scene.lessons.length} {scene.lessons.length === 1 ? "lesson" : "lessons"} · {scene.elevation} ft</small></button></li>;
+        })}</ol>
+
       <aside className="journey-course-index designid-course-index">
         <div className="journey-course-index-heading">
           <p className="section-label">Course menu</p>
@@ -233,9 +318,12 @@ export function DesignIdCourseNavigator({
           })}
         </div>
       </aside>
-      </CourseTrailNavigation>
+      </dialog>
 
-      <article
+      {readerOpen && <button type="button" className={styles.closeReader} onClick={() => void closeReader()}>Close lesson</button>}
+
+      {readerOpen && <div className={styles.readerProgress}><strong>Your trail {activeIndex + 1}/{flatLessons.length}</strong><span>{checklistSlugs.filter(slug=>checklist.done(slug)).length} lessons completed</span><div role="progressbar" aria-label="Saved DesignID lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{width:`${progress}%`}} /></div></div>}
+      {readerOpen && <article
         className={`journey-active-lesson designid designid-active-lesson ${active.lesson.slug === "welcome-to-designid" ? "designid-welcome-lesson" : ""}`}
         ref={activeLessonRef}
       >
@@ -244,7 +332,7 @@ export function DesignIdCourseNavigator({
             <p className="section-label">
               Module {active.moduleIndex + 1} / Lesson {active.lessonIndex + 1}
             </p>
-            <h2>{active.lesson.title}</h2>
+            <h2 tabIndex={-1}>{active.lesson.title}</h2>
 
           </div>
           <div className="journey-active-meta">
@@ -273,7 +361,7 @@ export function DesignIdCourseNavigator({
               ))}
             </div>
 
-            <CompanionAudioCard collapsible moment={active.lesson.companionMoment} />
+            <CompanionAudioCard moment={active.lesson.companionMoment} />
 
             {active.lesson.slug === "welcome-to-designid" ? <DesignIdWelcomeBody bodyHtml={active.lesson.bodyHtml} image={active.lesson.images[0]} /> : active.lesson.authored ? <DesignIdAuthoredBody bodyHtml={active.lesson.bodyHtml} images={active.lesson.images} compactIntro={active.lesson.slug === "your-design-profile"} capacityIntro={active.lesson.slug === "reflection-capacity"} /> : <div className="assessment-lesson-content designid-lesson-content with-image">
               <section className="lesson-source readable-lesson-body designid-clean-lesson" aria-label="Lesson body">
@@ -320,7 +408,7 @@ export function DesignIdCourseNavigator({
           <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref={withReview("/journey", reviewQuery)} />
 
         </footer>
-      </article>
+      </article>}
     </section>
   );
 }

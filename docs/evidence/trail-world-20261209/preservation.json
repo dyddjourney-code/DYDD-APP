@@ -1,0 +1,237 @@
+{
+  "baselineRef": "579c1c6c052779cb879a78ff64e242ea6df45850",
+  "head": "579c1c6c052779cb879a78ff64e242ea6df45850",
+  "capturedAt": "2026-12-09T19:19:22.136Z",
+  "preservation": [
+    {
+      "trail": "journey",
+      "modules": 8,
+      "lessons": 71,
+      "sceneCount": 8,
+      "stableOrder": true,
+      "changed": [],
+      "baselineHash": "ce47c72eab1feaabeafe5c6498872bd1ca87559b761ac8e0c629e9022073c4d5",
+      "workingHash": "ce47c72eab1feaabeafe5c6498872bd1ca87559b761ac8e0c629e9022073c4d5"
+    },
+    {
+      "trail": "designid-foundations",
+      "modules": 3,
+      "lessons": 13,
+      "sceneCount": 9,
+      "stableOrder": true,
+      "changed": [],
+      "baselineHash": "102ef84e6794392074b448d89df384ed97bf86c5dbc9636ed2b19fd41a04609c",
+      "workingHash": "102ef84e6794392074b448d89df384ed97bf86c5dbc9636ed2b19fd41a04609c"
+    },
+    {
+      "trail": "designpd-alignment",
+      "modules": 8,
+      "lessons": 23,
+      "sceneCount": 8,
+      "stableOrder": true,
+      "changed": [],
+      "baselineHash": "23236adce5c688bb3547ca6e63fdcb6b5fe6bb6d1135fa3bcd7435b751af28dc",
+      "workingHash": "23236adce5c688bb3547ca6e63fdcb6b5fe6bb6d1135fa3bcd7435b751af28dc"
+    },
+    {
+      "trail": "spiritual-gifts-service",
+      "modules": 6,
+      "lessons": 12,
+      "sceneCount": 6,
+      "stableOrder": true,
+      "changed": [],
+      "baselineHash": "59babab2549487d55178761a22bd1850fc4a3428174772b5a226ac1267a74c64",
+      "workingHash": "59babab2549487d55178761a22bd1850fc4a3428174772b5a226ac1267a74c64"
+    },
+    {
+      "trail": "fruitlife-360-formation",
+      "modules": 5,
+      "lessons": 19,
+      "sceneCount": 5,
+      "stableOrder": true,
+      "changed": [],
+      "baselineHash": "e2ae01f110dceb3331c394a75c1c003d2b7ca08083dccae580b87d05ef591d0e",
+      "workingHash": "e2ae01f110dceb3331c394a75c1c003d2b7ca08083dccae580b87d05ef591d0e"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "file": "lib/courses/companion-moments.ts",
+      "baseline": "86390371df5146412a6b334a7ee8e06edd0834920c843813369c264b6f65ac36",
+      "working": "86390371df5146412a6b334a7ee8e06edd0834920c843813369c264b6f65ac36"
+    },
+    {
+      "file": "lib/courses/course-catalog.ts",
+      "baseline": "905c0234f37213f3dabfaded3e975a76698517a6d84701457321a10792e6a781",
+      "working": "905c0234f37213f3dabfaded3e975a76698517a6d84701457321a10792e6a781"
+    },
+    {
+      "file": "lib/courses/course-companion-moment-data.ts",
+      "baseline": "d937410b0d162717f0bf7865c61e80b029f0ae4d7f42ae919d3a4497119d9fc7",
+      "working": "d937410b0d162717f0bf7865c61e80b029f0ae4d7f42ae919d3a4497119d9fc7"
+    },
+    {
+      "file": "lib/courses/designid-authored-lessons.ts",
+      "baseline": "a4fccb7e78addf3ba0512e0c6547bbed5670f9f896985befab7261f93d98d817",
+      "working": "a4fccb7e78addf3ba0512e0c6547bbed5670f9f896985befab7261f93d98d817"
+    },
+    {
+      "file": "lib/courses/designid-authored-personalization.ts",
+      "baseline": "95d32d51f85c58ccc3bad3994175981d5e8cc134e3914ed55d5f66a311233705",
+      "working": "95d32d51f85c58ccc3bad3994175981d5e8cc134e3914ed55d5f66a311233705"
+    },
+    {
+      "file": "lib/courses/designid-foundations.ts",
+      "baseline": "f1355d5694f3f2786f01fd6bb9f6c0fc57eded6a2c9e0f6abc06dffdd840a640",
+      "working": "f1355d5694f3f2786f01fd6bb9f6c0fc57eded6a2c9e0f6abc06dffdd840a640"
+    },
+    {
+      "file": "lib/courses/designid-lesson-presentation.ts",
+      "baseline": "ccf35b616b56ba18a12ebf2932b355c5ab3782038f1aab5a5789bddc49fa66a9",
+      "working": "ccf35b616b56ba18a12ebf2932b355c5ab3782038f1aab5a5789bddc49fa66a9"
+    },
+    {
+      "file": "lib/courses/designid-reflection-prompts.ts",
+      "baseline": "3d76a834a927dcc839b4215d3d514f33e250df1233570b618a4c2f64c9dfc23f",
+      "working": "3d76a834a927dcc839b4215d3d514f33e250df1233570b618a4c2f64c9dfc23f"
+    },
+    {
+      "file": "lib/courses/designid-source-html.ts",
+      "baseline": "3466fc9e2b52bea424402f207fb6ae40b5dc063f651819ce9223f11249c85a53",
+      "working": "3466fc9e2b52bea424402f207fb6ae40b5dc063f651819ce9223f11249c85a53"
+    },
+    {
+      "file": "lib/courses/designid-welcome.ts",
+      "baseline": "79e3019aae497b1547d2dcd7e98aa079e429e0ee97f7b05b92f1bec80b0ef878",
+      "working": "79e3019aae497b1547d2dcd7e98aa079e429e0ee97f7b05b92f1bec80b0ef878"
+    },
+    {
+      "file": "lib/courses/designpd-alignment.ts",
+      "baseline": "1e4a22002d99c2a7c6fed960e162185de8c30301dba54c40d20950fdcf346b91",
+      "working": "1e4a22002d99c2a7c6fed960e162185de8c30301dba54c40d20950fdcf346b91"
+    },
+    {
+      "file": "lib/courses/fruitlife-360-formation.ts",
+      "baseline": "4cefec2bc019d19d29b4600cb5d6dbc43a37027db369bb17dbcbb7aedc985b3f",
+      "working": "4cefec2bc019d19d29b4600cb5d6dbc43a37027db369bb17dbcbb7aedc985b3f"
+    },
+    {
+      "file": "lib/courses/mobile-comparison-tables.ts",
+      "baseline": "2a709df1bc8f240114f7d8f022a4342262a7e8beb1f7a9e0f9dae864e4bdd021",
+      "working": "2a709df1bc8f240114f7d8f022a4342262a7e8beb1f7a9e0f9dae864e4bdd021"
+    },
+    {
+      "file": "lib/courses/personalization.ts",
+      "baseline": "e8aab0189cada466c8a395a06277a04168d1dbb71a742ed449dfc5b36af4b6f7",
+      "working": "e8aab0189cada466c8a395a06277a04168d1dbb71a742ed449dfc5b36af4b6f7"
+    },
+    {
+      "file": "lib/courses/spiritual-gifts-service.ts",
+      "baseline": "96a5d716638e4f3c963e0e41d56dd088da732f77631db296ec6c4c4cf7cb200e",
+      "working": "96a5d716638e4f3c963e0e41d56dd088da732f77631db296ec6c4c4cf7cb200e"
+    },
+    {
+      "file": "lib/journey/applied-capacity.ts",
+      "baseline": "cdd0b97c6a2fa5ea0ef8eae2d6696d07ff0f67e30fc0b4e36d3be3f93ea67ae4",
+      "working": "cdd0b97c6a2fa5ea0ef8eae2d6696d07ff0f67e30fc0b4e36d3be3f93ea67ae4"
+    },
+    {
+      "file": "lib/journey/design-reflections-love-care.ts",
+      "baseline": "344dd65c1b311b8884984c7973db5ec6002a9d2abedc0c25880111f777d731e1",
+      "working": "344dd65c1b311b8884984c7973db5ec6002a9d2abedc0c25880111f777d731e1"
+    },
+    {
+      "file": "lib/journey/designid-snapshot.ts",
+      "baseline": "720d9a160464790f9add1df10d244af279e55a5c1578c793b6b4101a8c17a59e",
+      "working": "720d9a160464790f9add1df10d244af279e55a5c1578c793b6b4101a8c17a59e"
+    },
+    {
+      "file": "lib/journey/dydd-course-outline.ts",
+      "baseline": "f2f3fb731c69c9c202770ed8b51a45f94fb657de75e6942c24178197146ca061",
+      "working": "f2f3fb731c69c9c202770ed8b51a45f94fb657de75e6942c24178197146ca061"
+    },
+    {
+      "file": "lib/journey/dydd-journey.ts",
+      "baseline": "650242054fcbe58b9cca158024e06c719189670c1c5f9a33ffcce120bc43d0c8",
+      "working": "650242054fcbe58b9cca158024e06c719189670c1c5f9a33ffcce120bc43d0c8"
+    },
+    {
+      "file": "lib/journey/expertise-lessons.ts",
+      "baseline": "ae9583ab30d0a5439821e996c015152ef08827ae4a81eeaca2b85ce4bc6ad790",
+      "working": "ae9583ab30d0a5439821e996c015152ef08827ae4a81eeaca2b85ce4bc6ad790"
+    },
+    {
+      "file": "lib/journey/facilitator-playbook.ts",
+      "baseline": "4c460d374d1a30ceb908859cf6086daf9094b7b0940d02e4156054455aa7b8ad",
+      "working": "4c460d374d1a30ceb908859cf6086daf9094b7b0940d02e4156054455aa7b8ad"
+    },
+    {
+      "file": "lib/journey/identity-believers-care.ts",
+      "baseline": "c9f06c2b78436a22c1f322084c9864f67db827e00883349c5b392cd30059f9c3",
+      "working": "c9f06c2b78436a22c1f322084c9864f67db827e00883349c5b392cd30059f9c3"
+    },
+    {
+      "file": "lib/journey/one-another-care.ts",
+      "baseline": "3e44a972c0232df0981d638624e40ede6d933f5a54d7befd861f805561ad1a1a",
+      "working": "3e44a972c0232df0981d638624e40ede6d933f5a54d7befd861f805561ad1a1a"
+    },
+    {
+      "file": "lib/journey/pathfinder.ts",
+      "baseline": "555c40da90a79ca01e58fc7519966564f1e8df78c2bfa2dc987b13250eb520de",
+      "working": "555c40da90a79ca01e58fc7519966564f1e8df78c2bfa2dc987b13250eb520de"
+    },
+    {
+      "file": "lib/journey/review-lessons.ts",
+      "baseline": "bf7a900df404e1ffc834b6417adbe67242bfa535b8a7a1bf832231c108117475",
+      "working": "bf7a900df404e1ffc834b6417adbe67242bfa535b8a7a1bf832231c108117475"
+    },
+    {
+      "file": "lib/journey/spiritual-gifts-snapshot.ts",
+      "baseline": "bb5fdcc6d43b5a9a46bc2e85773016df846639c4e587ab87e0041be60f41b592",
+      "working": "bb5fdcc6d43b5a9a46bc2e85773016df846639c4e587ab87e0041be60f41b592"
+    },
+    {
+      "file": "lib/journey/who-whose-care.ts",
+      "baseline": "c78a1dfefb5cc2c16c5fb26b0f0b7fe6e4f47ebbb72dda36e5e5334c4f714237",
+      "working": "c78a1dfefb5cc2c16c5fb26b0f0b7fe6e4f47ebbb72dda36e5e5334c4f714237"
+    },
+    {
+      "file": "lib/journey/workbook-experience.ts",
+      "baseline": "62670065da73ee4dea86fe310f8ef66ead56fd9016a3a7e6f62d3c06da6d9f14",
+      "working": "62670065da73ee4dea86fe310f8ef66ead56fd9016a3a7e6f62d3c06da6d9f14"
+    },
+    {
+      "file": "lib/reflections/catalog.ts",
+      "baseline": "af5349d5c0be2e8a494750c3443f0a3c9f8117c86b399f326a1951aa0838f87b",
+      "working": "af5349d5c0be2e8a494750c3443f0a3c9f8117c86b399f326a1951aa0838f87b"
+    },
+    {
+      "file": "lib/reflections/discussion-catalog.ts",
+      "baseline": "d2852245144ff8c7ba769d5c60a6de18791b303ba2aab3cbecbca2ae8a94ac08",
+      "working": "d2852245144ff8c7ba769d5c60a6de18791b303ba2aab3cbecbca2ae8a94ac08"
+    },
+    {
+      "file": "lib/reflections/export.ts",
+      "baseline": "c588fd021dd8b6888821fe4e60959470686bcfd6311edb05294b82d2b473c610",
+      "working": "c588fd021dd8b6888821fe4e60959470686bcfd6311edb05294b82d2b473c610"
+    },
+    {
+      "file": "lib/reflections/journey-assessments.ts",
+      "baseline": "8de1ab8bcf80abdfa8bf752754f523908cd361a15fa0cf27577aff7ec770ec31",
+      "working": "8de1ab8bcf80abdfa8bf752754f523908cd361a15fa0cf27577aff7ec770ec31"
+    },
+    {
+      "file": "lib/reflections/preview.ts",
+      "baseline": "5ae564164c015f050cc1dcd24c7f540c82a864d45e9e0f831b1bc2976803410e",
+      "working": "5ae564164c015f050cc1dcd24c7f540c82a864d45e9e0f831b1bc2976803410e"
+    },
+    {
+      "file": "lib/reflections/types.ts",
+      "baseline": "186a840836b6473d5e74cca48d6e144e7b48310f7df1fdc1d3827631fb90c7d4",
+      "working": "186a840836b6473d5e74cca48d6e144e7b48310f7df1fdc1d3827631fb90c7d4"
+    }
+  ],
+  "totalLessons": 138,
+  "totalScenes": 36,
+  "status": "PASS"
+}

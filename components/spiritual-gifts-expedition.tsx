@@ -7,12 +7,12 @@ import styles from "./spiritual-gifts-expedition.module.css";
 
 // Scene names describe the journey, never replace the six authored module titles.
 export const spiritualGiftsStops = [
- { short: "Ranger Station", place: "Preparation classroom", image: "/brand/spiritual-gifts-mobile/scene-1.webp", alt: "Sunlit timber classroom with ranger, expedition packs and a notebook on the desk", invitation: "Settle into the classroom. Begin with grace, humility, and the purpose of serving others.", action: "Open the desk workbook" },
- { short: "Trail departure", place: "At the trailhead", image: "/brand/spiritual-gifts-mobile/scene-2.webp", alt: "A backpack and field notebook beside the jungle trail leaving the station", invitation: "Bring your report to the trail. Notice what it offers, and hold its language with curiosity rather than comparison.", action: "Open your Field Kit" },
- { short: "Deep jungle", place: "Along the gifts trail", image: "/brand/spiritual-gifts-mobile/scene-3.webp", alt: "Deep green jungle around a quiet winding path and a field notebook", invitation: "Slow down on the trail. Explore what gifts are, what they are not, and why love shapes every expression.", action: "Open the trail notes" },
+ { short: "Ranger Station", place: "Preparation classroom", image: "/brand/trail-world/classroom.webp", alt: "Shared sunlit timber classroom, with expedition packs and a notebook on the desk; no instructor", invitation: "Settle into the classroom. Begin with grace, humility, and the purpose of serving others.", action: "Open the desk workbook" },
+ { short: "DESIGN Field Kit", place: "Inside the DESIGN Field Kit hut", image: "/brand/trail-world/gifts-2.webp", alt: "A Spiritual Gifts report rests on a stump table inside the timber DESIGN Field Kit hut", invitation: "Bring your report to the trail. Notice what it offers, and hold its language with curiosity rather than comparison.", action: "Open your Field Kit" },
+ { short: "Deep jungle", place: "Along the gifts trail", image: "/brand/trail-world/gifts-3.webp", alt: "Deep green jungle around a quiet winding path and a field notebook", invitation: "Slow down on the trail. Explore what gifts are, what they are not, and why love shapes every expression.", action: "Open the trail notes" },
  { short: "Sunlit clearing", place: "Practice in the clearing", image: "/brand/spiritual-gifts-mobile/scene-4.webp", alt: "An open workbook resting on a log beside a sunlit forest clearing", invitation: "Step from understanding into practice. Start small, watch for fruit, and welcome honest feedback from others.", action: "Open the practice workbook" },
- { short: "Reflection fire", place: "A quiet reflection fire", image: "/brand/spiritual-gifts-mobile/scene-5.webp", alt: "A small private reflection fire with a log seat and journal at sunset", invitation: "Pause beside the fire with Scripture and your questions. Make room for quiet study and personal reflection.", action: "Open your reflection journal" },
- { short: "River overlook", place: "The river below", image: "/brand/spiritual-gifts-mobile/scene-6.webp", alt: "A notebook on a rock overlooking the river, bridge and forested valley", invitation: "Look toward the river and the journey ahead. Choose a faithful next step in service, growth, and community.", action: "Open your next-step notes" },
+ { short: "Reflection fire", place: "A quiet reflection fire", image: "/brand/trail-world/gifts-5.webp", alt: "Camp Circles fire with benches across from the viewer and the river and bridge behind", invitation: "Pause beside the fire with Scripture and your questions. Make room for quiet study and personal reflection.", action: "Open your reflection journal" },
+ { short: "River overlook", place: "The river below", image: "/brand/trail-world/gifts-6.webp", alt: "A field notebook on a low rocky bank close to the river, with the bridge behind", invitation: "Look toward the river and the journey ahead. Choose a faithful next step in service, growth, and community.", action: "Open your next-step notes" },
 ] as const;
 
 export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect, workbookOpen, onClose }: {
@@ -42,12 +42,13 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
   </nav>;
 }
 
-export function SpiritualGiftsScene({ moduleIndex, open, onToggle }: { moduleIndex: number; open: boolean; onToggle: () => void }) {
+export function SpiritualGiftsScene({ moduleIndex, open, onToggle, moduleTitle, disabled=false }: { disabled?:boolean; moduleIndex: number; open: boolean; onToggle: () => void; moduleTitle?: string }) {
  const stop = spiritualGiftsStops[moduleIndex];
+ const label = moduleIndex === 2 ? "Start Spiritual Gifts Module" : `Continue with ${(moduleTitle || ["Welcome and Orientation", "Unpacking Your Report", "Spiritual Gifts", "Learned by Doing", "Further Study", "What’s Next"][moduleIndex]).replace(/^Module\s+\d+:\s*/, "")}`;
  if (!stop) return null;
  return <section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
   {open && <h3>{stop.place}</h3>}
-  <button className="sg-workbook-toggle" type="button" aria-label={open ? "Close lesson and return to current place" : `Start · ${stop.place}`} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : "Start"}</button>
+  <button className="sg-workbook-toggle" type="button" disabled={disabled} aria-label={open ? "Close lesson and return to current place" : label} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : label}</button>
  </section>;
 }
 
@@ -58,7 +59,7 @@ export function SpiritualGiftsResults({ progress, compact }: {progress:CoursePro
   <p className="section-label">Ranger Station · Before you leave</p><h3>Your assessment belongs here.</h3><p>Read the introduction, then complete your Spiritual Gifts assessment at this desk. Your saved results unlock the trail beyond the Ranger Station.</p><a href="/spiritual-gifts?channel=app&lane=fruitlife">Begin your assessment</a><button type="button" onClick={async()=>{const saved=await progress.reload();if(saved?.assessmentComplete)window.location.reload();}}>I’ve completed it · check my results</button>
  </section>;
  return <section className="sg-assessment-connection" aria-label="Your saved Spiritual Gifts results" data-snapshot-id={state.assessmentSnapshotId}>
-  <div className="sg-result-heading"><strong>Assessment completed · results connected</strong><a href="/spiritual-gifts?lane=fruitlife#artifacts">Open my report</a></div>
+  <div className="sg-result-heading"><strong>Assessment completed · results connected</strong><a href="/courses/report/spiritual-gifts">Open my report</a></div>
   <p className="sg-gift-names">{state.gifts?.map(g=>g.name).join(" · ") || "Your completed report is saved to your account."}</p>
   {!compact && <details><summary>Explore my saved gifts</summary><ol>{state.gifts?.map(g=><li key={g.name}><strong>{g.name}{g.score!==null ? ` · ${g.score}` : ""}</strong>{g.definition && <p>{g.definition}</p>}{g.scriptures && <small>{g.scriptures}</small>}</li>)}</ol></details>}
  </section>;

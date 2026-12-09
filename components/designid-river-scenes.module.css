@@ -1,0 +1,76 @@
+.course{position:relative;isolation:isolate;display:block!important;min-height:calc(100svh - 100px);width:100%;padding-top:1px}
+.world{position:fixed;inset:0;z-index:-1;background:#1a302d;pointer-events:none;overflow:hidden}
+.imagePlane{position:absolute;left:50%;top:50%;width:max(100vw,150svh);height:max(100svh,66.666667vw);transform:translate(-50%,-50%);overflow:hidden}
+.sceneImage{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.waterMask{position:absolute;inset:0;overflow:hidden;opacity:.65;mix-blend-mode:screen;mask-size:100% 100%;mask-repeat:no-repeat}
+.waterMask[data-water=launch]{mask-image:url('/brand/designid-river/launch-mask.png')}
+.waterMask[data-water=overview]{mask-image:url('/brand/designid-river/overview-mask.png')}
+.waterMask[data-water=profile]{mask-image:url('/brand/designid-river/profile-mask.png')}
+.waterMask[data-water=capacity]{mask-image:url('/brand/designid-river/capacity-mask.png')}
+.waterMask[data-water=integrated]{mask-image:url('/brand/designid-river/integrated-mask.png')}
+.waterMask[data-water=learning]{mask-image:url('/brand/designid-river/learning-mask.png')}
+.waterMask[data-water=shadow]{mask-image:url('/brand/designid-river/shadow-mask.png')}
+.waterMask[data-water=exit]{mask-image:url('/brand/designid-river/exit-mask.png')}
+.waterFlow,.foam{position:absolute;inset:0;background-size:100% 100%;background-position:center;will-change:transform,opacity;animation:riverDrift 4s ease-in-out infinite alternate;opacity:.45}
+.foam{animation:riverFoam 2.6s ease-in-out infinite alternate;opacity:.5}
+.waterMask[data-water=launch] .waterFlow,.waterMask[data-water=launch] .foam{background-image:url('/brand/designid-river/launch-flow.png')}
+.waterMask[data-water=overview] .waterFlow,.waterMask[data-water=overview] .foam{background-image:url('/brand/designid-river/overview-flow.png')}
+.waterMask[data-water=profile] .waterFlow,.waterMask[data-water=profile] .foam{background-image:url('/brand/designid-river/profile-flow.png')}
+.waterMask[data-water=capacity] .waterFlow,.waterMask[data-water=capacity] .foam{background-image:url('/brand/designid-river/capacity-flow.png')}
+.waterMask[data-water=integrated] .waterFlow,.waterMask[data-water=integrated] .foam{background-image:url('/brand/designid-river/integrated-flow.png')}
+.waterMask[data-water=learning] .waterFlow,.waterMask[data-water=learning] .foam{background-image:url('/brand/designid-river/learning-flow.png')}
+.waterMask[data-water=shadow] .waterFlow,.waterMask[data-water=shadow] .foam{background-image:url('/brand/designid-river/shadow-flow.png')}
+.waterMask[data-water=exit] .waterFlow,.waterMask[data-water=exit] .foam{background-image:url('/brand/designid-river/exit-flow.png')}
+@keyframes riverDrift{from{transform:translate(-2px,-2px);opacity:.25}to{transform:translate(4px,6px);opacity:.65}}
+@keyframes riverFoam{from{transform:translate(2px,0);opacity:.12}to{transform:translate(-3px,4px);opacity:.45}}
+.mapButton{position:fixed;right:max(20px,env(safe-area-inset-right));top:90px;z-index:25;width:58px;height:58px;border-radius:50%;border:1px solid #e7d8b6;background:#1a302de8;color:#fff3d8;box-shadow:0 3px 16px #0004;font:600 13px/1 system-ui;cursor:pointer}
+.mapButton:focus-visible,.continueButton:focus-visible,.closeReader:focus-visible{outline:3px solid #fff3bc;outline-offset:4px}
+.arrival{position:fixed;inset:auto 20px max(42px,env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;pointer-events:none}
+.arrival p{color:#fff7e6;text-shadow:0 2px 12px #061610,0 1px 3px #000;font:500 15px/1.4 system-ui;margin:0;background:#142c2680;padding:7px 14px;border-radius:24px}
+.arrival button,.arrival span{pointer-events:auto}
+.arrival span{color:white;background:#18332de8;border-radius:6px;padding:6px 12px;font-size:13px}
+.continueButton{max-width:min(600px,100%);border:1px solid #e5dbbd;background:#f4e8cfff;color:#25332a;border-radius:32px;min-height:52px;padding:14px 27px;font:600 15px/1.35 system-ui;box-shadow:0 3px 20px #0004;cursor:pointer}
+.continueButton:disabled{opacity:.65;cursor:wait}
+.mapDialog{position:fixed;inset:0 0 0 auto;width:min(500px,calc(100% - 18px));height:100dvh;max-height:100dvh;max-width:none;margin:0;border:0;border-left:1px solid #e7d8b64a;padding:24px;color:#f7edda;background:#173028f7;overflow-y:auto;overscroll-behavior:contain;box-shadow:-8px 0 45px #0005}
+.mapDialog::backdrop{background:#04140f80;backdrop-filter:blur(3px)}
+.mapHeading{display:flex;gap:16px;align-items:center;justify-content:space-between}
+.mapHeading h2{font:500 23px/1.25 Georgia,serif;color:#fff3d6;margin:0}
+.mapHeading button{flex:none;width:42px;height:42px;color:#fff3d6;background:transparent;border:1px solid #e7d8b666;border-radius:50%;font-size:25px;cursor:pointer}
+.mapDialog p{font-size:14px;line-height:1.5}.mapDialog a{color:#e7d59e;text-decoration:underline;text-underline-offset:3px}
+.progress{height:5px;background:#ffffff26;border-radius:4px;overflow:hidden;margin:12px 0 20px}.progress span{display:block;height:100%;background:#8db880}
+.results{border-block:1px solid #e7d8b633;padding:16px 0}.results p{margin:7px 0}.results strong{font-size:15px}
+.geography{margin-top:18px;font-size:13px}.geography summary{cursor:pointer;padding-block:10px}.geography img{width:100%;height:auto;border-radius:8px;display:block}
+.stopList{list-style:none;padding:0;margin:15px 0;display:grid;gap:4px}.stopList button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;background:transparent;color:#f4ead7;border:1px solid transparent;border-radius:7px;padding:10px 12px;width:100%;font:500 14px/1.35 system-ui;text-align:left;cursor:pointer}.stopList button[aria-current=step]{border-color:#cbbc85;background:#ffffff0b}.stopList small{color:#cecfb8;font:400 12px/1.35 system-ui}.stopList button:disabled{opacity:.45;cursor:not-allowed}
+.mapDialog :global(.journey-course-index){display:block!important;position:static!important;width:100%!important;max-height:none!important;margin-top:22px;background:transparent!important;box-shadow:none!important;padding:0!important;color:#f4ead7}
+.closeReader{position:sticky;top:12px;z-index:24;display:block;margin:12px 0 12px auto;background:#173028f5;color:#fff0cf;border:1px solid #dfd3b9;border-radius:25px;padding:12px 20px;font:600 14px/1 system-ui;cursor:pointer}
+.course :global(.journey-active-lesson){position:relative;z-index:2;max-width:1200px;margin:0 auto 50px;scroll-margin-top:25px}
+.course :global(.companion-audio-card){display:block}
+@media(max-width:600px){.mapButton{top:80px;right:14px;width:52px;height:52px}.mapDialog{padding:20px 17px}.arrival{inset:auto 15px max(28px,env(safe-area-inset-bottom))}.continueButton{font-size:14px;padding:13px 20px}.arrival p{font-size:13px;max-width:100%}.sceneImage{object-position:50% center}.closeReader{top:8px;margin-right:58px}}
+@media(prefers-reduced-motion:reduce){.waterFlow,.foam{animation:none;will-change:auto;transform:none;opacity:.25}}
+
+.reportCover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.coverTitle{fill:#294636;font:normal 68px Georgia,serif}.coverEyebrow{fill:#5e674f;font:500 16px system-ui;letter-spacing:2px}
+/* Keep the meaningful foreground prop/bank in the narrow camera crop;
+   move the single source plane, never the mask independently. */
+@media(max-width:600px){
+ .course[data-designid-stop=launch] .imagePlane{left:calc(50% + 45svh - 30vw)}
+ .course[data-designid-stop=overview] .imagePlane{left:calc(50% + 64.5svh - 43vw)}
+ .course[data-designid-stop=learning] .imagePlane{left:calc(50% - 52.5svh + 35vw)}
+}
+/* Match the same full-viewport held place as the other four trails. */
+.course{position:fixed!important;inset:0;z-index:40;width:100%!important;height:100dvh;min-height:100dvh;overflow:auto;padding:0!important;box-sizing:border-box}
+.course[data-reader-open="true"]{padding:76px 16px 28px!important;background:#eae4d7}
+.course[data-reader-open="true"] .world{opacity:.12}
+.mapButton{top:max(12px,env(safe-area-inset-top));width:50px;height:50px;right:16px}
+.back{position:fixed;left:16px;top:max(12px,env(safe-area-inset-top));z-index:25;width:46px;height:46px;display:grid;place-items:center;background:#1e332cd9;color:#fff7e5;border:1px solid #f3ead34d;border-radius:50%;text-decoration:none;font-size:24px}
+.course[data-designid-stop=classroom] .imagePlane{left:50%;width:max(100vw,177.6833dvh);height:max(100dvh,56.281vw)}
+/* One-way flow through stationary RGBA masks: invisible loop reset, no upstream sway. */
+.waterFlow{animation:riverFlowDown 4.8s linear infinite;animation-delay:-1.2s}
+.foam{animation:riverWhitecap 3.7s linear infinite;animation-delay:-2.3s}
+.waterMask[data-water=profile],.waterMask[data-water=capacity],.waterMask[data-water=shadow]{opacity:.84}
+.waterMask[data-water=capacity] .waterFlow,.waterMask[data-water=shadow] .waterFlow{animation-duration:3.3s}
+@keyframes riverFlowDown{0%{transform:translate(-3px,-5px);opacity:0}18%{opacity:.42}75%{opacity:.58}100%{transform:translate(4px,8px);opacity:0}}
+@keyframes riverWhitecap{0%{transform:translate(-1px,-3px);opacity:0}22%{opacity:.18}68%{opacity:.43}100%{transform:translate(2px,6px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.waterFlow,.foam{animation:none!important;transform:none;opacity:.25}}
+.readerProgress{max-width:1200px;margin:0 auto 18px;padding:12px 16px;background:#f6efde;border:1px solid #bcc8ac;border-radius:6px;color:#29412f;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:13px}.readerProgress>span{font-size:12px}.readerProgress>div{width:100%;height:5px;background:#d5ddcb;border-radius:3px;overflow:hidden}.readerProgress i{display:block;height:100%;background:#3a6945}
+
+@media(max-width:600px){.course[data-designid-stop=classroom] .imagePlane{left:50%;width:max(100vw,56.281dvh);height:max(100dvh,177.6833vw)}}

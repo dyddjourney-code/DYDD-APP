@@ -1,4 +1,5 @@
 "use client";
+import { TrailClassroomWelcome } from "@/components/trail-classroom-welcome";
 import { LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls, NicheDeclarationCompletion } from "@/components/course-progress";
 import { JourneyAppliedCapacity } from "@/components/journey-applied-capacity";
@@ -71,6 +72,18 @@ const careLabels: Record<CareStep, string> = {
 };
 
 const careOrder: CareStep[] = ["connect", "act", "reflect", "explore"];
+
+// The eight environments follow the existing eight modules; they do not create lessons.
+const journeyScenes = [
+  { image: "/brand/trail-world/classroom.webp", place: "Discovery Classroom", description: "Welcome to the DYDD Journey. Take your place and prepare for the trail ahead." },
+  { image: "/brand/journey-scenes/field-kit.webp", place: "The DESIGN Field Kit", description: "Inside the Field Kit hut, discover the six parts of your divine design." },
+  { image: "/brand/journey-scenes/identity.webp", place: "Across the bridge", description: "Pause above the river. Your Journey summit rises beyond the trail ahead." },
+  { image: "/brand/journey-scenes/expertise.webp", place: "The jungle trail", description: "The bridge and ranger station fall behind as the path leads into the jungle." },
+  { image: "/brand/journey-scenes/story.webp", place: "The first high point", description: "Look across the valley toward the Journey and Expedition peaks." },
+  { image: "/brand/journey-scenes/desire.webp", place: "The mountain corner", description: "Round the trail's bend as the sheer face of the Journey peak draws closer." },
+  { image: "/brand/journey-scenes/gifts.webp", place: "Ready for the climb", description: "At the foot of the final ascent, gather the equipment for the climb ahead." },
+  { image: "/brand/journey-scenes/niche.webp", place: "The Journey summit", description: "Look back from 3,200 feet. The ranger station lies far below, where your journey began." },
+];
 
 import {
   getWorkbookExperience,
@@ -152,7 +165,14 @@ export function JourneyCourseNavigator({
   capacityScores,
 }: JourneyCourseNavigatorProps) {
   const [curriculumOpen, setCurriculumOpen] = useState(false);
+  const [readerOpen, setReaderOpen] = useState(false);
+  const arrivalRef = useRef<HTMLElement | null>(null);
+  const continueRef = useRef<HTMLButtonElement | null>(null);
   const curriculumId = useId();
+  const curriculumDrawerRef = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (curriculumOpen) curriculumDrawerRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+  }, [curriculumOpen]);
   const [curriculumReady, setCurriculumReady] = useState(false);
   const curriculumToggleRef = useRef<HTMLButtonElement>(null);
   useEffect(() => { setCurriculumReady(true); }, []);
@@ -233,8 +253,12 @@ export function JourneyCourseNavigator({
   );
   const showNicheBuilder = active ? isNicheBuilderUnit(active) : false;
   const wrapLessonImage = active.unit.slug === "what-is-dydd-d-e-s-i-g-n-9" || usesApprovedLessonFormat || isIdentityPathfinder || isExpertisePathfinder;
-  // Sandbox 2 keeps the teaching page image-free; companion portraits/audio remain.
-  const lessonArtwork = null;
+  const lessonArtwork = active.unit.media?.type === "image" && active.unit.media.image ? (
+    <figure className={`journey-lesson-image ${styles.lessonImage}`}>
+      <img src={active.unit.media.image} alt={active.unit.media.label} />
+      {active.unit.media.additionalImages?.map(image => <img key={image.image} src={image.image} alt={image.label} />)}
+    </figure>
+  ) : null;
   const lessonFocus = active.unit.focus?.length
     ? active.unit.focus.flatMap((item) =>
         item.split(/[,;\n]+|(?<=\?)\s+(?=[A-Z])/).map((focus) => focus.trim()).filter(Boolean),
@@ -245,9 +269,12 @@ export function JourneyCourseNavigator({
     return null;
   }
 
-  const setLesson = async (item: FlatUnit, completedAdvance = false) => {
+  const setLesson = async (item: FlatUnit, completedAdvance = false, openReader = false) => {
     if (!completedAdvance && !checklist.canVisit(item.unit.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
+    const crossingModule = item.module.slug !== active.module.slug;
+    const shouldRead = openReader || !crossingModule;
+    setReaderOpen(shouldRead);
     const sectionKey = `${item.module.slug}-${item.section}`;
     setActiveSlug(item.unit.slug);
     setCurriculumOpen(false);
@@ -264,8 +291,9 @@ export function JourneyCourseNavigator({
       current.includes(sectionKey) ? current : [...current, sectionKey],
     );
     window.setTimeout(() => {
-      activeLessonRef.current?.scrollIntoView({ block: "start" });
-      activeLessonRef.current?.focus({ preventScroll: true });
+      const target = shouldRead ? activeLessonRef.current : arrivalRef.current;
+      target?.scrollIntoView({ block: "start" });
+      target?.focus({ preventScroll: true });
     }, 0);
   };
 
@@ -285,17 +313,51 @@ export function JourneyCourseNavigator({
     );
   };
 
+  const scene = journeyScenes[active.moduleIndex] ?? journeyScenes[0];
+  const firstModuleLesson = flatUnits.find(item => item.module.slug === active.module.slug);
+  const closeReader = async () => {
+    if (savedPosition.flush && !await savedPosition.flush()) return;
+    activeLessonRef.current?.querySelectorAll("audio").forEach(audio => audio.pause());
+    setReaderOpen(false);
+    window.setTimeout(() => continueRef.current?.focus(), 0);
+  };
+
   return (
     <section
+      data-journey-reader-open={readerOpen}
       className={`${styles.classroom} journey-course-walkthrough dydd-journey-walkthrough${usesApprovedLessonFormat || isPathfinder ? " journey-who-whose-walkthrough" : ""}${active.unit.slug === "identity-the-designid-lens-what-is-in-the-report-19" ? " journey-designid-lens-walkthrough" : ""}`}
       aria-label="Guided course walkthrough"
     >
-      <nav className={styles.curriculum} aria-label="Journey curriculum" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
-        <button ref={curriculumToggleRef} className={styles.mobileToggle} disabled={!curriculumReady} type="button" aria-expanded={curriculumOpen} aria-controls={curriculumId} onClick={() => setCurriculumOpen(open => !open)}>
-          <span><strong>Course curriculum</strong><small>Module {active.moduleIndex + 1} · Section {active.moduleIndex + 1}.{active.sectionIndex + 1} · Lesson {active.unitIndex + 1}</small></span>
+      {!readerOpen && <a className={styles.backToKit} href="/field-kit" aria-label="Back to Field Kit">←</a>}
+      <div className={styles.trailToolbar}>
+        <div className={styles.trailProgress} aria-label={`Your trail ${activeIndex + 1} of ${flatUnits.length}`}>
+          <strong>Your trail {activeIndex + 1}/{flatUnits.length}</strong>
+          <span>{checklist.state?.completed.length ?? 0}/{flatUnits.length} lessons completed</span>
+          <progress value={progress} max={100} aria-label="Journey lesson completion" />
+        </div>
+        <button ref={curriculumToggleRef} type="button" className={styles.mapButton} disabled={!curriculumReady} aria-controls={curriculumId} aria-expanded={curriculumOpen} onClick={() => setCurriculumOpen(open => !open)}>Map</button>
+      </div>
+      {!readerOpen ? <section ref={arrivalRef} tabIndex={-1} className={styles.arrival} aria-label={`${active.module.title} arrival`} data-journey-scene={active.moduleIndex + 1}>
+        <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>
+        <div className={styles.sceneLight} aria-hidden="true" />
+        {active.moduleIndex === 0 ? <TrailClassroomWelcome trail="DYDD Journey" /> : null}
+        <div className={styles.arrivalCopy}>
+          <p>DYDD Journey · Stop {active.moduleIndex + 1} of {modules.length}</p>
+          <h2>{scene.place}</h2>
+          <p>{scene.description}</p>
+          <button ref={continueRef} type="button" disabled={!curriculumReady || checklist.busy || !firstModuleLesson || !checklist.canVisit(firstModuleLesson.unit.slug)} onClick={() => { if (firstModuleLesson) void setLesson(firstModuleLesson, false, true); }}>Continue with {active.module.title}</button>
+        </div>
+      </section> : null}
+      <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey curriculum" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
+        <button className={styles.mobileToggle} disabled={!curriculumReady} type="button" aria-expanded={curriculumOpen} aria-controls={curriculumId} onClick={() => { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); }}>
+          <span><strong>Journey map &amp; curriculum</strong><small>Module {active.moduleIndex + 1} · Section {active.moduleIndex + 1}.{active.sectionIndex + 1} · Lesson {active.unitIndex + 1}</small></span>
           <span aria-hidden="true">{curriculumOpen ? "−" : "+"}</span>
         </button>
       <aside id={curriculumId} className={`journey-course-index ${styles.index}`} data-mobile-open={curriculumOpen}>
+        <figure className={styles.routeMap}>
+          <img src="/brand/journey-scenes/route-reference.webp" alt="DYDD Journey relief route: station, Field Kit, bridge, jungle trail, high point, mountain corner, final climb and Journey summit." />
+          <figcaption>River 100 ft · Bridge 250 ft · Station 600 ft · Journey 3,200 ft · Expedition 4,400 ft</figcaption>
+        </figure>
         <div className="journey-course-index-heading">
           <p className="section-label">Your Journey curriculum</p>
           <h2>Modules &amp; lessons</h2>
@@ -404,10 +466,12 @@ export function JourneyCourseNavigator({
       </nav>
 
       <article
+        hidden={!readerOpen}
         className={`journey-active-lesson ${typeClass[active.unit.type]}${usesApprovedLessonFormat || isIdentityPathfinder || isExpertisePathfinder ? " journey-who-whose-lesson" : ""}${isOneAnother || isNeighbor ? " journey-neighbor-lesson" : ""}${expertiseLesson || reviewLesson ? " journey-expertise-lesson" : ""}${reviewLesson ? " journey-review-lesson" : ""}${isAppliedCapacity ? " journey-applied-capacity-lesson" : ""}${isDesignReflectionsLove ? " journey-design-love-lesson" : ""}${active.unit.slug === "identity-identity-among-believers-20" ? " journey-identity-believers-lesson" : ""}`}
         ref={activeLessonRef}
         tabIndex={-1}
       >
+        <button className={styles.closeReader} type="button" onClick={() => { void closeReader(); }}>Close lesson · Return to scene</button>
         <header>
           <div>
             <p className="section-label">
@@ -453,7 +517,7 @@ export function JourneyCourseNavigator({
             ) : null}
 
             {active.unit.companionMomentPosition !== "after-teaching" ? (
-              <CompanionAudioCard collapsible key={active.unit.slug} moment={active.unit.companionMoment} showDuration={!isCareIntroduction && !usesApprovedLessonFormat} />
+              <CompanionAudioCard key={active.unit.slug} moment={active.unit.companionMoment} showDuration={!isCareIntroduction && !usesApprovedLessonFormat} />
             ) : null}
 
             {isAppliedCapacity ? <JourneyAppliedCapacity scores={capacityScores} /> : null}
@@ -482,7 +546,7 @@ export function JourneyCourseNavigator({
             </div> : null}
 
             {active.unit.companionMomentPosition === "after-teaching" ? (
-              <CompanionAudioCard collapsible key={active.unit.slug} moment={active.unit.companionMoment} showDuration={!isCareIntroduction && !usesApprovedLessonFormat} />
+              <CompanionAudioCard key={active.unit.slug} moment={active.unit.companionMoment} showDuration={!isCareIntroduction && !usesApprovedLessonFormat} />
             ) : null}
             {active.unit.closingScripture ? (
               <blockquote className="journey-closing-scripture">

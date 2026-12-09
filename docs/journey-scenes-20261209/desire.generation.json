@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "capability": "image.edit",
+  "transport": "local",
+  "provider": "openai",
+  "model": "gpt-image-2",
+  "attempts": [],
+  "outputs": [
+    {
+      "path": "/home/openclaw/.openclaw/workspace/projects/dydd-sandbox2/public/brand/journey-scenes/desire.webp",
+      "mimeType": "image/webp",
+      "size": 2480032,
+      "width": 1672,
+      "height": 941,
+      "revisedPrompt": "Generate ONE photorealistic cinematic landscape image, wide 16:9, using the supplied reference as the exact visual-world reference: same tropical mountain range, rugged warm honey/tan natural stone, lush tropical broadleaf forest, weathered timber craftsmanship and real warm late-afternoon sunlight coming from upper right. This is a NEW CAMERA LOCATION high on a mountain hiking trail, NOT a modified bridge composition. First-person eye-level arrival view, no visible body or people, rounding a winding hiking trail corner at approximately 2200 feet elevation. A massive nearby sheer natural rock face of the Journey mountain dominates the left and left-center, looming close above camera, its rugged angular summit at 3200 feet, geology matching the nearer jagged peak of the reference. Behind and well beyond it, the taller Expedition mountain summit at 4400 feet rises in the distant center-right with layered ridges, atmospheric perspective and a little thin valley mist. Foreground: clear broad safe walkable compacted warm earth and stone hiking path, entering bottom center and curving left around the protruding rock shoulder ahead. The path is cut into the mountain, not a bridge. Along its exposed right edge, a modest sturdy weathered timber safety railing with square posts and diagonal braces uses the same timber design language as the reference. The near left wall has richly realistic stone textures, cracks, small vines and ferns. To the right, tropical foliage falls away down a steep forested slope into a vast valley FAR below, conveying the 2200-foot elevation. Geographical continuity: river at 100 feet on the distant valley floor, original bridge at 250 feet and timber station at 600 feet, if visible at all they are minuscule distant details, never foreground objects. A small winding turquoise river can be glimpsed far below through forest and rock. Preserve reference's golden natural lighting, true green foliage, warm stone palette, realistic shadows, blue sky and scattered pale clouds. Cinematic realistic landscape photography, convincing natural scale and depth, no fantasy architecture, no stylization, no map graphics, no interface, no text or labels, no people. The immense nearby left cliff, safe curving foreground path and distant taller summit must clearly establish a new high mountain arrival viewpoint in precisely the reference's world."
+    }
+  ],
+  "ignoredOverrides": []
+}

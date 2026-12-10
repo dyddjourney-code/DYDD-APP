@@ -1,6 +1,7 @@
 "use client";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
+import { TrailScenePan } from "./trail-scene-pan";
 import { TrailContourMap } from "./trail-contour-map";
 import { SharedFieldKitScene, sharedFieldKitImage } from "./shared-field-kit-scene";
 import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
@@ -173,6 +174,9 @@ export function JourneyCourseNavigator({
   const learnerName = useTrailLearnerName(authenticatedName);
   const [curriculumOpen, setCurriculumOpen] = useState(false);
   const [readerOpen, setReaderOpen] = useState(false);
+  const mapDialogRef = useRef<HTMLDialogElement>(null);
+  const mapToggleRef = useRef<HTMLButtonElement>(null);
+  const mapTitleId = useId();
   const arrivalRef = useRef<HTMLElement | null>(null);
   const continueRef = useRef<HTMLButtonElement | null>(null);
   const curriculumId = useId();
@@ -237,7 +241,7 @@ export function JourneyCourseNavigator({
   const next =
     activeIndex < flatUnits.length - 1 ? flatUnits[activeIndex + 1] : null;
   const progress = checklist.percent;
-  useFieldNotesCourseReturn(Boolean(checklist.state)&&curriculumReady,()=>{setReaderOpen(false);setActiveSlug(flatUnits[0]?.unit.slug??"");setCurriculumOpen(true);});
+  useFieldNotesCourseReturn(Boolean(checklist.state)&&curriculumReady,()=>{setReaderOpen(false);setActiveSlug(flatUnits[0]?.unit.slug??"");setCurriculumOpen(false);mapDialogRef.current?.showModal();});
   const isAppliedCapacity = active.unit.slug === appliedCapacitySlug;
   const isDesignIdLens = active.unit.slug === "identity-the-designid-lens-what-is-in-the-report-19";
   const isDesignReflectionsLove = active.unit.slug === "identity-the-design-reflections-and-love-21";
@@ -283,6 +287,7 @@ export function JourneyCourseNavigator({
     const sectionKey = `${item.module.slug}-${item.section}`;
     setActiveSlug(item.unit.slug);
     setCurriculumOpen(false);
+    mapDialogRef.current?.close();
     savedPosition.recordPosition?.(item.unit.slug);
     try {
       if (!anonymousReview) localStorage.setItem("dydd-journey-position", item.unit.slug);
@@ -333,6 +338,7 @@ export function JourneyCourseNavigator({
       className={`${styles.classroom} journey-course-walkthrough dydd-journey-walkthrough${usesApprovedLessonFormat || isPathfinder ? " journey-who-whose-walkthrough" : ""}${active.unit.slug === "identity-the-designid-lens-what-is-in-the-report-19" ? " journey-designid-lens-walkthrough" : ""}`}
       aria-label="Guided course walkthrough"
     >
+      {active.moduleIndex > 0 && <TrailScenePan ratio={1.5} source={scene.image} enabled={!readerOpen} />}
       <div className={styles.readerScene} aria-hidden="true" style={{backgroundImage:`url("${scene.image}")`}} />
       {!readerOpen && <ReviewAwareLink className={styles.backToKit} href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink>}
       <div className={styles.trailToolbar}>
@@ -341,31 +347,41 @@ export function JourneyCourseNavigator({
           <span>{checklist.state?.completed.length ?? 0}/{flatUnits.length} lessons completed</span>
           <progress value={progress} max={100} aria-label="Journey lesson completion" />
         </div>
-        <button ref={curriculumToggleRef} type="button" className={styles.mapButton} disabled={!curriculumReady} aria-controls={curriculumId} aria-expanded={curriculumOpen} onClick={() => setCurriculumOpen(open => !open)}>Map</button>
+        <div className={styles.trailActions}>
+          {readerOpen && <button ref={curriculumToggleRef} type="button" className={styles.outlineButton} disabled={!curriculumReady} aria-controls={curriculumId} aria-expanded={curriculumOpen} onClick={() => setCurriculumOpen(open => !open)}>Course Outline</button>}
+          <button ref={mapToggleRef} type="button" className={styles.mapButton} disabled={!curriculumReady} aria-haspopup="dialog" onClick={() => { setCurriculumOpen(false); mapDialogRef.current?.showModal(); }}>Map</button>
+        </div>
       </div>
       {!readerOpen ? <section ref={arrivalRef} tabIndex={-1} className={styles.arrival} aria-label={`${active.module.title} arrival`} data-journey-scene={active.moduleIndex + 1}>
         {active.moduleIndex !== 1 && <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>}
         {active.moduleIndex === 1 ? <SharedFieldKitScene course="journey" learnerName={learnerName}/> : <div className={styles.sceneLight} aria-hidden="true" />}
         {active.moduleIndex === 0 ? <TrailClassroomWelcome trail="DYDD Journey" /> : null}
         <div className={styles.arrivalCopy}>
-          <p>DYDD Journey · Stop {active.moduleIndex + 1} of {modules.length}</p>
-          <h2>{scene.place}</h2>
-          <p>{scene.description}</p>
           <button ref={continueRef} className={active.moduleIndex === 0 ? "discovery-classroom-continue" : undefined} type="button" disabled={!curriculumReady || checklist.busy || !checklist.canVisit(active.unit.slug)} onClick={() => { void setLesson(active, false, true); }}>Continue with {active.module.title}</button>
         </div>
       </section> : null}
-      <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey curriculum" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
-        <button className={styles.mobileToggle} disabled={!curriculumReady} type="button" aria-expanded={curriculumOpen} aria-controls={curriculumId} onClick={() => { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); }}>
-          <span><strong>Journey map &amp; curriculum</strong><small>Module {active.moduleIndex + 1} · Section {active.moduleIndex + 1}.{active.sectionIndex + 1} · Lesson {active.unitIndex + 1}</small></span>
-          <span aria-hidden="true">{curriculumOpen ? "−" : "+"}</span>
-        </button>
-      <aside id={curriculumId} className={`journey-course-index ${styles.index}`} data-mobile-open={curriculumOpen}>
-        <TrailContourMap trail="journey" activeModule={active.moduleIndex} modules={modules.map(module => ({title: module.title, available: flatUnits.some(item => item.module.slug === module.slug && checklist.canVisit(item.unit.slug)) && !checklist.busy}))} onSelect={index => {
+      <dialog ref={mapDialogRef} className={styles.mapDialog} aria-labelledby={mapTitleId} onClose={() => mapToggleRef.current?.focus()} onClick={event => { if (event.target === event.currentTarget) mapDialogRef.current?.close(); }}>
+        <header className={styles.mapHeader}>
+          <div><h2 id={mapTitleId}>Journey Map</h2><p>{checklist.state?.completed.length ?? 0} of {flatUnits.length} lessons completed</p></div>
+          <button type="button" aria-label="Close Journey Map" onClick={() => mapDialogRef.current?.close()}>Close</button>
+        </header>
+        <TrailContourMap trail="journey" activeModule={active.moduleIndex} modules={modules.map(module => ({title: module.title, completed: flatUnits.filter(item=>item.module.slug===module.slug).every(item=>checklist.done(item.unit.slug)), available: flatUnits.some(item => item.module.slug === module.slug && checklist.canVisit(item.unit.slug)) && !checklist.busy}))} onSelect={index => {
           const target = flatUnits.find(item => item.moduleIndex === index && !checklist.done(item.unit.slug) && checklist.canVisit(item.unit.slug)) ?? flatUnits.find(item => item.moduleIndex === index && checklist.canVisit(item.unit.slug));
           if(target) void setLesson(target, false, false, true);
         }} />
+        <nav className={styles.savedReports} aria-label="Saved assessment reports">
+          {designIdSnapshotHtml && <ReviewAwareLink href="/courses/report/designid">Open my saved DesignID report</ReviewAwareLink>}
+          {spiritualGiftsSnapshotHtml && <ReviewAwareLink href="/courses/report/spiritual-gifts">Open my saved Spiritual Gifts report</ReviewAwareLink>}
+        </nav>
+      </dialog>
+      <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey Course Outline" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
+        <button className={styles.mobileToggle} disabled={!curriculumReady} type="button" aria-expanded={curriculumOpen} aria-controls={curriculumId} onClick={() => { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); }}>
+          <span><strong>Course Outline</strong><small>Module {active.moduleIndex + 1} · Section {active.moduleIndex + 1}.{active.sectionIndex + 1} · Lesson {active.unitIndex + 1}</small></span>
+          <span aria-hidden="true">{curriculumOpen ? "−" : "+"}</span>
+        </button>
+      <aside id={curriculumId} className={`journey-course-index ${styles.index}`} data-mobile-open={curriculumOpen}>
         <div className="journey-course-index-heading">
-          <p className="section-label">Your Journey curriculum</p>
+          <p className="section-label">Course Outline</p>
           <h2>Modules &amp; lessons</h2>
         </div>
         <div

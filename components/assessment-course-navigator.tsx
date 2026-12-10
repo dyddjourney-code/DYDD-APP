@@ -5,7 +5,7 @@ import { SharedFieldKitScene } from "./shared-field-kit-scene";
 import { TrailSceneDetails } from "@/components/trail-scene-details";
 import { TrailScenePan } from "@/components/trail-scene-pan";
 import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
-import { DesignPdScene, DesignPdTrail, DesignPdResults, designPdStops } from "@/components/designpd-expedition";
+import { DesignPdScene, DesignPdTrail, DesignPdResults, DesignPdIdentityMatrix, designPdDisplayLabel, type DesignPdIdentitySnapshot, designPdStops } from "@/components/designpd-expedition";
 import designPdStyles from "./designpd-expedition.module.css";
 import { FruitfulLifeTrail, FruitfulLifeScene, FruitfulLifeResults, fruitfulLifeStops } from "@/components/fruitful-life-expedition";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
@@ -38,6 +38,7 @@ type AssessmentCourseNavigatorProps = {
   completionHref?: string;
   courseSlug: string;
   insights: readonly AssessmentInsightRow[];
+  designIdSnapshot?: DesignPdIdentitySnapshot;
   modules: readonly CourseModule[];
   reviewQuery: string;
   showPersonalization?: boolean;
@@ -124,6 +125,7 @@ export function AssessmentCourseNavigator({
   completionHref,
   courseSlug,
   insights,
+  designIdSnapshot,
   modules,
   reviewQuery,
   showPersonalization = true,
@@ -261,7 +263,7 @@ export function AssessmentCourseNavigator({
       {sceneEnabled ? <>
         <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${sceneStops[active.moduleIndex].image}")`}} />
         {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
-        {spiritualPrototype && [2,3,4,5].includes(active.moduleIndex) && <TrailScenePan ratio={active.moduleIndex===2 ? .75 : active.moduleIndex===3 ? 2/3 : 1672/941} enabled={!workbookOpen && sceneView === "arrival"} />}
+        {active.moduleIndex > 0 && <TrailScenePan source={sceneStops[active.moduleIndex].image} ratio={spiritualPrototype && active.moduleIndex===2 ? .75 : spiritualPrototype && active.moduleIndex===3 ? 2/3 : 1.5} enabled={!workbookOpen && sceneView === "arrival"} />}
         {spiritualPrototype && active.moduleIndex === 1 ? (!workbookOpen && sceneView === "arrival" && <SharedFieldKitScene course="gifts" learnerName={displayName}/>) : !designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
         <div className="sg-environment-bar"><ReviewAwareLink href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
@@ -290,7 +292,7 @@ export function AssessmentCourseNavigator({
       <CourseTrailNavigation immersive={immersive} current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
       <aside className="journey-course-index assessment-course-index">
         <div className="journey-course-index-heading">
-          <p className="section-label">Course menu</p>
+          <p className="section-label">Course Outline</p>
           <h2>Choose a module and lesson.</h2>
         </div>
         <div
@@ -406,11 +408,11 @@ export function AssessmentCourseNavigator({
               <section className="personal-walkthrough assessment-personal-walkthrough designpd-lesson-tendencies" aria-label="Your saved DesignPD tendencies">
                 <p className="section-label">Your DesignPD result</p>
                 <h3>{active.module.slug === "unpacking-your-report" ? "How you Plan, Decide, and Do" : `Your ${active.module.slug} tendency`}</h3>
-                <dl className="lesson-insight-list">
+                <dl className="lesson-insight-list designpd-tendency-list">
                   {(active.module.slug === "unpacking-your-report" ? ["Plan", "Decide", "Do"] : [active.module.slug === "planning" ? "Plan" : active.module.slug === "deciding" ? "Decide" : "Do"]).map(label => (
                     <div key={label}>
                       <dt>{label}</dt>
-                      <dd>{insights.find(row => row.label === label)?.value ?? "Not available in your saved report"}</dd>
+                      <dd>{designPdDisplayLabel(insights.find(row => row.label === label)?.value ?? "Not available in your saved report")}</dd>
                     </div>
                   ))}
                 </dl>
@@ -488,6 +490,8 @@ export function AssessmentCourseNavigator({
                 </> : <><p className="section-label">{active.lesson.title}</p>{active.lesson.body.map(renderLessonBodyBlock)}</>}
               </section>
             </div>
+
+            {designPdImmersive && active.lesson.slug === "built-from-your-designid" && <DesignPdIdentityMatrix snapshot={designIdSnapshot} />}
 
             {active.lesson.reflectionPrompt ? (
               <ReflectionAnswer questionId={active.lesson.slug} entryPoint />

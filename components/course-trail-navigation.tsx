@@ -13,10 +13,10 @@ export function CourseTrailNavigation({ children, current, position, total, comp
   if (!immersive) return <>{children}</>;
   return <div className="course-wayfinder">
     <div className="course-location"><span>YOUR TRAIL · {position} / {total}</span><strong>{current.replace(/^Module\s+\d+:\s*/i, "")}</strong></div>
-    <button type="button" className="course-map-opener" disabled={!ready} aria-busy={!ready} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Map</button>
+    <button type="button" className="course-map-opener" disabled={!ready} aria-busy={!ready} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>Course Outline</button>
     <div className="course-route-progress" role="progressbar" aria-label="Lessons completed" aria-valuemin={0} aria-valuemax={total} aria-valuenow={completed}><span style={{ width: `${completed / total * 100}%` }} /></div>
     <dialog ref={dialog} className="course-map-dialog" aria-labelledby={titleId} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
-      <header className="course-map-header"><div><p>Your route</p><h2 id={titleId}>One step at a time.</h2><span>{completed} of {total} lessons completed</span></div><button type="button" aria-label="Close trail map" onClick={() => dialog.current?.close()}>×</button></header>
+      <header className="course-map-header"><div><p>Course Outline</p><h2 id={titleId}>Modules &amp; lessons</h2><span>{completed} of {total} lessons completed</span></div><button type="button" aria-label="Close Course Outline" onClick={() => dialog.current?.close()}>×</button></header>
       <div onClick={event => { const target = event.target as HTMLElement; if (target.closest('ol button:not(:disabled)')) dialog.current?.close(); }}>{children}</div>
     </dialog>
   </div>;

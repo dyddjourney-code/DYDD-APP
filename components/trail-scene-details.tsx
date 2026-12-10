@@ -84,7 +84,8 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
   const landscapeGifts=trail==="gifts" && [1,4,5].includes(moduleIndex);
   const w=artwork?.width ?? (fruitful||landscapeGifts?1200:800);
   const h=artwork?.height ?? (fruitful?(moduleIndex===3?675:800):landscapeGifts?675:moduleIndex===2?800/.75:1200);
-  const pages=artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[squarePage(510,755,49,51),squarePage(627,777,59,46)]:moduleIndex===4?[page(4,538,67,-20,9,101),page(88,520,130,13,87,109)]:undefined);
+  const replacedSceneBook=(fruitful&&[1,2,4].includes(moduleIndex))||(trail==="gifts"&&moduleIndex===4);
+  const pages=replacedSceneBook?undefined:artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[squarePage(510,755,49,51),squarePage(627,777,59,46)]:moduleIndex===4?[page(4,538,67,-20,9,101),page(88,520,130,13,87,109)]:undefined);
 
   const ratio=artwork ? artwork.width/artwork.height : fruitful?(moduleIndex===3?1672/941:1.5):landscapeGifts?1672/941:moduleIndex===2?.75:2/3;
   const natureKey=`${trail}-${moduleIndex}`;

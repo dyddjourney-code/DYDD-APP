@@ -2,3 +2,32 @@
 .trail [class*="route"] ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px!important;padding:16px 12px!important}
 .trail [class*="stop"]{min-height:105px!important}
 @media(max-width:767px){.trail [class*="route"] ol{grid-template-columns:1fr;gap:4px!important;padding:10px!important}.trail [class*="stop"]{grid-template-columns:28px minmax(0,1fr);min-height:54px!important;padding:7px!important}.trail [class*="stop"] strong{font-size:13px!important}.trail [class*="stop"] small{font-size:11px!important}}
+
+/* This module owns Fruitful-only scene ink; never alter another trail's books. */
+:global(.sg-immersive-environment):has(.sceneControl[data-fruit-cleanup-module="1"]) :global([data-trail="fruitful"]),
+:global(.sg-immersive-environment):has(.sceneControl[data-fruit-cleanup-module="2"]) :global([data-trail="fruitful"]),
+:global(.sg-immersive-environment):has(.sceneControl[data-fruit-cleanup-module="4"]) :global([data-trail="fruitful"]){display:none!important}
+:global(.sg-immersive-environment):has(.sceneControl) :global([data-trail="fruitful"]) :global([class*="engraving"]){display:none!important}
+:global(.sg-immersive-environment):has(.sceneControl) :global(.sg-scene-art){background-position:center center!important}
+.artwork{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.artCanvas{position:absolute;left:50%;top:50%;width:max(100vw,150dvh);height:max(100dvh,66.6667vw);transform:translate(-50%,-50%)}
+.porch .artCanvas{left:80%;right:auto;transform:translate(-80%,-50%)}
+:global(.sg-immersive-environment):has(.sceneControl[data-fruit-cleanup-module="4"]) :global(.sg-scene-art){background-position:80% center!important}
+.sceneSvg{display:block;width:100%;height:100%}
+.bookTarget{pointer-events:auto;cursor:zoom-in;outline:none}.bookTarget:focus-visible{filter:drop-shadow(0 0 3px #fff1b5)}
+.tinyPage{box-sizing:border-box;padding:1px;color:#473826!important;font:2.4px/1.3 Georgia,serif;text-shadow:none!important;overflow:hidden;height:100%}
+.tinyPage strong{font-size:3px}.tinyPage p{font:inherit!important;margin:1px 0!important;color:inherit!important}.tinyPage small{font-size:2px}
+.porchPage{box-sizing:border-box;width:100%;height:100%;padding:20px 25px;color:#433723!important;font:23px/1.35 Georgia,serif;text-shadow:none!important;overflow:hidden}
+.porchPage strong{font:29px/1.1 Georgia,serif}.porchPage p{font:inherit!important;margin:12px 0!important;color:inherit!important}.porchPage small{font-size:18px}
+.coffeeSteam{fill:none;stroke:#f7eed9;stroke-width:3.3;stroke-linecap:round;opacity:.65;pointer-events:none;animation:coffeeRise 5s ease-in-out infinite;transform-origin:893px 555px}
+@keyframes coffeeRise{0%,100%{transform:translateY(3px) scaleX(.9);opacity:.4}50%{transform:translateY(-7px) scaleX(1.06);opacity:.75}}
+@media(prefers-reduced-motion:reduce){.coffeeSteam{animation:none;opacity:.6}}
+.readBook{position:fixed;left:16px;bottom:100px;pointer-events:auto;min-height:44px;padding:8px 13px;border:1px solid #d5c39a;border-radius:4px;background:#253e30!important;color:#fff4da!important;font:13px/1.3 Georgia,serif;cursor:pointer}
+.bookReader{pointer-events:auto;box-sizing:border-box;width:min(620px,calc(100vw - 32px));max-height:80dvh;overflow:auto;padding:42px 30px 30px;background:#f5edda!important;color:#342f24!important;border:1px solid #a58e64;border-radius:8px;font:18px/1.7 Georgia,serif;text-shadow:none!important}
+.bookReader::backdrop{background:#15271db8}.bookReader :is(h2,p,small,a){color:#342f24!important;text-shadow:none!important}.bookReader h2{font:30px/1.2 Georgia,serif}.bookReader>button{position:absolute;right:8px;top:8px;min-width:44px;min-height:44px;background:transparent!important;color:#342f24!important;border:0;font-size:27px;cursor:pointer}
+.bookReader a{text-decoration:underline;text-underline-offset:3px}.readBook:focus-visible,.bookReader button:focus-visible{outline:3px solid #cfaa56;outline-offset:3px}
+/* Reader-only bottom actions retain the existing sequential save/finish logic. */
+:global(.sg-immersive-environment):has(.sceneControl) :global(.journey-active-pagination) :is(button,a){background:#294c37!important;color:#fff8e7!important;border:1px solid #8b9f76!important;text-shadow:none!important}
+:global(.sg-immersive-environment):has(.sceneControl) :global(.journey-active-pagination) :is(button,a):disabled{background:#d6ddcb!important;color:#45533e!important;border-color:#9aa98c!important;opacity:1!important}
+:global(.sg-immersive-environment):has(.sceneControl) :global(.journey-active-pagination) :is(button,a):focus-visible{outline:3px solid #e3c880!important;outline-offset:3px}
+@media(min-width:801px){.readBook{left:20px;bottom:86px}}

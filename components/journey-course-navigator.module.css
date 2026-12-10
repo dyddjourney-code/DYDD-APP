@@ -103,7 +103,7 @@
   .curriculum { background: #f4f0e5; backdrop-filter: none; }
 }
 
-/* Journey-specific held arrivals. The map remains a deliberate, compact drawer. */
+/* Journey-specific held arrivals. Course Outline stays a compact lesson drawer. */
 .classroom.classroom.classroom {
   position: relative;
   grid-template-columns: minmax(0, 1fr) !important;
@@ -130,9 +130,6 @@
 .sceneLight { position: absolute; inset: 8% 12% 65% 70%; border-radius: 50%; background: #fff6cf; opacity: .05; filter: blur(18px); animation: journey-dapple 9s ease-in-out infinite alternate; pointer-events: none; z-index: -2; }
 @keyframes journey-dapple { to { opacity: .14; transform: translate3d(-8px, 6px, 0); } }
 .arrivalCopy { max-width: 680px; padding: clamp(20px, 4vw, 48px); color: #fff9e9; }
-.arrivalCopy h2 { color: #fff9e9 !important; margin: 8px 0; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1.12; }
-.arrivalCopy p { color: #fff9e9 !important; line-height: 1.6; margin: 8px 0 16px; }
-.arrivalCopy > p:first-child { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; }
 .arrivalCopy button { min-height: 48px; max-width: 100%; padding: 13px 20px; border: 1px solid #d9e1b8; border-radius: 6px; background: #eef0d6; color: #203b28; font: inherit; font-weight: 650; cursor: pointer; }
 .arrivalCopy button:disabled { opacity: .6; cursor: wait; }
 .classroom button:focus-visible, .arrival:focus-visible { outline: 3px solid #cfac56; outline-offset: 4px; }
@@ -158,7 +155,6 @@
 .classroom[data-journey-reader-open="false"] .arrival{position:absolute;inset:0;min-height:100dvh;border-radius:0;display:block}
 .classroom[data-journey-reader-open="false"] .arrival::after{display:none}
 .classroom[data-journey-reader-open="false"] .arrivalCopy{position:absolute;left:50%;bottom:max(7dvh,30px);transform:translateX(-50%);padding:0;width:max-content;max-width:calc(100vw - 32px);text-align:center}
-.classroom[data-journey-reader-open="false"] .arrivalCopy p,.classroom[data-journey-reader-open="false"] .arrivalCopy h2{display:none}
 .classroom[data-journey-reader-open="false"] .arrivalCopy button{border-radius:28px;background:#20382ce8;color:#fff6e1;border-color:#e6dcc188;box-shadow:0 4px 24px #15281a33;font-size:15px;padding:14px 25px}
 .classroom .curriculum{position:fixed!important;top:78px;right:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 95px);overflow:hidden;z-index:45;margin:0!important}
 .classroom .index.index{max-height:calc(100dvh - 173px)!important}
@@ -177,3 +173,24 @@
 .classroom[data-journey-reader-open="true"] .trailToolbar{background:#254735!important;color:#fffaf0!important;border-radius:8px 8px 0 0;margin:0!important;padding:16px 22px}
 .classroom[data-journey-reader-open="true"] .trailProgress :is(strong,span){color:#fffaf0!important}
 .classroom[data-journey-reader-open="true"] .mapButton{background:#ddc79e!important;color:#253e2d!important;border-color:#b89b67!important}
+
+/* Native topographic Map and lesson Course Outline are independent controls. */
+.trailActions { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
+.outlineButton { min-height: 44px; padding: 10px 16px; border: 1px solid #b89b67; border-radius: 6px; background: #ddc79e; color: #253e2d; font: inherit; cursor: pointer; }
+.mapDialog { width: min(1120px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: clamp(16px, 3vw, 28px); overflow: auto; border: 1px solid #8d9779; border-radius: 12px; background: #f4f0e5; color: #273c30; }
+.mapDialog::backdrop { background: rgb(16 30 23 / 72%); }
+.mapHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.mapHeader h2 { margin: 0 0 8px; color: #273c30; }
+.mapHeader p { margin: 0; }
+.mapHeader button { min-height: 44px; padding: 10px 16px; border: 1px solid #65775c; border-radius: 6px; background: #f5f1e6; color: #243b2c; font: inherit; cursor: pointer; }
+.savedReports { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.savedReports a { display: inline-flex; align-items: center; min-height: 44px; color: #294f38; text-decoration: underline; }
+.trailActions button:focus-visible, .mapDialog :is(button, a):focus-visible { outline: 3px solid #526f3e; outline-offset: 3px; }
+.classroom .mobileToggle { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 54px; padding: 12px 18px; border: 0; background: transparent; color: #273c30; font: inherit; text-align: left; cursor: pointer; }
+.mobileToggle strong, .mobileToggle small { display: block; }
+.mobileToggle small { margin-top: 4px; font-size: .75rem; }
+@media (max-width: 600px) { .classroom[data-journey-reader-open="true"] .trailToolbar { padding: 12px; gap: 8px; flex-wrap: wrap; } .trailActions { margin-left: auto; } .outlineButton { padding-inline: 12px; } }
+
+.classroom:has(>[data-scene-pan]) .sceneImage{object-position:calc(50% + var(--scene-pan-x,0px)) calc(50% + var(--scene-pan-y,0px))}
+.classroom:has(>[data-scene-pan]) :global([data-shared-field-kit-art]){background-position:calc(50% + var(--scene-pan-x,0px)) calc(50% + var(--scene-pan-y,0px))!important}
+.classroom:has(>[data-scene-pan]) :global([data-field-kit-hut-nature]>div),.classroom:has(>[data-scene-pan]) :global([data-trail-scene-canvas]){translate:var(--scene-pan-x,0px) var(--scene-pan-y,0px)}

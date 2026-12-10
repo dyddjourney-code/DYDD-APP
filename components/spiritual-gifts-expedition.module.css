@@ -36,3 +36,19 @@
 .terrainViewport{overflow-x:auto;overscroll-behavior-x:contain;background:#ddd3a1;scrollbar-width:thin}.terrainViewport .mapArt{width:100%!important;min-width:900px;max-width:none!important;height:auto!important;display:block!important}.terrainViewport:focus-visible{outline:3px solid #795c25;outline-offset:-3px}
 :global(.sg-scene-map) .trail{position:static!important;margin:0!important;border:0}
 @media(max-width:767px){.terrainViewport .mapArt{min-width:900px}.trailHeading strong{font-size:12px}}
+
+/* Gifts-only cleanup. Keep source teaching, the full-size scene-book reader,
+   and all mobile/keyboard access; remove only the obsolete tabletop ink. */
+:global(.assessment-course-walkthrough):has(.arrival) :global([data-trail="gifts"][data-stop="5"] svg>g[role="button"]){display:none}
+.benchBookPlane{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.benchBookCanvas{position:absolute;left:50%;top:50%;width:max(100vw,177.777778dvh);height:max(100dvh,56.25vw);transform:translate(-50%,-50%)}
+.arrival .benchBookTarget{position:absolute;left:75.3%;top:52.3%;width:13.2%;height:6.5%;min-height:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none;pointer-events:auto;transform:skewX(54deg);border-radius:2px!important}
+.arrival .benchBookTarget:focus-visible{outline:3px solid #fff1c6!important;outline-offset:4px}
+/* Flow the original Ministry Expressions prose around the chart, then beneath
+   it. display:contents removes only the layout wrapper, never authored text. */
+:global(.assessment-course-walkthrough):has(.arrival) :global(.journey-active-lesson .gifts-ministry-expressions){display:contents!important}
+:global(.assessment-course-walkthrough):has(.arrival) :global(.journey-active-lesson .gifts-ministry-expressions>figure){float:left!important;width:52%!important;max-width:440px!important;margin:0 28px 18px 0!important}
+:global(.assessment-course-walkthrough):has(.arrival) :global(.journey-active-lesson .gifts-ministry-expressions>div){display:contents}
+@media(max-width:700px){
+ :global(.assessment-course-walkthrough):has(.arrival) :global(.journey-active-lesson .gifts-ministry-expressions>figure){float:none!important;width:100%!important;max-width:100%!important;margin:0 0 20px!important}
+}

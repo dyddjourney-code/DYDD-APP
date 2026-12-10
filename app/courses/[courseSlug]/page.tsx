@@ -10,6 +10,8 @@ import { requireTrailCourseAssessment } from "@/lib/trails/course-access";
 import { notFound } from "next/navigation";
 import {
   buildAssessmentCourseInsights,
+  buildDesignIdContext,
+  getLatestSnapshot,
   getAssessmentSnapshotsForUser,
 } from "@/lib/assessments/student-context";
 import {
@@ -129,6 +131,22 @@ export default async function LearningCoursePage({
     course.assessmentType,
   );
 
+  // Genuine signed-in DesignID only: PD review/demo payloads must never stand in
+  // for this learner's saved identity scores. Existing access/scoring is unchanged.
+  const identityReport = user ? accessReport : { all: [], latest: [] };
+  const identityContext = buildDesignIdContext(identityReport);
+  const designIdSnapshot = isDesignPd ? {
+    connected: Boolean(user && getLatestSnapshot(identityReport, "designid")),
+    primary: identityContext.primary,
+    secondary: identityContext.secondary,
+    scores: [
+      { name: "Architect", points: identityContext.architectPts, band: identityContext.architectBand },
+      { name: "Artisan", points: identityContext.artisanPts, band: identityContext.artisanBand },
+      { name: "Shepherd", points: identityContext.shepherdPts, band: identityContext.shepherdBand },
+      { name: "Steward", points: identityContext.stewardPts, band: identityContext.stewardBand },
+    ],
+  } : undefined;
+
   return (
     <main
       className={`course-shell course-shell-${course.accent}${hasIllustratedHeader ? ` journey-shell ${headerClass}-shell` : ""}${fruitLifeLane ? " fruitlife-release-shell" : ""}${sceneEnabled ? " sg-expedition-shell" : ""}`}
@@ -216,6 +234,7 @@ export default async function LearningCoursePage({
             completionHref={cardHref}
             courseSlug={course.slug}
             insights={insights.rows}
+            designIdSnapshot={designIdSnapshot}
             modules={spiritualState ? spiritualGiftsTeachingModules(course.modules, spiritualState.assessmentComplete) : course.modules}
             reviewQuery={courseQuery}
             showPersonalization={false}

@@ -58,8 +58,8 @@
 }
 /* Match the same full-viewport held place as the other four trails. */
 .course{position:fixed!important;inset:0;z-index:40;width:100%!important;height:100dvh;min-height:100dvh;overflow:auto;padding:0!important;box-sizing:border-box}
-.course[data-reader-open="true"]{padding:76px 16px 28px!important;background:#eae4d7}
-.course[data-reader-open="true"] .world{opacity:.12}
+.course[data-reader-open="true"]{padding:76px 24px 28px!important;background:transparent}
+.course[data-reader-open="true"] .world{opacity:1}
 .mapButton{top:max(12px,env(safe-area-inset-top));width:50px;height:50px;right:16px}
 .back{position:fixed;left:16px;top:max(12px,env(safe-area-inset-top));z-index:25;width:46px;height:46px;display:grid;place-items:center;background:#1e332cd9;color:#fff7e5;border:1px solid #f3ead34d;border-radius:50%;text-decoration:none;font-size:24px}
 .course[data-designid-stop=classroom] .imagePlane{left:50%;width:max(100vw,177.6833dvh);height:max(100dvh,56.281vw)}
@@ -85,3 +85,40 @@
 /* Keep the trail strip on the exact same paper column as the reader. */
 .course[data-reader-open="true"] .readerProgress{position:relative;width:min(100%,1200px);margin:0!important}
 .course[data-reader-open="true"] .readerProgress .mapButton{position:absolute!important;top:50%!important;right:12px!important;transform:translateY(-50%);width:50px;height:50px}
+
+/* A readable field-note column within the held river scene, not a paper
+   replacement for it. Keep authored content and the mapped source plane intact. */
+.course[data-reader-open="true"] .readerProgress,
+.course[data-reader-open="true"] :global(.journey-active-lesson){
+ width:min(860px,68vw)!important;max-width:860px!important;margin-left:auto!important;margin-right:0!important;box-sizing:border-box;
+}
+.course[data-reader-open="true"] :global(.journey-active-lesson){
+ background:#faf6ed;box-shadow:0 16px 48px #102b2540;border-radius:0 0 10px 10px;
+ padding:clamp(20px,3vw,32px);border-left:4px solid #5a496b;
+}
+.course[data-reader-open="true"] :global(.journey-active-lesson > header){grid-template-columns:minmax(0,1fr)}
+.course[data-reader-open="true"] :global(.journey-active-meta){justify-content:flex-start}
+.course[data-reader-open="true"] :global(.journey-active-lesson h2){font-size:clamp(1.8rem,3vw,2.75rem)}
+.reportBookLink{pointer-events:auto;cursor:pointer}
+.reportBookLink:focus-visible{outline:none;filter:drop-shadow(0 0 8px #f0ddb0)}
+@media(max-width:980px){
+ .course[data-reader-open="true"]{padding:clamp(160px,28svh,280px) 16px 24px!important}
+ .course[data-reader-open="true"] .readerProgress,
+ .course[data-reader-open="true"] :global(.journey-active-lesson){width:100%!important;max-width:860px!important;margin-inline:auto!important}
+ .course[data-reader-open="true"] .closeReader{position:fixed!important;top:max(12px,env(safe-area-inset-top));right:16px;margin:0!important}
+}
+@media(max-width:600px){
+ .course[data-reader-open="true"]{padding-inline:10px!important}
+ .course[data-reader-open="true"] :global(.journey-active-lesson){padding:20px 16px;border-left-width:3px}
+}
+
+/* The separate outline contains the collapsible authored index; Map stays topo. */
+.outlineButton{margin-left:auto;min-height:44px;padding:9px 14px;border:1px solid #b89b67;border-radius:7px;background:#ddc79e;color:#253e2d;font:600 13px/1.3 system-ui;cursor:pointer}
+.outlineButton:focus-visible{outline:3px solid #e6ca8d;outline-offset:3px}
+.outlineDialog :global(.journey-module-toggle),.outlineDialog :global(.journey-module-toggle *),.outlineDialog :global(.journey-module-content button){color:#f4ead7!important}
+.course:has(>[data-scene-pan]) .imagePlane{left:50%;translate:var(--scene-pan-x,0px) var(--scene-pan-y,0px)}
+.course[data-reader-open="true"] .closeReader{position:fixed;top:12px;right:80px;margin:0;z-index:26}
+
+/* Outrank the legacy centered-paper cascade for this scene composition. */
+.course.course[data-reader-open="true"]>.readerProgress,.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:min(860px,68vw)!important;max-width:860px!important;margin-left:auto!important;margin-right:0!important}
+@media(max-width:980px){.course.course[data-reader-open="true"]>.readerProgress,.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:100%!important;margin-inline:auto!important}}

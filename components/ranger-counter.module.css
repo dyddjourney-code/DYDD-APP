@@ -36,3 +36,16 @@
 
 /* Fill the source frame aperture even at fractional responsive pixel edges. */
 .guide::before{content:"";position:absolute;inset:5% 2%;background:#252c24;pointer-events:none}
+
+/* Reading mode uses the laptop viewport, not the miniature rear-wall board.
+   Keep the source artwork/frame and the selected question as the only title. */
+@media(min-width:1001px) and (min-height:601px){
+ .guide{left:max(24px,calc(50vw - 510px));top:12dvh;width:min(76vw,1020px);height:76dvh}
+ .supportLeft,.supportRight{display:none}
+ .slate{padding:14px 18px 10px}
+ .answers :global(.ranger-desk-copy){grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:20px;padding:8px 0!important}
+ .answers :global(.ranger-faq-answer) p{font-size:20px!important;line-height:1.5!important}
+ .guide footer button{font-size:15px;min-height:40px}
+}
+.answers :global(.ranger-faq-answer)::before,.answers :global(.ranger-faq-answer)::after{content:none!important;display:none!important}
+.guide footer{justify-content:flex-end}

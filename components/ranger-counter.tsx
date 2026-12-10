@@ -60,7 +60,7 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
       <button type="button" className={styles.map} onClick={onMap}>Unfold the Discovery Map <span aria-hidden="true">↗</span></button>
       <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" aria-expanded={open} onClick={() => { setPhase("parked"); setOpen(true); }}>Ask the Ranger</button>
     </div>
-    <dialog ref={dialog} className={styles.guide} data-ranger-guide data-phase={phase} aria-labelledby="ranger-counter-title" onKeyDown={e => {
+    <dialog ref={dialog} className={styles.guide} data-ranger-guide data-phase={phase} aria-label="Ask the Ranger" onKeyDown={e => {
       if(e.key!=="Tab")return;
       const items=[...e.currentTarget.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], [tabindex="0"]')].filter(el=>el.getClientRects().length>0);
       const first=items[0],last=items[items.length-1];
@@ -74,9 +74,8 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
       <img className={styles.frame} src="/brand/adventure/ranger/board-frame.webp" alt="" aria-hidden="true" draggable={false}/>
       <span className={styles.supportLeft} aria-hidden="true"/><span className={styles.supportRight} aria-hidden="true"/>
       <div className={styles.slate}>
-        <header className={styles.header}><h2 id="ranger-counter-title">Ask the Ranger</h2><button type="button" autoFocus onClick={close} aria-label="Close Ranger guidance">Close <span aria-hidden="true">×</span></button></header>
         <div className={styles.answers}>{open && <RangerDesk unhosted/>}</div>
-        <footer><span>10 questions · Scroll to explore.</span><button type="button" onClick={close}>Back to the desk <span aria-hidden="true">→</span></button></footer>
+        <footer><button type="button" onClick={close}>Back to the desk <span aria-hidden="true">→</span></button></footer>
       </div>
     </dialog>
   </>;

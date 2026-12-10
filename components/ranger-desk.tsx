@@ -99,7 +99,7 @@ export function RangerDesk({ unhosted = false }: { unhosted?: boolean }) {
             ))}
           </div>
           <div ref={answerRef} className="ranger-faq-answer" id="ranger-desk-answer" role="region" aria-label={unhosted ? "Ranger guidance" : "Dydi's answer"} aria-live="polite" aria-atomic="true">
-            <h3>{active.question}</h3>
+            {!unhosted && <h3>{active.question}</h3>}
             <p tabIndex={unhosted ? 0 : undefined}>{active.answer}</p>
             <Suspense fallback={<a href={active.href}>{active.action}<span aria-hidden="true"> &rarr;</span></a>}><Link href={active.href}>{active.action}<span aria-hidden="true"> &rarr;</span></Link></Suspense>
           </div>

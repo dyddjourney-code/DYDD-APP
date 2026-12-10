@@ -2,9 +2,9 @@
 
 import { useEffect, type RefObject } from "react";
 
-/** Independent bounded intensity wander, not a repeating pulse or moving flame.
- * Long, independently phased native loops stay continuous; reduced motion cancels
- * every owned animation and restores the static source-backed lighting. */
+/** Fixture-local intensity only; never animate the whole lighting layer.
+ * A stable per-scene seed gives every light its own uneven timing and amplitude.
+ * Glass and halo share their fixture's character, including genuinely steady lamps. */
 export function useNaturalLampFlicker(root: RefObject<HTMLElement | null>, scene: string, enabled = true) {
   useEffect(() => {
     const host = root.current;
@@ -12,35 +12,36 @@ export function useNaturalLampFlicker(root: RefObject<HTMLElement | null>, scene
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const active = new Set<Animation>();
     let stopped = false;
-    const clear = () => { for (const animation of active) { animation.onfinish = null; animation.cancel(); } active.clear(); };
+    const clear = () => { for (const animation of active) animation.cancel(); active.clear(); };
     const start = () => {
       clear();
       if (media.matches || stopped || !enabled) return;
-      const lamps = [...host.querySelectorAll<HTMLElement>("[data-candlelight], [data-room-lamp]")].filter(e => !e.closest("[data-travel-ghost]"));
-      const glass = [...host.querySelectorAll<HTMLElement>("[data-lamp-emission] img, [data-room-emission] img")].filter(e => !e.closest("[data-travel-ghost]"));
-      // One precomputed, independently phased long track per fixture.
-      // A minimum intensity difference avoids the old near-identical random
-      // targets (and invisible seconds); native infinite playback never waits
-      // on an onfinish callback/main-thread work to schedule its next segment.
-      const wander = (element: HTMLElement, emission: boolean, index: number) => {
-        const keyframes: Keyframe[] = [];
-        const low = emission ? .65 : .25, high = emission ? 1.55 : 1;
-        const difference = emission ? .22 : .27;
-        let previous = emission ? 1 : .65;
-        for (let i = 0; i < 49; i++) {
-          const choices = Array.from({ length: 17 }, (_, n) => low + (high - low) * n / 16)
-            .filter(value => Math.abs(value - previous) >= difference);
-          const value = choices[Math.floor(Math.random() * choices.length)];
-          previous = value;
-          keyframes.push({ ...(emission ? { filter: `brightness(${value})` } : { opacity: value }),
-            offset: i / 49, easing: "ease-in-out" });
+      const owned = (selector: string) => [...host.querySelectorAll<HTMLElement>(selector)].filter(e => !e.closest("[data-travel-ghost]"));
+      const lamps = owned("[data-candlelight], [data-room-lamp]");
+      const glass = owned("[data-lamp-emission] img, [data-room-emission] img");
+      for (let index = 0; index < Math.max(lamps.length, glass.length); index++) {
+        // No common beat: unequal segment lengths, full independent phase,
+        // period, and light-to-light amplitude. First fixture remains steady.
+        let seed = 2166136261;
+        for (const char of `${scene}:${index}`) seed = Math.imul(seed ^ char.charCodeAt(0), 16777619) >>> 0;
+        const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+        const strength = index % 4 === 0 ? 0 : [.07, .19, .36][(index - 1) % 4];
+        if (!strength) continue;
+        const duration = (67 + random() * 79) * 1000;
+        const delay = -random() * duration;
+        const points = [{ time: 0, value: random() * 2 - 1 }];
+        for (let i = 0; i < 59; i++) points.push({ time: points.at(-1)!.time + .35 + random() * 2.8, value: random() * 2 - 1 });
+        const end = points.at(-1)!.time + .8 + random() * 2;
+        points.push({ time: end, value: points[0].value });
+        for (const [element, emission] of [[lamps[index], false], [glass[index], true]] as const) {
+          if (!element) continue;
+          const keyframes = points.map(({time, value}) => ({
+            ...(emission ? { filter: `brightness(${1 + value * strength * 1.3})` } : { opacity: .65 + value * strength }),
+            offset: time / end, easing: "ease-in-out",
+          }));
+          active.add(element.animate(keyframes, { duration, delay, iterations: Infinity }));
         }
-        keyframes.push({ ...keyframes[0], offset: 1 });
-        active.add(element.animate(keyframes, { duration: (83.9 + index * 9.173 + (emission ? 13.41 : 0)) * 1000,
-          delay: -(index * 11.37 + (emission ? 1.6 : 0)) * 1000, iterations: Infinity }));
-      };
-      lamps.forEach((element, index) => wander(element, false, index));
-      glass.forEach((element, index) => wander(element, true, index));
+      }
     };
     start(); media.addEventListener("change", start);
     return () => { stopped = true; media.removeEventListener("change", start); clear(); };

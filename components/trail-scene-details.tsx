@@ -12,6 +12,7 @@ export type TrailSceneDetailsProps = {
   /** Other trail owners supply geometry traced from their own artwork. */
   artwork?: { source: string; width: number; height: number; pages?: [SceneBookPageGeometry,SceneBookPageGeometry]; cover?: SceneBookPageGeometry };
   reportTitle?: string;
+  fieldKitCourse?: "journey" | "gifts" | "designpd";
 };
 export type SceneBookPageGeometry = { transform: string; width: number; height: number };
 type Page = SceneBookPageGeometry;
@@ -58,7 +59,7 @@ function BookPage({geometry,children,cover=false,inscription=false}:{geometry:Pa
 
 /** Mount beside .sg-scene-art, not inside the lesson or bottom CTA.
  * Uses the same centered background-size:cover geometry as the source image. */
-export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,selectedLessonTitle,selectedLessonBody,hidden=false,artwork,reportTitle}:TrailSceneDetailsProps) {
+export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,selectedLessonTitle,selectedLessonBody,hidden=false,artwork,reportTitle,fieldKitCourse}:TrailSceneDetailsProps) {
   const dialog=useRef<HTMLDialogElement>(null);
   if(hidden || moduleIndex===0)return null;
   const fruitful=trail==="fruitful";
@@ -76,11 +77,11 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
   const ratio=artwork ? artwork.width/artwork.height : fruitful?(moduleIndex===3?1672/941:1.5):landscapeGifts?1672/941:moduleIndex===2?.75:2/3;
   const natureKey=`${trail}-${moduleIndex}`;
   const canvasStyle={"--art-ratio":ratio,"--art-inverse":1/ratio} as CSSProperties;
-  return <div className={styles.layer} data-trail={trail} data-stop={moduleIndex+1} style={canvasStyle}>
+  return <div className={styles.layer} data-field-kit-cover={fieldKitCourse} data-trail={trail} data-stop={moduleIndex+1} style={canvasStyle}>
     <div className={styles.canvas} data-trail-scene-canvas>
       <svg className={styles.svg} viewBox={`0 0 ${w} ${h}`} aria-label={`${title} scene book`}>
         {((landscapeGifts && moduleIndex!==4)||artwork?.cover) && <g className={styles.book} role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}>
-          <BookPage geometry={artwork?.cover ?? (moduleIndex===1?page(453,448,222,-19,108,135):page(242,526,66,-14,68,55))} inscription><span className={styles.eyebrow}>DYDD · FIELD NOTES</span><span className={styles.coverMark}>❧</span><h3>{reportTitle || (moduleIndex===1?"Spiritual Gifts":"A Faithful Next Step")}</h3><p>{learnerName||"Receive · Serve · Grow"}</p></BookPage>
+          <BookPage geometry={artwork?.cover ?? (moduleIndex===1?page(453,448,222,-19,108,135):page(242,526,66,-14,68,55))} inscription><span className={styles.eyebrow}>{fieldKitCourse ? "DYDD – Field Notes" : "DYDD · FIELD NOTES"}</span>{fieldKitCourse ? <img className={styles.courseIcon} src={`/brand/tools/badge-icons/${fieldKitCourse === "journey" ? "dydd" : fieldKitCourse === "gifts" ? "spiritual-gifts" : "designpd"}-icon.png`} alt=""/> : <span className={styles.coverMark}>❧</span>}<h3>{reportTitle || (moduleIndex===1?"Spiritual Gifts":"A Faithful Next Step")}</h3><p>{learnerName || (fieldKitCourse ? "" : "Receive · Serve · Grow")}</p></BookPage>
         </g>}
         {pages && <g className={styles.book} role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}>
           <BookPage geometry={pages[0]}>

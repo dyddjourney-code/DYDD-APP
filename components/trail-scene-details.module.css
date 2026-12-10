@@ -45,3 +45,15 @@
 .reader :is(h2,p,small,strong,span){color:#303b2b!important;text-shadow:none!important}
 .reader .eyebrow{color:#566247!important}
 .reader>button{color:#303b2b!important;background:transparent!important}
+
+/* Source-traced leather inscription: the original affine plane is unchanged. */
+.layer[data-field-kit-cover] .inscription{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;gap:22px;text-align:center;color:#e8d4a3!important;text-shadow:0 2px 1px #18291b,0 -1px 0 #c4aa7370}
+.layer[data-field-kit-cover] .inscription .eyebrow{font-size:27px;letter-spacing:1.4px;line-height:1.2;white-space:nowrap}
+.layer[data-field-kit-cover] .inscription h3{font:normal 72px/1.08 Georgia,serif;margin:0;width:100%;text-align:center}
+.layer[data-field-kit-cover] .inscription p{font:normal 32px/1.15 Georgia,serif;margin:0;display:block;overflow-wrap:anywhere;max-width:100%;text-align:center}
+.courseIcon{display:block!important;position:static!important;width:108px!important;height:108px!important;object-fit:contain!important;flex:none}
+
+/* Keep the existing Continue action clear of the personal cover inscription. */
+:global(body):has(.layer[data-field-kit-cover]) :global(.sg-workbook-toggle),:global(body):has(.layer[data-field-kit-cover]) :global([class*="arrivalCopy"] button){position:fixed!important;left:50%!important;bottom:76px!important;top:auto!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100vw - 32px)!important;z-index:4}
+:global(body):has(.layer[data-field-kit-cover]) :global(section[aria-label^="Stop"]),:global(body):has(.layer[data-field-kit-cover]) :global([class*="arrivalCopy"]){position:static!important;transform:none!important}
+@media(max-width:600px){:global(body):has(.layer[data-field-kit-cover]) :global(.sg-workbook-toggle),:global(body):has(.layer[data-field-kit-cover]) :global([class*="arrivalCopy"] button){top:46dvh!important;bottom:auto!important}}

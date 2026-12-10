@@ -1,6 +1,6 @@
 "use client";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
-import { FieldKitHutNature } from "./field-kit-hut-nature";
+import { sharedFieldKitImage } from "./shared-field-kit-scene";
 import { TrailArtworkTargets } from "./trail-artwork-targets";
 
 import { useRef } from "react";
@@ -11,7 +11,7 @@ import styles from "./spiritual-gifts-expedition.module.css";
 // Scene names describe the journey, never replace the six authored module titles.
 export const spiritualGiftsStops = [
  { short: "Ranger Station", place: "Preparation classroom", image: "/brand/trail-world/classroom.webp", alt: "Shared sunlit timber classroom, with expedition packs and a notebook on the desk; no instructor", invitation: "Settle into the classroom. Begin with grace, humility, and the purpose of serving others.", action: "Open the desk workbook" },
- { short: "DESIGN Field Kit", place: "Inside the DESIGN Field Kit hut", image: "/brand/trail-world/gifts-2.webp", alt: "A Spiritual Gifts report rests on a stump table inside the timber DESIGN Field Kit hut", invitation: "Bring your report to the trail. Notice what it offers, and hold its language with curiosity rather than comparison.", action: "Open your Field Kit" },
+ { short: "DESIGN Field Kit", place: "Inside the DESIGN Field Kit hut", image: sharedFieldKitImage, alt: "A Spiritual Gifts report rests on a stump table inside the timber DESIGN Field Kit hut", invitation: "Bring your report to the trail. Notice what it offers, and hold its language with curiosity rather than comparison.", action: "Open your Field Kit" },
  { short: "Deep jungle", place: "Along the gifts trail", image: "/brand/trail-world/gifts-3.webp", alt: "Deep green jungle around a quiet winding path and a field notebook", invitation: "Slow down on the trail. Explore what gifts are, what they are not, and why love shapes every expression.", action: "Open the trail notes" },
  { short: "Sunlit clearing", place: "Practice in the clearing", image: "/brand/spiritual-gifts-mobile/scene-4.webp", alt: "An open workbook resting on a log beside a sunlit forest clearing", invitation: "Step from understanding into practice. Start small, watch for fruit, and welcome honest feedback from others.", action: "Open the practice workbook" },
  { short: "Reflection fire", place: "A quiet reflection fire", image: "/brand/trail-world/gifts-5.webp", alt: "Camp Circles fire with benches across from the viewer and the river and bridge behind", invitation: "Pause beside the fire with Scripture and your questions. Make room for quiet study and personal reflection.", action: "Open your reflection journal" },
@@ -49,7 +49,7 @@ export function SpiritualGiftsScene({ moduleIndex, open, onToggle, moduleTitle, 
  const stop = spiritualGiftsStops[moduleIndex];
  const label = moduleIndex === 2 ? "Start Spiritual Gifts Module" : `Continue with ${(moduleTitle || ["Welcome and Orientation", "Unpacking Your Report", "Spiritual Gifts", "Learned by Doing", "Further Study", "What’s Next"][moduleIndex]).replace(/^Module\s+\d+:\s*/, "")}`;
  if (!stop) return null;
- return <>{moduleIndex===1 && !open && <FieldKitHutNature/>}<section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
+ return <><section className={styles.arrival} aria-label={`Stop ${moduleIndex + 1}: ${stop.place}`} aria-description={stop.alt}>
   {open && <h3>{stop.place}</h3>}
   <button className="sg-workbook-toggle" type="button" disabled={disabled} aria-label={open ? "Close lesson and return to current place" : label} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : label}</button>
  </section></>;

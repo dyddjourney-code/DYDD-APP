@@ -1,7 +1,7 @@
 "use client";
 import { TrailContourMap } from "./trail-contour-map";
 
-import { TrailReportBook } from "@/components/trail-report-book";
+import { SharedFieldKitScene, sharedFieldKitImage } from "./shared-field-kit-scene";
 import type { CourseModule } from "@/lib/courses/course-catalog";
 import type { CourseProgress } from "@/components/course-progress";
 import styles from "./designpd-expedition.module.css";
@@ -9,7 +9,7 @@ import styles from "./designpd-expedition.module.css";
 type Insight = { label: string; value: string };
 export const designPdStops = [
   { place: "Ranger Station classroom", image: "/brand/trail-world/classroom.webp", alt: "The shared Ranger Station classroom at 600 feet", elevation: 600 },
-  { place: "DESIGN Field Kit", image: "/brand/designpd-expedition/scene-2.webp", alt: "Inside the carved DESIGN hut, a DesignPD report rests on a tree-stump table" },
+  { place: "DESIGN Field Kit", image: sharedFieldKitImage, alt: "Inside the carved DESIGN hut, a DesignPD report rests on a tree-stump table" },
   { place: "Bridge approach", image: "/brand/trail-world/pd-bridge-coherent.webp", alt: "The near edge of the bridge above the river, with the local high point ahead", elevation: 250 },
   { place: "Jungle decision trail", image: "/brand/designpd-expedition/scene-4.webp", alt: "A smooth jungle path with the crossed bridge and distant Ranger Station behind" },
   { place: "DesignPD high point", image: "/brand/designpd-expedition/scene-5.webp", alt: "The 1000-foot local high point looks toward Journey at 3200 feet and Expedition at 4400 feet across the jungle valley", elevation: 1000 },
@@ -55,8 +55,8 @@ export function DesignPdScene({ moduleIndex, moduleTitle: title, learnerName, op
   const stop = designPdStops[moduleIndex];
   const name = learnerName?.trim();
   return <>
-    {!open && <div className={styles.life} aria-hidden="true"><i /><i /><i /></div>}
-    {!open && moduleIndex === 1 && <TrailReportBook trail="designpd" learnerName={name} />}
+    {!open && moduleIndex !== 1 && <div className={styles.life} aria-hidden="true"><i /><i /><i /></div>}
+    {!open && moduleIndex === 1 && <SharedFieldKitScene course="designpd" learnerName={name} />}
     <section className={styles.arrival} aria-label={`Stop: ${stop.place}`} aria-description={stop.alt}>
       {open && <h3>{stop.place}</h3>}
       <button className="sg-workbook-toggle" type="button" disabled={disabled} aria-expanded={open} aria-controls="sg-learning-workbook" onClick={onToggle}>{open ? "Close lesson" : `Continue with ${moduleTitle(title || stop.place)}`}</button>

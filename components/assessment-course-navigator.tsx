@@ -1,4 +1,5 @@
 "use client";
+import { SharedFieldKitScene } from "./shared-field-kit-scene";
 import { TrailSceneDetails } from "@/components/trail-scene-details";
 import { TrailScenePan } from "@/components/trail-scene-pan";
 import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
@@ -262,7 +263,7 @@ export function AssessmentCourseNavigator({
         <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${sceneStops[active.moduleIndex].image}")`}} />
         {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
         {spiritualPrototype && active.moduleIndex === 2 && <TrailScenePan ratio={.75} enabled={!workbookOpen && sceneView === "arrival"} />}
-        {!designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
+        {spiritualPrototype && active.moduleIndex === 1 ? (!workbookOpen && sceneView === "arrival" && <SharedFieldKitScene course="gifts" learnerName={displayName}/>) : !designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
         <div className="sg-environment-bar"><a href={designPdImmersive ? completionHref ?? "/trailheads#designpd" : fruitfulImmersive ? "/field-kit#collection-fruitlife-360" : "/field-kit#collection-spiritual-gifts"} aria-label={designPdImmersive ? "Back to DesignPD trailhead" : "Back to Field Kit"}>←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
           <button type="button" className="sg-map-close" onClick={() => sceneMapRef.current?.close()}>Return to place</button>

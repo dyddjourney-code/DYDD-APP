@@ -95,7 +95,7 @@ export default async function JourneyPage({ searchParams }: JourneyPageProps) {
       />
 
       <ReflectionCourseShell courseSlug="discover-your-divine-design" compactControls>
-        <JourneyCourseNavigator modules={dyddMainCourseOutline} designIdSnapshotHtml={designIdSnapshotHtml} spiritualGiftsSnapshotHtml={spiritualGiftsSnapshotHtml} reflectionNames={journeyReflectionNames(assessmentReport)} capacityScores={journeyCapacityScores(assessmentReport)} />
+        <JourneyCourseNavigator learnerName={String(user?.user_metadata?.full_name || user?.user_metadata?.name || "").trim().slice(0,80)} modules={dyddMainCourseOutline} designIdSnapshotHtml={designIdSnapshotHtml} spiritualGiftsSnapshotHtml={spiritualGiftsSnapshotHtml} reflectionNames={journeyReflectionNames(assessmentReport)} capacityScores={journeyCapacityScores(assessmentReport)} />
 
         {params?.saved ? (
           <p className="journey-save-notice">

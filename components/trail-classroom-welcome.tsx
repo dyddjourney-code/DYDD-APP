@@ -4,8 +4,9 @@ import styles from "./trail-classroom.module.css";
 import { useNaturalLampFlicker } from "./use-natural-lamp-flicker";
 /** Display only. Profile names are never used as access or assessment evidence. */
 export function useTrailLearnerName(fallback="") {
- const [name,setName]=useState(fallback);
- useEffect(()=>{const abort=new AbortController();fetch('/api/profile',{signal:abort.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const display=data?.profile?.display_name;if(typeof display==='string'&&display.trim())setName(display.trim().slice(0,80));}).catch(()=>{});return()=>abort.abort();},[]);
+ const validName=(value:unknown)=>typeof value==="string" && !value.includes("@") && !/^(learner|review|anonymous|guest)$/i.test(value.trim()) ? value.trim().slice(0,80) : "";
+ const [name,setName]=useState(validName(fallback));
+ useEffect(()=>{const abort=new AbortController();fetch('/api/profile',{signal:abort.signal,cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{const display=data?.profile?.display_name;const profileName=validName(display), authName=validName(fallback);if(profileName)setName(profileName.includes(" ")||!authName.includes(" ")?profileName:authName);}).catch(()=>{});return()=>abort.abort();},[]);
  return name;
 }
 export function TrailClassroomWelcome({trail:_trail}:{trail:string}) {

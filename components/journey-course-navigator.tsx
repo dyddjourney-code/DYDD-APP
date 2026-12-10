@@ -1,7 +1,8 @@
 "use client";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailContourMap } from "./trail-contour-map";
-import { TrailClassroomWelcome } from "@/components/trail-classroom-welcome";
+import { SharedFieldKitScene, sharedFieldKitImage } from "./shared-field-kit-scene";
+import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
 import { LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls, NicheDeclarationCompletion } from "@/components/course-progress";
 import { JourneyAppliedCapacity } from "@/components/journey-applied-capacity";
@@ -35,6 +36,7 @@ import type {
 import styles from "./journey-course-navigator.module.css";
 
 type JourneyCourseNavigatorProps = {
+  learnerName?: string;
   modules: DyddCourseModule[];
   designIdSnapshotHtml: string;
   spiritualGiftsSnapshotHtml?: string;
@@ -78,7 +80,7 @@ const careOrder: CareStep[] = ["connect", "act", "reflect", "explore"];
 // The eight environments follow the existing eight modules; they do not create lessons.
 const journeyScenes = [
   { image: "/brand/trail-world/classroom.webp", place: "Discovery Classroom", description: "Welcome to the DYDD Journey. Take your place and prepare for the trail ahead." },
-  { image: "/brand/journey-scenes/field-kit.webp", place: "The DESIGN Field Kit", description: "Inside the Field Kit hut, discover the six parts of your divine design." },
+  { image: sharedFieldKitImage, place: "The DESIGN Field Kit", description: "Inside the Field Kit hut, discover the six parts of your divine design." },
   { image: "/brand/journey-scenes/identity.webp", place: "Across the bridge", description: "Pause above the river. Your Journey summit rises beyond the trail ahead." },
   { image: "/brand/journey-scenes/expertise.webp", place: "The jungle trail", description: "The bridge and ranger station fall behind as the path leads into the jungle." },
   { image: "/brand/journey-scenes/story.webp", place: "The first high point", description: "Look across the valley toward the Journey and Expedition peaks." },
@@ -160,12 +162,14 @@ function flattenModules(modules: DyddCourseModule[]) {
 }
 
 export function JourneyCourseNavigator({
+  learnerName: authenticatedName,
   modules,
   designIdSnapshotHtml,
   spiritualGiftsSnapshotHtml,
   reflectionNames,
   capacityScores,
 }: JourneyCourseNavigatorProps) {
+  const learnerName = useTrailLearnerName(authenticatedName);
   const [curriculumOpen, setCurriculumOpen] = useState(false);
   const [readerOpen, setReaderOpen] = useState(false);
   const arrivalRef = useRef<HTMLElement | null>(null);
@@ -346,8 +350,8 @@ export function JourneyCourseNavigator({
         {next && checklist.canVisit(next.unit.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.unit.title}</button>}
       </nav>}
       {!readerOpen ? <section ref={arrivalRef} tabIndex={-1} className={styles.arrival} aria-label={`${active.module.title} arrival`} data-journey-scene={active.moduleIndex + 1}>
-        <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>
-        <div className={styles.sceneLight} aria-hidden="true" />
+        {active.moduleIndex !== 1 && <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>}
+        {active.moduleIndex === 1 ? <SharedFieldKitScene course="journey" learnerName={learnerName}/> : <div className={styles.sceneLight} aria-hidden="true" />}
         {active.moduleIndex === 0 ? <TrailClassroomWelcome trail="DYDD Journey" /> : null}
         <div className={styles.arrivalCopy}>
           <p>DYDD Journey · Stop {active.moduleIndex + 1} of {modules.length}</p>

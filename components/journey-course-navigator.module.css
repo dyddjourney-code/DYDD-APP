@@ -197,3 +197,12 @@
 /* Keep the Journey reader's authentic module scene softly behind the paper,
    matching the established classroom readers without changing source artwork. */
 .classroom[data-journey-reader-open="true"] .readerScene{filter:blur(8px);transform:scale(1.03)}
+
+/* This in-lesson step must not inherit the forest-theme dark trailhead card. */
+.assessmentStep{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:32px 0;padding:24px 28px;border:1px solid #ccd8c2;border-radius:12px;background:#eaf0e2;color:#273c30}
+.assessmentStep h2{font-size:23px;line-height:1.25;margin:0 0 10px;color:#273c30!important}
+.assessmentStep p{margin:0;line-height:1.6;color:#273c30!important}
+.assessmentStep a{flex-shrink:0}
+.assessmentGateStatus{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0;color:#273c30}
+.assessmentGateStatus button{min-height:44px;padding:9px 14px;border:1px solid #65775c;border-radius:6px;background:#f5f1e6;color:#243b2c;font:inherit;cursor:pointer}
+@media(max-width:640px){.assessmentStep{align-items:flex-start;flex-direction:column;padding:22px}.assessmentStep a{max-width:100%}}

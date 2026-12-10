@@ -36,7 +36,7 @@ export function SpiritualGiftsTrail({ modules, activeModule, progress, onSelect,
         const status = !progress.state ? (progress.error ? "Unavailable" : "Loading") : completed ? "Completed" : available ? (progress.state.reviewAllLessons ? "Review" : "Ready") : "Locked";
         return <li key={module.slug} style={{ "--stop-y": [0, 0, 0, 0, 0, 0][index] + "px" } as React.CSSProperties}>
           <button ref={selected ? current : undefined} type="button" className={`${styles.stop} ${selected ? styles.current : ""} ${completed ? styles.completed : ""}`} disabled={!available || progress.busy} aria-current={selected ? "step" : undefined} aria-label={`Stop ${index + 1}, ${stop.short}. ${module.title}. ${selected ? "Current. " : ""}${status}${status === "Locked" ? ". Complete your assessment and earlier lessons to unlock." : ""}`} onClick={() => onSelect(index)}>
-            <span className={styles.marker}>{completed ? <><span aria-hidden="true">✓</span><span className={styles.srOnly}>Stop {index + 1}</span></> : <span aria-hidden="true">•</span>}</span><strong>{stop.short}</strong><small>{selected ? `Current · ${status.toLowerCase()}` : status}</small>
+            <span className={styles.marker}>{completed ? <><span aria-hidden="true">✓</span><span className={styles.srOnly}>Stop {index + 1}</span></> : <span aria-hidden="true">•</span>}</span><strong>{module.title.replace(/^Module\s+\d+:\s*/i, "")}</strong><small>{selected ? `Current · ${status.toLowerCase()}` : status}</small>
           </button>
         </li>;
       })}</ol>

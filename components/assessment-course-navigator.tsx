@@ -262,7 +262,7 @@ export function AssessmentCourseNavigator({
       {sceneEnabled ? <>
         <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${sceneStops[active.moduleIndex].image}")`}} />
         {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
-        {spiritualPrototype && active.moduleIndex === 2 && <TrailScenePan ratio={.75} enabled={!workbookOpen && sceneView === "arrival"} />}
+        {spiritualPrototype && [2,3,4,5].includes(active.moduleIndex) && <TrailScenePan ratio={active.moduleIndex===2 ? .75 : active.moduleIndex===3 ? 2/3 : 1672/941} enabled={!workbookOpen && sceneView === "arrival"} />}
         {spiritualPrototype && active.moduleIndex === 1 ? (!workbookOpen && sceneView === "arrival" && <SharedFieldKitScene course="gifts" learnerName={displayName}/>) : !designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
         <div className="sg-environment-bar"><a href={designPdImmersive ? completionHref ?? "/trailheads#designpd" : fruitfulImmersive ? "/field-kit#collection-fruitlife-360" : "/field-kit#collection-spiritual-gifts"} aria-label={designPdImmersive ? "Back to DesignPD trailhead" : "Back to Field Kit"}>←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
@@ -278,10 +278,6 @@ export function AssessmentCourseNavigator({
         </dialog>
         {/* Saved progress lives in the shared trail header; report details remain in Map. */}
         {!checklist.state && checklist.error && <div className="sg-scene-retry" role="alert"><p>{checklist.error}</p><button type="button" onClick={()=>void checklist.reload()}>Retry loading trail</button></div>}
-        {!workbookOpen && sceneView === "arrival" && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
-          {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.lesson.title}</button>}
-          {next && checklist.canVisit(next.lesson.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.lesson.title}</button>}
-        </nav>}
         <Scene disabled={!checklist.state || checklist.busy} moduleTitle={active.module.title} learnerName={displayName} moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={async () => {
           if (workbookOpen) { await returnToScene(); return; }
           if (!anonymousReview && spiritualPrototype && checklist.state && !checklist.state.assessmentComplete && active.moduleIndex === 0) { window.location.assign("/courses/arrival/spiritual-gifts?desk=1"); return; }
@@ -451,12 +447,14 @@ export function AssessmentCourseNavigator({
 
             <div
               className={
-                active.lesson.image
+                active.lesson.slug === "different-approaches" && spiritualPrototype
+                  ? "assessment-lesson-content gifts-different-approaches"
+                  : active.lesson.image
                   ? "assessment-lesson-content with-image"
                   : "assessment-lesson-content"
               }
             >
-              {active.lesson.image ? (
+              {active.lesson.image && !(spiritualPrototype && active.lesson.slug === "different-approaches") ? (
                 <figure
                   className={`assessment-lesson-image${active.lesson.image.fit === "contain" ? " contain" : ""}`}
                 >
@@ -478,10 +476,17 @@ export function AssessmentCourseNavigator({
                 className="lesson-source readable-lesson-body"
                 aria-label="Lesson body"
               >
-                <p className="section-label">{active.lesson.title}</p>
-                {active.lesson.body.map((block) =>
-                  renderLessonBodyBlock(block),
-                )}
+                {spiritualPrototype && active.lesson.slug === "different-approaches" ? <>
+                  <div className="gifts-approaches-intro">
+                    {active.lesson.image && <figure className="assessment-lesson-image"><img src={active.lesson.image.src} alt={active.lesson.image.alt} loading="lazy"/></figure>}
+                    <div><p className="section-label">{active.lesson.title}</p>{renderLessonBodyBlock(active.lesson.body[0])}</div>
+                  </div>
+                  <div className="gifts-ministry-expressions">
+                    {renderLessonBodyBlock(active.lesson.body[1])}
+                    <div>{active.lesson.body.slice(2,5).map(renderLessonBodyBlock)}</div>
+                  </div>
+                  {active.lesson.body.slice(5).map(renderLessonBodyBlock)}
+                </> : <><p className="section-label">{active.lesson.title}</p>{active.lesson.body.map(renderLessonBodyBlock)}</>}
               </section>
             </div>
 
@@ -499,7 +504,7 @@ export function AssessmentCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref={completionHref ?? withReview("/field-kit", reviewQuery)} />
+          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref="/base-camp?scene=station" />
           {showStandaloneLessonLink ? (
             <a
               href={withReview(

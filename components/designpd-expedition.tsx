@@ -46,7 +46,7 @@ export function DesignPdTrail({ modules, activeModule, progress, onSelect }: { m
       const available = module.lessons.some(lesson => progress.canVisit(lesson.slug));
       const complete = module.lessons.every(lesson => progress.done(lesson.slug));
       const status = !progress.state ? progress.error ? "Unavailable" : "Loading" : complete ? "Completed" : available ? "Ready" : "Complete earlier lessons";
-      return <li key={module.slug}><button type="button" disabled={!available || progress.busy} aria-current={index === activeModule ? "step" : undefined} onClick={() => onSelect(index)}><span>{index + 1}</span><strong>{moduleTitle(module.title)}</strong><small>{designPdStops[index]?.place} · {status}</small></button></li>;
+      return <li key={module.slug}><button type="button" disabled={!available || progress.busy} aria-current={index === activeModule ? "step" : undefined} onClick={() => onSelect(index)}><span>{index + 1}</span><strong>{moduleTitle(module.title)}</strong><small>{status}</small></button></li>;
     })}</ol>
   </nav>;
 }

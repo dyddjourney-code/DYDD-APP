@@ -219,10 +219,6 @@ export function DesignIdCourseNavigator({
       </div>
       <a className={styles.back} href="/field-kit#collection-designid" aria-label="Back to Field Kit">←</a>
       {!readerOpen && <button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button>}
-      {!readerOpen && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
-        {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.lesson.title}</button>}
-        {next && checklist.canVisit(next.lesson.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.lesson.title}</button>}
-      </nav>}
       {!readerOpen && <section className={styles.arrival} aria-label={stop.title} aria-description={stop.alt}>
         <p>DesignID · {stop.title}</p>
         <button ref={continueButton} className={`${styles.continueButton} ${stop.id === "classroom" ? "discovery-classroom-continue" : ""}`} type="button" disabled={!checklist.state || checklist.busy || !checklist.canVisit(active.lesson.slug)} onClick={openReader}>Continue with {stop.id === "launch" || stop.id === "exit" ? active.module.title.replace(/^Module\s+\d+:\s*/i, "") : flatLessons.find(item => item.lesson.slug === stop.lessons[0])?.lesson.title}</button>
@@ -238,16 +234,16 @@ export function DesignIdCourseNavigator({
           {reportFocus.length ? reportFocus.map(item => <p key={item}>{item}</p>) : <p>Open your Field Kit to view your saved results. No report values are assumed here.</p>}
           <a href={reportHref}>Open my report</a>
         </section>
-        <TrailContourMap trail="designid" activeModule={designIdRiverStops.findIndex(scene => scene.id === stop.id)} modules={designIdRiverStops.map(scene => ({title:scene.title,available:checklist.canVisit(scene.lessons[0]) && !checklist.busy}))} onSelect={index => {
-          const first=flatLessons.find(item => item.lesson.slug === designIdRiverStops[index]?.lessons[0]);
+        <TrailContourMap trail="designid" activeModule={active.moduleIndex} modules={modules.map(module => ({title:module.title,stopIndex:designIdRiverStops.findIndex(scene => scene.lessons.some(slug => module.lessons.some(lesson => lesson.slug === slug))),available:module.lessons.some(lesson => checklist.canVisit(lesson.slug)) && !checklist.busy}))} onSelect={index => {
+          const first=flatLessons.find(item => item.module.slug === modules[index]?.slug && checklist.canVisit(item.lesson.slug));
           if(first) void setLesson(first,false,false,true);
         }} />
-        <ol className={styles.stopList} aria-label="Nine scene stops">{designIdRiverStops.map((scene, index) => {
-          const first = flatLessons.find(item => item.lesson.slug === scene.lessons[0]);
-          const done = scene.lessons.every(slug => checklist.done(slug));
-          const available = Boolean(first && checklist.canVisit(first.lesson.slug));
+        <ol className={styles.stopList} aria-label="Course modules">{modules.map((module, index) => {
+          const first = flatLessons.find(item => item.module.slug === module.slug && checklist.canVisit(item.lesson.slug));
+          const done = module.lessons.every(lesson => checklist.done(lesson.slug));
+          const available = Boolean(first);
           const status = !checklist.state ? checklist.error ? "Unavailable" : "Loading" : done ? "Completed" : available ? checklist.state.reviewAllLessons ? "Review" : "Ready" : "Locked";
-          return <li key={scene.id}><button type="button" aria-current={scene.id === stop.id ? "step" : undefined} disabled={!available || checklist.busy} onClick={() => { if (first) { void setLesson(first, false, false, true); } }}><span>{index + 1}. {scene.title}</span><small>{status} · {scene.lessons.length} {scene.lessons.length === 1 ? "lesson" : "lessons"} · {scene.elevation} ft</small></button></li>;
+          return <li key={module.slug}><button type="button" aria-current={index === active.moduleIndex ? "step" : undefined} disabled={!available || checklist.busy} onClick={() => { if (first) { void setLesson(first, false, false, true); } }}><span>{module.title}</span><small>{status} · {module.lessons.length} {module.lessons.length === 1 ? "lesson" : "lessons"}</small></button></li>;
         })}</ol>
 
       <aside className="journey-course-index designid-course-index">
@@ -412,7 +408,7 @@ export function DesignIdCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref={withReview("/journey", reviewQuery)} />
+          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref="/base-camp?scene=station" />
 
         </footer>
       </article>}

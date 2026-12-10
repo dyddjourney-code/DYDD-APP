@@ -40,7 +40,7 @@ export function useCourseProgress(courseSlug:string, slugs:string[]) {
   percent:state?Math.round(state.completed.filter(s=>slugs.includes(s)).length/slugs.length*100):0};
 }
 export type CourseProgress = ReturnType<typeof useCourseProgress>;
-export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,flush,completionHref}:{progress:CourseProgress;lessonSlug:string;nextTitle?:string;onNext?:()=>void;flush?:()=>Promise<boolean>;completionHref?:string}) {
+export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,flush,completionHref="/base-camp?scene=station"}:{progress:CourseProgress;lessonSlug:string;nextTitle?:string;onNext?:()=>void;flush?:()=>Promise<boolean>;completionHref?:string}) {
  const anonymousReview=useAnonymousCourseReview();
  const done=progress.done(lessonSlug);
  const advanceAfterRetry=useRef(false);
@@ -48,18 +48,19 @@ export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,f
  if(retryLesson.current!==lessonSlug){retryLesson.current=lessonSlug;advanceAfterRetry.current=false;}
  if(progress.state?.reviewAllLessons && progress.canVisit(lessonSlug) && !progress.canComplete(lessonSlug)) return <div className="course-completion-controls">
   <small>{anonymousReview ? "Course review · No progress or responses are saved." : "Owner review · Your lesson checklist is unchanged."}</small>
-  {onNext ? <button type="button" disabled={progress.busy} onClick={async()=>{if(flush && !await flush())return;onNext();}}>Next for review: {nextTitle}</button> : <small>End of the review lessons.</small>}
+  {onNext ? <button type="button" disabled={progress.busy} onClick={async()=>{if(flush && !await flush())return;onNext();}}>Next for review: {nextTitle}</button> : <div style={{width:"100%",textAlign:"center"}}><small>End of the review lessons.</small><p><a href={completionHref}>Continue</a></p></div>}
  </div>;
- return <div className="course-completion-controls">
+ return <div className="course-completion-controls" style={!nextTitle ? {flexDirection:"column",alignItems:"stretch"} : undefined}>
   <label><input type="checkbox" checked={done} disabled={done || !progress.state || progress.busy || !progress.canComplete(lessonSlug)} onChange={async()=>{advanceAfterRetry.current=false;if(flush && !await flush())return;await progress.complete(lessonSlug);}} /> {done?'Lesson completed':'Mark this lesson complete'}</label>
   <button type="button" disabled={!progress.state || progress.busy || !progress.canComplete(lessonSlug) || Boolean(done && progress.state.assessmentRequired && !progress.state.assessmentComplete)} onClick={async()=>{
    advanceAfterRetry.current=true;
    if(flush && !await flush())return;
+   if(!nextTitle && progress.state?.complete){window.location.assign(completionHref);return;}
    const saved=done ? progress.state : await progress.complete(lessonSlug);if(!saved)return;
    if(onNext)if(!progress.state?.assessmentRequired || progress.state.assessmentComplete)onNext();
   }}>{progress.busy?'Saving…':progress.state?.assessmentRequired && !progress.state.assessmentComplete?'Complete introduction':nextTitle?`Complete & Next: ${nextTitle}`:progress.state?.complete?'Course completed':'Complete Course'}</button>
   {progress.state?.assessmentRequired && !progress.state.assessmentComplete ? <p role="status">{done ? "Your introduction is saved. Stay at the Ranger Station for your assessment." : "Before leaving the Ranger Station, complete your Spiritual Gifts assessment."} <a href="/spiritual-gifts?channel=app&lane=fruitlife">Complete your assessment</a></p> : null}
-  {!nextTitle && progress.state?.complete?<p role="status">{progress.state.legacyComplete ? "Your previous course completion is preserved; this checklist is available for review." : "All lessons complete. Your course milestone is saved."} {completionHref?<a href={completionHref}>Continue</a>:<a href="/hq#passport">View Passport</a>}</p>:null}
+  {!nextTitle && progress.state?.complete?<div role="status" style={{width:"100%",textAlign:"center"}}><p>All lessons complete. {progress.state.legacyComplete ? "Your previous course completion is preserved; this checklist is available for review." : "Your course milestone is saved."}</p><p style={{marginTop:12}}><a href={completionHref}>Continue</a></p></div>:null}
   {progress.error?<p role="alert">{progress.error} <button type="button" disabled={progress.busy} onClick={async()=>{if(progress.failedLesson===lessonSlug){if(flush && !await flush())return;const saved=await progress.complete(lessonSlug);if(saved && advanceAfterRetry.current && (!saved.assessmentRequired || saved.assessmentComplete))onNext?.();}else await progress.reload();}}>{progress.failedLesson===lessonSlug?"Retry saving lesson":"Retry loading"}</button></p>:null}
   {!progress.state && !progress.error?<small>Loading your saved checklist…</small>:null}
  </div>;

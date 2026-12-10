@@ -345,10 +345,6 @@ export function JourneyCourseNavigator({
         </div>
         <button ref={curriculumToggleRef} type="button" className={styles.mapButton} disabled={!curriculumReady} aria-controls={curriculumId} aria-expanded={curriculumOpen} onClick={() => setCurriculumOpen(open => !open)}>Map</button>
       </div>
-      {!readerOpen && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
-        {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.unit.title}</button>}
-        {next && checklist.canVisit(next.unit.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.unit.title}</button>}
-      </nav>}
       {!readerOpen ? <section ref={arrivalRef} tabIndex={-1} className={styles.arrival} aria-label={`${active.module.title} arrival`} data-journey-scene={active.moduleIndex + 1}>
         {active.moduleIndex !== 1 && <picture>{active.moduleIndex === 0 ? <source media="(max-width:600px)" srcSet="/brand/trail-world/classroom-mobile.webp" /> : null}<img className={styles.sceneImage} src={scene.image} alt={scene.place} /></picture>}
         {active.moduleIndex === 1 ? <SharedFieldKitScene course="journey" learnerName={learnerName}/> : <div className={styles.sceneLight} aria-hidden="true" />}

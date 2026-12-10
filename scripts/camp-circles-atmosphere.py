@@ -25,8 +25,9 @@ for phone in [False,True]:
  x,y,x2,y2=box;rule='.fire{left:'+str(x/W*100)+'%;top:'+str(y/H*100)+'%;width:'+str((x2-x)/W*100)+'%;height:'+str((y2-y)/H*100)+'%}'
  smoke='.smoke{left:49%;top:'+('39%;height:21%;width:10%' if phone else '37%;height:26%;width:8%')+'}.firelight{left:43%;top:'+('59%;height:7%;width:16%' if phone else '64%;height:9%;width:15%')+'}'
  css.append(('@media(max-width:700px){'+rule+smoke+'}') if phone else rule+smoke)
- # Inner water only: banks, rocks and plants are excluded, with a feathered edge.
- poly=[(68,588),(191,571),(327,556),(451,541),(529,538),(514,551),(449,567),(382,588),(304,612),(217,634),(125,643),(75,635)] if phone else [(196,368),(318,357),(460,347),(601,339),(747,325),(856,315),(830,327),(762,339),(681,352),(600,370),(494,390),(365,405),(238,405),(190,394)]
+ # Conservative inner-water corridor: stop above near-bank plant tips, not at their roots.
+ # Keep this stationary alpha mask separate from the translating river texture.
+ poly=[(78,588),(191,575),(327,560),(451,545),(480,543),(430,547),(380,556),(330,566),(280,577),(230,588),(180,598),(130,606),(78,611)] if phone else [(205,368),(318,357),(460,347),(601,339),(700,330),(690,333),(630,342),(560,351),(490,356),(420,364),(350,369),(280,372),(205,376)]
  CW,CH=(800,1200) if phone else (1200,675);mask=Image.new('L',(W,H));ImageDraw.Draw(mask).polygon([(round(x*W/CW),round(y*H/CH)) for x,y in poly],fill=255);mask=mask.filter(ImageFilter.GaussianBlur(3));rgba=Image.new('RGBA',(W,H),'white');rgba.putalpha(mask);rgba.save(root/('phone-river-mask.png' if phone else 'river-mask.png'));base.save(root/('phone-river-texture.webp' if phone else 'river-texture.webp'),'WEBP',quality=92,method=6)
 (root/'motion-geometry.json').write_text(json.dumps(meta,indent=2))
 style=Path('components/camp-circles-clearing.module.css');before,_,after=style.read_text().partition('/* Source-registered geometry */');_,end,suffix=after.partition('/* End source-registered geometry */')

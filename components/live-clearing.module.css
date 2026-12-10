@@ -45,3 +45,5 @@
 @keyframes vineSway{0%,100%{transform:rotate(-1.4deg)}28%{transform:rotate(.3deg)}56%{transform:rotate(1.7deg)}79%{transform:rotate(.6deg)}}
 @media(max-width:700px),(max-aspect-ratio:6/5){.scene>.plane{top:0;transform:none;height:100%;width:max(100%,calc((100dvh - var(--camp-navigation-height,68px))*1.77683316))}.plant:not([data-clearing-plant^=phone]){display:block}.fire{left:48.0833%;top:56.5926%;width:4%;height:8%}.smoke{left:49%;top:35%;width:10%;height:30%}.firelight{left:44%;top:63%;width:12%;height:9%}.embers{left:49.8%;top:60%;width:5%;height:7%}.enter{top:77%}}
 @media(prefers-reduced-motion:reduce){.plant[data-clearing-plant=vine-a] .cutout{transform:none}}
+
+.support{flex-wrap:wrap;gap:8px 18px;padding:8px 16px}.support a{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;text-decoration:underline;text-underline-offset:3px}

@@ -1,4 +1,6 @@
 "use client";
+import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
+import { ReviewAwareLink } from "./review-aware-link";
 import { SharedFieldKitScene } from "./shared-field-kit-scene";
 import { TrailSceneDetails } from "@/components/trail-scene-details";
 import { TrailScenePan } from "@/components/trail-scene-pan";
@@ -146,9 +148,7 @@ export function AssessmentCourseNavigator({
   const results = (compact = true) => designPdImmersive ? <DesignPdResults connected={connected} insights={insights} compact={compact} reviewQuery={reviewQuery} /> : fruitfulImmersive ? <FruitfulLifeResults connected={connected} insights={insights} compact={compact} /> : <SpiritualGiftsResults progress={checklist} compact={true} />;
   useEffect(() => {
     if (!savedPosition.roundId) return;
-    const requested =
-      new URLSearchParams(window.location.search).get("lesson") ??
-      savedPosition.lessonSlug;
+    const requested = fieldNotesClassroomLesson(flatLessons[0]?.lesson.slug, new URLSearchParams(window.location.search).get("lesson") ?? savedPosition.lessonSlug);
     const match =
       flatLessons.find((item) => item.lesson.slug === requested) ??
       flatLessons[0];
@@ -162,9 +162,7 @@ export function AssessmentCourseNavigator({
   );
   useEffect(() => {
     try {
-      const saved =
-        new URLSearchParams(window.location.search).get("lesson") ??
-        (anonymousReview ? null : localStorage.getItem(`dydd-course-${courseSlug}`));
+      const saved = fieldNotesClassroomLesson(flatLessons[0]?.lesson.slug, new URLSearchParams(window.location.search).get("lesson") ?? (anonymousReview ? null : localStorage.getItem(`dydd-course-${courseSlug}`)));
       const match = flatLessons.find((item) => item.lesson.slug === saved);
       if (match) {
         setActiveSlug(match.lesson.slug);
@@ -190,6 +188,7 @@ export function AssessmentCourseNavigator({
   const next =
     activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
   const progress = checklist.percent;
+  useFieldNotesCourseReturn(Boolean(checklist.state),()=>{setActiveSlug(flatLessons[0]?.lesson.slug??"");setSceneView("arrival");setSceneMapOpen(true);sceneMapRef.current?.showModal();});
 
   // Every module entry is a new place, including restored routes and boundary Next.
   // A transition only resolves to arrival: it can never open teaching automatically.
@@ -264,7 +263,7 @@ export function AssessmentCourseNavigator({
         {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
         {spiritualPrototype && [2,3,4,5].includes(active.moduleIndex) && <TrailScenePan ratio={active.moduleIndex===2 ? .75 : active.moduleIndex===3 ? 2/3 : 1672/941} enabled={!workbookOpen && sceneView === "arrival"} />}
         {spiritualPrototype && active.moduleIndex === 1 ? (!workbookOpen && sceneView === "arrival" && <SharedFieldKitScene course="gifts" learnerName={displayName}/>) : !designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
-        <div className="sg-environment-bar"><a href={designPdImmersive ? completionHref ?? "/trailheads#designpd" : fruitfulImmersive ? "/field-kit#collection-fruitlife-360" : "/field-kit#collection-spiritual-gifts"} aria-label={designPdImmersive ? "Back to DesignPD trailhead" : "Back to Field Kit"}>←</a><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
+        <div className="sg-environment-bar"><ReviewAwareLink href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>
           <button type="button" className="sg-map-close" onClick={() => sceneMapRef.current?.close()}>Return to place</button>
           {sceneMapOpen && <>

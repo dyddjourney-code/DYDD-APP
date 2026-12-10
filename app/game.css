@@ -165,3 +165,7 @@ body:has(.game-world)::before { display:none!important; }
 .game-world{--camp-navigation-height:68px}.game-world .lesson-pacing{top:var(--camp-navigation-height)}
 .game-world .journey-active-lesson [tabindex="-1"]{scroll-margin-top:calc(var(--camp-navigation-height) + 76px)}
 @media(max-width:700px){.game-world{--camp-navigation-height:64px}.camp-navigation{min-height:64px}}
+
+/* Support footers are a slim text row, never a second button navigation. */
+.game-world :is(.game-support,.game-panel-support,.fruitlife-mini-footer){display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;margin-top:16px;padding:8px 0;font-size:11px;line-height:1.5}
+.game-world :is(.game-support,.game-panel-support,.fruitlife-mini-footer) a{display:inline;color:inherit;background:none;border:0;border-radius:0;box-shadow:none;min-height:0;padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px}

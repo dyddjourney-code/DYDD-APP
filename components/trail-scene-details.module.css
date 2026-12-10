@@ -68,17 +68,10 @@
 .layer .inscription .bibleTitle{font:normal 78px/1.2 Georgia,serif;text-align:center;letter-spacing:4px;margin:0;opacity:.86;-webkit-text-stroke:.65px #a98b59}
 .vine{animation-name:trailVineSway;transform-box:view-box}
 @keyframes trailVineSway{0%,100%{transform:rotate(-.75deg)}45%{transform:rotate(1.1deg)}75%{transform:rotate(.15deg)}}
-.ember{fill:#e9a958;opacity:0;animation:trailEmber 5.7s ease-out infinite;animation-delay:var(--delay);pointer-events:none}
-@keyframes trailEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}70%{opacity:.35}100%{opacity:0;transform:translate(var(--drift),-85px)}}
-@media(prefers-reduced-motion:reduce){.ember{animation:none;display:none}.vine{animation:none}}
 
 .hangingVine{animation:trailVineSway 9.7s ease-in-out infinite;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.hangingVine{animation:none}}
 
-.layer[data-trail="gifts"] .ant{animation-duration:8.7s;animation-name:antScurry}.layer[data-trail="gifts"] .antLegs{animation:antStep .17s ease-in-out infinite alternate;transform-origin:center}
-@keyframes antScurry{0%{transform:translate(0,0)}17%{transform:translate(8px,-2px)}23%{transform:translate(8px,-2px)}46%{transform:translate(19px,1px)}51%{transform:translate(19px,1px)}78%{transform:translate(31px,-2px)}100%{transform:translate(40px,0)}}
-@keyframes antStep{from{transform:rotate(-8deg) scaleY(.85)}to{transform:rotate(8deg) scaleY(1.1)}}
-@media(prefers-reduced-motion:reduce){.layer[data-trail="gifts"] .ant,.layer[data-trail="gifts"] .antLegs{animation:none}}
 
 .layer .bibleTitle{width:100%}.bibleTitle svg{display:block;width:100%;overflow:visible}.bibleTitle text{font:78px Georgia,serif;letter-spacing:3px}
 
@@ -86,3 +79,16 @@
    portrait camera: wrap the words, never shift the inscription off its plane. */
 @media(max-width:600px){.layer[data-field-kit-cover] .inscription h3{font-size:68px;max-width:78%;line-height:1.08}.layer[data-field-kit-cover] .inscription p{font-size:30px;max-width:78%}}
 @media(max-width:389px){.layer[data-field-kit-cover] .inscription h3{font-size:54px;max-width:65%}.layer[data-field-kit-cover] .inscription p{font-size:19px;max-width:30%}}
+
+/* Jungle ink stays square to the screen and wholly inside the traced paper.
+   The original small scene book opens the existing full-size readable dialog. */
+.layer[data-trail="gifts"][data-stop="3"] .page{padding:3px;gap:2px;justify-content:flex-start;text-align:left;font:4px/1.3 Georgia,serif}
+.layer[data-trail="gifts"][data-stop="3"] .page .eyebrow{font:3px/1.2 Georgia,serif;letter-spacing:.25px}
+.layer[data-trail="gifts"][data-stop="3"] .page h3{font:6px/1.1 Georgia,serif;margin:0;overflow-wrap:anywhere}
+.layer[data-trail="gifts"][data-stop="3"] .page p{font:4px/1.3 Georgia,serif;margin:0;-webkit-line-clamp:5}
+.layer[data-trail="gifts"][data-stop="3"] .page small{font:3px/1.2 Georgia,serif}
+
+/* The separate reflection-fire atmosphere remains approved and unchanged. */
+.ember{fill:#e9a958;opacity:0;animation:trailEmber 5.7s ease-out infinite;animation-delay:var(--delay);pointer-events:none}
+@keyframes trailEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}70%{opacity:.35}100%{opacity:0;transform:translate(var(--drift),-85px)}}
+@media(prefers-reduced-motion:reduce){.ember{animation:none;display:none}.vine{animation:none}}

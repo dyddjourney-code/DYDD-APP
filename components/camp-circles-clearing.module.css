@@ -23,3 +23,5 @@
 
 /* Full landscape source on phones, with native bounded horizontal exploration. */
 @media(max-width:700px),(max-aspect-ratio:6/5){.plane{top:0;transform:none;height:100%;width:max(100%,calc((100dvh - var(--camp-navigation-height,68px))*1.77683316))}}
+
+.support{flex-wrap:wrap;gap:8px 18px;padding:8px 16px}.support a{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;text-decoration:underline;text-underline-offset:3px}

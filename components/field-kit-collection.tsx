@@ -170,11 +170,11 @@ export function FieldKitCollection({
               </p>
               <Link
                 className="button primary"
-                href={path(`/field-kit/reflections/${slug}`)}
+                href={path(`/base-camp?scene=fieldnotes&trail=${trail?.id??"dydd-journey"}&view=reflections`)}
               >
                 Review my reflections
               </Link>
-              {main && isSandbox() ? <Link className="button secondary" href={path(`/field-kit/reflections/${slug}?view=discussion#discussion-reminders`)}>My discussion reminders</Link> : null}
+              {main && isSandbox() ? <Link className="button secondary" href={path(`/base-camp?scene=fieldnotes&trail=dydd-journey&view=reflections&discussion=1#discussion-reminders`)}>My discussion reminders</Link> : null}
             </section>
           </div>
           <div className="fieldkit-collection-footer">
@@ -225,7 +225,7 @@ export function FieldKitCollection({
           {assessmentEntry}
           <div className="fieldkit-mobile-summary">
             <p className="fieldkit-mobile-status">{main ? "Journey workbook" : reports.length ? `${reports.length} completed ${reports.length === 1 ? "report" : "reports"}` : "No completed report yet"} · {saved.length ? `${saved.length} reflection ${saved.length === 1 ? "round" : "rounds"}` : "No reflection rounds yet"}</p>
-            <Link className="button secondary" href={path(`/field-kit/reflections/${slug}`)}>Review my reflections</Link>
+            <Link className="button secondary" href={path(`/base-camp?scene=fieldnotes&trail=${trail?.id??"dydd-journey"}&view=reflections`)}>Review my reflections</Link>
           </div>
           {!journal ? <details className="fieldkit-mobile-details">
             <summary>Reports, workbook &amp; course details</summary>

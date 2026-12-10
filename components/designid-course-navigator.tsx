@@ -1,4 +1,6 @@
 "use client";
+import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
+import { ReviewAwareLink } from "./review-aware-link";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailContourMap } from "./trail-contour-map";
 import { TrailReportBook } from "@/components/trail-report-book";
@@ -105,9 +107,7 @@ export function DesignIdCourseNavigator({
   const checklist = useCourseProgress("designid-foundations", checklistSlugs);
   useEffect(() => {
     if (!savedPosition.roundId) return;
-    const requested =
-      new URLSearchParams(window.location.search).get("lesson") ??
-      savedPosition.lessonSlug;
+    const requested = fieldNotesClassroomLesson(flatLessons[0]?.lesson.slug, new URLSearchParams(window.location.search).get("lesson") ?? savedPosition.lessonSlug);
     const match =
       flatLessons.find((item) => item.lesson.slug === requested) ??
       flatLessons[0];
@@ -121,9 +121,7 @@ export function DesignIdCourseNavigator({
   );
   useEffect(() => {
     try {
-      const saved =
-        new URLSearchParams(window.location.search).get("lesson") ??
-        (anonymousReview ? null : localStorage.getItem("dydd-course-designid-foundations"));
+      const saved = fieldNotesClassroomLesson(flatLessons[0]?.lesson.slug, new URLSearchParams(window.location.search).get("lesson") ?? (anonymousReview ? null : localStorage.getItem("dydd-course-designid-foundations")));
       const match = flatLessons.find((item) => item.lesson.slug === saved);
       if (match) {
         setActiveSlug(match.lesson.slug);
@@ -153,6 +151,7 @@ export function DesignIdCourseNavigator({
   const next =
     activeIndex < flatLessons.length - 1 ? flatLessons[activeIndex + 1] : null;
   const progress = checklist.percent;
+  useFieldNotesCourseReturn(Boolean(checklist.state),()=>{setActiveSlug(flatLessons[0]?.lesson.slug??"");setReaderOpen(false);mapDialog.current?.showModal();});
   const stop = riverStop(active?.lesson.slug ?? "");
 
   if (!active) {
@@ -217,7 +216,7 @@ export function DesignIdCourseNavigator({
           {stop.id !== "classroom" && <div className={styles.waterMask} data-water={stop.id}><div className={styles.waterFlow} /><div className={styles.foam} /></div>}
         </div>
       </div>
-      <a className={styles.back} href="/field-kit#collection-designid" aria-label="Back to Field Kit">←</a>
+      <ReviewAwareLink className={styles.back} href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink>
       {!readerOpen && <button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button>}
       {!readerOpen && <section className={styles.arrival} aria-label={stop.title} aria-description={stop.alt}>
         <p>DesignID · {stop.title}</p>

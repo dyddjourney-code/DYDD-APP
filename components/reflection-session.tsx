@@ -25,7 +25,7 @@ import type {
 function reflectionFetch(input: string, init?: RequestInit) {
   const url = new URL(input, window.location.origin);
   const current = new URLSearchParams(window.location.search);
-  for (const name of ["review", "key"]) { const value = current.get(name); if (value) url.searchParams.set(name,value); }
+  for (const name of ["review", "key", "notes"]) { const value = current.get(name); if (value) url.searchParams.set(name,value); }
   return fetch(url.pathname + url.search, init);
 }
 const date = (value: string) =>
@@ -72,6 +72,7 @@ type Session = {
   recordPosition: (lessonSlug: string) => void;
   reload: () => Promise<void>;
   discussionEnabled: boolean;
+  discussionQuestionIds: string[];
   reminderError: string;
   reminders: DiscussionReminder[];
   reminderDrafts: Record<string, { marked: boolean; note: string }>;
@@ -96,7 +97,7 @@ function AnonymousReflectionSession({courseSlug,questions,children}:Parameters<t
  const [drafts,setDrafts]=useState<Record<string,string>>({});
  const round:ReflectionRound={id:'anonymous-review',course_slug:courseSlug,last_lesson_slug:null,questions,assessment_snapshot_id:null,assessment_label:null,source:'anonymous-review',started_at:'2026-12-09T00:00:00Z',updated_at:'2026-12-09T00:00:00Z'};
  const noop=async()=>true;
- const session:Session={inlineEntry:true,setup:null,courseSlug,data:{...empty,rounds:[round],preview:true},round,loading:false,error:'',questions,drafts,setDraft:(id,value)=>setDrafts(d=>({...d,[id]:value})),save:noop,automatic:true,savingLesson:false,flush:noop,statuses:{},readOnly:false,recordPosition:()=>{},reload:async()=>{},discussionEnabled:false,reminderError:'',reminders:[],reminderDrafts:{},reminderStatuses:{},setReminder:()=>{},saveReminder:noop};
+ const session:Session={inlineEntry:true,setup:null,courseSlug,data:{...empty,rounds:[round],preview:true},round,loading:false,error:'',questions,drafts,setDraft:(id,value)=>setDrafts(d=>({...d,[id]:value})),save:noop,automatic:true,savingLesson:false,flush:noop,statuses:{},readOnly:false,recordPosition:()=>{},reload:async()=>{},discussionEnabled:false,discussionQuestionIds:[],reminderError:'',reminders:[],reminderDrafts:{},reminderStatuses:{},setReminder:()=>{},saveReminder:noop};
  return <Context.Provider value={session}><p role="status">Course review · Explore every lesson without signing in. Reflections stay only on this page; nothing is saved to an account.</p>{children}</Context.Provider>;
 }
 function SavedReflectionSession({
@@ -125,6 +126,7 @@ function SavedReflectionSession({
   const assessmentEntry = ["designid-foundations", "spiritual-gifts-service", "fruitlife-360-formation", "designpd-alignment"].includes(courseSlug);
   const contextualEntry = inlineEntry && assessmentEntry;
   const discussionEnabled = isSandbox() && courseSlug === discussionCourse;
+  const [discussionQuestionIds, setDiscussionQuestionIds] = useState<string[]>([]);
   const [reminderError, setReminderError] = useState('');
   const [reminders, setReminders] = useState<DiscussionReminder[]>([]);
   const [reminderDrafts, setReminderDrafts] = useState<Record<string, { marked: boolean; note: string }>>({});
@@ -206,7 +208,7 @@ function SavedReflectionSession({
           const saved = await response.json();
           if (!response.ok) throw Error(saved.error);
           reminderRef.current = saved.reminders;
-          setReminders(saved.reminders); setReminderError('');
+          setReminders(saved.reminders); setDiscussionQuestionIds(saved.enabledQuestionIds ?? []); setReminderError('');
         } catch (e) { setReminderError(e instanceof Error ? e.message : 'Could not load discussion reminders.'); }
         // An optional reminder outage must not prevent opening/saving the actual workbook.
       }
@@ -230,6 +232,17 @@ function SavedReflectionSession({
     void reload();
   }, [courseSlug]); // One isolated session per course.
   useEffect(() => {
+    // The same-origin Field Notes host calls this before closing its iframe.
+    const hostWindow = window as unknown as { fieldNotesCanLeave?: () => boolean };
+    const canLeave = () => {
+      if (busy.current.size) return false;
+      if (!dirty.current) return true;
+      if (!window.confirm("You have unsaved reflections. Leave without saving?")) return false;
+      dirty.current = false;
+      for (const timer of Object.values(reminderTimers.current)) clearTimeout(timer);
+      return true;
+    };
+    hostWindow.fieldNotesCanLeave = canLeave;
     const unload = (e: BeforeUnloadEvent) => {
       if (dirty.current) {
         e.preventDefault();
@@ -252,9 +265,8 @@ function SavedReflectionSession({
         a &&
         (a as HTMLAnchorElement).target !== "_blank" &&
         dirty.current &&
-        new URL((a as HTMLAnchorElement).href).pathname !==
-          window.location.pathname &&
-        !window.confirm("You have unsaved reflections. Leave without saving?")
+        (new URL((a as HTMLAnchorElement).href).pathname !== window.location.pathname || new URL((a as HTMLAnchorElement).href).search !== window.location.search) &&
+        !canLeave()
       ) {
         e.preventDefault();
         e.stopPropagation();
@@ -268,10 +280,14 @@ function SavedReflectionSession({
     let resumingTraversal = false;
     const traverse = (event: Event) => {
       const e = event as Event & { navigationType: string; destination: { key: string; url: string } };
-      if (!automatic || resumingTraversal || e.navigationType !== "traverse" || !dirty.current || !e.cancelable) return;
+      if (resumingTraversal || e.navigationType !== "traverse" || !dirty.current || !e.cancelable) return;
       const destination = new URL(e.destination.url);
       if (destination.pathname === window.location.pathname && destination.search === window.location.search) return;
       e.preventDefault();
+      if (!automatic) {
+        if (!canLeave()) return;
+        resumingTraversal = true; browserNavigation?.traverseTo(e.destination.key); resumingTraversal = false; return;
+      }
       void flushRef.current().then(ok => {
         if (!ok) return;
         resumingTraversal = true;
@@ -282,17 +298,19 @@ function SavedReflectionSession({
     browserNavigation?.addEventListener("navigate", traverse);
     const mountedUrl = window.location.href;
     const fallbackTraverse = (event: PopStateEvent) => {
-      if (browserNavigation || !automatic || !dirty.current) return;
+      if (browserNavigation || !dirty.current) return;
       const destination = window.location.href;
       const target = new URL(destination), mounted = new URL(mountedUrl);
       if (target.pathname === mounted.pathname && target.search === mounted.search) return;
       event.stopImmediatePropagation();
       // Restore the mounted lesson while saving; failure must not leave its URL/UI.
       window.history.pushState(window.history.state, "", mountedUrl);
-      void flushRef.current().then(ok => { if (ok) window.location.assign(destination); });
+      if (!automatic) { if (canLeave()) window.location.assign(destination); }
+      else void flushRef.current().then(ok => { if (ok) window.location.assign(destination); });
     };
     window.addEventListener("popstate", fallbackTraverse, true);
     return () => {
+      if (hostWindow.fieldNotesCanLeave === canLeave) delete hostWindow.fieldNotesCanLeave;
       window.removeEventListener("beforeunload", unload);
       document.removeEventListener("click", navigate, true);
       browserNavigation?.removeEventListener("navigate", traverse);
@@ -402,6 +420,7 @@ function SavedReflectionSession({
         });
         const b = await r.json();
         if (!r.ok) throw Error(b.error);
+        if(!b.entry || b.entry.round_id!==savingRound || b.entry.question_id!==q.id || b.entry.response!==value || !Number.isSafeInteger(b.entry.revision))throw Error("Your save was not confirmed. Your draft is still here; try again.");
         const entries = [...entriesRef.current.filter(e => e.id !== b.entry.id), b.entry];
         entriesRef.current = entries;
         dirty.current = reminderDirty() || Object.entries(draftRef.current).some(([id, text]) => {
@@ -435,6 +454,7 @@ function SavedReflectionSession({
         const r = await reflectionFetch('/api/course-reflections/discussion', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ courseSlug, roundId, questionId: id, ...draft, expectedRevision: previous?.revision ?? 0 }) });
         const b = await r.json();
         if (!r.ok) throw Error(b.error);
+        if(!b.reminder || b.reminder.round_id!==roundId || b.reminder.question_id!==id || b.reminder.marked!==draft.marked || b.reminder.note!==draft.note || !Number.isSafeInteger(b.reminder.revision))throw Error('Your reminder save was not confirmed. Your draft is still here; try again.');
         const next = [...reminderRef.current.filter(v => !(v.round_id === roundId && v.question_id === id)), b.reminder];
         reminderRef.current = next; setReminders(next);
         dirty.current = reminderDirty() || Object.entries(draftRef.current).some(([id, text]) => {
@@ -531,7 +551,7 @@ function SavedReflectionSession({
   const session: Session = {
     inlineEntry: contextualEntry,
     setup,
-    discussionEnabled, reminderError, reminders, reminderDrafts, reminderStatuses, saveReminder,
+    discussionEnabled, discussionQuestionIds, reminderError, reminders, reminderDrafts, reminderStatuses, saveReminder,
     setReminder: (id, marked, note) => {
       reminderDraftRef.current = { ...reminderDraftRef.current, [id]: { marked, note } };
       setReminderDrafts(reminderDraftRef.current); dirty.current = true;
@@ -697,17 +717,11 @@ function SavedReflectionSession({
   );
   return (
     <Context.Provider value={session}>
+      {!automatic ? <details className="reflection-workbook-settings"><summary>Past reflections</summary>{controls}</details> : null}
       {journey && !automatic ? <>
-        {journeySourcePanel}
+        <details className="reflection-workbook-settings"><summary>Assessment sources</summary>{journeySourcePanel}</details>
         {!loading && data.signedIn && !data.rounds.length ? <p>No saved Journey responses yet. <ReviewAwareLink href="/journey">Open the Journey to begin your private reflections</ReviewAwareLink>. Available assessment results connect automatically; no retake is required.</p> : null}
-        <details className="reflection-workbook-settings"><summary>Earlier rounds and start a new reflection round</summary>
-          <p>A new reflection round gives you empty responses for another walk through the Journey, using the current round’s assessment sources (not a selected historical round). Earlier responses, edits and dated rounds remain available here. No assessment retake is required.</p>
-          <p>Sources for a fresh round: {currentJourneySources.map(r => r.label).join("; ") || "No recorded assessment sources"}.</p>
-          {controls}
-        </details>
-      </> : automatic || contextualEntry ? null : assessmentEntry ? (
-        data.rounds.length ? <details className="reflection-workbook-settings"><summary>Previous reflections and fresh sets</summary>{controls}</details> : setup
-      ) : controls}
+      </> : null}
       {automatic && (saveError || savingLesson) ? <p className="reflection-lesson-save-state" role={saveError ? "alert" : "status"}>
         {saveError || (savingLesson ? "Saving your lesson reflections…" : "Take your time. Changed answers save together when you complete or leave this lesson—not while typing or moving between boxes. To close or reload the browser, save your lesson first.")}
         {saveError ? <> <button type="button" disabled={savingLesson} onClick={() => void flush()}>Retry saving lesson</button></> : null}
@@ -775,7 +789,7 @@ export function ReflectionAnswer({
             <ReflectionText text={value || "Not answered in this round."} />
           </p>
           {current ? <small>Saved {date(current.saved_at)}</small> : null}
-          {!s.readOnly && !retiredCanonical && s.round ? (
+          {!reading && !s.readOnly && !retiredCanonical && s.round ? (
             <button
               className="button secondary"
               type="button"
@@ -876,17 +890,20 @@ function DiscussionControl({ questionId }: { questionId: string }) {
   const saved = s.reminders.find(r => r.round_id === s.round!.id && r.question_id === questionId);
   const current = s.reminderDrafts[questionId] ?? saved ?? { marked: false, note: '' };
   const status = s.reminderStatuses[questionId];
+  const eligible = s.discussionQuestionIds.includes(questionId);
+  if (!eligible && !current.marked && !current.note) return null;
   return <div className="discussion-control">
-    <button type="button" className="discussion-mark" aria-pressed={current.marked} disabled={s.readOnly || s.savingLesson} onClick={() => { s.setReminder(questionId, !current.marked, current.note); }}>
-      <span aria-hidden="true">{current.marked ? '◆' : '◇'}</span> {current.marked ? 'Marked for Class' : 'Take to Class'}
-    </button>
+    {eligible || current.marked ? <button type="button" className="discussion-mark" aria-pressed={current.marked} disabled={s.readOnly || s.savingLesson} onClick={() => { s.setReminder(questionId, !current.marked, current.note); }}>
+      <span aria-hidden="true">{current.marked ? '◆' : '◇'}</span> {current.marked ? 'Remove discussion reminder' : 'Take to Class'}
+    </button> : null}
+    {!eligible ? <small>Saved discussion reminder · Your Circle is no longer active for this lesson.</small> : null}
     {current.marked ? <>
       <small>Private reminder · Not posted or sent to your class.</small>
-      {!noteOpen && !current.note ? <button className="discussion-add-note" type="button" onClick={() => setNoteOpen(true)}>Add a note (optional)</button> : <label htmlFor={noteId}>Discussion note (optional)<textarea id={noteId} className="discussion-note" rows={2} maxLength={1000} value={current.note} disabled={s.readOnly || s.savingLesson} placeholder="What would you like to discuss?" onChange={e => s.setReminder(questionId, true, e.target.value)} onBlur={() => { if (!s.automatic) void s.saveReminder(questionId); }} /></label>}
+      {eligible && !noteOpen && !current.note ? <button className="discussion-add-note" type="button" onClick={() => setNoteOpen(true)}>Add a note (optional)</button> : <label htmlFor={noteId}>Discussion note (optional)<textarea id={noteId} className="discussion-note" rows={2} maxLength={1000} value={current.note} disabled={!eligible || s.readOnly || s.savingLesson} placeholder="What would you like to discuss?" onChange={e => s.setReminder(questionId, true, e.target.value)} onBlur={() => { if (!s.automatic) void s.saveReminder(questionId); }} /></label>}
     </> : null}
     {status ? <small role="status">{status}</small> : null}
     {status && !['Saved', 'Saving…', 'Unsaved changes'].includes(status) ? <button type="button" onClick={() => void (s.automatic ? s.flush() : s.saveReminder(questionId))}>Try saving reminder again</button> : null}
-    <CircleLessonCallout questionId={questionId} disabled={s.readOnly || s.savingLesson} />
+    {eligible ? <CircleLessonCallout questionId={questionId} disabled={s.readOnly || s.savingLesson} /> : null}
   </div>;
 }
 export function ReflectionWorkbook() {
@@ -901,6 +918,7 @@ export function ReflectionWorkbook() {
   const [savingAll, setSavingAll] = useState(false);
   const workbook = useRef<HTMLDivElement>(null);
   const s = useContext(Context);
+  useEffect(() => setEditing(false), [s?.round?.id]);
   const answered = useMemo(() => {
     const latest: Record<string, ReflectionEntry> = {};
     for (const entry of s?.data.entries ?? []) {
@@ -927,6 +945,12 @@ export function ReflectionWorkbook() {
       s.drafts[q.id] !== (latest?.response ?? "")
     );
   });
+  const dirtyReminders = Object.entries(s.reminderDrafts).filter(([id, value]) => {
+    const saved = s.reminders.find(r => r.round_id === s.round?.id && r.question_id === id);
+    return value.marked !== (saved?.marked ?? false) || value.note !== (saved?.note ?? "");
+  });
+  const unsavedCount = dirtyQuestions.length + dirtyReminders.length;
+  const lastSavedAt = s.data.entries.filter(e=>e.round_id===s.round?.id).map(e=>e.saved_at).sort((a,b)=>Date.parse(b)-Date.parse(a))[0] ?? s.round?.updated_at;
   const exportSaved = async (email: boolean) => {
     setExporting(true);
     setExportStatus("");
@@ -945,6 +969,7 @@ export function ReflectionWorkbook() {
       }
       if (email) {
         const body = await response.json();
+        if (body.sent !== true || !body.email) throw Error(body.error ?? "Email was not sent. Please try again.");
         setExportStatus(`Sent to ${body.email}. Check your inbox.`);
       } else {
         const blob = await response.blob(),
@@ -977,7 +1002,7 @@ export function ReflectionWorkbook() {
     if (savingAll) return;
     setSavingAll(true);
     try {
-      for (const question of dirtyQuestions) await s.save(question);
+      await s.flush();
     } finally {
       setSavingAll(false);
     }
@@ -987,7 +1012,7 @@ export function ReflectionWorkbook() {
   const isMarked = (id: string) => s.reminderDrafts[id]?.marked ?? s.reminders.find(r => r.round_id === s.round?.id && r.question_id === id)?.marked ?? false;
   const visibleQuestions = s.questions.filter(
     (q) =>
-      (!discussionOnly || isMarked(q.id)) &&
+      (!discussionOnly || isMarked(q.id) || (s.reminderDrafts[q.id] && s.reminderStatuses[q.id] !== "Saved")) &&
       (!moduleFilter || q.moduleTitle === moduleFilter) &&
       (answerFilter === "all" ||
         hasAnswer(q) === (answerFilter === "answered")),
@@ -1003,9 +1028,10 @@ export function ReflectionWorkbook() {
   };
   return (
     <div className="reflection-workbook" ref={workbook}>
-      {s.discussionEnabled ? <section className="discussion-view" id="discussion-reminders" aria-label="My discussion reminders">
-        <h2>My discussion reminders</h2>
+      {s.discussionEnabled && (s.discussionQuestionIds.length > 0 || s.reminders.some(r => r.marked)) ? <section className="discussion-view" id="discussion-reminders" aria-label="My discussion reminders">
+        <h2>DYDD Discussion</h2>
         <p>Private reminders for your next conversation. Nothing is shared.</p>
+        <p role="status">{s.reminderError ? "Discussion reminders could not be loaded." : Object.values(s.reminderStatuses).includes("Saving…") ? "Saving discussion reminders…" : dirtyReminders.length ? "Unsaved discussion changes" : "Discussion reminders saved"}</p>
         <button type="button" className="button secondary" aria-pressed={discussionOnly} onClick={() => { setDiscussionOnly(v => !v); setModuleFilter(''); setAnswerFilter('all'); }}>{discussionOnly ? 'Show all reflections' : `View discussion reminders (${s.questions.filter(q => isMarked(q.id)).length})`}</button>
       </section> : null}
       {!discussionOnly ? <>
@@ -1016,26 +1042,27 @@ export function ReflectionWorkbook() {
           <p>
             {editing
               ? "Save each reflection when you finish editing."
-              : "Everything stays tucked away until you choose to open it."}
+              : "Read your latest saved answers. Choose Edit reflections to make changes."}
           </p>
         </div>
         {!s.readOnly && s.round ? (
           <button
             className="button secondary"
             type="button"
-            onClick={() => setEditing((value) => !value)}
+            onClick={() => { if (!editing || !unsavedCount || window.confirm("You have unsaved reflections. Keep editing to save them, or switch to reading your draft?")) setEditing(value => !value); }}
           >
-            {editing ? "Read my reflections" : "Edit my reflections"}
+            {editing ? "Read reflections" : "Edit reflections"}
           </button>
         ) : null}
       </div>
+      <p role="status" className="reflection-lesson-save-state">{savingAll || s.savingLesson ? "Saving…" : s.loading ? "Loading…" : s.error ? "Could not load reflections" : !s.round ? "No saved reflections yet" : unsavedCount ? "Unsaved changes" : "Saved"}{lastSavedAt ? ` · ${date(lastSavedAt)}` : ""}</p>
       {!s.readOnly && s.round ? (
         <div className="reflection-review-edit-bar">
           <p>
             Current walkthrough: edit any reflection here or in the course. Both
             use the same saved answer. Earlier walkthroughs stay read-only.
           </p>
-          {dirtyQuestions.length ? (
+          {unsavedCount ? (
             <>
               <button
                 className="button primary"
@@ -1047,11 +1074,11 @@ export function ReflectionWorkbook() {
               >
                 {savingAll
                   ? "Saving changes…"
-                  : `Save all changes (${dirtyQuestions.length})`}
+                  : `Save all changes (${unsavedCount})`}
               </button>
               <p role="status">
-                {dirtyQuestions.length} unsaved{" "}
-                {dirtyQuestions.length === 1 ? "reflection" : "reflections"}.
+                {unsavedCount} unsaved{" "}
+                {unsavedCount === 1 ? "change" : "changes"}.
                 Downloads and email include saved answers only.
               </p>
             </>
@@ -1093,18 +1120,18 @@ export function ReflectionWorkbook() {
             <button
               className="button secondary"
               type="button"
-              disabled={exporting || s.loading || s.data.preview}
+              disabled={exporting || s.loading || s.savingLesson || savingAll || s.data.preview || unsavedCount > 0}
               title={s.data.preview ? "Preview mode does not send email; use Download text." : undefined}
               onClick={() => void exportSaved(true)}
             >
-              Email to me
+              Email me a copy
             </button>
           </div>
           {s.data.preview ? <p>Preview mode: saves and text downloads work. Email is not sent from previews.</p> : null}
           {exportStatus ? <p role="status">{exportStatus}</p> : null}
         </section>
       ) : null}
-      <div
+      <details className="reflection-browse-disclosure"><summary>Find a reflection</summary><div
         className="reflection-browse-controls"
         aria-label="Filter reflections"
       >
@@ -1141,7 +1168,7 @@ export function ReflectionWorkbook() {
             Collapse all
           </button>
         </div>
-      </div>
+      </div></details>
       </> : null}
       <p className="reflection-filter-count" role="status">
         {visibleQuestions.length} of {s.questions.length} reflections ·{" "}
@@ -1158,7 +1185,7 @@ export function ReflectionWorkbook() {
           const lessons = [...new Set(allQuestions.map((q) => q.lessonSlug))];
           return (
             <details
-              open={discussionOnly || (s.courseSlug === journeySlug && allQuestions.some(hasAnswer)) ? true : undefined}
+              open={discussionOnly || allQuestions.some(hasAnswer) ? true : undefined}
               className={`reflection-module${title === "Niche" ? " reflection-module-niche" : ""}`}
               key={title}
               hidden={!questions.length}
@@ -1194,7 +1221,7 @@ export function ReflectionWorkbook() {
                   );
                   return (
                     <details
-                      open={discussionOnly || (s.courseSlug === journeySlug && lessonQuestions.some(hasAnswer)) ? true : undefined}
+                      open={discussionOnly || lessonQuestions.some(hasAnswer) ? true : undefined}
                       className="reflection-lesson"
                       key={lessonSlug}
                       hidden={!visible.length}
@@ -1229,12 +1256,7 @@ export function ReflectionWorkbook() {
                           />
                         </article>
                       ))}
-                      <ReviewAwareLink
-                        className="reflection-return-lesson"
-                        href={`${s.courseSlug === "discover-your-divine-design" ? "/journey" : `/courses/${s.courseSlug}`}?lesson=${encodeURIComponent(lessonSlug)}`}
-                      >
-                        Return to this lesson
-                      </ReviewAwareLink>
+
                     </details>
                   );
                 })}
@@ -1246,7 +1268,7 @@ export function ReflectionWorkbook() {
       <EarlierActivityAnswers />
       {!visibleQuestions.length ? (
         <p className="reflection-filter-empty">
-          {discussionOnly ? "No discussion reminders in this view yet. Mark any CARE reflection with Take to Class—even before you answer it." : "No reflections match this view. Choose another module or show all reflections."}
+          {discussionOnly ? "No discussion reminders in this view yet. Your saved private reminders will remain here after a Circle ends." : "No reflections match this view. Choose another module or show all reflections."}
         </p>
       ) : null}
     </div>

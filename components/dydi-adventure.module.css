@@ -246,3 +246,9 @@
 
 /* Fallback fullscreen must escape this scene stacking context above the sticky header. */
 .adventure:has([data-arrival-map][data-expanded="true"]){z-index:31}
+
+/* Field Notes is registered to the map table right of the Trails desk. */
+.fieldNotesObject{position:absolute;left:86%;top:52%;translate:-50% -50%;min-height:44px;padding:10px 15px;border:1px solid #e0cf9c88;border-radius:3px;background:#17281ed9;color:#f8efd9;font:500 14px/1.4 "DM Sans",sans-serif;cursor:pointer;box-shadow:0 4px 14px #17251d55}
+.fieldNotesObject:hover{background:#293d2e;border-color:#e9d49d}
+
+.sceneBack{position:absolute;left:22px;top:88px;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #ceb77c66;background:#1b3028d9;color:#f4e8cc;font-size:23px;border-radius:3px;cursor:pointer;z-index:3}.sceneSupport{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:14px 20px;background:#14251c;font:400 11px/1.5 "DM Sans",sans-serif}.sceneSupport a{color:#d3d6c6;text-decoration:none;min-height:24px;display:inline-flex;align-items:center}@media(max-width:700px){.sceneBack{left:15px;top:86px}.sceneSupport{gap:18px;padding:12px 15px}}

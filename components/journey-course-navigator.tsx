@@ -1,4 +1,5 @@
 "use client";
+import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailContourMap } from "./trail-contour-map";
 import { SharedFieldKitScene, sharedFieldKitImage } from "./shared-field-kit-scene";
@@ -194,9 +195,7 @@ export function JourneyCourseNavigator({
   const checklist = useCourseProgress("discover-your-divine-design", checklistSlugs);
   useEffect(() => {
     if (!savedPosition.roundId) return;
-    const requested =
-      new URLSearchParams(window.location.search).get("lesson") ??
-      savedPosition.lessonSlug;
+    const requested = fieldNotesClassroomLesson(flatUnits[0]?.unit.slug, new URLSearchParams(window.location.search).get("lesson") ?? savedPosition.lessonSlug);
     const match =
       flatUnits.find((item) => item.unit.slug === requested) ?? flatUnits[0];
     if (match) {
@@ -208,9 +207,7 @@ export function JourneyCourseNavigator({
   const [activeSlug, setActiveSlug] = useState(flatUnits[0]?.unit.slug ?? "");
   useEffect(() => {
     try {
-      const saved =
-        new URLSearchParams(window.location.search).get("lesson") ??
-        (anonymousReview ? null : localStorage.getItem("dydd-journey-position"));
+      const saved = fieldNotesClassroomLesson(flatUnits[0]?.unit.slug, new URLSearchParams(window.location.search).get("lesson") ?? (anonymousReview ? null : localStorage.getItem("dydd-journey-position")));
       const match = flatUnits.find((item) => item.unit.slug === saved);
       if (match) {
         setActiveSlug(match.unit.slug);
@@ -240,6 +237,7 @@ export function JourneyCourseNavigator({
   const next =
     activeIndex < flatUnits.length - 1 ? flatUnits[activeIndex + 1] : null;
   const progress = checklist.percent;
+  useFieldNotesCourseReturn(Boolean(checklist.state)&&curriculumReady,()=>{setReaderOpen(false);setActiveSlug(flatUnits[0]?.unit.slug??"");setCurriculumOpen(true);});
   const isAppliedCapacity = active.unit.slug === appliedCapacitySlug;
   const isDesignIdLens = active.unit.slug === "identity-the-designid-lens-what-is-in-the-report-19";
   const isDesignReflectionsLove = active.unit.slug === "identity-the-design-reflections-and-love-21";
@@ -336,7 +334,7 @@ export function JourneyCourseNavigator({
       aria-label="Guided course walkthrough"
     >
       <div className={styles.readerScene} aria-hidden="true" style={{backgroundImage:`url("${scene.image}")`}} />
-      {!readerOpen && <a className={styles.backToKit} href="/field-kit" aria-label="Back to Field Kit">←</a>}
+      {!readerOpen && <ReviewAwareLink className={styles.backToKit} href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink>}
       <div className={styles.trailToolbar}>
         <div className={styles.trailProgress} aria-label={`Your trail ${activeIndex + 1} of ${flatUnits.length}`}>
           <strong>Your trail {activeIndex + 1}/{flatUnits.length}</strong>

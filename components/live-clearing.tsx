@@ -47,7 +47,7 @@ export function LiveClearing({ children }: { children: ReactNode }) {
     <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Fireside</button>
     {entered&&<dialog ref={dialog} className={s.dialog} data-live-fireside-dialog aria-labelledby="live-fireside-dialog-title" onKeyDownCapture={e=>{if(e.key==="Escape"&&dialog.current?.querySelector('[role="dialog"]'))e.preventDefault();}} onCancel={e=>{e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
       <header className={s.header}><div><p>Connection for the journey</p><h2 id="live-fireside-dialog-title">Live Fireside</h2></div><button autoFocus onClick={close} aria-label="Close Fireside and return to clearing">Close <span aria-hidden="true">×</span></button></header>
-      <div className={s.content} data-fireside-original>{children}<nav className={s.support} aria-label="Fireside support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></nav></div>
+      <div className={s.content} data-fireside-original>{children}<nav className={s.support} aria-label="Fireside support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms of Service</ReviewAwareLink></nav></div>
     </dialog>}
   </section>;
 }

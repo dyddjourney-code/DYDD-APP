@@ -1,3 +1,4 @@
+import { FieldNotesTrailSummary } from "@/components/field-notes-trail-summary";
 import { AssessmentTimingStatus } from "@/components/assessment-timing-status";
 import { getAssessmentTimingForUser } from "@/lib/assessment-timing/policy";
 import { isDyddAdminEmail } from "@/lib/admin-access";
@@ -53,6 +54,8 @@ type FieldKitPageProps = {
       checkout?: string;
       lane?: string;
       journal?: string;
+      notes?: string;
+      trail?: string;
     }
   >;
 };
@@ -116,6 +119,7 @@ export default async function FieldKitPage({
   searchParams,
 }: FieldKitPageProps) {
   const rawParams = await searchParams;
+  if(rawParams?.journal!=="1"&&rawParams?.notes!=="1"&&rawParams?.lane!=="fruitlife")redirect(withReviewQuery("/base-camp?scene=fieldkit&book=open",rawParams));
   const preview = previewParams(rawParams ?? {});
   const reviewParams = preview ? {...rawParams, ...preview} : rawParams;
   const fruitLifeLane = reviewParams?.lane === "fruitlife";
@@ -125,7 +129,7 @@ export default async function FieldKitPage({
   } = await supabase.auth.getUser();
   // The embedded personal journal always requires this request's genuine
   // provider session, independently of layout caches or review configuration.
-  if (rawParams?.journal === "1" && !user) {
+  if (rawParams?.journal === "1" && rawParams?.notes !== "1" && !user) {
     redirect("/login?next=%2Ffield-kit%3Fjournal%3D1");
   }
   const { data: profile } = user
@@ -142,7 +146,7 @@ export default async function FieldKitPage({
   if (!user && fruitLifeLane && !reviewReport) {
     redirect(`/login?next=${encodeURIComponent("/field-kit?lane=fruitlife")}`);
   }
-  if (!user && !reviewReport && process.env.DYDD_REVIEW_TOKEN) {
+  if (!user && !reviewReport && rawParams?.notes !== "1" && process.env.DYDD_REVIEW_TOKEN) {
     redirect("/login?next=%2Ffield-kit");
   }
   const participantEmail = isHeatherReviewRequest(reviewParams)
@@ -454,6 +458,7 @@ export default async function FieldKitPage({
         .order("started_at", { ascending: false })
     : { data: [] };
   const journal = rawParams?.journal === "1";
+  if(rawParams?.notes === "1")return <FieldNotesTrailSummary trailId={rawParams.trail??"dydd-journey"} artifacts={artifacts} rounds={reflectionRounds??[]} timing={timing} reviewParams={reviewParams} signedIn={Boolean(user||preview)}/>;
   return (
     <main data-fieldkit-journal-content={journal ? "true" : undefined} className={`journey-shell hq-standalone-page fieldkit-renewal${journal ? ` ${journalStyles.journal}` : ""}`}>
       {journal ? <nav aria-label="Return from personal journal"><Link href="/base-camp?scene=fieldkit">← Field Kit table</Link> · <Link href="/base-camp?scene=camp">Base Camp</Link></nav> : null}

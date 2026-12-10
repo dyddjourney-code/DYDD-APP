@@ -57,7 +57,7 @@ export function CampCirclesClearing({children}:{children:ReactNode}) {
     <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Camp Circles</button>
     {entered&&<dialog ref={dialog} className={s.dialog} data-camp-circles-dialog aria-labelledby="camp-circles-dialog-title" onKeyDownCapture={dialogKey} onCancel={e=>{e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
       <header className={s.header}><h2 id="camp-circles-dialog-title">Camp Circles</h2><button autoFocus onClick={close} aria-label="Close Camp Circles and return to clearing">Close <span aria-hidden="true">×</span></button></header>
-      <div className={s.content} data-circles-original>{children}<nav className={s.support} aria-label="Camp Circles support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms</ReviewAwareLink></nav></div>
+      <div className={s.content} data-circles-original>{children}<nav className={s.support} aria-label="Camp Circles support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms of Service</ReviewAwareLink></nav></div>
     </dialog>}
   </section>;
 }

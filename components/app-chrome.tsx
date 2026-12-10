@@ -8,6 +8,7 @@ type ChromeProps={children:React.ReactNode;courses:readonly CourseBookSummary[];
 function AppChromeFrame({children,courses,arrivalStatus,sceneReviewEnabled}:ChromeProps) {
  const params=useSearchParams();
  const pathname=usePathname();
+ if(pathname.startsWith("/field-kit/reflections/")&&params.get("notes")==="1")return <>{children}</>;
  if(pathname==="/waypoints"&&params.get("view")==="book")return <>{children}</>;
  if(pathname==="/field-kit"&&params.get("journal")==="1"&&params.get("lane")!=="fruitlife")return <>{children}</>;
  if(pathname!=="/base-camp"&&params.get("lane")==="fruitlife")return <>{children}</>;

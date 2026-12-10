@@ -536,7 +536,7 @@ function SavedReflectionSession({
   const setup = (
     <div className="reflection-entry-setup">
       <h3>Your private reflections</h3>
-      <p>Choose Start my reflections once to open your private workbook. {data.reports.length ? "Your latest completed assessment connects automatically; no separate connection step is needed." : "No separate report-selection step is needed."} Continue to the next lesson to save your changes, and find these same answers in Field Kit.</p>
+      <p>Choose Start my reflections once to open your private workbook. {data.reports.length ? "Your latest completed assessment connects automatically; no separate connection step is needed." : "No separate report-selection step is needed."} Continue to the next lesson to save your changes, and find these same answers in Field Notes.</p>
       {loading ? <p role="status">Loading your reflections…</p> : !data.signedIn ? (
         <p><ReviewAwareLink href={`/login?next=${encodeURIComponent(`/courses/${courseSlug}`)}`}>Sign in to save your reflections</ReviewAwareLink></p>
       ) : data.canStart ? <>
@@ -610,7 +610,7 @@ function SavedReflectionSession({
     <section className="reflection-round-bar" aria-label="Reflection rounds">
       {assessmentEntry ? null : compactControls ? (
         <p>
-          Your CARE reflections stay editable here and in Field Kit. Both places
+          Your CARE reflections stay editable here and in Field Notes. Both places
           use the same saved answers.
         </p>
       ) : (

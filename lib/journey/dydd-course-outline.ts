@@ -192,7 +192,7 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           },
           {
             "type": "paragraph",
-            "text": "Your changed written reflections save when you complete or leave a lesson and are gathered in your Field Kit—your personal place to revisit what you’re discovering. We’ll introduce the reflection tools when you reach them."
+            "text": "Your changed written reflections save when you complete or leave a lesson and are gathered in your Field Notes—your personal place to revisit what you’re discovering. We’ll introduce the reflection tools when you reach them."
           },
           {
             "type": "paragraph",
@@ -206,7 +206,7 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
         teachingBlocks: [
           "Move through the lessons in order, at a pace that gives you room to reflect. Read or watch the teaching, consider the questions, and write honestly about what you’re discovering. This isn’t about finding impressive answers. It’s about paying attention to what God is revealing through your design and your life.",
           "When it’s time to take an assessment or complete a related learning experience, the lesson will guide you. There’s no need to jump ahead or figure it all out now.",
-          "Your changed written reflections save when you complete or leave a lesson and are gathered in your Field Kit—your personal place to revisit what you’re discovering. We’ll introduce the reflection tools when you reach them.",
+          "Your changed written reflections save when you complete or leave a lesson and are gathered in your Field Notes—your personal place to revisit what you’re discovering. We’ll introduce the reflection tools when you reach them.",
           "If you’re walking through this with a group, follow your facilitator’s schedule and come ready to share what you feel comfortable discussing.",
           "Take your time. You’re not just finishing a course—you’re learning to recognize and live out your God-given design."
         ],
@@ -252,12 +252,7 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           },
           {
             "type": "paragraph",
-            "text": "The Discover Your Divine Design workbook is included digitally in this journey. You’ll work through its reflection questions and activities within the course, with your responses saved in your personal Field Kit. Prefer writing by hand? A paper copy of the workbook is available to purchase, too."
-          },
-          {
-            "type": "link",
-            "href": "/gear#books",
-            "text": "Get the book or a paper workbook → Visit our Gear page."
+            "text": "The Discover Your Divine Design workbook is included digitally in this journey. You’ll work through its reflection questions and activities within the course, with your responses saved in your personal Field Notes. You can return to your writing as you continue through the journey."
           },
           {
             "type": "heading",
@@ -273,15 +268,15 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           },
           {
             "type": "paragraph",
-            "text": "Assessment instructions and any additional resources will be introduced when you need them. Keep your Bible nearby for the Scriptures we explore, and use your Field Kit to revisit your saved reflections and personal discussion reminders."
+            "text": "Assessment instructions and any additional resources will be introduced when you need them. Keep your Bible nearby for the Scriptures we explore, and use your Field Notes to revisit your saved reflections and personal discussion reminders."
           }
         ],
         teachingBlocks: [
           "You have everything you need to begin this journey. These resources will help you go deeper and put what you discover into practice.",
           "The Discover Your Divine Design book is a valuable companion to this course. It provides fuller explanations and additional insight into the ideas we explore, giving you more room to understand and reflect on your God-given design. Keep it alongside you as you work through the lessons, or return to it whenever you want to explore a topic more deeply.",
-          "The Discover Your Divine Design workbook is included digitally in this journey. You’ll work through its reflection questions and activities within the course, with your responses saved in your personal Field Kit. Prefer writing by hand? A paper copy of the workbook is available to purchase, too.",
+          "The Discover Your Divine Design workbook is included digitally in this journey. You’ll work through its reflection questions and activities within the course, with your responses saved in your personal Field Notes. You can return to your writing as you continue through the journey.",
           "Where appropriate, each lesson will indicate the corresponding book and workbook page numbers, making it easy to follow along, read more, or complete your reflections on paper.",
-          "Assessment instructions and any additional resources will be introduced when you need them. Keep your Bible nearby for the Scriptures we explore, and use your Field Kit to revisit your saved reflections and personal discussion reminders."
+          "Assessment instructions and any additional resources will be introduced when you need them. Keep your Bible nearby for the Scriptures we explore, and use your Field Notes to revisit your saved reflections and personal discussion reminders."
         ],
       },
     ],

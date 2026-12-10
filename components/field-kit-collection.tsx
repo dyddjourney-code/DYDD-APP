@@ -56,13 +56,12 @@ function ReportRow({ artifact, latest = false, journal = false }: { artifact: Co
           <span className="fieldkit-report-status">{status}</span>
         ) : null}
       </div>
-      {!journal ? <ReportActions artifact={artifact} /> : null}
+      <ReportActions artifact={artifact} />
     </article>
   );
 }
 export function FieldKitCollection({
   artifacts,
-  rounds,
   reviewParams,
   timing,
   journal = false,
@@ -70,19 +69,13 @@ export function FieldKitCollection({
   journal?: boolean;
   timing?: AssessmentTimingMap;
   artifacts: CollectedArtifact[];
-  rounds: Array<{
-    course_slug: string;
-    started_at: string;
-  }>;
   reviewParams?: ReviewSearchParams;
 }) {
   const section = (
     slug: string,
     name: string,
     description: string,
-    courseHref: string,
     number: string,
-    main = false,
   ) => {
     const reports = artifacts
       .filter((a) => a.experienceSlug === slug)
@@ -91,7 +84,6 @@ export function FieldKitCollection({
           new Date(b.completedAt ?? 0).getTime() -
           new Date(a.completedAt ?? 0).getTime(),
       );
-    const saved = rounds.filter((r) => r.course_slug === slug);
     const trail = trailDefinitions.find((t) => t.courseSlug === slug);
     const needsDesignId = trail?.id === "designpd" && !artifacts.some((a) => a.experienceSlug === "designid-foundations");
     const path = (href: string) => withReviewQuery(href, reviewParams);
@@ -102,7 +94,7 @@ export function FieldKitCollection({
     const cooldown = assessmentTiming?.allowed === false;
     const canStart = !cooldown || trail?.id === "fruitlife-360";
     const designPdOffer = trail?.id === "designpd" && testBillingEnabled();
-    const assessmentEntry = !designPdOffer && !main && (!reports.length || isSandbox()) && trail && canStart ? (
+    const assessmentEntry = !designPdOffer && (!reports.length || isSandbox()) && trail && canStart ? (
       <div className="fieldkit-assessment-entry">
         <Link className="button primary" href={path(trail.id === "designpd" && !needsDesignId ? withCourseOrigin(trail.assessmentHref, "field-kit") : needsDesignId ? "/designid" : trail.assessmentHref)}>
           {cooldown ? "Explore observer rounds" : reports.length ? "Take assessment again" : "Take assessment"}
@@ -111,18 +103,13 @@ export function FieldKitCollection({
       </div>
     ) : null;
     const collectionDetails = (<>
-          <div className="fieldkit-collection-columns">
+          <div className="fieldkit-collection-columns" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
             <section data-fieldkit-results tabIndex={-1} aria-label={`${name} reports`}>
               <p className="section-label">Reports</p>
               <h4>
-                {main ? "Your connected discoveries" : "Your latest reports"}
+                Your latest reports
               </h4>
-              {main ? (
-                <p>
-                  Your assessment reports are organized by trail below. Bring
-                  them into your Journey whenever you need them.
-                </p>
-              ) : reports.length ? (
+              {reports.length ? (
                 <div className="fieldkit-report-history">
                   {reports.slice(0, 1).map((artifact) => (
                     <ReportRow
@@ -155,52 +142,12 @@ export function FieldKitCollection({
                 </>
               )}
             </section>
-            <section aria-label={`${name} course reflections`}>
-              {journal && reports.length ? <div className="fieldkit-journal-downloads"><p className="section-label">Saved report actions</p>{reports.map((artifact) => <div key={artifact.id ?? artifact.href}><p>{artifact.title} · {artifact.meta.find(([label]) => label === "Completed")?.[1] ?? artifact.detail}</p><ReportActions artifact={artifact} /></div>)}</div> : null}
-              <p className="section-label">Course Reflections</p>
-              <h4>
-                {saved.length
-                  ? `${saved.length} dated reflection ${saved.length === 1 ? "round" : "rounds"}`
-                  : "Your personal workbook"}
-              </h4>
-              <p>
-                {saved.length
-                  ? "Return to your current answers or read previous dated reflections. New rounds keep earlier discoveries intact."
-                  : "Keep every question and your answers together, including questions you haven’t answered yet."}
-              </p>
-              <Link
-                className="button primary"
-                href={path(`/base-camp?scene=fieldnotes&trail=${trail?.id??"dydd-journey"}&view=reflections`)}
-              >
-                Review my reflections
-              </Link>
-              {main && isSandbox() ? <Link className="button secondary" href={path(`/base-camp?scene=fieldnotes&trail=dydd-journey&view=reflections&discussion=1#discussion-reminders`)}>My discussion reminders</Link> : null}
-            </section>
-          </div>
-          <div className="fieldkit-collection-footer">
-            <Link target={journal ? "_top" : undefined} className="button secondary" href={path(slug === "designpd-alignment" || slug === "fruitlife-360-formation" || slug === "spiritual-gifts-service" ? withCourseOrigin(courseHref, "field-kit") : courseHref)}>
-              Continue course
-            </Link>
-            {!main ? (
-              <Link
-                href={path(
-                  `/trailheads#${trailDefinitions.find((t) => t.courseSlug === slug)?.id ?? ""}`,
-                )}
-              >
-                Return to Trailhead
-              </Link>
-            ) : (
-              <p>
-                The same workbook is available here and inside your Journey.
-              </p>
-            )}
-            {!main ? <Link href="/gear">Add feedback</Link> : null}
           </div>
     </>);
     return (
       <div
         id={`results-${trail?.id ?? "journey"}`}
-        className={`trail-placard fieldkit-collection fieldkit-result-anchor${main ? " trail-placard-main" : ""}`}
+        className="trail-placard fieldkit-collection fieldkit-result-anchor"
       >
         <div className="trail-placard-top">
           <span>DYDD · FIELD KIT</span>
@@ -223,12 +170,9 @@ export function FieldKitCollection({
           {designPdOffer ? <DesignPdTrailOffer designIdSnapshotId={artifacts.filter(a => a.experienceSlug === "designid-foundations").sort((a,b) => new Date(b.completedAt ?? 0).getTime() - new Date(a.completedAt ?? 0).getTime())[0]?.id} origin="field-kit" reviewParams={reviewParams} /> : null}
           {timingKey ? <AssessmentTimingStatus assessment={timingKey} timing={assessmentTiming} /> : null}
           {assessmentEntry}
-          <div className="fieldkit-mobile-summary">
-            <p className="fieldkit-mobile-status">{main ? "Journey workbook" : reports.length ? `${reports.length} completed ${reports.length === 1 ? "report" : "reports"}` : "No completed report yet"} · {saved.length ? `${saved.length} reflection ${saved.length === 1 ? "round" : "rounds"}` : "No reflection rounds yet"}</p>
-            <Link className="button secondary" href={path(`/base-camp?scene=fieldnotes&trail=${trail?.id??"dydd-journey"}&view=reflections`)}>Review my reflections</Link>
-          </div>
+          <div className="fieldkit-mobile-summary"><p className="fieldkit-mobile-status">{reports.length ? `${reports.length} completed ${reports.length === 1 ? "report" : "reports"}` : "No completed report yet"}</p></div>
           {!journal ? <details className="fieldkit-mobile-details">
-            <summary>Reports, workbook &amp; course details</summary>
+            <summary>Reports &amp; assessment details</summary>
             {collectionDetails}
           </details> : null}
           <div className="fieldkit-desktop-details">{collectionDetails}</div>
@@ -245,52 +189,21 @@ export function FieldKitCollection({
     <section
       id="artifacts"
       className="fieldkit-collections"
-      aria-label="Collected reports and reflections"
+      aria-label="Assessment access and saved reports"
     >
-      <section
-        className="trail-main-route"
-        aria-label="Main Journey collection"
-      >
-        <div className="trail-section-title">
-          <p className="section-label">The main journey</p>
-          <h2>Discover Your Divine Design.</h2>
-          <p>
-            Your complete Journey workbook, ready to revisit inside or outside
-            the class.
-          </p>
-        </div>
-        <article className="trail-showcase">
-          <div className="trail-showcase-art">
-            <img
-              src="/brand/dydd-trailheads-signpost-dydi.png"
-              alt="Discover Your Divine Design trail sign"
-            />
-          </div>
-          <div className="trail-showcase-content">
-            {section(
-              "discover-your-divine-design",
-              "Discover Your Divine Design Journey",
-              "Collect your reflections on identity, design, gifting, and purpose—and return to them as you shape your niche.",
-              "/journey",
-              "01",
-              true,
-            )}
-          </div>
-        </article>
-      </section>
       {[
         {
           label: "Focused trails",
           title: "Your practical first steps.",
           description:
-            "Your reports and course reflections, organized by the trail you explored.",
+            "Your saved assessment results and downloads, organized by trail.",
           trails: trailDefinitions.filter((t) => t.id !== "designpd"),
         },
         {
           label: "Extended trails",
           title: "Build on what you’ve discovered.",
           description:
-            "DesignPD adds its own reports and reflection workbook to your DesignID discoveries.",
+            "DesignPD builds on your saved DesignID assessment.",
           trails: trailDefinitions.filter((t) => t.id === "designpd"),
         },
       ].map((group) => (
@@ -320,7 +233,6 @@ export function FieldKitCollection({
                   t.courseSlug,
                   t.name,
                   t.description,
-                  t.courseHref,
                   String(trailDefinitions.indexOf(t) + 2).padStart(2, "0"),
                 )}
               </article>

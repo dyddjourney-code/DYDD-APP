@@ -257,10 +257,16 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
    share one center and the identical bounded offset at every aspect ratio. */
 .sg-immersive-environment.sg-immersive-environment[data-scene-state]:has(>[data-scene-pan])>.sg-scene-art{background-position:calc(50% + var(--scene-pan-x,0px)) calc(50% + var(--scene-pan-y,0px))!important}
 
-/* DesignID's held-scene composition overrides the old centered-paper contract. */
-.course-cabin.environment-route--journey [data-designid-stop][data-reader-open="true"]>:is(article.journey-active-lesson.journey-active-lesson,[class*="readerProgress"]){width:min(860px,68vw)!important;max-width:860px!important;margin-left:auto!important;margin-right:0!important}
+/* DesignID uses the same centered paper contract as the other courses. */
+.course-cabin.environment-route--journey [data-designid-stop][data-reader-open="true"]>:is(article.journey-active-lesson.journey-active-lesson,[class*="readerProgress"]){width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
 .course-cabin [data-designid-stop][data-reader-open="true"]>button[class*="mapButton"]{position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;right:16px!important;transform:none!important;z-index:30}
 .course-cabin [data-designid-stop][data-reader-open="true"]>button[class*="closeReader"]{position:fixed!important;top:max(12px,env(safe-area-inset-top))!important;right:80px!important;margin:0!important;z-index:30}
 @media(max-width:980px){.course-cabin.environment-route--journey [data-designid-stop][data-reader-open="true"]>:is(article.journey-active-lesson.journey-active-lesson,[class*="readerProgress"]){width:100%!important;margin-inline:auto!important}}
 .course-cabin .sg-scene-map .lesson-insight-list :is(dt,dd){color:#29412f!important;text-shadow:none!important;opacity:1!important}
 .course-cabin .sg-scene-map .lesson-insight-list>div{background:#e8ecdfff!important;border-color:#bcc7ad!important}
+
+/* Presentation-only close scene camera. The entire source and registered ink
+   scale together; controls/reader remain viewport-sized and progress is untouched. */
+.sg-immersive-environment.sg-arrived>.sg-scene-art,
+.sg-immersive-environment.sg-arrived [data-trail],
+.sg-immersive-environment.sg-arrived [data-fruit-cleanup-art]{scale:var(--scene-camera-scale,1);transform-origin:50% 50%}

@@ -46,18 +46,13 @@ function environmentFor(pathname: string): Environment | null {
   if (path === "/field-kit" || path.startsWith("/field-kit/")) return {
     key: "archive",
     title: path === "/field-kit" ? "Your Field Kit" : "The reflection archive",
-    description: "A place for what you have discovered. Keep your reports close, return to your reflections, and carry what matters into the next step.",
+    description: "Your purchased assessment access, saved results and report downloads, kept together.",
     invitation: path === "/field-kit" ? "Open your collection" : "Return to your reflections",
     contentTitle: path === "/field-kit" ? "Your discoveries, within reach." : "Make room for what you are learning.",
-    contentDescription: path === "/field-kit" ? "Find your assessment reports, saved reflections, and resources in your collection." : "Your original questions and saved responses are here, ready when you are.",
+    contentDescription: path === "/field-kit" ? "Find your assessment access, saved scores, snapshots and report downloads." : "Your original questions and saved responses are here, ready when you are.",
     objects: [
-      {href:"#destination-content",title:"Your collection",description:"Reports and saved reflections",x:79,y:46},
-      {href:"/field-kit/reflections/discover-your-divine-design",title:"The workbook",description:"Open your Journey reflections",x:47,y:67},
+      {href:"#destination-content",title:"Your collection",description:"Assessments, saved scores and reports",x:79,y:46},
     ],
-  };
-  if(path === "/gear") return {
-    key:"archive",title:"Gear for the trail",description:"Stop at the outfitter’s desk. Find the books and resources that support the path you are walking.",invitation:"Explore the collection",contentTitle:"Travel with what matters.",contentDescription:"Your existing resources and book links are gathered here.",
-    objects:[{href:"#destination-content",title:"The equipment trunk",description:"Browse the resource collection",x:18,y:65},{href:"/trailheads",title:"Back to the trail",description:"Choose your next course",x:79,y:45}],
   };
   if(path === "/command-center" || path.startsWith("/command-center/")) return {
     key:"ranger",title:"The planning room",description:"Lay out the discoveries, see how the pieces connect, and decide what to carry into the next step.",invitation:"Open your workspace",contentTitle:"A place to bring the pieces together.",contentDescription:"Your connected workspace and its existing tools continue below.",
@@ -101,7 +96,7 @@ export function EnvironmentRoute({ pathname, children }: { pathname: string; chi
   if (environment.key === "journey") return (
     <div className="environment-route environment-route--journey course-cabin">
       <div className="course-cabin-art" aria-hidden="true" />
-      <header className="course-cabin-arrival"><ReviewAwareLink href="/trailheads">← Trailheads</ReviewAwareLink><span>{pathname === "/journey" ? "Discovery Center · Journey classroom" : "The reading room"}</span><ReviewAwareLink href={`/field-kit/reflections/${courseSlug}`}>Field Kit ↗</ReviewAwareLink></header>
+      <header className="course-cabin-arrival"><ReviewAwareLink href="/trailheads">← Trailheads</ReviewAwareLink><span>{pathname === "/journey" ? "Discovery Center · Journey classroom" : "The reading room"}</span><ReviewAwareLink href={`/field-kit/reflections/${courseSlug}`}>Field Notes ↗</ReviewAwareLink></header>
       <div className="environment-destination" id="destination-content" tabIndex={-1}><div className="environment-original-content">{children}</div></div>
     </div>
   );

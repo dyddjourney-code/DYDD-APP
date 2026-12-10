@@ -253,6 +253,10 @@ export function AssessmentCourseNavigator({
     );
   };
 
+  // Initial book framing moves/scales the original scene and its ink together.
+  // No source artwork, page angle, learner state or DesignPD presentation changes.
+  const sceneCamera = fruitfulImmersive ? ([{}, {focusX:.52,focusY:.78}, {zoom:3,narrowZoom:2.1,focusX:.42,focusY:.65}, {zoom:2,narrowZoom:1.8,focusX:.46,focusY:.63}, {zoom:1.6,narrowZoom:1.25,focusX:.82,focusY:.845}][active.moduleIndex]) : spiritualPrototype ? ([{}, {focusX:.55,focusY:.78}, {focusX:.73,focusY:.745}, {focusX:.45,focusY:.68}, {focusX:.83,focusY:.57}, {}][active.moduleIndex]) : undefined;
+
   return (
     <section
       className={`journey-course-walkthrough assessment-course-walkthrough assessment-course-${accent}${designPdImmersive ? ` ${designPdStyles.environment}` : ""}${sceneEnabled ? ` sg-immersive-environment ${workbookOpen ? "sg-workbook-open" : "sg-arrived"}` : ""}`}
@@ -263,7 +267,7 @@ export function AssessmentCourseNavigator({
       {sceneEnabled ? <>
         <div key={active.moduleIndex} className="sg-scene-art" aria-hidden="true" style={{backgroundImage:`url("${sceneStops[active.moduleIndex].image}")`}} />
         {!workbookOpen && active.moduleIndex === 0 && <TrailClassroomWelcome trail={assessmentLabel} />}
-        {active.moduleIndex > 0 && <TrailScenePan source={sceneStops[active.moduleIndex].image} ratio={spiritualPrototype && active.moduleIndex===2 ? .75 : spiritualPrototype && active.moduleIndex===3 ? 2/3 : 1.5} enabled={!workbookOpen && sceneView === "arrival"} />}
+        {active.moduleIndex > 0 && <TrailScenePan {...(sceneCamera ?? {})} source={sceneStops[active.moduleIndex].image} ratio={spiritualPrototype && active.moduleIndex===2 ? .75 : spiritualPrototype && active.moduleIndex===3 ? 2/3 : 1.5} enabled={!workbookOpen && sceneView === "arrival"} />}
         {spiritualPrototype && active.moduleIndex === 1 ? (!workbookOpen && sceneView === "arrival" && <SharedFieldKitScene course="gifts" learnerName={displayName}/>) : !designPdImmersive && <TrailSceneDetails trail={fruitfulImmersive ? "fruitful" : "gifts"} moduleIndex={active.moduleIndex} learnerName={displayName} moduleTitle={active.module.title} selectedLessonTitle={active.lesson.title} selectedLessonBody={active.lesson.body} hidden={workbookOpen || sceneView !== "arrival"} />}
         <div className="sg-environment-bar"><ReviewAwareLink href="/base-camp?scene=classroom" aria-label="Back to Discovery Center">←</ReviewAwareLink><button ref={sceneMapOpener} type="button" className="sg-scene-map-opener" disabled={!checklist.state || checklist.busy} aria-label="Open trail map and journal" onClick={() => { setSceneMapOpen(true); sceneMapRef.current?.showModal(); }}>Map</button></div>
         <dialog ref={sceneMapRef} className="sg-scene-map" aria-label="Trail map and journal" onClose={() => {setSceneMapOpen(false); sceneMapOpener.current?.focus();}}>

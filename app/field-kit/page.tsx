@@ -132,6 +132,18 @@ export default async function FieldKitPage({
   if (rawParams?.journal === "1" && rawParams?.notes !== "1" && !user) {
     redirect("/login?next=%2Ffield-kit%3Fjournal%3D1");
   }
+  // Notes uses only the existing private reflection-round read pipeline. Branch
+  // before report, score, session and timing reads so assessment data never enters it.
+  if (rawParams?.notes === "1") {
+    const { data: reflectionRounds } = preview
+      ? { data: await previewReflectionRounds(preview) }
+      : user
+        ? await supabase.from("reflection_rounds").select("course_slug,started_at")
+            .eq("user_id", user.id).order("started_at", { ascending: false })
+        : { data: [] };
+    return <FieldNotesTrailSummary trailId={rawParams.trail ?? "dydd-journey"}
+      rounds={reflectionRounds ?? []} reviewParams={reviewParams} signedIn={Boolean(user || preview)} />;
+  }
   const { data: profile } = user
     ? await supabase
         .from("school_profiles")
@@ -339,8 +351,7 @@ export default async function FieldKitPage({
             <div>
               <h2>Your next step starts at Trailheads.</h2>
               <p>
-                Begin Fruitful Life 360 or open its connected course there. Track
-                your responses and collect your report here.
+                Access Fruitful Life 360 there. Track your assessment responses and collect your report here.
               </p>
             </div>
             <Link
@@ -395,17 +406,7 @@ export default async function FieldKitPage({
                     <Link className="button primary" href={artifact.href}>
                       {artifact.action}
                     </Link>
-                    {artifact.courseHref && artifact.courseAction ? (
-                      <Link
-                        className="button secondary"
-                        href={withReviewQuery(
-                          artifact.courseHref,
-                          reviewParams,
-                        )}
-                      >
-                        {artifact.courseAction}
-                      </Link>
-                    ) : null}
+                    {artifact.pdfHref ? <Link className="button secondary" href={artifact.pdfHref} target="_blank" rel="noopener noreferrer" prefetch={false}>Download PDF</Link> : null}
                   </div>
                 </article>
               ))
@@ -427,41 +428,14 @@ export default async function FieldKitPage({
             )}
           </div>
         </section>
-        <section className="reflection-round-bar">
-          <p className="section-label">Course Reflections</p>
-          <h2>Your Fruitful Life 360 reflection history.</h2>
-          <p>
-            Read your dated reflections, continue your current workbook, or
-            begin a new round without replacing earlier answers.
-          </p>
-          <Link
-            className="button primary"
-            href={withReviewQuery(
-              "/field-kit/reflections/fruitlife-360-formation",
-              reviewParams,
-            )}
-          >
-            Review my reflections
-          </Link>
-        </section>
         <FruitLifeMiniFooter />
       </main>
     );
   }
-  const { data: reflectionRounds } = preview
-    ? {data: await previewReflectionRounds(preview)}
-    : user
-    ? await supabase
-        .from("reflection_rounds")
-        .select("course_slug,started_at")
-        .eq("user_id", user.id)
-        .order("started_at", { ascending: false })
-    : { data: [] };
   const journal = rawParams?.journal === "1";
-  if(rawParams?.notes === "1")return <FieldNotesTrailSummary trailId={rawParams.trail??"dydd-journey"} artifacts={artifacts} rounds={reflectionRounds??[]} timing={timing} reviewParams={reviewParams} signedIn={Boolean(user||preview)}/>;
   return (
     <main data-fieldkit-journal-content={journal ? "true" : undefined} className={`journey-shell hq-standalone-page fieldkit-renewal${journal ? ` ${journalStyles.journal}` : ""}`}>
-      {journal ? <nav aria-label="Return from personal journal"><Link href="/base-camp?scene=fieldkit">← Field Kit table</Link> · <Link href="/base-camp?scene=camp">Base Camp</Link></nav> : null}
+      {journal ? <nav aria-label="Return from assessment collection"><Link href="/base-camp?scene=fieldkit">← Field Kit table</Link> · <Link href="/base-camp?scene=camp">Base Camp</Link></nav> : null}
       <TrailAnchor />
       {!journal ? <FieldKitLegacyLinks /> : null}
       <header className="standalone-hero fieldkit-hero" hidden={journal}>
@@ -469,9 +443,7 @@ export default async function FieldKitPage({
           <p className="eyebrow">Field Kit</p>
           <h1>Field Kit</h1>
           <p className="lede">
-            Your reports and course reflections, together by trail. Revisit
-            earlier discoveries, see your growth over time, and bring what you
-            learn into your Journey.
+            Your assessment access, saved scores, snapshots and report downloads, organized by trail.
           </p>
         </div>
       </header>
@@ -480,8 +452,7 @@ export default async function FieldKitPage({
         <aside className="notice">
           <p>
             <strong>Report preview collection</strong> · These are imported
-            assessment records. Personal reflection editing and email use your
-            signed-in account.
+            assessment records. Your personal collection uses your signed-in account.
           </p>
           <Link href="/login?next=%2Ffield-kit">
             Open my personal Field Kit
@@ -492,7 +463,6 @@ export default async function FieldKitPage({
         journal={journal}
         timing={timing}
         artifacts={artifacts}
-        rounds={reflectionRounds ?? []}
         reviewParams={reviewParams}
       />
       <FruitLifeCurrentAssessmentProcess

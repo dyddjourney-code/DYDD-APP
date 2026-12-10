@@ -8,3 +8,5 @@ export function SharedFieldKitScene({course,learnerName}:{course:FieldKitCourse;
  const title = course === "journey" ? "DYDD Journey" : course === "designpd" ? "DesignPD" : "Spiritual Gifts";
  return <div data-shared-field-kit={course}><div data-shared-field-kit-art aria-hidden="true" style={{position:"fixed",inset:0,zIndex:-1,backgroundImage:`url("${sharedFieldKitImage}")`,backgroundSize:"cover",backgroundPosition:"center",pointerEvents:"none"}}/><FieldKitHutNature/><TrailSceneDetails trail="gifts" moduleIndex={1} learnerName={learnerName} reportTitle={title} fieldKitCourse={course}/></div>;
 }
+
+export { HutBookMount } from "./trail-scene-details";

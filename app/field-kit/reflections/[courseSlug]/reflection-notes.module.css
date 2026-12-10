@@ -57,3 +57,13 @@
 .notes :global(.reflection-browse-disclosure){margin:14px 0 0;border-block:1px solid #d5d0c1;padding:0}
 .notes :global(.reflection-browse-disclosure>summary){min-height:44px;padding:10px 0;font:500 13px/1.7 "DM Sans",sans-serif;color:#355545!important;cursor:pointer}
 .notes :global(.reflection-filter-count){font-size:12px;margin:12px 0}
+/* Field Notes is course writing only. These route-scoped presentation rules
+   retire assessment controls/metadata from the shared workbook without changing
+   its saved round associations, answers, revision checks or in-course behavior.
+   Keep the dated round selector, fresh-writing action and editing controls. */
+.notes :global(.reflection-report-link),
+.notes :global(.reflection-workbook-settings:has(.journey-assessment-sources)),
+.notes > :global(.reflection-workbook-settings + .reflection-workbook-settings),
+.notes :global(.reflection-round-controls > label:has(select option[value=""])),
+.notes :global(.reflection-round-controls > p:not(:first-child)),
+.notes :global(.reflection-history article > small) { display: none !important; }

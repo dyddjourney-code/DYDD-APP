@@ -6,7 +6,6 @@ const fruitLifeNavItems = [
   { href: "/field-kit?lane=fruitlife", label: "Field Kit" },
   { href: "/trailheads?lane=fruitlife", label: "Trailheads" },
   { href: "/waypoints?lane=fruitlife", label: "Waypoints" },
-  { href: "/gear?lane=fruitlife", label: "Gear" },
 ];
 
 type FruitLifeMiniNavProps = {

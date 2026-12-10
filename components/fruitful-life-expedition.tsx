@@ -1,5 +1,8 @@
 "use client";
 import { useRef } from "react";
+import { HutBookMount } from "./shared-field-kit-scene";
+import { ProjectedScenePage } from "./trail-scene-details";
+import { SceneVapour } from "./scene-vapour";
 import { TrailArtworkTargets } from "./trail-artwork-targets";
 
 import type { CourseModule } from "@/lib/courses/course-catalog";
@@ -10,7 +13,7 @@ import styles from "./fruitful-life-expedition.module.css";
 // Places support, never replace, the five authored modules / nineteen lessons.
 export const fruitfulLifeStops = [
  { place: "Base Camp classroom", image: "/brand/trail-world/classroom.webp", alt: "The shared sunlit Base Camp classroom with packs and a desk notebook; no instructor" },
- { place: "Field Kit clearing", image: "/brand/fruit-cleanup/unpacking-field-notes.webp", alt: "Fruitful Life 360 DYDD Field Notes leather book on the timber bench beside the east-bank trail" },
+ { place: "Field Kit clearing", image: "/brand/fruit-cleanup/unpacking-clean-bench.webp", alt: "Fruitful Life 360 DYDD Field Notes leather book on the timber bench beside the east-bank trail" },
  { place: "Sheltered fruit grove", image: "/brand/fruitful-life-360/scene-3.webp", alt: "Fruit trees shelter a quiet path and a Scripture book on a timber bench" },
  { place: "Low practice shelf", image: "/brand/fruitful-life-360/scene-4.webp", alt: "A notebook and compass beside the low rocky practice trail overlooking the river" },
  { place: "Ranger Station porch", image: "/brand/fruitful-life-360/scene-5.webp", alt: "Looking outward from the Ranger Station porch toward the familiar river, bridge and western mountains" },
@@ -43,19 +46,19 @@ function FruitfulSceneBook({moduleIndex, learnerName}:{moduleIndex:number;learne
   <div className={styles.artCanvas}>
    <svg viewBox="0 0 1200 800" className={styles.sceneSvg} aria-label={title}>
     <g role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} className={styles.bookTarget} onClick={open} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();open();}}}>
-     {moduleIndex===1 ? <path d="M444 555L689 530L791 638L491 674Z" fill="transparent"/> : moduleIndex===2 ? <>
+     {moduleIndex===1 ? <HutBookMount course="fruitful" title="Fruitful Life 360" learnerName={learnerName} x={437} y={528} width={355}/> : moduleIndex===2 ? <>
       <path d="M427 510L485 497L579 529L466 548Z" fill="transparent"/>
-      <foreignObject x="449" y="512" width="31" height="17"><div className={styles.tinyPage}><strong>Fruit of the Spirit</strong><p>Love, joy, peace, forbearance, kindness.</p></div></foreignObject>
-      <foreignObject x="501" y="511" width="34" height="19"><div className={styles.tinyPage}><p>Goodness, faithfulness, gentleness and self-control.</p><small>Galatians 5:22–23</small></div></foreignObject>
+      <ProjectedScenePage corners={[[430,510],[481,500],[519,532],[468,540]]} className={styles.naturalPage} mobileText={"Love\nJoy\nPeace\nForbearance\nKindness"}><strong>Fruit of the Spirit</strong><p>Love, joy, peace, forbearance, kindness.</p><small>Galatians 5:22–23</small></ProjectedScenePage>
+      <ProjectedScenePage corners={[[492,500],[539,503],[575,526],[528,533]]} className={styles.naturalPage} mobileText={"Goodness\nFaithfulness\nGentleness\nSelf-control"}><p>Goodness, faithfulness, gentleness and self-control.</p><small>Galatians 5:22–23</small></ProjectedScenePage>
      </> : <>
       <path d="M873 627L1111 649L1079 726L831 694Z" fill="transparent"/>
-      <foreignObject width="480" height="280" transform="matrix(.156 -.004 -.071 .132 884 640)"><div className={styles.porchPage}><strong>Fruit of the Spirit</strong><p>{fruitVerse}</p><small>Galatians 5:22–23</small></div></foreignObject>
+      <ProjectedScenePage corners={[[879,627],[981,630],[951,704],[838,691]]} className={styles.naturalPage} mobileText={"Love\nJoy\nPeace\nForbearance\nKindness"}><strong>Fruit of the Spirit</strong><p>Love, joy, peace, forbearance, kindness.</p><small>Galatians 5:22–23</small></ProjectedScenePage>
+      <ProjectedScenePage corners={[[994,632],[1109,649],[1103,725],[966,708]]} className={styles.naturalPage} mobileText={"Goodness\nFaithfulness\nGentleness\nSelf-control"}><p>Goodness, faithfulness, gentleness and self-control.</p><small>Galatians 5:22–23</small></ProjectedScenePage>
      </>}
     </g>
-    {moduleIndex===4&&<g className={styles.coffeeSteam} aria-hidden="true"><path d="M884 563C866 530 895 520 881 497"/><path d="M896 562C880 530 910 513 893 486"/><path d="M907 562C893 537 918 522 908 507"/></g>}
+    {moduleIndex===4&&<g className={styles.coffeeSteam} aria-hidden="true"><SceneVapour x={870} y={480} width={54} height={88}/></g>}
    </svg>
   </div>
-  <button className={styles.readBook} type="button" onClick={open} aria-label={`Read the scene book: ${title}`}>Read scene book</button>
   <dialog className={styles.bookReader} ref={reader} aria-label={title} onClick={event=>{if(event.target===event.currentTarget)reader.current?.close();}}>
    <button type="button" onClick={()=>reader.current?.close()} aria-label="Close scene book">×</button>
    <h2>{title}</h2>{moduleIndex===1 ? <>{learnerName&&<p>{learnerName}</p>}<a href="/courses/report/fruitlife-360">Open my saved report</a></> : <><p>{fruitVerse}</p><p>Against such things there is no law.</p><small>Galatians 5:22–23</small></>}

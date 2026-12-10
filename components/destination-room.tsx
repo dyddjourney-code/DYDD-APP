@@ -27,8 +27,7 @@ const rooms:Record<Place,{title:string;copy:string;art:string;objects:ObjectLink
  kit:{title:"Field Kit",copy:"Everything you bring back from the trail has a place here.",art:"archive",objects:[
   {label:"Open your workbook",copy:"Your saved Journey reflections",x:47,y:68,href:"/field-kit/reflections/discover-your-divine-design"},
   {label:"Results & reports",copy:"Open your personal Field Kit",x:77,y:47,href:"/field-kit"},
-  {label:"Explore your design",copy:"Bring your discoveries together",x:48,y:35,href:"/command-center"},
-  {label:"Gear for the trail",copy:"Resources to take with you",x:16,y:65,href:"/gear"}]},
+  {label:"Explore your design",copy:"Bring your discoveries together",x:48,y:35,href:"/command-center"}]},
  fireside:{title:"Fireside",copy:"Stay a while. Make room for encouragement, conversation, and others on the road.",art:"fireside",objects:[
   {label:"Around the fire",copy:"Teaching and encouragement",x:49,y:61,href:"/fireside"},
   {label:"Waypoints",copy:"A short pause for the road",x:25,y:43,href:"/waypoints"},

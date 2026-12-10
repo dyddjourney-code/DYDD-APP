@@ -58,10 +58,6 @@
 :global(body):has(.layer[data-field-kit-cover]) :global(section[aria-label^="Stop"]),:global(body):has(.layer[data-field-kit-cover]) :global([class*="arrivalCopy"]){position:static!important;transform:none!important}
 @media(max-width:600px){:global(body):has(.layer[data-field-kit-cover]) :global(.sg-workbook-toggle),:global(body):has(.layer[data-field-kit-cover]) :global([class*="arrivalCopy"] button){top:46dvh!important;bottom:auto!important}}
 
-/* Source-plane content stays centered in the actual four-corner page interiors. */
-.layer[data-trail="gifts"][data-stop="3"] .page,.layer[data-trail="gifts"][data-stop="4"] .page{display:flex;flex-direction:column;justify-content:center;padding:36px 36px;text-align:center;gap:12px}
-.layer[data-trail="gifts"][data-stop="3"] .page h3,.layer[data-trail="gifts"][data-stop="4"] .page h3{margin:0;font-size:37px}
-.layer[data-trail="gifts"][data-stop="3"] .page p,.layer[data-trail="gifts"][data-stop="4"] .page p{margin:0;font-size:24px;line-height:1.35;-webkit-line-clamp:10}
 .layer[data-trail="fruitful"][data-stop="2"] .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:32px 24px}
 .layer[data-trail="fruitful"][data-stop="2"] .cover :is(h3,p,small),.layer[data-trail="fruitful"][data-stop="2"] .coverMark{margin:0}
 .layer[data-trail="gifts"][data-stop="6"] .inscription{display:flex;align-items:center;justify-content:center;padding:40px 24px;color:#ba9a62!important;text-shadow:0 2px 1px #362315,0 -1px 0 #d1b77d88}
@@ -80,15 +76,26 @@
 @media(max-width:600px){.layer[data-field-kit-cover] .inscription h3{font-size:68px;max-width:78%;line-height:1.08}.layer[data-field-kit-cover] .inscription p{font-size:30px;max-width:78%}}
 @media(max-width:389px){.layer[data-field-kit-cover] .inscription h3{font-size:54px;max-width:65%}.layer[data-field-kit-cover] .inscription p{font-size:19px;max-width:30%}}
 
-/* Jungle ink stays square to the screen and wholly inside the traced paper.
-   The original small scene book opens the existing full-size readable dialog. */
-.layer[data-trail="gifts"][data-stop="3"] .page{padding:3px;gap:2px;justify-content:flex-start;text-align:left;font:4px/1.3 Georgia,serif}
-.layer[data-trail="gifts"][data-stop="3"] .page .eyebrow{font:3px/1.2 Georgia,serif;letter-spacing:.25px}
-.layer[data-trail="gifts"][data-stop="3"] .page h3{font:6px/1.1 Georgia,serif;margin:0;overflow-wrap:anywhere}
-.layer[data-trail="gifts"][data-stop="3"] .page p{font:4px/1.3 Georgia,serif;margin:0;-webkit-line-clamp:5}
-.layer[data-trail="gifts"][data-stop="3"] .page small{font:3px/1.2 Georgia,serif}
-
 /* The separate reflection-fire atmosphere remains approved and unchanged. */
 .ember{fill:#e9a958;opacity:0;animation:trailEmber 5.7s ease-out infinite;animation-delay:var(--delay);pointer-events:none}
 @keyframes trailEmber{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}70%{opacity:.35}100%{opacity:0;transform:translate(var(--drift),-85px)}}
 @media(prefers-reduced-motion:reduce){.ember{animation:none;display:none}.vine{animation:none}}
+
+.hutInscription{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 20px;overflow:hidden;color:#e8d4a3!important;text-shadow:0 2px 1px #18291b,0 -1px 0 #c4aa7370;text-align:center;font-family:Georgia,serif}
+.hutInscription .eyebrow{font-size:27px;letter-spacing:1.4px;line-height:1.2;white-space:nowrap;color:inherit!important}
+.hutInscription h3{font:normal 72px/1.08 Georgia,serif!important;margin:0!important;width:100%;color:inherit!important;text-align:center;text-shadow:inherit!important}
+.hutInscription p{font:normal 32px/1.15 Georgia,serif!important;margin:0!important;display:block!important;color:inherit!important;text-align:center;text-shadow:inherit!important}
+
+/* All ink uses the full four-corner page interior and a natural top margin. */
+.layer[data-trail="gifts"][data-stop="3"] .page,.layer[data-trail="gifts"][data-stop="4"] .page{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;padding:32px;gap:16px}
+.layer[data-trail="gifts"][data-stop="3"] .page h3,.layer[data-trail="gifts"][data-stop="4"] .page h3{font:40px/1.1 Georgia,serif;margin:0}
+.layer[data-trail="gifts"][data-stop="3"] .page p,.layer[data-trail="gifts"][data-stop="4"] .page p{font:28px/1.4 Georgia,serif;margin:0;-webkit-line-clamp:9}
+
+.layer[data-trail="gifts"][data-stop="3"] .page .eyebrow{font:18px/1.2 Georgia,serif;letter-spacing:1px}
+.layer[data-trail="gifts"][data-stop="3"] .page small{font:22px/1.3 Georgia,serif}
+
+/* On a phone, show a deliberately short, large source excerpt. Full authored
+   teaching remains in Continue/the existing book reader, never tiny paragraphs. */
+@media(max-width:700px){.layer .page[data-mobile-excerpt]{padding:30px 26px;display:block!important}.layer .page[data-mobile-excerpt]>:not([data-phone-scene-excerpt]){display:none!important}.layer .page[data-mobile-excerpt]>[data-phone-scene-excerpt]{white-space:pre-line;display:block!important;color:#35291c;font:90px/1.12 Georgia,serif;text-align:left;text-shadow:none}}
+
+.phoneExcerpt{display:none}

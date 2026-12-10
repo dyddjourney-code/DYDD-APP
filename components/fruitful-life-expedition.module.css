@@ -31,3 +31,23 @@
 :global(.sg-immersive-environment):has(.sceneControl) :global(.journey-active-pagination) :is(button,a):disabled{background:#d6ddcb!important;color:#45533e!important;border-color:#9aa98c!important;opacity:1!important}
 :global(.sg-immersive-environment):has(.sceneControl) :global(.journey-active-pagination) :is(button,a):focus-visible{outline:3px solid #e3c880!important;outline-offset:3px}
 @media(min-width:801px){.readBook{left:20px;bottom:86px}}
+
+/* Reuse the existing soft photographed vapour, never drawn steam lines. */
+.coffeeSteam{fill:initial;stroke:none;opacity:1;animation:none;transform:none}
+
+/* Typography is laid out on the whole page before its four-corner projection. */
+.naturalPage{padding:42px 32px;overflow:hidden;color:#473826!important;font:40px/1.36 Georgia,serif;text-align:left;text-shadow:none!important}
+.naturalPage strong{display:block;font:48px/1.1 Georgia,serif;color:inherit!important;margin:0 0 28px!important}
+.naturalPage p{display:block;font:inherit!important;line-height:1.36!important;color:inherit!important;margin:0 0 24px!important;text-shadow:none!important}
+.naturalPage small{display:block;font:26px/1.2 Georgia,serif;color:inherit!important}
+
+/* Full-page, short authentic verse excerpts: readable ink rather than a tiny
+   paragraph sticker. Complete Scripture remains in the existing book reader. */
+.naturalPage{padding:28px 32px;font:60px/1.24 Georgia,serif}
+.naturalPage strong{font:60px/1.05 Georgia,serif;margin:0 0 20px!important}
+.naturalPage p{font:inherit!important;line-height:1.24!important;margin:0 0 20px!important}
+.naturalPage small{font:28px/1.2 Georgia,serif}
+
+@media(max-width:700px){:global(.sg-immersive-environment.sg-arrived)>section.sceneControl[data-fruit-cleanup-module="4"]{bottom:max(14px,env(safe-area-inset-bottom))!important}}
+
+@media(max-width:700px){.naturalPage[data-mobile-excerpt]{padding:36px 24px}.naturalPage[data-mobile-excerpt]>:not([data-phone-scene-excerpt]){display:none!important}.naturalPage[data-mobile-excerpt]>[data-phone-scene-excerpt]{display:block!important;white-space:pre-line;font:80px/1.12 Georgia,serif;color:#473826;text-align:left;text-shadow:none}}

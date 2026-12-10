@@ -13,7 +13,6 @@ const navItems = [
     children: [
       { icon: "signpost", label: "Trailheads", href: "/trailheads" },
       { icon: "map", label: "Field Kit", href: "/field-kit" },
-      { icon: "backpack", label: "Gear", href: "/gear" },
     ],
   },
   {

@@ -12,18 +12,17 @@ export type TrailSceneDetailsProps = {
   /** Other trail owners supply geometry traced from their own artwork. */
   artwork?: { source: string; width: number; height: number; pages?: [SceneBookPageGeometry,SceneBookPageGeometry]; cover?: SceneBookPageGeometry };
   reportTitle?: string;
-  fieldKitCourse?: "journey" | "gifts" | "designpd";
+  fieldKitCourse?: "journey" | "gifts" | "designpd" | "designid" | "fruitful";
 };
 export type SceneBookPageGeometry = { transform: string; width: number; height: number; corners?: readonly [number,number][] };
 type Page = SceneBookPageGeometry;
-const page = (x:number,y:number, ax:number,ay:number,bx:number,by:number):Page => ({transform:`matrix(${ax/480} ${ay/480} ${bx/600} ${by/600} ${x} ${y})`,width:480,height:600});
-const squarePage = (x:number,y:number,width:number,height:number):Page => ({transform:`translate(${x} ${y})`,width,height});
+const page = (x:number,y:number, ax:number,ay:number,bx:number,by:number):Page => ({transform:"",width:480,height:600,corners:[[x,y],[x+ax,y+ay],[x+ax+bx,y+ay+by],[x+bx,y+by]]});
 const plane = (corners: readonly [number,number][]):Page => ({transform:"",width:480,height:600,corners});
 // Coordinates are traced from the actual approved art, not viewport percentages.
 const fruitPages:Record<number,[Page,Page]> = {
   1:[page(474,568,103,-20,43,70),plane([[594,551],[679,544],[750,611],[642,619]])],
   2:[page(427,510,58,-13,39,29),page(490,498,54,4,36,30)],
-  3:[page(469,398,62,-14,26,48),page(541,383,59,-3,35,52)],
+  3:[plane([[468,398],[532,386],[566,441],[495,451]]),plane([[543,385],[594,382],[636,436],[576,441]])],
   4:[page(873,627,100,-2,-42,67),page(992,632,119,17,-32,77)],
 };
 const giftsPractice:[Page,Page]=[
@@ -31,7 +30,7 @@ const giftsPractice:[Page,Page]=[
   plane([[321,699],[483,697],[620,839],[434,870]]),
 ];
 /** Project all four corners, rather than assuming a parallelogram on the leather. */
-function perspective(corners:readonly [number,number][], width:number,height:number) {
+export function scenePagePerspective(corners:readonly [number,number][], width:number,height:number) {
  const [a,b,c,d]=corners, dx=b[0]-c[0],dy=b[1]-c[1],ex=d[0]-c[0],ey=d[1]-c[1];
  const sx=a[0]-b[0]+c[0]-d[0],sy=a[1]-b[1]+c[1]-d[1],den=dx*ey-ex*dy;
  const g=(sx*ey-ex*sy)/den,h=(dx*sy-sx*dy)/den;
@@ -65,8 +64,34 @@ function plainBody(body:readonly unknown[] = []) {
   }).join(' ');
 }
 
-function BookPage({geometry,children,cover=false,inscription=false}:{geometry:Page;children:React.ReactNode;cover?:boolean;inscription?:boolean}) {
-  return <foreignObject {...(geometry.corners ? {width:1200,height:1200,style:{overflow:"visible",pointerEvents:"none" as const}} : geometry)}><div style={geometry.corners?{width:geometry.width,height:geometry.height,transform:perspective(geometry.corners,geometry.width,geometry.height),transformOrigin:"0 0",pointerEvents:"auto"}:undefined} className={`${styles.page} ${cover?styles.cover:""} ${inscription?styles.inscription:""}`}>{children}</div></foreignObject>;
+function sceneExcerpt(text:string,start=0,length=240) {
+ const tail=text.slice(start).replace(/^\S*\s/,start?"":"$&");
+ if(tail.length<=length)return tail;
+ return tail.slice(0,length).replace(/\s+\S*$/,"")+"…";
+}
+
+function BookPage({geometry,children,cover=false,inscription=false,mobileText}:{geometry:Page;children:React.ReactNode;cover?:boolean;inscription?:boolean;mobileText?:string}) {
+  return <foreignObject {...(geometry.corners ? {width:1200,height:1200,style:{overflow:"visible",pointerEvents:"none" as const}} : geometry)}><div data-mobile-excerpt={mobileText} data-projected-scene-page={geometry.corners?"true":undefined} style={geometry.corners?{width:geometry.width,height:geometry.height,transform:scenePagePerspective(geometry.corners,geometry.width,geometry.height),transformOrigin:"0 0",pointerEvents:"auto"}:undefined} className={`${styles.page} ${cover?styles.cover:""} ${inscription?styles.inscription:""}`}>{children}{mobileText&&<div data-phone-scene-excerpt className={styles.phoneExcerpt}>{mobileText}</div>}</div></foreignObject>;
+}
+
+/** One normalized page, projectively mapped to all four traced paper corners. */
+export function ProjectedScenePage({corners,children,className="",mobileText}:{corners:readonly [number,number][];children:React.ReactNode;className?:string;mobileText?:string}) {
+ return <foreignObject width="1600" height="1600" style={{overflow:"visible",pointerEvents:"none"}}><div data-projected-scene-page data-mobile-excerpt={mobileText} style={{boxSizing:"border-box",width:480,height:600,transform:scenePagePerspective(corners,480,600),transformOrigin:"0 0"}} className={className}>{children}{mobileText&&<div data-phone-scene-excerpt className={styles.phoneExcerpt}>{mobileText}</div>}</div></foreignObject>;
+}
+
+export function FieldKitCoverInscription({course,title,learnerName}:{course?:TrailSceneDetailsProps["fieldKitCourse"];title:string;learnerName?:string}) {
+ const badge=course==="journey"?"dydd":course==="gifts"?"spiritual-gifts":course==="fruitful"?"fruitlife-360":course||"designid";
+ return <><span className={styles.eyebrow}>DYDD – Field Notes</span><img className={styles.courseIcon} src={`/brand/tools/badge-icons/${badge}-icon.png`} alt=""/><h3>{title}</h3><p>{learnerName || ""}</p></>;
+}
+
+/** Reused original hut-book surface, with the same course branding and name. */
+export function HutBookInscription({course,title,learnerName}:{course:NonNullable<TrailSceneDetailsProps["fieldKitCourse"]>;title:string;learnerName?:string}) {
+ return <ProjectedScenePage corners={[[42,40],[268,17],[452,135],[153,175]]} className={styles.hutInscription}><FieldKitCoverInscription course={course} title={title} learnerName={learnerName}/></ProjectedScenePage>;
+}
+
+/** Whole approved physical hut book, preserving its original angle and page block. */
+export function HutBookMount({course,title,learnerName,x,y,width}:{course:"designid"|"fruitful"|"gifts";title:string;learnerName?:string;x:number;y:number;width:number}) {
+ return <g data-hut-book-mount={course} transform={`translate(${x} ${y}) scale(${width/490})`}><image href="/brand/scene-books/original-hut-book.png" width="490" height="232"/><HutBookInscription course={course} title={title} learnerName={learnerName}/></g>;
 }
 
 /** Mount beside .sg-scene-art, not inside the lesson or bottom CTA.
@@ -85,7 +110,7 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
   const w=artwork?.width ?? (fruitful||landscapeGifts?1200:800);
   const h=artwork?.height ?? (fruitful?(moduleIndex===3?675:800):landscapeGifts?675:moduleIndex===2?800/.75:1200);
   const replacedSceneBook=(fruitful&&[1,2,4].includes(moduleIndex))||(trail==="gifts"&&moduleIndex===4);
-  const pages=replacedSceneBook?undefined:artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[squarePage(510,755,49,51),squarePage(627,777,59,46)]:moduleIndex===4?[page(4,538,67,-20,9,101),page(88,520,130,13,87,109)]:undefined);
+  const pages=replacedSceneBook?undefined:artwork?.pages ?? (fruitful?fruitPages[moduleIndex]:practice?giftsPractice:moduleIndex===2?[plane([[503,735],[615,744],[555,841],[448,822]]),plane([[631,746],[730,757],[695,847],[571,839]])]:moduleIndex===4?[page(4,538,67,-20,9,101),page(88,520,130,13,87,109)]:undefined);
 
   const ratio=artwork ? artwork.width/artwork.height : fruitful?(moduleIndex===3?1672/941:1.5):landscapeGifts?1672/941:moduleIndex===2?.75:2/3;
   const natureKey=`${trail}-${moduleIndex}`;
@@ -93,15 +118,16 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
   return <div className={styles.layer} data-field-kit-cover={fieldKitCourse} data-trail={trail} data-stop={moduleIndex+1} style={canvasStyle}>
     <div className={styles.canvas} data-trail-scene-canvas>
       <svg className={styles.svg} viewBox={`0 0 ${w} ${h}`} aria-label={`${title} scene book`}>
+        {trail==="gifts"&&moduleIndex===4&&<g data-whole-hut-book><g className={styles.book} role="button" tabIndex={0} aria-label="Read Spiritual Gifts Field Notes" onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}><HutBookMount course="gifts" title="Spiritual Gifts" learnerName={learnerName} x={910} y={323} width={175}/></g></g>}
         {((landscapeGifts && moduleIndex!==4)||artwork?.cover) && <g className={styles.book} role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}>
-          <BookPage geometry={artwork?.cover ?? (moduleIndex===1?plane([[455,440],[681,417],[865,535],[566,575]]):plane([[254,520],[310,513],[389,560],[301,578]]))} inscription>{moduleIndex===5?<h3 className={styles.bibleTitle}><svg viewBox="0 0 480 160" aria-label="Holy Bible"><defs><filter id="bible-thread-age"><feTurbulence baseFrequency=".09" numOctaves="2" seed="17" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><text x="240" y="108" textAnchor="middle" fill="currentColor" stroke="#d4b87d" strokeWidth="1.1" strokeDasharray="1.3 2.1" paintOrder="stroke" filter="url(#bible-thread-age)">Holy Bible</text></svg></h3>:<><span className={styles.eyebrow}>{fieldKitCourse ? "DYDD – Field Notes" : "DYDD · FIELD NOTES"}</span>{fieldKitCourse ? <img className={styles.courseIcon} src={`/brand/tools/badge-icons/${fieldKitCourse === "journey" ? "dydd" : fieldKitCourse === "gifts" ? "spiritual-gifts" : "designpd"}-icon.png`} alt=""/> : <span className={styles.coverMark}>❧</span>}<h3>{reportTitle || (moduleIndex===1?"Spiritual Gifts":"A Faithful Next Step")}</h3><p>{learnerName || (fieldKitCourse ? "" : "Receive · Serve · Grow")}</p></>}</BookPage>
+          <BookPage geometry={artwork?.cover ?? (moduleIndex===1?plane([[455,440],[681,417],[865,535],[566,575]]):plane([[254,520],[310,513],[389,560],[301,578]]))} inscription>{moduleIndex===5?<h3 className={styles.bibleTitle}><svg viewBox="0 0 480 160" aria-label="Holy Bible"><defs><filter id="bible-thread-age"><feTurbulence baseFrequency=".09" numOctaves="2" seed="17" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></defs><text x="240" y="108" textAnchor="middle" fill="currentColor" stroke="#d4b87d" strokeWidth="1.1" strokeDasharray="1.3 2.1" paintOrder="stroke" filter="url(#bible-thread-age)">Holy Bible</text></svg></h3>:<><FieldKitCoverInscription course={fieldKitCourse} title={reportTitle || (moduleIndex===1?"Spiritual Gifts":"A Faithful Next Step")} learnerName={learnerName}/></>}</BookPage>
         </g>}
         {pages && <g className={styles.book} role="button" tabIndex={0} aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();dialog.current?.showModal();}}}>
-          <BookPage geometry={pages[0]}>
-            {report?<><span className={styles.eyebrow}>DISCOVER YOUR DIVINE DESIGN</span><svg viewBox="0 0 200 250" className={styles.botanical} aria-hidden="true"><path d="M100 230Q80 140 114 30M100 170Q20 140 35 110Q85 106 100 170M105 130Q170 90 169 65Q112 64 105 130M109 82Q60 45 77 24Q112 29 109 82" fill="none" stroke="currentColor" strokeWidth="3"/></svg><small>A gentle mirror for growth</small></>:vine?<><span className={styles.eyebrow}>REMAIN IN ME</span><svg viewBox="0 0 240 300" className={styles.cross} aria-label="Hand-drawn cross on a hill"><path d="M8 276Q115 174 231 278M119 218L116 45M78 91L157 87M119 218L122 46M80 95L156 91" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg></>:<><span className={styles.eyebrow}>{verse&&moduleIndex===4?"A QUIET JOURNAL ENTRY":verse?"FRUIT OF THE SPIRIT":"LEARNED BY DOING"}</span><h3>{title}</h3><p>{verse?fruitOfTheSpirit: text.slice(0,520)}</p>{verse&&<small>Galatians 5:22–23</small>}</>}
+          <BookPage geometry={pages[0]} mobileText={trail==="gifts"&&[2,3].includes(moduleIndex)?selectedLessonTitle||moduleTitle:undefined}>
+            {report?<><span className={styles.eyebrow}>DISCOVER YOUR DIVINE DESIGN</span><svg viewBox="0 0 200 250" className={styles.botanical} aria-hidden="true"><path d="M100 230Q80 140 114 30M100 170Q20 140 35 110Q85 106 100 170M105 130Q170 90 169 65Q112 64 105 130M109 82Q60 45 77 24Q112 29 109 82" fill="none" stroke="currentColor" strokeWidth="3"/></svg><small>A gentle mirror for growth</small></>:vine?<><span className={styles.eyebrow}>REMAIN IN ME</span><svg viewBox="0 0 240 300" className={styles.cross} aria-label="Hand-drawn cross on a hill"><path d="M8 276Q115 174 231 278M119 218L116 45M78 91L157 87M119 218L122 46M80 95L156 91" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/></svg></>:<><span className={styles.eyebrow}>{verse&&moduleIndex===4?"A QUIET JOURNAL ENTRY":verse?"FRUIT OF THE SPIRIT":"LEARNED BY DOING"}</span><h3>{title}</h3><p>{verse?fruitOfTheSpirit: sceneExcerpt(text)}</p>{verse&&<small>Galatians 5:22–23</small>}</>}
           </BookPage>
-          <BookPage geometry={pages[1]} cover={report}>
-            {report?<><span className={styles.eyebrow}>DYDD · FIELD REPORT</span><span className={styles.coverMark}>❧</span><h3>{title}</h3><span className={styles.coverRule}/><p>{learnerName||"Your personal formation journey"}</p><small>REFLECT · RECEIVE · GROW</small></>:vine?<><h3>John 15:5</h3><p>{vineVerse}</p><small>Abide before striving.</small></>:verse?<><h3>{moduleIndex===4?"Today, I will remain.":"Keep in step with the Spirit"}</h3><p>{moduleIndex===4?"Let love become visible in the ordinary moments of this day.":"Against such things there is no law."}</p><small>Galatians 5:22–23</small></>:<><h3>{title}</h3><p>{text.slice(520,1040)||text.slice(0,520)}</p><small>Practice with humility. Notice the fruit.</small></>}
+          <BookPage geometry={pages[1]} cover={report} mobileText={trail==="gifts"&&[2,3].includes(moduleIndex)?"Practice with\nhumility.\n\nNotice the\nfruit.":undefined}>
+            {report?<><span className={styles.eyebrow}>DYDD · FIELD REPORT</span><span className={styles.coverMark}>❧</span><h3>{title}</h3><span className={styles.coverRule}/><p>{learnerName||"Your personal formation journey"}</p><small>REFLECT · RECEIVE · GROW</small></>:vine?<><h3>John 15:5</h3><p>{vineVerse}</p><small>Abide before striving.</small></>:verse?<><h3>{moduleIndex===4?"Today, I will remain.":"Keep in step with the Spirit"}</h3><p>{moduleIndex===4?"Let love become visible in the ordinary moments of this day.":"Against such things there is no law."}</p><small>Galatians 5:22–23</small></>:<><h3>{title}</h3><p>{sceneExcerpt(text,240)||sceneExcerpt(text)}</p><small>Practice with humility. Notice the fruit.</small></>}
           </BookPage>
         </g>}
         {fruitful&&moduleIndex===1&&<Ants x={771} y={681} angle={-9}/>}
@@ -121,7 +147,7 @@ export function TrailSceneDetails({trail,moduleIndex,learnerName,moduleTitle,sel
         {!artwork&&!(trail==="gifts"&&moduleIndex===2)&&foliage[natureKey]?.map(([x,y,width,height],i)=><image key={`${natureKey}-${i}`} aria-hidden="true" href={`/brand/trail-nature/${natureKey}-leaf-${i}.png`} x={x} y={y} width={width} height={height} className={styles.leaf} style={{"--delay":`${-i*3.1}s`,"--duration":`${8.3+i*2.7}s`,transformOrigin:`${x+width/2}px ${y}px`} as CSSProperties}/>)}
       </svg>
     </div>
-    {(trail==="gifts"||fruitful)&&<button className={styles.mobileBook} type="button" aria-label={`Read the scene book: ${title}`} onClick={()=>dialog.current?.showModal()}><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M12 6Q7 3 3 5V19Q7 17 12 20Q17 17 21 19V5Q17 3 12 6ZM12 6V20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg></button>}
+
     <dialog ref={dialog} className={styles.reader} aria-label={title} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close();}}><button type="button" onClick={()=>dialog.current?.close()} aria-label="Close scene book">×</button><p className={styles.eyebrow}>{report?"PERSONAL FIELD REPORT":fruitful&&moduleIndex===4?"PORCH JOURNAL":"TRAIL BOOK"}</p><h2>{title}</h2>{report&&learnerName&&<p>{learnerName}</p>}{fieldKitCourse === "designpd" && <p><a href="/courses/report/designpd">Open my saved DesignPD report</a></p>}{vine&&<svg viewBox="0 0 160 120" width="120" aria-label="Hand-drawn cross on a hill"><path d="M5 115Q80 60 155 115M80 93V12M56 36H104" stroke="currentColor" fill="none" strokeWidth="2"/></svg>}<p>{text}</p>{verse&&<p>Against such things there is no law.</p>}{(verse||vine)&&<small>{title}</small>}{practice&&<p>Source: the currently selected lesson in Learned by Doing.</p>}</dialog>
   </div>;
 }

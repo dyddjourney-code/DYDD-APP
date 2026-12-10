@@ -90,7 +90,7 @@
    replacement for it. Keep authored content and the mapped source plane intact. */
 .course[data-reader-open="true"] .readerProgress,
 .course[data-reader-open="true"] :global(.journey-active-lesson){
- width:min(860px,68vw)!important;max-width:860px!important;margin-left:auto!important;margin-right:0!important;box-sizing:border-box;
+ width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box;
 }
 .course[data-reader-open="true"] :global(.journey-active-lesson){
  background:#faf6ed;box-shadow:0 16px 48px #102b2540;border-radius:0 0 10px 10px;
@@ -104,7 +104,7 @@
 @media(max-width:980px){
  .course[data-reader-open="true"]{padding:clamp(160px,28svh,280px) 16px 24px!important}
  .course[data-reader-open="true"] .readerProgress,
- .course[data-reader-open="true"] :global(.journey-active-lesson){width:100%!important;max-width:860px!important;margin-inline:auto!important}
+ .course[data-reader-open="true"] :global(.journey-active-lesson){width:100%!important;max-width:1080px!important;margin-inline:auto!important}
  .course[data-reader-open="true"] .closeReader{position:fixed!important;top:max(12px,env(safe-area-inset-top));right:16px;margin:0!important}
 }
 @media(max-width:600px){
@@ -119,6 +119,35 @@
 .course:has(>[data-scene-pan]) .imagePlane{left:50%;translate:var(--scene-pan-x,0px) var(--scene-pan-y,0px)}
 .course[data-reader-open="true"] .closeReader{position:fixed;top:12px;right:80px;margin:0;z-index:26}
 
-/* Outrank the legacy centered-paper cascade for this scene composition. */
-.course.course[data-reader-open="true"]>.readerProgress,.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:min(860px,68vw)!important;max-width:860px!important;margin-left:auto!important;margin-right:0!important}
+/* Match the shared centered paper column across course presentations. */
+.course.course[data-reader-open="true"]>.readerProgress,.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:980px){.course.course[data-reader-open="true"]>.readerProgress,.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:100%!important;margin-inline:auto!important}}
+
+/* December 10 approved consistency correction: the same centered 1080px
+   classroom paper and blurred held scene as the other assessment courses. */
+.course.course[data-reader-open="true"]{padding:76px 24px 28px!important}
+.course.course[data-reader-open="true"]>.readerProgress,
+.course.course[data-reader-open="true"]>:global(.journey-active-lesson){width:100%!important;max-width:1080px!important;margin-left:auto!important;margin-right:auto!important}
+.course.course[data-reader-open="true"]>:global(.journey-active-lesson){padding:clamp(22px,4vw,52px)!important;background:#f7efdcf7!important;border:1px solid #d3c3a0!important;border-radius:5px!important;box-shadow:0 18px 70px #13251b70!important;color:#2f3d2b!important}
+.course.course[data-reader-open="true"] .world{filter:blur(8px);transform:scale(1.025)}
+.course.course[data-reader-open="true"] :global(.journey-active-lesson>header h2){font-size:clamp(24px,3vw,35px)!important;color:#2b3e2b!important}
+.course.course[data-reader-open="true"] :global(.journey-active-lesson .readable-lesson-body){max-width:68ch!important;font-size:17px!important;line-height:1.8!important;color:#33412f!important}
+.readerProgress{background:#263e30!important;border-radius:5px!important}
+.outlineButton{border-color:#c9b991;background:#f4ecd9;color:#2a402c;border-radius:4px;font:600 13px/1.3 system-ui}
+.mapDialog{inset:0;width:min(1120px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px);margin:auto;padding:clamp(16px,3vw,28px);border:1px solid #8d9779;border-radius:12px;background:#f4f0e5;color:#273c30;box-shadow:0 20px 60px #14231955}
+.mapHeading h2{color:#273c30}.mapHeading button{color:#273c30;border-color:#8d9779}
+.mapDialog a{color:#304f35}.results{border-color:#bac4af}.progress{background:#d6ddcc}.progress span{background:#37543b}
+.stopList{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stopList button{color:#273c30;border-color:#c6cdbd;background:#faf7ee;height:100%}.stopList small{color:#52634d}.stopList button[aria-current=step]{background:#e4e9d9;border-color:#6c805f}
+.outlineDialog :global(.journey-course-index){color:#273c30!important}
+.outlineDialog :global(.journey-module-toggle),.outlineDialog :global(.journey-module-toggle *),.outlineDialog :global(.journey-module-content button){color:#273c30!important}
+.outlineDialog :global(.journey-module-toggle){background:#ece8da!important;border-color:#c3c8b6!important}
+.outlineDialog :global(.journey-course-index-heading h2),.outlineDialog :global(.section-label),.outlineDialog :global(.journey-course-progress-label){color:#374c36!important}
+.mapDialog :global(figure svg){min-width:0!important;width:100%!important}
+@media(max-width:767px){.course.course[data-reader-open="true"]{padding:76px 16px 24px!important}.course.course[data-reader-open="true"]>:global(.journey-active-lesson){padding:22px 18px!important}.stopList{grid-template-columns:1fr}.mapDialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:16px}}
+
+.outlineDialog :global(.journey-module-toggle>span){color:#fff!important}
+
+.mapDialog :is(p,span,strong,small,li){color:#374c36!important;text-shadow:none!important;opacity:1}
+.mapHeading{margin-bottom:16px}
+
+@media(max-width:700px){.course.course[data-designid-stop="overview"] .arrival{inset:108px 16px auto!important;bottom:auto!important;top:108px!important}}

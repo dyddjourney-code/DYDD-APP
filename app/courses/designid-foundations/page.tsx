@@ -130,6 +130,7 @@ export default async function DesignIdCoursePage({
       <div id="designid-course-player">
         <ReflectionCourseShell courseSlug="designid-foundations" inlineEntry>
           <DesignIdCourseNavigator
+            learnerName={String(user?.user_metadata?.full_name || user?.user_metadata?.name || "").trim().slice(0,80)}
             reflectionQuestions={
               getReflectionExperience("designid-foundations")!.questions
             }

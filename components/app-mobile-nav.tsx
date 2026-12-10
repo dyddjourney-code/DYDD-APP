@@ -9,7 +9,6 @@ const mobileNavGroups = [
   { href: "/ranger-station", label: "Ranger Station", children: [
     { href: "/trailheads", label: "Trailheads" },
     { href: "/field-kit", label: "Field Kit" },
-    { href: "/gear", label: "Gear" },
   ] },
   { href: "/fireside", label: "Fireside", children: [
     { href: "/waypoints", label: "Waypoints" },

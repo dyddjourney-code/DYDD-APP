@@ -1,0 +1,22 @@
+{
+  "sourceHutBookCrop": [
+    413,
+    400,
+    903,
+    632
+  ],
+  "normalizedHutSource": [
+    1200,
+    675
+  ],
+  "reusedOpaqueOriginalPixels": 70500,
+  "designidOriginalPixelsExactOutsideLocalRemovalMask": 1523976,
+  "files": {
+    "public/brand/trail-world/gifts-2.webp": "f15f3839cf378f80dd5c446f9f5d76dfd3cb9c5f76d7e224993953fcfd3ed811",
+    "public/brand/scene-books/original-hut-book.png": "5ece57970c1924015fee254b9f11714c3b4cde37e525401da3f3fe0a542eb1b5",
+    "public/brand/designid-river/overview.webp": "b598482a6704aadcea6a6c6f29714faca8e619f7377229ce52fb818ead4dd0e8",
+    "public/brand/scene-books/designid-overview-clean-seat.webp": "c6405210db0b7268bcada8d7c993500afab0996e29a26e6d290ff9f5ae8d401e"
+  },
+  "noNamesBakedInAsset": true,
+  "note": "Full learner name and branding remain actual runtime inscription. Same complete physical PNG reused, not a newly drawn cover."
+}

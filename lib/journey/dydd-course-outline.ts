@@ -1,3 +1,4 @@
+import dec10ReviewImages from "@/content/journey/dec10-review-images.json";
 import { expertiseLessons } from "./expertise-lessons";
 import { journeyReviewLessons } from "./review-lessons";
 import type { CompanionMoment } from "@/lib/courses/companion-moments";
@@ -17,7 +18,7 @@ export type JourneyLessonBlock =
   | { type: "list"; items: string[] }
   | { type: "scripture"; text: string; reference: string }
   | { type: "image"; src: string; alt: string }
-  | { type: "link"; href: string; text: string };
+  | { type: "link"; href: string; text: string; newTab?: boolean };
 
 export type DyddCourseUnit = {
   row: number;
@@ -245,6 +246,12 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
             "type": "image",
             "src": "https://images.squarespace-cdn.com/content/v1/685da500fbad741e29c08c78/21f43bde-f412-4698-8329-e0ca5f779a46/Book+front+cover+on+purpose+for+purpose+Final_Updated.png?format=2500w",
             "alt": "Discover Your Divine Design book cover"
+          },
+          {
+            "type": "link",
+            "href": "https://www.amazon.com/Discover-Your-Divine-Design-Biblical/dp/B0GJ733WX2",
+            "text": "Buy Discover Your Divine Design on Amazon",
+            "newTab": true
           },
           {
             "type": "heading",
@@ -1243,7 +1250,7 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           },
           {
             "type": "paragraph",
-            "text": "Select Open Connected Trail below to find DesignID and take your assessment. You can also find DesignID in Trailheads."
+            "text": "Select Enter the DesignID Classroom below. Your DesignID book will be on the desk; choose Start assessment when you are ready."
           },
           {
             "type": "paragraph",
@@ -2448,6 +2455,12 @@ for (const module of dyddMainCourseOutline) {
       media: unit.media ?? {type: "image" as const, image: "/images/journey-review/" + image + ".jpg",
         label: module.slug === "story" ? "A fountain pen writing on paper" : module.slug === "desire" ? "Light reaching through trees" : module.slug === "gifts" ? "People working together around a table" : "A green forest landscape inviting patient exploration"}};
   });
+}
+
+// Exact supplied Dec10 image mapping, after authored-content enrichment. No scene backgrounds change.
+for (const module of dyddMainCourseOutline) for (const unit of module.units) {
+  const artwork = (dec10ReviewImages as Record<string, {image:string;label:string}>)[unit.slug];
+  if (artwork) unit.media = {type:"image",image:artwork.image,label:artwork.label};
 }
 
 export const dyddMainCourseStats = {

@@ -194,3 +194,6 @@
 .classroom:has(>[data-scene-pan]) .sceneImage{object-position:calc(50% + var(--scene-pan-x,0px)) calc(50% + var(--scene-pan-y,0px))}
 .classroom:has(>[data-scene-pan]) :global([data-shared-field-kit-art]){background-position:calc(50% + var(--scene-pan-x,0px)) calc(50% + var(--scene-pan-y,0px))!important}
 .classroom:has(>[data-scene-pan]) :global([data-field-kit-hut-nature]>div),.classroom:has(>[data-scene-pan]) :global([data-trail-scene-canvas]){translate:var(--scene-pan-x,0px) var(--scene-pan-y,0px)}
+/* Keep the Journey reader's authentic module scene softly behind the paper,
+   matching the established classroom readers without changing source artwork. */
+.classroom[data-journey-reader-open="true"] .readerScene{filter:blur(8px);transform:scale(1.03)}

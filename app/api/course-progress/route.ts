@@ -1,3 +1,4 @@
+import { journeyDesignIdAllows, journeyDesignIdGateState } from '@/lib/journey/designid-gate';
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState } from "@/lib/spiritual-gifts/course-state";
@@ -29,19 +30,22 @@ function courseView(state:Awaited<ReturnType<typeof readPassportState>>,slug:str
 export async function GET(request:Request){
  if(await anonymousCourseReview())return reply({signedIn:false,reviewAllLessons:true,completionAllowed:false,completed:[],awards:[],legacyComplete:false,complete:false});
  const preview=previewParams(new URL(request.url));
+ if(preview && isSandbox() && sandbox2OwnerRuntime() && new URL(request.url).searchParams.get('courseSlug')===journeySlug)return reply({signedIn:false,reviewAllLessons:true,completionAllowed:false,completed:[],awards:[],legacyComplete:false,complete:false,...journeyDesignIdGateState([])});
  if(preview && isSandbox() && !(sandbox2OwnerRuntime() && new URL(request.url).searchParams.get('courseSlug')==='spiritual-gifts-service'))return previewProgressRequest(request,preview);
  const user=await actor();if(!user)return reply({signedIn:false,completed:[],awards:[]},401);
  const slug=new URL(request.url).searchParams.get('courseSlug')??'';
  if(!passportCurriculum.some(c=>c.slug===slug))return reply({error:'Unknown course.'},400);
  try{
   const gifts=slug==='spiritual-gifts-service' && sandbox2OwnerRuntime();
+  const journey=slug===journeySlug && sandbox2OwnerRuntime();
+  const journeyGate=journey?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all):{};
   const reviewAllLessons=await hasSandbox2OwnerAccess(user.id);
   // Teaching preview is not a completed report. Project the existing report
   // eligibility so an owner without Fruitful evidence uses read-only Next,
   // instead of repeatedly POSTing a completion the unchanged server rejects.
   const completionAllowed=slug==='fruitlife-360-formation' && reviewAllLessons
     ? (await courseAssessmentEligibility('fruit_360',user,[])).ready : undefined;
-  return reply({signedIn:true,reviewAllLessons,...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(completionAllowed===undefined?{}:{completionAllowed}),...(gifts?await spiritualGiftsCourseState(user):{})});}catch(e){return reply({error:(e as Error).message},503);}
+  return reply({signedIn:true,reviewAllLessons,...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(completionAllowed===undefined?{}:{completionAllowed}),...(gifts?await spiritualGiftsCourseState(user):{}),...journeyGate});}catch(e){return reply({error:(e as Error).message},503);}
 }
 export async function POST(request:Request){
  if(await anonymousCourseReview())return reply({error:"Course review cannot save progress."},401);
@@ -50,6 +54,7 @@ export async function POST(request:Request){
  if(request.headers.get('sec-fetch-site')==='cross-site')return reply({error:'Cross-site request refused.'},403);
  const preview=previewParams(new URL(request.url));
  const previewBody=preview && isSandbox() ? await request.clone().json().catch(()=>null) : null;
+ if(preview && isSandbox() && sandbox2OwnerRuntime() && previewBody?.courseSlug===journeySlug)return reply({error:'Course review cannot save progress.'},403);
  if(preview && isSandbox() && !(sandbox2OwnerRuntime() && previewBody?.courseSlug==='spiritual-gifts-service'))return previewProgressRequest(request,preview);
  const user=await actor();if(!user)return reply({error:'Sign in to save your lesson checklist.'},401);
  const b=await request.json().catch(()=>null);
@@ -57,6 +62,8 @@ export async function POST(request:Request){
  try {
   if(membershipBackedCourse(b.courseSlug) && await personalMembershipExpired(user))return reply({error:'Renew your personal membership to continue. Saved progress is preserved.',renewalUrl:personalRenewalPath('/courses/'+b.courseSlug)},402);
   const state=await readPassportState(user),db=createSupabaseAdminClient();
+  const journeyGate=b.courseSlug===journeySlug && sandbox2OwnerRuntime()?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all):null;
+  if(journeyGate && !journeyGate.journeyAssessmentComplete && (b.action==='declare-niche' || b.action==='complete-lesson' && !journeyDesignIdAllows(b.lessonSlug,passportCurriculum.find(c=>c.slug===journeySlug)!.lessons.map(l=>l.slug),false)))return reply({error:'Complete and save your DesignID assessment before continuing beyond Assessment Time.'},403);
   if(b.action==='declare-niche'){
    if(b.courseSlug!==journeySlug)return reply({error:'Open the Journey to complete your declaration.'},400);
    const round=await db.from('reflection_rounds').select('id').eq('user_id',user.id).eq('course_slug',journeySlug).order('started_at',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle();
@@ -85,6 +92,6 @@ export async function POST(request:Request){
    const saved=await db.from('passport_lesson_completions').upsert({user_id:user.id,course_slug:b.courseSlug,lesson_slug:b.lessonSlug},{onConflict:'user_id,course_slug,lesson_slug',ignoreDuplicates:true});
    if(saved.error)throw Error('Your lesson could not be saved. Please try again.');
   } else return reply({error:'Unknown progress action.'},400);
-  return reply({signedIn:true,...courseView(await syncPassportAwards(user),b.courseSlug),...(b.courseSlug==='spiritual-gifts-service' && sandbox2OwnerRuntime()?{reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...await spiritualGiftsCourseState(user)}:{})});
+  return reply({signedIn:true,...courseView(await syncPassportAwards(user),b.courseSlug),...(journeyGate??{}),...(b.courseSlug==='spiritual-gifts-service' && sandbox2OwnerRuntime()?{reviewAllLessons:await hasSandbox2OwnerAccess(user.id),...await spiritualGiftsCourseState(user)}:{})});
  }catch(e){return reply({error:(e as Error).message},503);}
 }

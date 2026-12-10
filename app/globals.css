@@ -22059,3 +22059,7 @@ body:has(.mobile-nav-drawer[open]) { overflow: hidden; }
 .journey-review-lesson .journey-review-next-step { margin-top: 24px; }
 .journey-review-closing { margin-top: 24px; }
 .journey-review-closing p { max-width: none; }
+
+/* Journey Lens: authentic saved-score ring stays available without chart hosting. */
+.journey-designid-donut svg[data-saved-designid-doughnut]{display:block;width:min(100%,300px);height:auto;margin:0 auto 14px;overflow:visible}
+.journey-designid-capacities dd small{font-weight:400;font-size:.8em}

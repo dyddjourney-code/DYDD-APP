@@ -20,7 +20,7 @@ export function JourneyLessonBody({ blocks, closingCallout = false, identityPath
       case "image":
         return <figure className="journey-inline-book" key={index}><img src={block.src} alt={block.alt} loading="lazy" /></figure>;
       case "link":
-        return <p key={index}><ReviewAwareLink href={block.href}>{block.text}</ReviewAwareLink></p>;
+        return <p key={index}><ReviewAwareLink href={block.href} target={block.newTab ? "_blank" : undefined} rel={block.newTab ? "noopener noreferrer" : undefined}>{block.text}</ReviewAwareLink></p>;
     }
   })}{closingCallout ? <aside className="journey-niche-closing">{blocks.slice(-3).map((block, index) => block.type === "paragraph" ? <p key={index}>{block.text}</p> : null)}</aside> : null}</>;
 }

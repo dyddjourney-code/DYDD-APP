@@ -1,4 +1,5 @@
 "use client";
+import { journeyDesignIdAllows } from "@/lib/journey/designid-gate-access";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailScenePan } from "./trail-scene-pan";
@@ -229,7 +230,7 @@ export function JourneyCourseNavigator({
   const activeLessonRef = useRef<HTMLElement | null>(null);
   const activeIndex = Math.max(
     0,
-    flatUnits.findIndex((item) => item.unit.slug === (checklist.canVisit(activeSlug) ? activeSlug : checklistSlugs.find(slug => !checklist.done(slug)) ?? checklistSlugs[0])),
+    flatUnits.findIndex((item) => item.unit.slug === (checklist.canVisit(activeSlug) ? activeSlug : checklistSlugs.find(slug => !checklist.done(slug) && checklist.canVisit(slug)) ?? (checklist.state?.journeyAssessmentRequired && !checklist.state.journeyAssessmentComplete ? checklist.state.journeyAssessmentLessonSlug : undefined) ?? checklistSlugs.find(slug => checklist.canVisit(slug)) ?? checklistSlugs[0])),
   );
   // Forward-only authoring rule: keep previously approved lessons unchanged.
   const connectedTrailBoundary = flatUnits.findIndex(
@@ -279,6 +280,7 @@ export function JourneyCourseNavigator({
   }
 
   const setLesson = async (item: FlatUnit, completedAdvance = false, openReader = false, enterScene = false) => {
+    if (checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyDesignIdAllows(item.unit.slug, checklistSlugs, Boolean(checklist.state.journeyAssessmentComplete))) return;
     if (!completedAdvance && !checklist.canVisit(item.unit.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
     const crossingModule = item.module.slug !== active.module.slug;
@@ -578,8 +580,10 @@ export function JourneyCourseNavigator({
             ) : null}
           </section>
 
+          {active.unit.slug === "identity-assessment-time-designid" ? <aside className="trail-fieldkit-note" aria-label="DesignID assessment step"><div><p className="section-label">Discovery Center Classroom</p><h2>Discover your DesignID</h2><p>Open your DesignID book on the classroom desk and choose Start assessment. A saved, completed result with scores opens the next Journey lessons. Your existing completed result counts.</p></div><ReviewAwareLink className="button primary" href="/courses/arrival/designid?from=journey">Enter the DesignID Classroom</ReviewAwareLink></aside> : null}
+
           {/* Keep the overview in class; connected trails remain available at the assessment introductions. */}
-          {beforeConnectedTrailBoundary && !isDesignIdLens && !isDesignReflectionsLove && !isOneAnother && active.unit.slug !== "what-is-dydd-dydd-assessments-11" && active.unit.contentStatus !== "draft" && (active.unit.type === "assessment-link" ||
+          {beforeConnectedTrailBoundary && !isDesignIdLens && !isDesignReflectionsLove && !isOneAnother && active.unit.slug !== "what-is-dydd-dydd-assessments-11" && active.unit.slug !== "identity-assessment-time-designid" && active.unit.contentStatus !== "draft" && (active.unit.type === "assessment-link" ||
           active.unit.type === "designid-reflection" ||
           active.unit.slug.includes("spiritual-gifts-assessment")) ? (
             <aside className="trail-fieldkit-note">
@@ -704,6 +708,7 @@ export function JourneyCourseNavigator({
           <p className="journey-active-note">{active.unit.notes}</p>
         ) : null}
 
+        {active.unit.slug === "identity-assessment-time-designid" && checklist.state?.journeyAssessmentRequired ? <p role="status" className="journey-assessment-gate-status">{checklist.state.journeyAssessmentComplete ? "Your completed DesignID scores are saved. You can continue with the Journey." : checklist.state.reviewAllLessons ? "Owner review · You may review the lessons without creating an assessment result. Learners need saved DesignID scores to continue." : "Complete DesignID and save your scores to open the next Journey lessons."} {!checklist.state.journeyAssessmentComplete && <button type="button" disabled={checklist.busy} onClick={()=>{void checklist.reload();}}>Check for my saved result</button>}</p> : null}
         <footer className="journey-active-pagination">
           {previous ? (
             <button onClick={() => setLesson(previous)} type="button">
@@ -712,7 +717,7 @@ export function JourneyCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} lessonSlug={active.unit.slug} nextTitle={next?.unit.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} />
+          <CourseCompletionControls progress={checklist} nextLocked={Boolean(next && checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyDesignIdAllows(next.unit.slug, checklistSlugs, Boolean(checklist.state.journeyAssessmentComplete)))} lessonSlug={active.unit.slug} nextTitle={next?.unit.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} />
         </footer>
       </article>
     </section>

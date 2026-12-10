@@ -218,14 +218,14 @@ export function DesignIdCourseNavigator({
         </div>
       </div>
       <a className={styles.back} href="/field-kit#collection-designid" aria-label="Back to Field Kit">←</a>
-      <button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button>
+      {!readerOpen && <button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button>}
       {!readerOpen && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
         {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.lesson.title}</button>}
         {next && checklist.canVisit(next.lesson.slug) && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(next)}>Next: {next.lesson.title}</button>}
       </nav>}
       {!readerOpen && <section className={styles.arrival} aria-label={stop.title} aria-description={stop.alt}>
         <p>DesignID · {stop.title}</p>
-        <button ref={continueButton} className={styles.continueButton} type="button" disabled={!checklist.state || checklist.busy || !checklist.canVisit(active.lesson.slug)} onClick={openReader}>Continue with {stop.id === "launch" || stop.id === "exit" ? active.module.title.replace(/^Module\s+\d+:\s*/i, "") : flatLessons.find(item => item.lesson.slug === stop.lessons[0])?.lesson.title}</button>
+        <button ref={continueButton} className={`${styles.continueButton} ${stop.id === "classroom" ? "discovery-classroom-continue" : ""}`} type="button" disabled={!checklist.state || checklist.busy || !checklist.canVisit(active.lesson.slug)} onClick={openReader}>Continue with {stop.id === "launch" || stop.id === "exit" ? active.module.title.replace(/^Module\s+\d+:\s*/i, "") : flatLessons.find(item => item.lesson.slug === stop.lessons[0])?.lesson.title}</button>
         {!checklist.state && <span role="status">{checklist.error || "Loading your saved trail…"}</span>}
         {checklist.error && <button type="button" onClick={() => void checklist.reload()}>Retry loading trail</button>}
       </section>}
@@ -329,7 +329,7 @@ export function DesignIdCourseNavigator({
 
       {readerOpen && <button type="button" className={styles.closeReader} onClick={() => void closeReader()}>Close lesson</button>}
 
-      {readerOpen && <div className={styles.readerProgress}><strong>Your trail {activeIndex + 1}/{flatLessons.length}</strong><span>{checklistSlugs.filter(slug=>checklist.done(slug)).length} lessons completed</span><div role="progressbar" aria-label="Saved DesignID lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{width:`${progress}%`}} /></div></div>}
+      {readerOpen && <div className={styles.readerProgress}><strong>Your trail {activeIndex + 1}/{flatLessons.length}</strong><span>{checklistSlugs.filter(slug=>checklist.done(slug)).length} lessons completed</span><button className={styles.mapButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" aria-controls="designid-river-map" onClick={() => mapDialog.current?.showModal()}>Map</button><div role="progressbar" aria-label="Saved DesignID lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{width:`${progress}%`}} /></div></div>}
       {readerOpen && <article
         className={`journey-active-lesson designid designid-active-lesson ${active.lesson.slug === "welcome-to-designid" ? "designid-welcome-lesson" : ""}`}
         ref={activeLessonRef}

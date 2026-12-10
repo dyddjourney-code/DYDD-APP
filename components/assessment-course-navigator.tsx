@@ -2,7 +2,7 @@
 import { TrailSceneDetails } from "@/components/trail-scene-details";
 import { TrailScenePan } from "@/components/trail-scene-pan";
 import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-classroom-welcome";
-import { DesignPdScene, DesignPdTrail, DesignPdResults, DesignPdStatus, designPdStops } from "@/components/designpd-expedition";
+import { DesignPdScene, DesignPdTrail, DesignPdResults, designPdStops } from "@/components/designpd-expedition";
 import designPdStyles from "./designpd-expedition.module.css";
 import { FruitfulLifeTrail, FruitfulLifeScene, FruitfulLifeResults, fruitfulLifeStops } from "@/components/fruitful-life-expedition";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
@@ -275,7 +275,7 @@ export function AssessmentCourseNavigator({
             {results(false)}
           </>}
         </dialog>
-        {designPdImmersive && workbookOpen && <DesignPdStatus activeLesson={activeIndex + 1} totalLessons={flatLessons.length} progress={checklist} connected={connected} insights={insights} reviewQuery={reviewQuery} />}
+        {/* Saved progress lives in the shared trail header; report details remain in Map. */}
         {!checklist.state && checklist.error && <div className="sg-scene-retry" role="alert"><p>{checklist.error}</p><button type="button" onClick={()=>void checklist.reload()}>Retry loading trail</button></div>}
         {!workbookOpen && sceneView === "arrival" && <nav className="trail-scene-pagination" aria-label="Scene lesson navigation">
           {previous && <button type="button" disabled={checklist.busy} onClick={() => void setLesson(previous)}>Previous: {previous.lesson.title}</button>}

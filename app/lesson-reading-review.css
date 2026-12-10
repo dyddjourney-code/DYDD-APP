@@ -104,3 +104,97 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
  background:#edf2e3!important;color:#294831!important;border:1px solid #829575!important;
 }
 body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-open]) .reflection-lesson-save-state button{display:block;margin:12px 0 0!important}
+
+/* 2026-12-10: continuous trail header and woodland reading hierarchy. */
+.course-cabin .course-wayfinder,
+.course-cabin .sg-immersive-environment>.course-wayfinder{
+ background:#254735!important;color:#fffaf0!important;border-radius:8px 8px 0 0!important;
+ margin-bottom:0!important;border:0!important;
+}
+.course-cabin .course-wayfinder .course-location :is(span,strong){color:#fffaf0!important}
+.course-cabin .course-map-opener{
+ display:grid!important;place-items:center!important;width:52px!important;height:52px!important;
+ min-width:52px!important;padding:0!important;border-radius:50%!important;
+ background:#ddc79e!important;color:#253e2d!important;border:1px solid #b89b67!important;
+ font-size:13px!important;gap:0!important;
+}
+.course-cabin .sg-immersive-environment.sg-workbook-open>.course-wayfinder{max-width:1080px!important}
+.course-cabin .journey-active-lesson .journey-active-focus{
+ padding:14px 16px!important;background:#e8dfbd!important;border:1px solid #b9a573!important;
+ border-left:5px solid #8a6b31!important;border-radius:6px!important;
+}
+.course-cabin .journey-active-lesson .journey-active-focus>span{
+ background:#f7efd6!important;border-color:#bbaa7e!important;color:#493d22!important;
+ font-weight:650!important;
+}
+.course-cabin.environment-route--journey .journey-active-lesson .companion-audio-card{
+ background:#dce8e5!important;border:1px solid #91aaa1!important;border-left:5px solid #42695e!important;
+}
+.course-cabin .journey-active-lesson .companion-audio-portraits{
+ background:#c7d9d3!important;border-color:#91aaa1!important;
+}
+.course-cabin .journey-active-lesson :is(.journey-active-workbook,.designid-lesson-reflections),
+.course-cabin .journey-active-lesson .assessment-teaching-card>.reflection-answer{
+ background:#ece0d0!important;border-color:#bfa78b!important;border-left:5px solid #896947!important;
+}
+.course-cabin .journey-active-lesson :is(.journey-care-response-cell,.reflection-care-card){
+ background:#f5eddf!important;border:1px solid #c8b89a!important;border-radius:6px!important;padding:16px!important;
+}
+.course-cabin .journey-active-lesson :is(.lesson-scripture-callout,.journey-scripture-callout,blockquote){
+ background:#e1e8d9!important;border-left:4px solid #426144!important;
+}
+/* Original artwork remains uncropped. Frames clarify its edges against the paper. */
+.course-cabin .journey-active-lesson :is(.assessment-lesson-image,.lesson-body-image,.journey-inline-book,.journey-lesson-image,.designid-authored-artwork,.designid-welcome-artwork){
+ border:2px solid #7d8b68!important;border-radius:7px!important;padding:5px!important;
+ background:#fffaf0!important;box-shadow:0 3px 10px #38482b12!important;box-sizing:border-box;
+}
+.course-cabin .journey-active-lesson :is(.assessment-lesson-image,.lesson-body-image,.journey-inline-book,.journey-lesson-image,.designid-authored-artwork,.designid-welcome-artwork) img{border-radius:3px!important}
+.course-cabin .journey-active-lesson .journey-active-pagination{
+ max-width:none!important;width:100%!important;border-top:4px double #78866a!important;
+ padding-top:30px!important;margin-top:44px!important;clear:both;
+}
+/* The classroom button follows the book in the separately authored art planes. */
+.discovery-classroom-continue,
+.sg-immersive-environment.sg-arrived[data-scene-module="1"] .sg-workbook-toggle{
+ position:fixed!important;z-index:5;left:51%!important;
+ top:calc(50dvh + max(100dvh,56.281vw)*.30)!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;max-width:min(420px,calc(100vw - 36px))!important;
+ width:max-content!important;background:#20382cf2!important;color:#fff6e1!important;
+ border:1px solid #e6dcc1!important;border-radius:26px!important;min-height:48px;
+}
+@media(max-width:600px){
+ .discovery-classroom-continue,
+ .sg-immersive-environment.sg-arrived[data-scene-module="1"] .sg-workbook-toggle{
+ left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.215)!important;
+ max-width:calc(100vw - 44px)!important;font-size:13px!important;padding:12px 18px!important;
+ }
+ .course-cabin .journey-active-lesson .journey-active-focus{padding:12px!important}
+}
+/* Position the arrival container, not a fixed child of a transformed ancestor. */
+[data-journey-scene="1"]>div:has(>.discovery-classroom-continue),
+[data-designid-stop="classroom"][data-reader-open="false"]>section:has(>.discovery-classroom-continue),
+.sg-immersive-environment.sg-arrived[data-scene-module="1"]>section:has(>.sg-workbook-toggle){
+ position:fixed!important;z-index:5;inset:auto!important;left:51%!important;
+ top:calc(50dvh + max(100dvh,56.281vw)*.30)!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;width:max-content!important;
+ max-width:calc(100vw - 36px)!important;min-height:0!important;margin:0!important;padding:0!important;
+}
+.discovery-classroom-continue,
+.sg-immersive-environment.sg-arrived[data-scene-module="1"] .sg-workbook-toggle{
+ position:static!important;transform:none!important;margin:0!important;
+}
+[data-designid-stop="classroom"][data-reader-open="false"]>section:has(>.discovery-classroom-continue)>p{display:none!important}
+@media(max-width:600px){
+ [data-journey-scene="1"]>div:has(>.discovery-classroom-continue),
+ [data-designid-stop="classroom"][data-reader-open="false"]>section:has(>.discovery-classroom-continue),
+ .sg-immersive-environment.sg-arrived[data-scene-module="1"]>section:has(>.sg-workbook-toggle){
+ left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.215)!important;
+ }
+}
+/* Scene navigation scrolls away before the trail header, never over lesson copy. */
+.course-cabin .sg-immersive-environment.sg-workbook-open{padding-top:76px!important}
+.sg-immersive-environment.sg-workbook-open>.sg-environment-bar{position:absolute!important;top:12px!important}
+.sg-immersive-environment.sg-workbook-open>section[aria-label^="Stop"]{position:relative!important;top:auto!important}
+/* The DesignID paper and attached strip share a centered reading desk. */
+.course-cabin.environment-route--journey [data-designid-stop][data-reader-open="true"]>article.journey-active-lesson.journey-active-lesson{margin-left:auto!important;margin-right:auto!important}
+.course-cabin [data-designid-stop][data-reader-open="true"]>[class*="readerProgress"]{margin-left:auto!important;margin-right:auto!important}

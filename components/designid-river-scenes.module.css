@@ -74,3 +74,14 @@
 .readerProgress{max-width:1200px;margin:0 auto 18px;padding:12px 16px;background:#f6efde;border:1px solid #bcc8ac;border-radius:6px;color:#29412f;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:13px}.readerProgress>span{font-size:12px}.readerProgress>div{width:100%;height:5px;background:#d5ddcb;border-radius:3px;overflow:hidden}.readerProgress i{display:block;height:100%;background:#3a6945}
 
 @media(max-width:600px){.course[data-designid-stop=classroom] .imagePlane{left:50%;width:max(100vw,56.281dvh);height:max(100dvh,177.6833vw)}}
+
+.readerProgress{margin-bottom:0!important;background:#254735!important;color:#fffaf0!important;border:0!important;border-radius:8px 8px 0 0!important;min-height:65px;box-sizing:border-box;padding-right:76px}
+.readerProgress :is(span,strong){color:#fffaf0!important}
+.course[data-reader-open="true"] .mapButton{position:absolute;top:84px;right:26px;background:#ddc79e!important;color:#253e2d!important;border-color:#b89b67!important;z-index:5}
+
+.course[data-reader-open="true"] .closeReader{position:static!important;margin:0 0 14px auto!important}
+.course[data-reader-open="true"] .back{display:none}
+
+/* Keep the trail strip on the exact same paper column as the reader. */
+.course[data-reader-open="true"] .readerProgress{position:relative;width:min(100%,1200px);margin:0!important}
+.course[data-reader-open="true"] .readerProgress .mapButton{position:absolute!important;top:50%!important;right:12px!important;transform:translateY(-50%);width:50px;height:50px}

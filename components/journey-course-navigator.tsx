@@ -353,7 +353,7 @@ export function JourneyCourseNavigator({
           <p>DYDD Journey · Stop {active.moduleIndex + 1} of {modules.length}</p>
           <h2>{scene.place}</h2>
           <p>{scene.description}</p>
-          <button ref={continueRef} type="button" disabled={!curriculumReady || checklist.busy || !checklist.canVisit(active.unit.slug)} onClick={() => { void setLesson(active, false, true); }}>Continue with {active.module.title}</button>
+          <button ref={continueRef} className={active.moduleIndex === 0 ? "discovery-classroom-continue" : undefined} type="button" disabled={!curriculumReady || checklist.busy || !checklist.canVisit(active.unit.slug)} onClick={() => { void setLesson(active, false, true); }}>Continue with {active.module.title}</button>
         </div>
       </section> : null}
       <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey curriculum" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>

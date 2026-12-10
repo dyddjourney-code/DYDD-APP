@@ -16,3 +16,11 @@
 @keyframes windowFlight{0%,100%{transform:translate(0,0) rotate(-12deg)}19%{transform:translate(-9px,-13px) rotate(8deg)}38%{transform:translate(5px,-23px) rotate(21deg)}59%{transform:translate(16px,-5px) rotate(-7deg)}77%{transform:translate(5px,9px) rotate(-21deg)}90%{transform:translate(-5px,3px) rotate(5deg)}}
 @media(max-width:600px){.lampOne{left:9.35%;top:40.1%;width:1.4%;height:2.5%}.lampTwo{left:17.6%;top:38.8%;width:1.5%;height:2%}.windowButterfly{left:88%;top:37%;width:2%}.ambient .windowButterfly svg{display:block}}
 @media(prefers-reduced-motion:reduce){.windowButterfly,.leftWing,.rightWing{animation:none}.lampGlass{opacity:.4}}
+/* Diffuse vapour expands from the cup rim, with no drawn ribbon/stroke. */
+.cupVapour{left:23.5%;top:55.6%;width:4.2%;height:11%;filter:blur(1.6px);mix-blend-mode:screen}
+.cupVapour img{object-fit:fill;animation-duration:8.3s;transform-origin:50% 95%}
+.cupVapour img:nth-child(2){animation-duration:9.7s;inset:4% -12% -4% 12%}
+.cupVapour img:nth-child(3){animation-duration:7.9s;inset:-8% 8% 8% -8%}
+@keyframes classroomVapour{0%{transform:translate(0,10%) scale(.5,.75);opacity:0}22%{opacity:.23}62%{opacity:.13}100%{transform:translate(10%,-24%) scale(1.45,1.25);opacity:0}}
+@media(max-width:600px){.cupVapour{left:14%;top:57.5%;width:7%;height:7%}}
+@media(prefers-reduced-motion:reduce){.cupVapour{display:none}}

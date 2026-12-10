@@ -171,3 +171,9 @@
 .classroom[data-journey-reader-open="true"]{isolation:isolate}
 
 .classroom[data-journey-reader-open="false"]:has(>:global(.trail-scene-pagination)) .arrivalCopy{bottom:max(15dvh,110px)}
+
+/* Reader header touches the paper; no strip of forest between trail and title. */
+.classroom.classroom.classroom[data-journey-reader-open="true"]{gap:0!important}
+.classroom[data-journey-reader-open="true"] .trailToolbar{background:#254735!important;color:#fffaf0!important;border-radius:8px 8px 0 0;margin:0!important;padding:16px 22px}
+.classroom[data-journey-reader-open="true"] .trailProgress :is(strong,span){color:#fffaf0!important}
+.classroom[data-journey-reader-open="true"] .mapButton{background:#ddc79e!important;color:#253e2d!important;border-color:#b89b67!important}

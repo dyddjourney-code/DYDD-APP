@@ -4,7 +4,7 @@ Baseline: `3f579ae853526539ac19d2015f26edf369bcd420`. Sandbox2 branch/project on
 
 ## Presentation changes
 
-- The three shared hut Field Kits (Journey, Spiritual Gifts, DesignPD) use all four traced leather corners, not an assumed parallelogram. Their heading/icon/title/existing full learner name remain centered together. The fourth Field Kit, Fruitful Life's original open report, has a centered right-cover hierarchy and four-corner source registration. DesignID's separate river report remains unchanged.
+- The three shared hut Field Kits (Journey, Spiritual Gifts, DesignPD) use all four traced leather corners, not an assumed parallelogram. Their heading/icon/title/existing full learner name remain centered together. On phones, longer titles and full learner names wrap inside the visible cover rather than shifting off the physical centre. The fourth Field Kit, Fruitful Life's original open report, has a centered right-cover hierarchy and four-corner source registration. DesignID's separate river report remains unchanged.
 - Spiritual Gifts jungle and practice books use individually traced interior quadrilaterals, keeping text on the original left/right paper planes. No foundation scene image is repainted or replaced.
 - All scene-only Previous/Next controls are removed. Reader Previous/Next remains. Course Maps use authored module titles; DesignID groups its nine river locations under its three actual modules.
 - Arrival scenes are bounded cameras, not lesson scroll containers. The existing crop-aware drag/keyboard-button camera covers Gifts jungle, clearing, reflection fire and river, and disappears when there is nothing to pan. Reading remains scrollable.

@@ -51,3 +51,6 @@
 @media(max-width:700px){:global(.sg-immersive-environment.sg-arrived)>section.sceneControl[data-fruit-cleanup-module="4"]{bottom:max(14px,env(safe-area-inset-bottom))!important}}
 
 @media(max-width:700px){.naturalPage[data-mobile-excerpt]{padding:36px 24px}.naturalPage[data-mobile-excerpt]>:not([data-phone-scene-excerpt]){display:none!important}.naturalPage[data-mobile-excerpt]>[data-phone-scene-excerpt]{display:block!important;white-space:pre-line;font:80px/1.12 Georgia,serif;color:#473826;text-align:left;text-shadow:none}}
+
+/* Phone report cover sits low: reserve the clear upper scene for Continue. */
+@media(max-width:700px){:global(.sg-immersive-environment.sg-arrived)>section.sceneControl[data-fruit-cleanup-module="1"]{top:108px!important;bottom:auto!important}}

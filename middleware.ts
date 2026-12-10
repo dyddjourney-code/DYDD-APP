@@ -1,3 +1,4 @@
+import { isAnonymousCourseReviewHost, isAnonymousCourseReviewPath } from "./lib/trails/anonymous-review-host";
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 import { isSandbox2SceneHost } from "./lib/basecamp/scene-host";
@@ -32,7 +33,8 @@ export async function middleware(request: NextRequest) {
   // The Sandbox2 clearing is public artwork review, just like its Fireside
   // and Waypoints scenes at Base Camp. This never authorizes APIs or accounts.
   const publicLiveClearing=(path==="/live"||path==="/camp-circle")&&isSandbox2SceneHost(request.nextUrl.host);
-  if(pageRequest&&learnerPage&&!user&&!publicLiveClearing){
+  const publicCourseReview=isAnonymousCourseReviewHost(request.nextUrl.host) && isAnonymousCourseReviewPath(path);
+  if(pageRequest&&learnerPage&&!user&&!publicLiveClearing&&!publicCourseReview){
     const intended=request.nextUrl.clone();intended.searchParams.delete("review");
     if(intended.searchParams.get("key")===process.env.DYDD_REVIEW_TOKEN)intended.searchParams.delete("key");
     // Protected account destinations must open their actual sign-in flow, not

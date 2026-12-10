@@ -1,13 +1,20 @@
 'use client';
+import { useAnonymousCourseReview } from './anonymous-course-review';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useCourseProgress(courseSlug:string, slugs:string[]) {
+ const anonymousReview=useAnonymousCourseReview();
  const [state,setState]=useState<{completed:string[];awards:string[];legacyComplete:boolean;complete:boolean;signedIn:boolean;reviewAllLessons?:boolean;completionAllowed?:boolean;assessmentRequired?:boolean;assessmentComplete?:boolean;assessmentSnapshotId?:string|null;assessmentCompletedAt?:string|null;gifts?:{name:string;score:number|null;definition:string;scriptures:string}[]}|null>(null);
  const [error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [failedLesson,setFailedLesson]=useState<string|null>(null);
  const completionInFlight=useRef(false);
  const activeCourse=useRef(courseSlug);activeCourse.current=courseSlug;
  const request=useCallback(async(body?:Record<string,unknown>)=>{
+  if(anonymousReview){
+   if(body)throw Error('Course review does not save progress.');
+   const data={completed:[] as string[],awards:[] as string[],legacyComplete:false,complete:false,signedIn:false,reviewAllLessons:true,completionAllowed:false,assessmentRequired:false};
+   setState(data);setError('');return data;
+  }
   const params=new URLSearchParams(window.location.search);
   const query=new URLSearchParams({courseSlug});
   for(const key of ['review','key'])if(params.has(key))query.set(key,params.get(key)!);
@@ -15,7 +22,7 @@ export function useCourseProgress(courseSlug:string, slugs:string[]) {
   const data=await response.json();
   if(!response.ok)throw Error(data.error || 'Sign in to save your lesson checklist.');
   if(activeCourse.current===courseSlug){setState(current=>current?{...current,...data,completed:[...new Set([...current.completed,...data.completed])],awards:[...new Set([...current.awards,...data.awards])]}:data);setError('');}return data;
- },[courseSlug]);
+ },[courseSlug,anonymousReview]);
  useEffect(()=>{let current=true;setState(null);request().catch(e=>{if(current)setError(e.message);});return()=>{current=false};},[request]);
  const assessmentAllows=(slug:string)=>!state?.assessmentRequired || state.assessmentComplete || slug===slugs[0];
  const canComplete=(slug:string)=>state?.completionAllowed!==false && assessmentAllows(slug) && Boolean(state && slugs.includes(slug) && (state.legacyComplete || state.completed.includes(slug) || slugs.slice(0,slugs.indexOf(slug)).every(s=>state.completed.includes(s))));
@@ -34,12 +41,13 @@ export function useCourseProgress(courseSlug:string, slugs:string[]) {
 }
 export type CourseProgress = ReturnType<typeof useCourseProgress>;
 export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,flush,completionHref}:{progress:CourseProgress;lessonSlug:string;nextTitle?:string;onNext?:()=>void;flush?:()=>Promise<boolean>;completionHref?:string}) {
+ const anonymousReview=useAnonymousCourseReview();
  const done=progress.done(lessonSlug);
  const advanceAfterRetry=useRef(false);
  const retryLesson=useRef(lessonSlug);
  if(retryLesson.current!==lessonSlug){retryLesson.current=lessonSlug;advanceAfterRetry.current=false;}
  if(progress.state?.reviewAllLessons && progress.canVisit(lessonSlug) && !progress.canComplete(lessonSlug)) return <div className="course-completion-controls">
-  <small>Owner review · Your lesson checklist is unchanged.</small>
+  <small>{anonymousReview ? "Course review · No progress or responses are saved." : "Owner review · Your lesson checklist is unchanged."}</small>
   {onNext ? <button type="button" disabled={progress.busy} onClick={async()=>{if(flush && !await flush())return;onNext();}}>Next for review: {nextTitle}</button> : <small>End of the review lessons.</small>}
  </div>;
  return <div className="course-completion-controls">
@@ -57,6 +65,8 @@ export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,f
  </div>;
 }
 export function NicheDeclarationCompletion({progress,flush}:{progress:CourseProgress;flush?:()=>Promise<boolean>}) {
+ const review=useAnonymousCourseReview();
+ if(review)return <p>Course review · Declarations and badges are not saved.</p>;
  return <section className="niche-declaration-completion" aria-label="Niche Declared completion">
   <h4>Niche Declared</h4><p>Save all required Pathfinder pieces and your working niche declaration, then mark it complete. No grading or timer. You can edit your words later and keep your badge.</p>
   <button type="button" disabled={!progress.state || progress.busy || progress.state.awards.includes('Niche Declared')} onClick={async()=>{if(flush && !await flush())return;await progress.declareNiche();}}>{progress.state?.awards.includes('Niche Declared')?'Niche Declared — earned':'Mark Niche Declared complete'}</button>

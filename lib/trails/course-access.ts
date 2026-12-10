@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "./anonymous-review";
 import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { hasSandbox2OwnerAccess, sandbox2OwnerRuntime } from '@/lib/commerce/sandbox2-owner-access';
 import { testBillingEnabled } from "@/lib/commerce/test-billing-config";
@@ -31,6 +32,7 @@ export async function requireTrailCourseAssessment({
 }) {
   const trail = trailDefinitions.find((t) => t.courseSlug === slug);
   if (!trail) return;
+  if (await anonymousCourseReview()) return;
   if (isOwnerCoursePreview(params)) return;
   // Re-authenticate the real owner; caller booleans/email/preview data are not authority.
   if (signedIn && sandbox2OwnerRuntime()) {

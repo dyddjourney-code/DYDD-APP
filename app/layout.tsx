@@ -1,3 +1,5 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
+import { AnonymousCourseReviewProvider } from "@/components/anonymous-course-review";
 import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
 import { getArrivalStatus } from "@/lib/basecamp/arrival-status";
 import type { Metadata } from "next";
@@ -32,7 +34,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-        <AppChrome sceneReviewEnabled={sceneReviewEnabled} courses={courseBook} arrivalStatus={arrivalStatus}>{children}</AppChrome>
+        <AnonymousCourseReviewProvider enabled={await anonymousCourseReview()}><AppChrome sceneReviewEnabled={sceneReviewEnabled} courses={courseBook} arrivalStatus={arrivalStatus}>{children}</AppChrome></AnonymousCourseReviewProvider>
       </body>
     </html>
   );

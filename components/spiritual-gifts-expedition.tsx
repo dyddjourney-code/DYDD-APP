@@ -1,4 +1,5 @@
 "use client";
+import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { FieldKitHutNature } from "./field-kit-hut-nature";
 import { TrailArtworkTargets } from "./trail-artwork-targets";
 
@@ -55,6 +56,8 @@ export function SpiritualGiftsScene({ moduleIndex, open, onToggle, moduleTitle, 
 }
 
 export function SpiritualGiftsResults({ progress, compact }: {progress:CourseProgress;compact:boolean}) {
+ const review=useAnonymousCourseReview();
+ if(review)return <section className="sg-assessment-connection"><p>Course review · No personal assessment results are loaded. All teaching is open for review.</p></section>;
  const state=progress.state;
  if(!state)return <section className="sg-assessment-connection" aria-label="Your Spiritual Gifts assessment"><p role="status">{progress.error || "Checking your saved assessment…"}</p>{progress.error && <button type="button" onClick={()=>void progress.reload()}>Retry connection</button>}</section>;
  if(!state.assessmentComplete)return <section className="sg-assessment-connection sg-assessment-needed" aria-label="Your Spiritual Gifts assessment">

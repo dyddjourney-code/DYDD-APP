@@ -1,4 +1,5 @@
 "use client";
+import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailContourMap } from "./trail-contour-map";
 import { TrailReportBook } from "@/components/trail-report-book";
 import { useTrailLearnerName } from "@/components/trail-classroom-welcome";
@@ -97,6 +98,7 @@ export function DesignIdCourseNavigator({
       .filter(text => !/not available|{{|pending/i.test(text)));
   }, [modules]);
   const displayName = useTrailLearnerName();
+  const anonymousReview=useAnonymousCourseReview();
   const flatLessons = useMemo(() => flattenModules(modules), [modules]);
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
@@ -121,14 +123,14 @@ export function DesignIdCourseNavigator({
     try {
       const saved =
         new URLSearchParams(window.location.search).get("lesson") ??
-        localStorage.getItem("dydd-course-designid-foundations");
+        (anonymousReview ? null : localStorage.getItem("dydd-course-designid-foundations"));
       const match = flatLessons.find((item) => item.lesson.slug === saved);
       if (match) {
         setActiveSlug(match.lesson.slug);
         setOpenModules([match.module.slug]);
       }
       if (!match && flatLessons[0])
-        localStorage.setItem(
+        if (!anonymousReview) localStorage.setItem(
           "dydd-course-designid-foundations",
           flatLessons[0].lesson.slug,
         );
@@ -166,7 +168,7 @@ export function DesignIdCourseNavigator({
     setActiveSlug(item.lesson.slug);
     savedPosition.recordPosition?.(item.lesson.slug);
     try {
-      localStorage.setItem(
+      if (!anonymousReview) localStorage.setItem(
         "dydd-course-designid-foundations",
         item.lesson.slug,
       );
@@ -390,14 +392,14 @@ export function DesignIdCourseNavigator({
             </details> : null}
             {reflectionQuestions.some(q => q.lessonSlug === active.lesson.slug) ? <section className="designid-lesson-reflections" aria-label="Lesson reflections">
               <p className="section-label">Reflect and apply</p>
-              <p>Use Save reflection to save without leaving. Complete &amp; Next also saves your reflections before opening the next lesson. If saving fails, you stay here and can retry. Save before closing or reloading.</p>
+              {anonymousReview ? <p>Course review · Try the reflections on this page. Nothing is saved; leaving or reloading clears your writing.</p> : <p>Use Save reflection to save without leaving. Complete &amp; Next also saves your reflections before opening the next lesson. If saving fails, you stay here and can retry. Save before closing or reloading.</p>}
 
             {reflectionQuestions
               .filter((q) => q.lessonSlug === active.lesson.slug)
               .map((q, index) => (
                 <ReflectionAnswer key={q.id} questionId={q.id} entryPoint={index === 0} />
               ))}
-              {savedPosition.roundId && savedPosition.flush ? <button className="button secondary designid-save-reflection" type="button" disabled={savingReflection} onClick={() => void saveReflection()}>{savingReflection ? "Saving…" : "Save reflection"}</button> : null}
+              {!anonymousReview && savedPosition.roundId && savedPosition.flush ? <button className="button secondary designid-save-reflection" type="button" disabled={savingReflection} onClick={() => void saveReflection()}>{savingReflection ? "Saving…" : "Save reflection"}</button> : null}
             </section> : null}
           </section>
         </div>

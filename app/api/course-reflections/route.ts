@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { membershipBackedCourse, personalMembershipExpired, personalRenewalPath } from "@/lib/commerce/account-access";
 import { journeySlug, journeyAssessmentTypes, encodeJourneySources, latestJourneySources, sourcesForJourneyRound } from "@/lib/reflections/journey-assessments";
 import { missingPathfinderEntries, retiredPathfinderCanonical } from '@/lib/journey/pathfinder';
@@ -61,6 +62,7 @@ async function context(
   };
 }
 export async function GET(request: Request) {
+  if(await anonymousCourseReview())return json({signedIn:false,preview:true,rounds:[],entries:[],reports:[],canStart:false});
   const preview = previewParams(new URL(request.url));
   if (preview) return previewReflectionRequest(request, preview);
   const courseSlug = new URL(request.url).searchParams.get("courseSlug") ?? "";
@@ -168,6 +170,7 @@ export async function GET(request: Request) {
   });
 }
 export async function POST(request: Request) {
+  if(await anonymousCourseReview())return json({error:"Course review cannot save responses."},401);
   const preview = previewParams(new URL(request.url));
   if (preview) return previewReflectionRequest(request, preview);
   const s = await createSupabaseServerClient();

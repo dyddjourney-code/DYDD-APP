@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState, spiritualGiftsTeachingModules } from "@/lib/spiritual-gifts/course-state";
 import { sandbox2SceneReviewEnabled } from "@/lib/basecamp/scene-review";
@@ -98,7 +99,7 @@ export default async function LearningCoursePage({
     data: { user },
   } = await supabase.auth.getUser();
   const learnerName = String(user?.user_metadata?.full_name || user?.user_metadata?.name || "").trim().slice(0,80);
-  const reviewReport =
+  const reviewReport = await anonymousCourseReview() ? null :
     (await getHeatherReviewReport(reviewParams)) ??
     (await getNewReviewReport(reviewParams));
   const assessmentReport =

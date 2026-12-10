@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { requirePersonalMembershipContent } from "@/lib/commerce/account-access";
 import { journeySpiritualGiftsSnapshot } from "@/lib/journey/spiritual-gifts-snapshot";
 import { journeySlug, latestJourneySources, sourcesForJourneyRound, type JourneyAssessmentSource } from "@/lib/reflections/journey-assessments";
@@ -39,14 +40,14 @@ export default async function JourneyPage({ searchParams }: JourneyPageProps) {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
   const reviewParams = designIdCourseReviewParams(params);
-  if (!isOwnerCoursePreview(reviewParams)) await requirePersonalMembershipContent(user, "/journey");
-  const allAssessmentReport = (await getHeatherReviewReport(reviewParams)) ?? (await getNewReviewReport(reviewParams)) ?? (user ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email)) : {all: [], latest: []});
+  if (!await anonymousCourseReview() && !isOwnerCoursePreview(reviewParams)) await requirePersonalMembershipContent(user, "/journey");
+  const allAssessmentReport = await anonymousCourseReview() ? {all: [], latest: []} : (await getHeatherReviewReport(reviewParams)) ?? (await getNewReviewReport(reviewParams)) ?? (user ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email)) : {all: [], latest: []});
   // Teaching personalization and saved writing use the same round-specific sources.
   const eligibleSources: JourneyAssessmentSource[] = (await Promise.all((["designid", "spiritual_gifts"] as const).map(async assessmentType => {
     const eligible = await courseAssessmentEligibility(assessmentType, user ?? {id:"",email:""}, allAssessmentReport.all);
     return eligible.reports.map(r => ({id:r.id, assessmentType, completedAt: reportCompletedAt(r), label: assessmentType}));
   }))).flat();
-  const preview = previewParams(params ?? {});
+  const preview = await anonymousCourseReview() ? null : previewParams(params ?? {});
   let currentRound = preview ? (await previewReflectionData(preview, journeySlug)).rounds[0] : null;
   if (!preview && user) {
     const savedRound = await supabase.from("reflection_rounds").select("*").eq("user_id", user.id).eq("course_slug", journeySlug).order("started_at", {ascending:false}).order("id", {ascending:false}).limit(1).maybeSingle();

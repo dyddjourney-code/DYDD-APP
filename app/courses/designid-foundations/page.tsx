@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { designIdAuthoredLessons } from "@/lib/courses/designid-authored-lessons";
 import { personalizeDesignIdAuthored } from "@/lib/courses/designid-authored-personalization";
 import { designIdCourseReviewParams } from "@/lib/trails/course-preview";
@@ -41,7 +42,7 @@ export default async function DesignIdCoursePage({
   searchParams,
 }: DesignIdCoursePageProps) {
   const reviewParams = designIdCourseReviewParams(await searchParams);
-  const reviewReport =
+  const reviewReport = await anonymousCourseReview() ? null :
     (await getHeatherReviewReport(reviewParams)) ??
     (await getNewReviewReport(reviewParams));
   const supabase = await createSupabaseServerClient();

@@ -1,3 +1,4 @@
+import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState } from "@/lib/spiritual-gifts/course-state";
 import { hasSandbox2OwnerAccess } from "@/lib/commerce/sandbox2-owner-access";
@@ -26,6 +27,7 @@ function courseView(state:Awaited<ReturnType<typeof readPassportState>>,slug:str
  return {completed,legacyComplete,complete:legacyComplete || courseCompleted(slug,completed),awards:state.awards.map(a=>a.badge_key)};
 }
 export async function GET(request:Request){
+ if(await anonymousCourseReview())return reply({signedIn:false,reviewAllLessons:true,completionAllowed:false,completed:[],awards:[],legacyComplete:false,complete:false});
  const preview=previewParams(new URL(request.url));
  if(preview && isSandbox() && !(sandbox2OwnerRuntime() && new URL(request.url).searchParams.get('courseSlug')==='spiritual-gifts-service'))return previewProgressRequest(request,preview);
  const user=await actor();if(!user)return reply({signedIn:false,completed:[],awards:[]},401);
@@ -42,6 +44,7 @@ export async function GET(request:Request){
   return reply({signedIn:true,reviewAllLessons,...courseView(gifts?await readPassportState(user):await syncPassportAwards(user),slug),...(completionAllowed===undefined?{}:{completionAllowed}),...(gifts?await spiritualGiftsCourseState(user):{})});}catch(e){return reply({error:(e as Error).message},503);}
 }
 export async function POST(request:Request){
+ if(await anonymousCourseReview())return reply({error:"Course review cannot save progress."},401);
  const origin=request.headers.get('origin');
  if(origin && origin!==new URL(request.url).origin)return reply({error:'Open your course on this site before saving.'},403);
  if(request.headers.get('sec-fetch-site')==='cross-site')return reply({error:'Cross-site request refused.'},403);

@@ -1,4 +1,5 @@
 "use client";
+import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailContourMap } from "./trail-contour-map";
 import { TrailClassroomWelcome } from "@/components/trail-classroom-welcome";
 import { LessonPacing } from "@/components/course-trail-navigation";
@@ -182,6 +183,7 @@ export function JourneyCourseNavigator({
       modules.map((module) => ({ module, sections: groupSections(module) })),
     [modules],
   );
+  const anonymousReview=useAnonymousCourseReview();
   const flatUnits = useMemo(() => flattenModules(modules), [modules]);
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatUnits.map(item => item.unit.slug), [flatUnits]);
@@ -204,7 +206,7 @@ export function JourneyCourseNavigator({
     try {
       const saved =
         new URLSearchParams(window.location.search).get("lesson") ??
-        localStorage.getItem("dydd-journey-position");
+        (anonymousReview ? null : localStorage.getItem("dydd-journey-position"));
       const match = flatUnits.find((item) => item.unit.slug === saved);
       if (match) {
         setActiveSlug(match.unit.slug);
@@ -212,7 +214,7 @@ export function JourneyCourseNavigator({
         setOpenSections([`${match.module.slug}-${match.section}`]);
       }
       if (!match && flatUnits[0])
-        localStorage.setItem("dydd-journey-position", flatUnits[0].unit.slug);
+        if (!anonymousReview) localStorage.setItem("dydd-journey-position", flatUnits[0].unit.slug);
     } catch {
       /* Storage is optional; learning stays available. */
     }
@@ -281,7 +283,7 @@ export function JourneyCourseNavigator({
     setCurriculumOpen(false);
     savedPosition.recordPosition?.(item.unit.slug);
     try {
-      localStorage.setItem("dydd-journey-position", item.unit.slug);
+      if (!anonymousReview) localStorage.setItem("dydd-journey-position", item.unit.slug);
     } catch {}
     setOpenModules((current) =>
       current.includes(item.module.slug)
@@ -587,7 +589,7 @@ export function JourneyCourseNavigator({
                 href={`/trailheads?from=journey${active.unit.slug.includes("spiritual-gifts") ? "#spiritual-gifts" : (active.unit.type === "designid-reflection" || active.unit.assessmentTarget === "designid") ? "#designid" : ""}`}
                 onClick={() => {
                   try {
-                    localStorage.setItem(
+                    if (!anonymousReview) localStorage.setItem(
                       "dydd-journey-position",
                       active.unit.slug,
                     );

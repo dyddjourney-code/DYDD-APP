@@ -5,6 +5,7 @@ import { TrailClassroomWelcome, useTrailLearnerName } from "@/components/trail-c
 import { DesignPdScene, DesignPdTrail, DesignPdResults, DesignPdStatus, designPdStops } from "@/components/designpd-expedition";
 import designPdStyles from "./designpd-expedition.module.css";
 import { FruitfulLifeTrail, FruitfulLifeScene, FruitfulLifeResults, fruitfulLifeStops } from "@/components/fruitful-life-expedition";
+import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { SpiritualGiftsTrail, SpiritualGiftsScene, SpiritualGiftsResults, spiritualGiftsStops } from "@/components/spiritual-gifts-expedition";
 import { CourseTrailNavigation, LessonPacing } from "@/components/course-trail-navigation";
 import { useCourseProgress, CourseCompletionControls } from "@/components/course-progress";
@@ -128,6 +129,7 @@ export function AssessmentCourseNavigator({
   const displayName = useTrailLearnerName(learnerName);
   const designPdImmersive = designPdPrototype && courseSlug === "designpd-alignment";
   const sceneEnabled = spiritualPrototype || fruitfulImmersive || designPdImmersive;
+  const anonymousReview=useAnonymousCourseReview();
   const Scene = designPdImmersive ? DesignPdScene : fruitfulImmersive ? FruitfulLifeScene : SpiritualGiftsScene;
   const Trail = designPdImmersive ? DesignPdTrail : fruitfulImmersive ? FruitfulLifeTrail : SpiritualGiftsTrail;
   const sceneStops = designPdImmersive ? designPdStops : fruitfulImmersive ? fruitfulLifeStops : spiritualGiftsStops;
@@ -161,14 +163,14 @@ export function AssessmentCourseNavigator({
     try {
       const saved =
         new URLSearchParams(window.location.search).get("lesson") ??
-        localStorage.getItem(`dydd-course-${courseSlug}`);
+        (anonymousReview ? null : localStorage.getItem(`dydd-course-${courseSlug}`));
       const match = flatLessons.find((item) => item.lesson.slug === saved);
       if (match) {
         setActiveSlug(match.lesson.slug);
         setOpenModules([match.module.slug]);
       }
       if (!match && flatLessons[0])
-        localStorage.setItem(
+        if (!anonymousReview) localStorage.setItem(
           `dydd-course-${courseSlug}`,
           flatLessons[0].lesson.slug,
         );
@@ -227,7 +229,7 @@ export function AssessmentCourseNavigator({
     setActiveSlug(item.lesson.slug);
     savedPosition.recordPosition?.(item.lesson.slug);
     try {
-      localStorage.setItem(`dydd-course-${courseSlug}`, item.lesson.slug);
+      if (!anonymousReview) localStorage.setItem(`dydd-course-${courseSlug}`, item.lesson.slug);
     } catch {}
     setOpenModules((current) =>
       current.includes(item.module.slug)
@@ -281,7 +283,7 @@ export function AssessmentCourseNavigator({
         </nav>}
         <Scene disabled={!checklist.state || checklist.busy} moduleTitle={active.module.title} learnerName={displayName} moduleIndex={active.moduleIndex} open={workbookOpen} onToggle={async () => {
           if (workbookOpen) { await returnToScene(); return; }
-          if (spiritualPrototype && checklist.state && !checklist.state.assessmentComplete && active.moduleIndex === 0) { window.location.assign("/courses/arrival/spiritual-gifts?desk=1"); return; }
+          if (!anonymousReview && spiritualPrototype && checklist.state && !checklist.state.assessmentComplete && active.moduleIndex === 0) { window.location.assign("/courses/arrival/spiritual-gifts?desk=1"); return; }
           setSceneView("reader");
           window.setTimeout(() => {
             activeLessonRef.current?.scrollIntoView({block:"start"});

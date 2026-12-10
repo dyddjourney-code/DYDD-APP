@@ -1,4 +1,5 @@
 "use client";
+import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { journeySlug, journeyAssessmentTypes, sourcesForJourneyRound } from "@/lib/reflections/journey-assessments";
 import { retiredPathfinderCanonical } from "@/lib/journey/pathfinder";
 import { isSandbox } from '@/lib/environment';
@@ -86,7 +87,19 @@ const empty: ReflectionData = {
   canStart: false,
   signedIn: false,
 };
-export function ReflectionSession({
+/** Anonymous content review uses only component memory: no API, round, or account writes. */
+export function ReflectionSession(props: Parameters<typeof SavedReflectionSession>[0]) {
+ const review=useAnonymousCourseReview();
+ return review ? <AnonymousReflectionSession {...props}/> : <SavedReflectionSession {...props}/>;
+}
+function AnonymousReflectionSession({courseSlug,questions,children}:Parameters<typeof SavedReflectionSession>[0]) {
+ const [drafts,setDrafts]=useState<Record<string,string>>({});
+ const round:ReflectionRound={id:'anonymous-review',course_slug:courseSlug,last_lesson_slug:null,questions,assessment_snapshot_id:null,assessment_label:null,source:'anonymous-review',started_at:'2026-12-09T00:00:00Z',updated_at:'2026-12-09T00:00:00Z'};
+ const noop=async()=>true;
+ const session:Session={inlineEntry:true,setup:null,courseSlug,data:{...empty,rounds:[round],preview:true},round,loading:false,error:'',questions,drafts,setDraft:(id,value)=>setDrafts(d=>({...d,[id]:value})),save:noop,automatic:true,savingLesson:false,flush:noop,statuses:{},readOnly:false,recordPosition:()=>{},reload:async()=>{},discussionEnabled:false,reminderError:'',reminders:[],reminderDrafts:{},reminderStatuses:{},setReminder:()=>{},saveReminder:noop};
+ return <Context.Provider value={session}><p role="status">Course review · Explore every lesson without signing in. Reflections stay only on this page; nothing is saved to an account.</p>{children}</Context.Provider>;
+}
+function SavedReflectionSession({
   courseSlug,
   questions,
   children,
@@ -753,7 +766,7 @@ export function ReflectionAnswer({
       {retiredCanonical && !s.readOnly ? <p className="reflection-retired-pathfinder">This earlier answer is preserved for history. <ReviewAwareLink href={`/journey?lesson=${s.questions.find(q => q.id === retiredCanonical)?.lessonSlug ?? "niche-pathfinder-preparing-your-niche-declaration-68"}`}>Edit the shared Pathfinder answer</ReviewAwareLink>.</p> : null}
       {s.inlineEntry && !s.round ? (entryPoint ? s.setup : <p>Begin your reflections at the first reflection in this lesson.</p>) : <>
       {s.error ? <p role="alert">{s.error} <button type="button" onClick={() => void s.reload()}>Try again</button></p> : null}
-      {!s.loading && !s.data.signedIn ? <p><a href={`/login?next=${encodeURIComponent("/journey")}`}>Sign in to save your reflections</a></p> : null}
+      {!s.loading && !s.data.signedIn && !s.data.preview ? <p><a href={`/login?next=${encodeURIComponent("/journey")}`}>Sign in to save your reflections</a></p> : null}
       {s.loading ? (
         <p>Loading answer…</p>
       ) : s.readOnly || Boolean(retiredCanonical) || (reading && !editingHere) ? (
@@ -774,7 +787,7 @@ export function ReflectionAnswer({
         </>
       ) : (
         <>
-          {s.automatic ? <small>Saved when you complete or leave this lesson. You can edit again when you return.</small> : null}
+          {s.data.preview ? <small>Review only · Not saved. Reloading or leaving this course clears your writing.</small> : s.automatic ? <small>Saved when you complete or leave this lesson. You can edit again when you return.</small> : null}
           <label htmlFor={inputId}>
             Your reflection
             <textarea

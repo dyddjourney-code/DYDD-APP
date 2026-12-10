@@ -24,3 +24,6 @@
 @keyframes classroomVapour{0%{transform:translate(0,10%) scale(.5,.75);opacity:0}22%{opacity:.23}62%{opacity:.13}100%{transform:translate(10%,-24%) scale(1.45,1.25);opacity:0}}
 @media(max-width:600px){.cupVapour{left:14%;top:57.5%;width:7%;height:7%}}
 @media(prefers-reduced-motion:reduce){.cupVapour{display:none}}
+
+/* Source-plane book ink only: all room, book edges and gold stitching remain original. */
+.bookPersonalization{position:absolute;inset:0;display:block;pointer-events:none}.bookPersonalization img{display:block;width:100%;height:100%;object-fit:fill}

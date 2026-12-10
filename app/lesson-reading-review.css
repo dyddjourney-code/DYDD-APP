@@ -157,7 +157,7 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
 .discovery-classroom-continue,
 .sg-immersive-environment.sg-arrived[data-scene-module="1"] .sg-workbook-toggle{
  position:fixed!important;z-index:5;left:51%!important;
- top:calc(50dvh + max(100dvh,56.281vw)*.30)!important;bottom:auto!important;
+ top:calc(50dvh + max(100dvh,56.281vw)*.33)!important;bottom:auto!important;
  transform:translate(-50%,-50%)!important;max-width:min(420px,calc(100vw - 36px))!important;
  width:max-content!important;background:#20382cf2!important;color:#fff6e1!important;
  border:1px solid #e6dcc1!important;border-radius:26px!important;min-height:48px;
@@ -165,7 +165,7 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
 @media(max-width:600px){
  .discovery-classroom-continue,
  .sg-immersive-environment.sg-arrived[data-scene-module="1"] .sg-workbook-toggle{
- left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.215)!important;
+ left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.245)!important;
  max-width:calc(100vw - 44px)!important;font-size:13px!important;padding:12px 18px!important;
  }
  .course-cabin .journey-active-lesson .journey-active-focus{padding:12px!important}
@@ -175,7 +175,7 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
 [data-designid-stop="classroom"][data-reader-open="false"]>section:has(>.discovery-classroom-continue),
 .sg-immersive-environment.sg-arrived[data-scene-module="1"]>section:has(>.sg-workbook-toggle){
  position:fixed!important;z-index:5;inset:auto!important;left:51%!important;
- top:calc(50dvh + max(100dvh,56.281vw)*.30)!important;bottom:auto!important;
+ top:calc(50dvh + max(100dvh,56.281vw)*.33)!important;bottom:auto!important;
  transform:translate(-50%,-50%)!important;width:max-content!important;
  max-width:calc(100vw - 36px)!important;min-height:0!important;margin:0!important;padding:0!important;
 }
@@ -188,7 +188,7 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
  [data-journey-scene="1"]>div:has(>.discovery-classroom-continue),
  [data-designid-stop="classroom"][data-reader-open="false"]>section:has(>.discovery-classroom-continue),
  .sg-immersive-environment.sg-arrived[data-scene-module="1"]>section:has(>.sg-workbook-toggle){
- left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.215)!important;
+ left:51.5%!important;top:calc(50dvh + max(100dvh,177.6833vw)*.245)!important;
  }
 }
 /* Scene navigation scrolls away before the trail header, never over lesson copy. */
@@ -198,3 +198,24 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
 /* The DesignID paper and attached strip share a centered reading desk. */
 .course-cabin.environment-route--journey [data-designid-stop][data-reader-open="true"]>article.journey-active-lesson.journey-active-lesson{margin-left:auto!important;margin-right:auto!important}
 .course-cabin [data-designid-stop][data-reader-open="true"]>[class*="readerProgress"]{margin-left:auto!important;margin-right:auto!important}
+
+/* Shared reader polish: centered Map label, gold divider bounded by its header. */
+.course-cabin .course-map-opener,.course-cabin [data-journey-reader-open="true"] [class*="trailToolbar"] [class*="mapButton"],.course-cabin [class*="readerProgress"] [class*="mapButton"]{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;line-height:1!important;letter-spacing:normal!important;text-indent:0!important}
+.course-cabin .course-wayfinder{overflow:hidden!important;--trail-header-inline:30px}
+.course-cabin .sg-immersive-environment>.course-wayfinder{--trail-header-inline:18px}
+@media(max-width:767px){.course-cabin .course-wayfinder{--trail-header-inline:22px}.course-cabin .sg-immersive-environment>.course-wayfinder{--trail-header-inline:12px}}
+.course-cabin .course-route-progress{margin-inline:calc(0px - var(--trail-header-inline))!important;width:calc(100% + 2 * var(--trail-header-inline))!important;background:#b99a5e!important}
+.course-cabin .course-route-progress>span{background:#ddbd7b!important}
+.course-cabin [class*="readerProgress"]>div[role="progressbar"]{background:#b99a5e!important}
+.course-cabin [class*="readerProgress"]>div[role="progressbar"]>i{background:#ddbd7b!important}
+.course-cabin [class*="trailToolbar"] progress{accent-color:#ddbd7b!important;background:#b99a5e!important}
+.course-cabin [class*="trailToolbar"] progress::-webkit-progress-bar{background:#b99a5e}
+.course-cabin [class*="trailToolbar"] progress::-webkit-progress-value{background:#ddbd7b}
+.course-cabin [class*="trailToolbar"] progress::-moz-progress-bar{background:#ddbd7b}
+/* Keep each existing header's content geometry, but let its gold progress rule
+   meet the exact header edges below both title and Map. */
+.course-cabin [data-journey-reader-open="true"] [class*="trailToolbar"],.course-cabin [class*="readerProgress"]{position:relative;overflow:hidden}
+.course-cabin [class*="trailToolbar"] [class*="trailProgress"]::after{content:"";display:block;height:7px}
+.course-cabin [class*="trailToolbar"] progress{position:absolute;left:0;bottom:0;width:100%;height:3px;border:0;border-radius:0}
+.course-cabin [class*="readerProgress"]::after{content:"";display:block;width:100%;height:5px}
+.course-cabin [class*="readerProgress"]>div[role="progressbar"]{position:absolute;left:0;bottom:0;width:100%;height:3px;margin:0;border-radius:0}

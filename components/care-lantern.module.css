@@ -9,3 +9,5 @@
   pointer-events: none;
   user-select: none;
 }
+/* The course's historical blanket image reset must not hide this guide artwork. */
+.lantern.lantern { display: block !important; width:36px !important; height:48px !important; max-width:none !important; }

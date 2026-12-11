@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {readFileSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+const js=ts.transpileModule(readFileSync('lib/pathfinder/validation.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {validDocument,validSave}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const doc={title:'Private declaration',sections:[{id:'s',blocks:[{id:'b',text:'Draft'}]}]};
+assert.ok(validDocument(doc));
+const body={action:'save',id:randomUUID(),mutationId:randomUUID(),expectedRevision:0,document:doc};
+assert.ok(validSave(body));
+for(const patch of [{expectedRevision:-1},{expectedRevision:1.1},{id:'other-owner'},{mutationId:''},{archived:'true'},{action:'delete'},{userId:randomUUID()}])assert.equal(validSave({...body,...patch}),false);
+assert.equal(validDocument({...doc,title:'a'.repeat(201)}),false);
+assert.equal(validDocument({...doc,sections:[...doc.sections,...doc.sections]}),false);
+assert.equal(validDocument({...doc,sections:[{id:'s',blocks:[{id:'b',text:'a'},{id:'b',text:'b'}]}]}),false);
+assert.equal(validDocument({...doc,sections:[{id:'s',blocks:[{id:'b',text:'a',source:{questionId:'q',revision:1,roundId:'round',capturedAt:'invalid',text:'source'}}]}]}),false);
+assert.equal(validDocument({...doc,owner:'spoofed'}),false);
+assert.equal(validDocument(null),false);
+console.log('PASS: Pathfinder payload validation, identity injection, limits and duplicate IDs');

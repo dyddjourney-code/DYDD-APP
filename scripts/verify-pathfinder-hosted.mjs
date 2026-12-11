@@ -1,0 +1,37 @@
+// Real HTTP + browser persistence verification; Sandbox2 only, isolated Auth users.
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {createClient} from '@supabase/supabase-js';
+import {createServerClient} from '@supabase/ssr';
+import {launchReviewBrowser,authenticateReviewPage} from './journey-review-browser.mjs';
+const base=process.env.PF_BASE||'https://dydd-online-school-sandbox-2.vercel.app';
+assert(['https://dydd-online-school-sandbox-2.vercel.app','http://localhost:3158'].includes(base));
+const out=process.env.PF_OUT||'/home/openclaw/.openclaw/workspace/outputs/pathfinder-builder-v1-dec11/real-hosted';fs.mkdirSync(out,{recursive:true});
+const env=Object.fromEntries(fs.readFileSync('.env.local','utf8').split('\n').filter(l=>l.includes('=')).map(l=>{const i=l.indexOf('=');return[l.slice(0,i),l.slice(i+1).replace(/^"|"$/g,'')];}));
+assert.equal(new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname,'atemrshtshxoqnuevvqu.supabase.co');
+const admin=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const clients=[],users=[],results=[],report={base,checks:results,errors:[],screenshots:[],cleanup:[]};let browser;
+const check=(value,label)=>{assert(value,label);results.push(label);};
+const doc=title=>({title,sections:['identity','story','expertise','desire','gifts','niche','encouragement'].map(id=>({id,blocks:[]}))});
+try{
+ for(let n=0;n<2;n++){const email=`pathfinder-hosted-${randomUUID()}@example.invalid`,password=randomUUID()+randomUUID();const created=await admin.auth.admin.createUser({email,password,email_confirm:true});if(created.error)throw created.error;users.push(created.data.user.id);const jar=[];const c=createServerClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{cookies:{getAll:()=>jar,setAll:values=>{for(const v of values){const index=jar.findIndex(c=>c.name===v.name);if(index>=0)jar[index]=v;else jar.push(v);}}}});const login=await c.auth.signInWithPassword({email,password});if(login.error)throw login.error;clients.push({c,jar,cookie:()=>jar.map(c=>c.name+'='+c.value).join('; ')});}
+ const call=async(n,path='',body)=>{const response=await fetch(base+'/api/pathfinder'+path,{headers:{Cookie:clients[n].cookie(),...(body?{'Content-Type':'application/json',Origin:base}:{})},...(body?{method:'POST',body:JSON.stringify(body)}:{})});return {status:response.status,body:await response.json()};};
+ const id=randomUUID(),mutationId=randomUUID(),document=doc('Isolated QA declaration');document.sections[0].blocks.push({id:randomUUID(),text:'Temporary isolated persistence verification. Not learner content.'});const body={action:'save',id,expectedRevision:0,mutationId,document,archived:false};
+ check((await call(0)).body.declarations.length===0,'isolated account starts empty');
+ const saved=await call(0,'',body);check(saved.status===200&&saved.body.declaration.revision===1,'HTTP authenticated save');
+ check((await call(0)).body.declarations[0].document.title===document.title,'HTTP reload persistence');
+ check((await call(1)).body.declarations.length===0,'second account list isolated');
+ const crossRead=await call(1,'?id='+id);check(crossRead.body.declarations.length===0&&crossRead.body.versions.length===0,'HTTP other owner history isolated');
+ const stolen=await call(1,'',{...body,mutationId:randomUUID()});check(stolen.status===409&&stolen.body.declaration===null,'HTTP other owner save denied without disclosure');
+ const retry=await call(0,'',body);check(retry.body.declaration.revision===1,'HTTP idempotent retry');
+ const changed=await call(0,'',{...body,mutationId:randomUUID(),expectedRevision:1,document:doc('Isolated revised title')});check(changed.body.declaration.revision===2,'HTTP revision advance');
+ const conflict=await call(0,'',{...body,mutationId:randomUUID()});check(conflict.status===409&&conflict.body.declaration.revision===2,'HTTP stale revision conflict');
+ check((await call(0,'?id='+id)).body.versions.length===2,'HTTP durable version history');
+ const sources=await call(0,'/sources');check(sources.status===200&&sources.body.sources.length===0&&!sources.body.gifts,'real source missing states without synthetic answers');
+ const anon=await fetch(base+'/api/pathfinder');check(anon.status===401,'HTTP signed-out read denied');
+ const xsite=await fetch(base+'/api/pathfinder',{method:'POST',headers:{Cookie:clients[0].cookie(),Origin:'https://example.invalid','Content-Type':'application/json'},body:JSON.stringify(body)});check(xsite.status===403,'cross-site save denied');
+ browser=await launchReviewBrowser();const page=await browser.newPage();await authenticateReviewPage(page);page.on('pageerror',e=>report.errors.push(e.message));await page.setCookie(...clients[0].jar.map(c=>({name:c.name,value:c.value,domain:new URL(base).hostname,path:'/',secure:base.startsWith('https')})));
+ for(const width of [1280,390,320]){await page.setViewport({width,height:950,isMobile:width<500,hasTouch:width<500});await page.goto(base+'/pathfinder',{waitUntil:'domcontentloaded',timeout:90000});await page.waitForFunction(()=>document.body.innerText.includes('Isolated revised title')&&document.querySelector('input[aria-label="Creative declaration title"]'),{timeout:60000});check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'real hosted no overflow '+width);const filename=out+'/'+width+'-real-persisted.png';await page.screenshot({path:filename,fullPage:false});report.screenshots.push(filename);}
+ await page.setViewport({width:1280,height:950});await page.reload({waitUntil:'domcontentloaded'});await page.waitForSelector('input[aria-label="Creative declaration title"]');await page.$eval('input[aria-label="Creative declaration title"]',e=>{const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(e,'Isolated browser-saved declaration');e.dispatchEvent(new Event('input',{bubbles:true}));});await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='Save draft'&&!b.disabled));await page.evaluate(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Save draft').click());await page.waitForFunction(()=>document.body.innerText.includes('Saved to your account. Your original reflections are unchanged.'));await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('input[aria-label="Creative declaration title"]')?.value==='Isolated browser-saved declaration');check(true,'actual hosted browser edit/save/reload through server');check(report.errors.length===0,'no hosted browser runtime errors');report.status='PASS';
+}catch(e){report.status='FAIL';report.failure=e.stack;process.exitCode=1;console.error(e.stack);}finally{if(browser)await browser.close();for(const client of clients)await client.c.auth.signOut({scope:'global'});for(const id of users){const result=await admin.auth.admin.deleteUser(id);if(result.error)throw result.error;const remaining=await admin.from('pathfinder_declarations').select('id').eq('user_id',id);assert.equal(remaining.data?.length,0);report.cleanup.push({identity:id,deleted:true,remainingDeclarations:0});}fs.writeFileSync(out+'/verification.json',JSON.stringify(report,null,2));console.log(JSON.stringify({status:report.status,checks:results.length,cleanedUp:report.cleanup.length,out}));}

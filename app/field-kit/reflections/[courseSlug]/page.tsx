@@ -69,6 +69,7 @@ export default async function ReflectionWorkbookPage({
         </div>
       </header>
       {preview ? <p className="notice">Owner preview · {preview.review === "heather" ? "Heather" : "John"} workbook. Your preview reflections are saved here separately from learner accounts. No additional sign-in is needed.</p> : null}
+      {journey && <p className="notice">Shape a private, living declaration from your saved writing. <Link href="/pathfinder" target="_top">Open Pathfinder →</Link></p>}
       <ReflectionCourseShell courseSlug={courseSlug}>
         <ReflectionWorkbook />
       </ReflectionCourseShell>

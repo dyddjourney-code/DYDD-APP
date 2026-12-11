@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="96" viewBox="0 0 72 96" fill="none">
+  <defs>
+    <linearGradient id="brass" x1="18" y1="20" x2="57" y2="83" gradientUnits="userSpaceOnUse"><stop stop-color="#fff0a0"/><stop offset=".32" stop-color="#dfb65b"/><stop offset=".65" stop-color="#a96c28"/><stop offset="1" stop-color="#edcb75"/></linearGradient>
+    <linearGradient id="glass" x1="22" y1="37" x2="52" y2="74" gradientUnits="userSpaceOnUse"><stop stop-color="#fffbd5"/><stop offset=".46" stop-color="#f8d477"/><stop offset="1" stop-color="#d89a3e"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#fffde5"/><stop offset=".5" stop-color="#ffe8a1" stop-opacity=".65"/><stop offset="1" stop-color="#efb447" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="36" cy="89" rx="23" ry="3" fill="#142c22" opacity=".3"/>
+  <!-- Tall open carrying handle, separate from the domed vented cap. -->
+  <path d="M24 25V17C24 1 49 1 49 17V25" stroke="#493c25" stroke-width="6" stroke-linecap="round"/>
+  <path d="M24 25V17C24 1 49 1 49 17V25" stroke="url(#brass)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M27 22H45L49 29L55 33V37H17V33L23 29L27 22Z" fill="url(#brass)" stroke="#574426" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M28 25H44M22 33H50" stroke="#fff0b6" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M30 29H33M39 29H42" stroke="#6e4c26" stroke-width="2" stroke-linecap="round"/>
+  <!-- Rounded glass globe and warm living flame. -->
+  <path d="M23 38H49L53 69Q53 78 44 80H28Q19 78 19 69L23 38Z" fill="url(#glass)" stroke="#76562d" stroke-width="2"/>
+  <ellipse cx="36" cy="60" rx="22" ry="27" fill="url(#light)"/>
+  <path d="M37 47C41 57 47 60 44 68C42 75 30 77 27 69C24 62 32 58 31 53C34 55 34 58 34 58C37 54 38 51 37 47Z" fill="#d37b25"/>
+  <path d="M36 56C40 62 42 66 39 70C36 74 31 71 31 67C31 63 35 61 36 56Z" fill="#fff9c9"/>
+  <path d="M27 43L25 57M46 44L48 62" stroke="#fffce1" stroke-width="2.8" stroke-linecap="round" opacity=".8"/>
+  <!-- Curved cage uprights and crossed wire guards make this unmistakably a lantern. -->
+  <path d="M20 36L16 69Q16 78 25 81M52 36L56 69Q56 78 47 81" stroke="#503e28" stroke-width="5" stroke-linecap="round"/>
+  <path d="M20 36L16 69Q16 78 25 81M52 36L56 69Q56 78 47 81" stroke="url(#brass)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M23 40L48 75M49 40L24 75" stroke="#9a7237" stroke-width="1.8" opacity=".85"/>
+  <path d="M29 75H43L46 80H26L29 75Z" fill="#80512b" stroke="#654425" stroke-width="1.2"/>
+  <path d="M23 79H49L54 85V88H18V85L23 79Z" fill="url(#brass)" stroke="#574426" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M24 82H48M22 86H50" stroke="#ffe8a0" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

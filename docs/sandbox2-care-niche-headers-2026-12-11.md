@@ -14,7 +14,7 @@ Assemble an ordered niche declaration document from the learner's own niche resp
 
 ## Inventory
 
-38 CARE workbooks / 148 fields (36 CARE + 2 DesignID CARE); 12 Pathfinder workbooks / 20 rendered fields. Reused canonical answers remain shared; current catalog has 161 unique source-defined keys. All 13 Niche chapter lessons, identity's Niche lesson and CARE introduction bring the matrix to 55 sections per width.
+38 CARE workbooks / 148 fields (36 CARE + 2 DesignID CARE); 12 Pathfinder workbooks / 20 authored piece fields, plus 7 occurrences of the unchanged shared working-declaration control. Total175 rendered controls,161 distinct answer keys. Reused canonical answers remain shared; the current activity projection has 161 stable keys (160 authored-piece/workbook keys plus the existing working-declaration key; the full compatibility catalog retains 184 keys). All 13 Niche chapter lessons, identity's Niche lesson and CARE introduction bring the matrix to 55 sections per width.
 
 ## Release and QA procedure
 
@@ -24,3 +24,13 @@ Assemble an ordered niche declaration document from the learner's own niche resp
 - Published repeat sets `CARE_BASE=https://dydd-online-school-sandbox-2.vercel.app`. Actual native mouse/touch, modal Close/Escape/focus/Tab, stable question IDs, fixture answers, no overflow and runtime errors.
 - Commit with John's established author; push only Sandbox2 branch, then `node scripts/deploy-sandbox2.mjs`. Never use deploy-sandbox.mjs.
 - Output/evidence folder: workspace `outputs/sandbox2-care-niche-headers-dec11/`. Chromium emulation, not physical Safari; intercepted fixtures do not establish actual signed-in database-save behavior. Existing persistence code is unchanged.
+
+## Published result
+
+Application `b90995fd3290ddac0a88f48acdfd4ccc3af56b43`; READY deployment `dpl_5ZCRkxp8rArYrRcdGUYafKUL8ABg`. Canonical Sandbox2 alias verified with exact application SHA and project, protected original/live/owner targets unchanged.
+
+Accepted hosted matrices cover all55 sections at1280/390/320 (165 unique cases /150 workbook-guide cases), plus8 critical1920/768 cases and12 bounded exact-width repeats. Every viewport has175 rendered controls,161 distinct answer keys. The7 existing shared working-declaration controls must be included in rendered-key assertions; do not remove them or misreport20 Pathfinder piece fields as the whole visible field inventory. No existing draft logic was changed and no future ordered-document builder was implemented.
+
+`ACCEPTED-1280.json`, `ACCEPTED-390.json`, `ACCEPTED-320.json` and `FINAL-QA.json` describe accepted composite evidence. Original raw runs are retained: two mobile screenshot protocol timeouts and a diagnostic viewport perturbation were recovered through exact remaining-section runs and four-section/three-width clean repeats. A prior key assertion omitted the existing working draft; the final ten Niche sections were repeated at all3 widths with that unchanged field included. When attaching diagnostically to an owned Puppeteer browser, set `defaultViewport:null`; default connect behavior can change emulation. No unresolved product issue remains from those harness incidents.
+
+Final139-route build/types,4 current contracts and18 isolated actual-component save/retry boundary cases pass;27 whole authored/data/catalog/persistence/API files match baseline99fbf6e. All runtime-error lists empty; no actual learner writes. Six actual hosted screenshots personally inspected. Physical Safari and actual learner DB-save behavior are not claimed.

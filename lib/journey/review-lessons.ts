@@ -9,7 +9,7 @@ type Draft = {
   lessonBody: JourneyLessonBlock[]; careIntro: string; careTitle?: string;
   care: {stage: CareStep; explanation: string; prompt: string; questionId?: string}[];
   prayer: string; nextStep: string; sources: string[];
-  activityRemoved?: boolean; authoredActivity?: boolean; pathfinderIntro?: string;
+  activityRemoved?: boolean; authoredActivity?: boolean; pathfinderIntro?: string; pathfinderIntroBlocks?: ({type: "paragraph"; text: string} | {type: "list"; items: string[]})[];
 };
 type Legacy = {type: string; prompts: JourneyPrompt[]; module: string; sourceRow: number};
 export type JourneyReviewLesson = Draft & {

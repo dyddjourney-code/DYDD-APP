@@ -1,0 +1,76 @@
+{
+  "fetchedAt": "2026-12-11",
+  "headers": [
+    "Module",
+    "Section",
+    "Lesson",
+    "Lesson Title",
+    "Lesson Focus",
+    "Content",
+    "Image URL",
+    "CARE",
+    "chnaged on Dec 11"
+  ],
+  "rows": [
+    {
+      "sourceRow": 48,
+      "stableSlug": "desire-identity-and-desire-51",
+      "title": "Identity & Desire",
+      "teachingSource": "As you uncover who you are in Christ, you begin to see how God has uniquely equipped you with longings that align with His purpose. These desires are not random for they reflect the unique design God placed within you, revealing His heart and intention for your life. Understanding this connection between desire and identity helps us recognize that our passions are more than fleeting feelings; they are often clues to the specific calling God has placed on our lives. When we explore the relationship between desire and identity, we discover how our passions flow from who God created us to be. As believers, our identity is rooted in Christ, and our desires often reflect His image in us.\n\r\nKing David’s story is a beautiful example of how identity and desire intertwine. From his early days as a shepherd, David’s identity was shaped by a deep trust in God and a passion for worship. Even before he became king, David’s desire to glorify God was evident. His psalms reveal the heart of a man consumed with love for the Lord. In the Psalm 27:4, he records, “One thing I ask from the Lord, this only do I seek: that I may dwell in the house of the Lord all the days of my life, to gaze on the beauty of the Lord and to seek him in his temple.” \n\r\nDavid’s identity as a worshiper laid the foundation for his passions, while his desire to bring glory to God fueled his courage, like when he faced Goliath (1 Samuel 17). His courage wasn’t rooted in his own strength but in his identity as a servant of God. David’s example shows us that our desires often stem from who we are at our core. His identity as a worshiper led to a passion for leading others into God’s presence. For us, reflecting on our identity in Christ helps us uncover desires that align with His plans. What are the passions that naturally flow from your God-given identity? How might they reveal the calling He has for you?\r\n",
+      "careSource": "",
+      "notes": "New content for the lesson\nremove the section: Ask what the desire is promising you\nRemove the CARE section",
+      "removedSection": "Ask what the desire is promising you",
+      "activeKeys": []
+    },
+    {
+      "sourceRow": 49,
+      "stableSlug": "desire-expertise-and-desire-52",
+      "title": "Expertise & Desire",
+      "teachingSource": "",
+      "careSource": "",
+      "notes": "remove teh section: Choose the next level of readiness\nremove the CARE section",
+      "removedSection": "Choose the next level of readiness",
+      "activeKeys": []
+    },
+    {
+      "sourceRow": 50,
+      "stableSlug": "desire-story-and-desire-53",
+      "title": "Story & Desire",
+      "teachingSource": "",
+      "careSource": "",
+      "notes": "remove the section: Distinguish compassion from compulsion\nremove the CARE section",
+      "removedSection": "Distinguish compassion from compulsion",
+      "activeKeys": []
+    },
+    {
+      "sourceRow": 51,
+      "stableSlug": "desire-precious-vs-worthless-54",
+      "title": "Precious vs. Worthless",
+      "teachingSource": "",
+      "careSource": "",
+      "notes": "remove the section: Examine a desire without despising yourself\nremove teh CARE section",
+      "removedSection": "Examine a desire without despising yourself",
+      "activeKeys": []
+    },
+    {
+      "sourceRow": 52,
+      "stableSlug": "desire-niche-preparation-desire-55",
+      "title": "Niche Preparation: Desire",
+      "teachingSource": "",
+      "careSource": "Take time to listen to consider what breaks your heart, stirs your compassion, or ignites your passion. Reflect on the people, causes, or needs that consistently draw your attention. What burdens you can’t seem to shake. What situations make you say, “Someone has to do something.” Write down the themes, emotions, and callings that surface.\nYou might write reflections such as:\n●\t“I long to see young women know their worth in Christ.”\n●\t“I feel called to bring healing and hope to broken families.”\n●\t“I desire to create environments where people can grow spiritually and feel safe.”\n\nImpassioned by…\n",
+      "notes": "remove the section: Write the line and test its usefulness\nNew Niche text in CARE block",
+      "removedSection": "Write the line and test its usefulness",
+      "activeKeys": [
+        "desire-declaration"
+      ]
+    }
+  ],
+  "polish": {
+    "In the Psalm 27:4": "In Psalm 27:4",
+    "listen to consider": "listen and consider",
+    "What burdens you can’t seem to shake.": "What burdens can’t you seem to shake?",
+    "What situations make you say, “Someone has to do something.”": "What situations make you say, “Someone has to do something”?"
+  },
+  "richLinks": [],
+  "cellNotes": []
+}

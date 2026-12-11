@@ -1161,32 +1161,16 @@
   },
   "desire-identity-and-desire-51": {
     "title": "Identity & Desire",
-    "focus": [
-      "Belonging before striving",
-      "Identity and motivation",
-      "Desires held under grace"
-    ],
-    "lessonMainIdea": "Belonging to Christ frees you to pursue good desires without using success, approval, or a reflection label to establish your worth.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
-        "type": "heading",
-        "text": "Let belonging lead desire"
+        "type": "paragraph",
+        "text": "As you uncover who you are in Christ, you begin to see how God has uniquely equipped you with longings that align with His purpose. These desires are not random for they reflect the unique design God placed within you, revealing His heart and intention for your life. Understanding this connection between desire and identity helps us recognize that our passions are more than fleeting feelings; they are often clues to the specific calling God has placed on our lives. When we explore the relationship between desire and identity, we discover how our passions flow from who God created us to be. As believers, our identity is rooted in Christ, and our desires often reflect His image in us."
       },
       {
         "type": "paragraph",
-        "text": "Identity comes before desire because belonging changes the reason you act. If you believe you must prove your value, even a good goal can become a burden. Serving may turn into a way of earning affection. Excellence may become a defense against shame. Leadership may become a way of making sure no one overlooks you. The activity can look fruitful while the heart grows increasingly tired."
-      },
-      {
-        "type": "paragraph",
-        "text": "In Christ, your worth is not waiting at the end of a successful project. You are already loved and received by grace. This does not make effort unimportant. It changes effort from a plea for acceptance into a response to love. You can work carefully, welcome feedback, and admit a limitation without treating every outcome as a verdict about who you are."
-      },
-      {
-        "type": "paragraph",
-        "text": "David helps us explore the connection between identity and desire. David’s psalms reveal a longing for God’s presence, and his early courage is expressed through trust in the Lord. Psalm 27:4 gives voice to a desire centered on communion with God rather than public status. This is a direction for the heart, not a claim that David’s every desire was holy."
-      },
-      {
-        "type": "paragraph",
-        "text": "David’s wider story also warns against treating a meaningful calling as permission to follow every impulse. Belonging to God does not remove the need for repentance, accountability, or discernment. Identity provides a secure foundation from which to examine desire honestly. It does not exempt anyone from the moral consequences of their choices."
+        "text": "King David’s story is a beautiful example of how identity and desire intertwine. From his early days as a shepherd, David’s identity was shaped by a deep trust in God and a passion for worship. Even before he became king, David’s desire to glorify God was evident. His psalms reveal the heart of a man consumed with love for the Lord. In Psalm 27:4, he records:"
       },
       {
         "type": "scripture",
@@ -1194,64 +1178,24 @@
         "reference": "Psalm 27:4"
       },
       {
-        "type": "heading",
-        "text": "Ask what the desire is promising you"
-      },
-      {
         "type": "paragraph",
-        "text": "Choose a desire you care about and finish this sentence privately: “If this happens, then I will finally feel…” You may write useful, safe, admired, included, or free from criticism. The answer does not make the desire wrong, but it helps identify the weight you have placed on it. No project or relationship can safely carry the full burden of establishing your worth."
-      },
-      {
-        "type": "paragraph",
-        "text": "Now describe the same desire from the foundation of belonging to Christ. Instead of needing to become indispensable, you may want to offer a reliable skill. Instead of needing universal approval, you may want to speak truth kindly. Instead of needing an impressive role, you may want to help a particular person. The goal becomes clearer when it is no longer required to save your identity."
-      },
-      {
-        "type": "paragraph",
-        "text": "Use your reflection language modestly. A pattern may suggest a natural way of contributing, but it cannot dictate what you are allowed to care about. Ask whether the desire helps you love God and people in your actual circumstances. Then take one step that expresses the desire without demanding a particular response. You can receive joy in service while leaving your worth securely in Christ."
-      },
-      {
-        "type": "paragraph",
-        "text": "Notice how you respond when someone else succeeds in an area you care about. Their contribution does not reduce your place in Christ. Gratitude for their good work can loosen comparison and help you recognize opportunities to cooperate rather than compete."
+        "text": "David’s identity as a worshiper laid the foundation for his passions, while his desire to bring glory to God fueled his courage, like when he faced Goliath (1 Samuel 17). His courage wasn’t rooted in his own strength but in his identity as a servant of God. David’s example shows us that our desires often stem from who we are at our core. His identity as a worshiper led to a passion for leading others into God’s presence. For us, reflecting on our identity in Christ helps us uncover desires that align with His plans. What are the passions that naturally flow from your God-given identity? How might they reveal the calling He has for you?"
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Notice the relationship between a desire and a need for validation.",
-        "prompt": "What are you hoping a particular achievement, role, or relationship will prove about you?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Rewrite the desire from secure belonging.",
-        "prompt": "How would you state this desire if your worth in Christ did not need to be earned?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Test the direction, not just the intensity.",
-        "prompt": "Does pursuing this desire help you love and obey, or make you more dependent on approval and control?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Choose an expression free from performance.",
-        "prompt": "What useful, perhaps unseen, step could you take without needing recognition?"
-      }
-    ],
-    "prayer": "Jesus, thank You that I belong to You before I achieve anything. Free my desires from the need to prove my worth. Teach me to pursue what is good with gratitude, accountability, and love. Amen.",
-    "nextStep": "Rewrite one desire from the foundation of belonging, then choose one non-performative action.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Identity and Desire",
       "lib/journey/dydd-journey.ts — Desire; Pulling It All Together"
-    ]
+    ],
+    "activityRemoved": true
   },
   "desire-expertise-and-desire-52": {
     "title": "Expertise & Desire",
-    "focus": [
-      "Talent to expertise",
-      "Desire and responsible service",
-      "Changing seasons"
-    ],
-    "lessonMainIdea": "Desire supplies direction and energy, while developing expertise helps you serve responsibly; both can be reshaped in new seasons.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
@@ -1277,66 +1221,22 @@
         "type": "scripture",
         "text": "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace in its various forms.",
         "reference": "1 Peter 4:10"
-      },
-      {
-        "type": "heading",
-        "text": "Choose the next level of readiness"
-      },
-      {
-        "type": "paragraph",
-        "text": "List one desire beside one relevant ability. Describe your current level honestly: beginning, capable with support, reliably competent, or seasoned. These are working descriptions, not ranks of personal worth. Then ask what the next responsible step would require. You may need practice, supervision, a course, a mentor, or permission to begin with a limited task."
-      },
-      {
-        "type": "paragraph",
-        "text": "If the desire involves vulnerable people, do not confuse compassion with qualification. You can offer presence or practical help while referring specialized needs to trained professionals. Humility protects others and gives you a healthier path for growth. A clear boundary can be an expression of love rather than evidence that your desire is too small."
-      },
-      {
-        "type": "paragraph",
-        "text": "Finally, examine your current season. Time, health, finances, and family responsibilities influence the form your contribution can take. A retired professional might mentor someone rather than restart a career. A busy caregiver might offer a brief skill rather than lead a program. Choose a development plan with a realistic next action and review date. God can work through growing expertise without making you responsible for every need that moves your heart."
-      },
-      {
-        "type": "paragraph",
-        "text": "Do not overlook a skill simply because it feels easy or familiar to you. Ask someone who has benefited from it to describe what was helpful. Specific feedback may reveal a useful competency without requiring you to call yourself an expert before you are ready."
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Connect one recurring desire with an actual ability.",
-        "prompt": "What do you want to help with, and what relevant skill can you honestly offer now?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Identify your next responsible learning step.",
-        "prompt": "What practice, supervision, training, or limited task would move you toward readiness?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Consider fit and limits in your current season.",
-        "prompt": "Where are your abilities useful but your capacity, interest, or responsibilities asking for a different form?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Seek feedback from people who know the work.",
-        "prompt": "Who could help you test both your skill level and the usefulness of your proposed contribution?"
-      }
-    ],
-    "prayer": "Father, thank You for abilities already developed and desires still unfolding. Give me humility to learn, courage to begin appropriately, and wisdom to serve within my capacity. Help me grow for the good of others. Amen.",
-    "nextStep": "Pair one desire with one ability and schedule the next responsible development step.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Expertise and Desire; changing seasons and deferred dreams",
       "DYDD__Books__Leaders__Playbook.docx.txt — Session 3 — Expertise; Session 5 — Desire"
-    ]
+    ],
+    "activityRemoved": true
   },
   "desire-story-and-desire-53": {
     "title": "Story & Desire",
-    "focus": [
-      "Origins of longing",
-      "Changing dreams",
-      "Compassion without compulsion"
-    ],
-    "lessonMainIdea": "Your story can help explain how desires developed, while Christ gives you freedom to examine, refine, or release them.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
@@ -1362,66 +1262,22 @@
         "type": "scripture",
         "text": "You intended to harm me, but God intended it for good to accomplish what is now being done, the saving of many lives.",
         "reference": "Genesis 50:20"
-      },
-      {
-        "type": "heading",
-        "text": "Distinguish compassion from compulsion"
-      },
-      {
-        "type": "paragraph",
-        "text": "Choose one recurring desire and place three moments beside it: an early influence, a later experience, and what you notice now. Name how the desire changed. Did it become more specific, more generous, more urgent, or less life-giving? Try to describe the movement without rushing to approve or condemn it. History explains something; it does not automatically justify every response."
-      },
-      {
-        "type": "paragraph",
-        "text": "Ask what pursuing the desire produces in you and others. Compassion can listen and respect another person’s agency. Compulsion may insist on rescuing, demand gratitude, or feel unable to stop. If an experience makes a situation intensely personal, support and boundaries may help you serve more freely. You can care deeply without making another person’s outcome your responsibility."
-      },
-      {
-        "type": "paragraph",
-        "text": "Bring the desire alongside identity and expertise. Does it fit who you are becoming in Christ? What can you actually offer? What would the people concerned say they need? Consider a modest experiment that lets you learn from service rather than act out an old script. Your past can inform your compassion while the Spirit teaches you a new and freer way of loving today."
-      },
-      {
-        "type": "paragraph",
-        "text": "Let the people you hope to help have a story different from yours. Similar circumstances do not produce identical needs. Ask what support would be welcome, believe the answer, and remain willing to offer a different kind of help than you first imagined."
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Trace a desire through actual moments.",
-        "prompt": "Which early influence and later experience helped shape a desire you carry now?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Describe the direction of change.",
-        "prompt": "How has this desire matured, narrowed, intensified, or changed form over time?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Distinguish willing care from pressure to repair the past.",
-        "prompt": "Does pursuing this desire leave room for boundaries, listening, and another person’s choices?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Test the present contribution instead of repeating an old script.",
-        "prompt": "What small service experiment fits your present identity, abilities, and capacity?"
-      }
-    ],
-    "prayer": "Redeeming God, thank You for meeting me across changing seasons. Help me understand where my longings come from without being ruled by the past. Refine my compassion and lead me toward free, truthful service. Amen.",
-    "nextStep": "Map one desire across three moments and identify one present-day service experiment.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Story and Desire; Joseph’s story",
       "DYDD__Books__Leaders__Playbook.docx.txt — Session 5 — Desire; desires considered alongside the other elements of design"
-    ]
+    ],
+    "activityRemoved": true
   },
   "desire-precious-vs-worthless-54": {
     "title": "Precious vs. Worthless",
-    "focus": [
-      "Jeremiah’s lament",
-      "Worthy words",
-      "Discernment of value"
-    ],
-    "lessonMainIdea": "Separate what is precious from what is worthless by bringing motives and words before God without treating grief or people as disposable.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
@@ -1447,67 +1303,23 @@
         "type": "scripture",
         "text": "If you utter worthy, not worthless, words, you will be my spokesman.",
         "reference": "Jeremiah 15:19b"
-      },
-      {
-        "type": "heading",
-        "text": "Examine a desire without despising yourself"
-      },
-      {
-        "type": "paragraph",
-        "text": "Choose one desire, complaint, or decision that has become tangled. Make three columns in your notes: what is precious here, what needs refining, and what should be released. Precious may include a concern for justice, a longing for healthy connection, or a wish to steward a skill. Refining may involve tone, timing, expectations, or the need for support. Releasing may mean abandoning revenge, dishonesty, or a demand to control another person."
-      },
-      {
-        "type": "paragraph",
-        "text": "Test your distinctions against Scripture and the character of Jesus, not simply against comfort or efficiency. Some precious commitments are costly. Some apparently useful shortcuts damage trust. A wise companion can help you notice where you have confused being hurt with being entitled to hurt others, or confused having limits with being unfaithful."
-      },
-      {
-        "type": "paragraph",
-        "text": "Now choose one worthy sentence and one matching action. You might say, “What happened was wrong, and I will seek accountable help rather than retaliate.” Or, “This need matters, and I will offer what I can without promising everything.” Such language does not deny grief. It gives grief a truthful direction. The aim is a heart increasingly able to value what God values and a response that protects love from being distorted by disappointment."
-      },
-      {
-        "type": "paragraph",
-        "text": "If you cannot yet distinguish the columns clearly, write a question instead of forcing a verdict. “Is this rest or avoidance?” may deserve conversation and observation over time. Patient discernment is more useful than using strong spiritual language to rush an uncertain conclusion."
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Bring an unresolved longing or complaint into honest prayer.",
-        "prompt": "What desire or disappointment feels difficult to evaluate right now?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Distinguish value, refinement, and release.",
-        "prompt": "What is precious, what needs refining, and what should be released in this situation?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Check the standards you used.",
-        "prompt": "Are your conclusions guided by Scripture and love, or mainly by comfort, resentment, or approval?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Translate discernment into a worthy response.",
-        "prompt": "What sentence and action would preserve what is good without passing harm along?"
-      }
-    ],
-    "prayer": "Lord, receive my honest grief and examine my heart. Help me cherish what is precious, refine what is mixed, and release what harms. Restore my words and actions to truth, mercy, and faithful love. Amen.",
-    "nextStep": "Complete the three-column discernment exercise and practice one worthy sentence with a matching action.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Jeremiah 15:15–19 discussion in Story and Desire",
       "Workshops__Slides__DYDD__Class__2-26.pptx.txt — slides 102–103, Precious & Worthless; The Story of Jeremiah",
       "lib/journey/dydd-course-outline.ts — Desire; Precious vs. Worthless"
-    ]
+    ],
+    "activityRemoved": true
   },
   "desire-niche-preparation-desire-55": {
     "title": "Niche Preparation: Desire",
-    "focus": [
-      "Impassioned by…",
-      "Integration and evidence",
-      "A bounded service experiment"
-    ],
-    "lessonMainIdea": "Write an evidence-based “Impassioned by…” line that names a recurring concern and connects it with a wise, testable contribution.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
@@ -1533,58 +1345,37 @@
         "type": "scripture",
         "text": "For it is God who works in you to will and to act in order to fulfill his good purpose.",
         "reference": "Philippians 2:13"
-      },
-      {
-        "type": "heading",
-        "text": "Write the line and test its usefulness"
-      },
-      {
-        "type": "paragraph",
-        "text": "Draft one sentence beginning “Impassioned by…” and name both a concern and the good you hope to support. For example: “Impassioned by helping newcomers find belonging and practical guidance in unfamiliar places.” This is an illustration for structure, not an identity to adopt. Replace broad phrases like “changing lives” with language specific enough that a companion could imagine an appropriate next step."
-      },
-      {
-        "type": "paragraph",
-        "text": "Read the line through four checks. Does it agree with Scripture? Does it move toward someone else’s good rather than mainly toward recognition? Does it fit what you can responsibly offer in this season? Are you willing to listen and revise when those you hope to serve describe a different need? Remove any claim that makes you responsible for rescuing everyone."
-      },
-      {
-        "type": "paragraph",
-        "text": "Ask one trusted person what evidence they see for the line and what might be missing. Then design a bounded experiment: whom you will serve, what you will do, how much time you will offer, and when you will review it. Afterward, record what helped, what drained you, what the recipient actually needed, and what you learned. Carry the revised line into the Niche Declaration alongside “Coming from…” rather than treating either sentence as finished. Clarity grows through faithful participation."
-      },
-      {
-        "type": "paragraph",
-        "text": "When you review the experiment, ask the recipient or team what was genuinely useful. Your sense of energy matters, but it is not the only evidence. A useful declaration serves real people and remains open to correction as relationships and responsibilities develop."
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Gather recurring concerns and supporting evidence.",
-        "prompt": "What desire appears repeatedly, and how do identity, expertise, and story each support or qualify it?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Produce the declaration line itself.",
-        "prompt": "What is your specific “Impassioned by…” sentence, naming the people or need and the good you hope to support?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Test the line against Scripture, service, and capacity.",
-        "prompt": "What wording needs refining so the line is truthful, other-focused, and realistic for this season?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Design a bounded experiment and review.",
-        "prompt": "Whom will you serve, what will you do, what limit will you set, and when will you ask for feedback?"
-      }
-    ],
-    "prayer": "Father, thank You for shaping both desire and action. Give me clear, humble words for what moves my heart, and lead me into service that listens and learns. Keep my developing purpose anchored in Your love. Amen.",
-    "nextStep": "Write your “Impassioned by…” line and schedule one bounded service experiment with a review date.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Pulling It All Together: Identity→Expertise→Story→Desire; Niche Declaration Preparation: Desire",
       "Workshops__Slides__DYDD__Class__2-26.pptx.txt — slides 104 and 136, Impassioned by and Niche (Desire/Heartbeat)",
       "lib/journey/dydd-journey.ts — Desire; Pulling It All Together; Niche preparation",
       "DYDD__Books__Leaders__Playbook.docx.txt — Session 5 — Desire"
-    ]
+    ],
+    "pathfinderIntro": "Take time to listen and consider what breaks your heart, stirs your compassion, or ignites your passion. Reflect on the people, causes, or needs that consistently draw your attention. What burdens can’t you seem to shake? What situations make you say, “Someone has to do something”? Write down the themes, emotions, and callings that surface.",
+    "pathfinderIntroBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Take time to listen and consider what breaks your heart, stirs your compassion, or ignites your passion. Reflect on the people, causes, or needs that consistently draw your attention. What burdens can’t you seem to shake? What situations make you say, “Someone has to do something”? Write down the themes, emotions, and callings that surface."
+      },
+      {
+        "type": "paragraph",
+        "text": "You might write reflections such as:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "“I long to see young women know their worth in Christ.”",
+          "“I feel called to bring healing and hope to broken families.”",
+          "“I desire to create environments where people can grow spiritually and feel safe.”"
+        ]
+      }
+    ],
+    "careTitle": "Impassioned by…"
   }
 }

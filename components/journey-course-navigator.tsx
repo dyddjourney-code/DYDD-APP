@@ -637,7 +637,7 @@ export function JourneyCourseNavigator({
                         : "Workbook CARE reflection"}
                   </p>
                   <h3>{workbookExperience.title}</h3>
-                  <p>{workbookExperience.purpose.replace("Preserve this Pathfinder line so it can be pulled into the final niche builder.", "Preserve this Pathfinder line as a working piece of your niche declaration.")}</p>
+                  {reviewLesson?.pathfinderIntroBlocks ? <div className="journey-authored-pathfinder-intro">{reviewLesson.pathfinderIntroBlocks.map((block, index) => block.type === "list" ? <ul key={index}>{block.items?.map(item => <li key={item}>{item}</li>)}</ul> : <p key={index}>{block.text}</p>)}</div> : <p>{workbookExperience.purpose.replace("Preserve this Pathfinder line so it can be pulled into the final niche builder.", "Preserve this Pathfinder line as a working piece of your niche declaration.")}</p>}
                   {workbookExperience.sourceRef ? (
                     <span>{learnerReference(workbookExperience.sourceRef)}</span>
                   ) : null}

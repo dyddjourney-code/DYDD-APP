@@ -259,8 +259,8 @@ export function getWorkbookExperience(
   if (unit.type === "pathfinder") {
     if (review?.pathfinderIntro) {
       const original = defaultPathfinderExperience(unit);
-      const prompts = dyddJourney.stages.find(s => s.slug === "story")!.pathfinder!.prompts;
-      return {...original, title: "Coming From…", purpose: review.pathfinderIntro, prompts};
+      const prompts = dyddJourney.stages.find(s => s.slug === stageSlug)!.pathfinder!.prompts;
+      return {...original, title: review.careTitle ?? "Coming From…", purpose: review.pathfinderIntro, prompts};
     }
     if (unit.row === 24) return { ...defaultPathfinderExperience(unit), title: "Niche Pathfinder", purpose: "", prompts: identityPathfinderPrompts };
     if (module.slug === "niche" && laterPathfinderIds[unit.slug]) {

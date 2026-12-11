@@ -50,6 +50,7 @@ for(const width of (process.env.CARE_WIDTHS||'1920,1280,768,390,320').split(',')
   await p.$eval('.journey-active-lesson',e=>e.scrollIntoView({block:'start',behavior:'instant'}));await shot(width+'-'+item.unit.slug+'-lesson');
   await explorer.screenshot({path:out+'/'+width+'-'+item.unit.slug+'-teaching.jpg',type:'jpeg',quality:90});
   if(exp)await(await p.$('.journey-active-workbook')).screenshot({path:out+'/'+width+'-'+item.unit.slug+'-care.jpg',type:'jpeg',quality:90});
+  if(exp&&width===320){const skip=await p.$eval('.forest-skip',e=>({top:getComputedStyle(e).top,bottom:e.getBoundingClientRect().bottom,focused:e.matches(':focus')}));assert(skip.bottom<0&&!skip.focused,'Existing skip link is outside actual viewport');report.narrowViewport={skip,elementCaptureArtifact:true};await p.$eval('.journey-active-workbook',e=>e.scrollIntoView({block:'start',behavior:'instant'}));await shot('320-actual-viewport-care');}
   const metrics=await explorer.evaluate(e=>({teachingWidth:e.getBoundingClientRect().width,scrollWidth:document.documentElement.scrollWidth,innerWidth,scriptures:e.querySelectorAll('blockquote').length}));
   report.results.push({width,slug:item.unit.slug,fields:ids,images,metrics,status:'PASS'});save();console.log('PASS',width,item.unit.slug);
  }

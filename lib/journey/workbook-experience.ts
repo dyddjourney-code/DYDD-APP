@@ -232,8 +232,8 @@ export function getWorkbookExperience(
   const review = journeyReviewLessons[unit.slug];
   if (review?.kind === "teaching") return null;
   if (review?.kind === "care") return {
-    kind: "care", title: review.title, purpose: review.careIntro,
-    care: Object.fromEntries(review.care.map(item => [item.stage, item.explanation])) as JourneyCarePerspective,
+    kind: "care", title: review.careTitle ?? review.title, purpose: review.careIntro,
+    care: Object.fromEntries(review.care.map(item => [item.stage, review.care.find(first => first.stage === item.stage)!.explanation])) as JourneyCarePerspective,
     prompts: review.prompts,
   };
   const expertise = expertiseLessons[unit.slug];

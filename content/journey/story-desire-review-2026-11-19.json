@@ -877,36 +877,48 @@
         "type": "desire-explorer"
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
+    "careIntro": "Every person reflects the heart of God in a unique way. Our words, thoughts, actions, and affections flow from the desires rooted deep within us, the place Scripture calls the heart. The four reflections of DesignID (Architect, Artisan, Shepherd, and Steward) reveal how that heart expresses itself in different forms of holy desire. Each one mirrors a distinct way God designed us to speak, think, live, and love in alignment with His purposes.\n\nUse the interactive DesignID Reflections Matrix to consider why you say, think, live, and love the way you do.",
     "care": [
       {
         "stage": "connect",
-        "explanation": "Start with a recurring concern that appears in ordinary life.",
-        "prompt": "What desire regularly influences what you notice, talk about, or make time for?"
+        "explanation": "For your primary reflection, using the matrix, answer the following questions.",
+        "prompt": "Say: What kinds of words most often flow from my heart?",
+        "questionId": "desire-desire-why-you-say-think-live-and-love-the-way-you-do-48-care-connect"
       },
       {
-        "stage": "act",
-        "explanation": "Personalize the four questions with real examples.",
-        "prompt": "How does that desire shape what you say, think, do, and express in love?"
+        "stage": "connect",
+        "explanation": "",
+        "prompt": "Think: What themes fill my thoughts?",
+        "questionId": "desire-desire-why-you-say-think-live-and-love-the-way-you-do-48-care-connect-think"
+      },
+      {
+        "stage": "connect",
+        "explanation": "",
+        "prompt": "Live: What choices reveal what I value most?",
+        "questionId": "desire-desire-why-you-say-think-live-and-love-the-way-you-do-48-care-connect-live"
+      },
+      {
+        "stage": "connect",
+        "explanation": "",
+        "prompt": "Love: How do I most naturally express love?",
+        "questionId": "desire-desire-why-you-say-think-live-and-love-the-way-you-do-48-care-connect-love"
       },
       {
         "stage": "reflect",
-        "explanation": "Notice healthy desire and pressure-driven desire.",
-        "prompt": "Where does the pattern serve others well, and where does fear, ego, or control distort it?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Choose a renewed expression instead of a new label.",
-        "prompt": "What change in one conversation, thought habit, action, or relationship would better reflect Christ’s love?"
+        "explanation": "",
+        "prompt": "What change in one conversation, thought habit, action, or relationship would better reflect Christ’s love?",
+        "questionId": "desire-desire-why-you-say-think-live-and-love-the-way-you-do-48-care-reflect"
       }
     ],
     "prayer": "Lord, search and renew my heart. Help my words, thoughts, choices, and love become more consistent with Your truth. Shape my desires so that what moves me also becomes a blessing to others. Amen.",
-    "nextStep": "Trace one desire through the four questions and practice one more loving expression.",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; Considering Your Desire as Your Heart; Why I Say/Think/Live/Love",
       "lib/journey/dydd-journey.ts — Desire; The Reflections and the Desires of the Heart",
       "DYDD__Books__Leaders__Playbook.docx.txt — Session 5 — Desire"
-    ]
+    ],
+    "careTitle": "The Reflections and the Desires of the Heart",
+    "authoredActivity": true
   },
   "desire-aligning-desire-with-purpose-49": {
     "title": "Aligning Desire with Purpose",

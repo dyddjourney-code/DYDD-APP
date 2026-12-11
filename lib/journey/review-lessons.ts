@@ -6,8 +6,8 @@ import type { CareStep, JourneyPrompt } from "./dydd-journey";
 
 type Draft = {
   title: string; focus: string[]; lessonMainIdea: string;
-  lessonBody: JourneyLessonBlock[]; careIntro: string;
-  care: {stage: CareStep; explanation: string; prompt: string}[];
+  lessonBody: JourneyLessonBlock[]; careIntro: string; careTitle?: string;
+  care: {stage: CareStep; explanation: string; prompt: string; questionId?: string}[];
   prayer: string; nextStep: string; sources: string[];
   activityRemoved?: boolean; authoredActivity?: boolean; pathfinderIntro?: string;
 };
@@ -26,12 +26,14 @@ export const journeyReviewLessons: Record<string, JourneyReviewLesson> = Object.
     // Pathfinder keeps its exact canonical declaration fields and distinct established rhythm.
     if (kind !== "care") return [slug, {...draft, kind, prompts: legacy.prompts}];
     const used = new Set<string>();
-    const prompts: JourneyPrompt[] = (draft.authoredActivity ? draft.care.filter(c => c.prompt.trim()).map(c => c.stage) : stages).map(stage => {
-      const old = legacy.prompts.find(p => !used.has(p.id) && p.careStep === stage)
+    const activeItems = draft.authoredActivity ? draft.care.filter(c => c.prompt.trim()) : stages.map(stage => draft.care.find(c => c.stage === stage)!);
+    const prompts: JourneyPrompt[] = activeItems.map(item => {
+      const stage = item.stage;
+      const old = item.questionId ? legacy.prompts.find(p => p.id === item.questionId) : legacy.prompts.find(p => !used.has(p.id) && p.careStep === stage)
         ?? (stage === "connect" ? legacy.prompts.find(p => !used.has(p.id) && !p.careStep) : undefined);
       if (old) used.add(old.id);
-      return {id: old?.id ?? slug + "-care-" + stage, careStep: stage,
-        label: draft.care.find(item => item.stage === stage)!.prompt, responseType: "long_text"};
+      return {id: item.questionId ?? old?.id ?? slug + "-care-" + stage, careStep: stage,
+        label: item.prompt, responseType: "long_text"};
     });
     // Ordinary drafts retain additional fields. Explicit source replacements define active fields only;
     // historical keys/answers remain in persisted snapshots and earlier-activity exports.

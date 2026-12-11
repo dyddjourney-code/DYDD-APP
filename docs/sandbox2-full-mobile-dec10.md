@@ -23,3 +23,7 @@ Independent native QA found a real844x390 Field Notes map defect: desktop height
 Short-landscape native regression: `KIT_MAP_ONLY=1 KIT_MAP_WIDTHS=320,375,390,430,844 NOTES_BASE=https://dydd-online-school-sandbox-2.vercel.app NOTES_OUT=<output> node scripts/verify-sandbox2-notes-mobile-dec10.mjs`. It verifies actual legend center hit ownership, Explore/Whole map zoom, full paper capture, native close/reopen for all five trails, writing-only summaries and no document overflow; all browser writes/metadata reads remain isolated. Full lifecycle/Kit/25-return mode remains available without KIT_MAP_ONLY.
 
 Scene harness uses actual visible desktop lettering as the landscape book hit target; mobile excerpts are hidden above700px. Dialog scrolling is driven until the actual content end and compositor readiness, rather than assuming five swipes or window.scrollY identifies an inner scroller. Native touch movement/actual200% zoom evidence is distinct from synthetic-pinch support.
+
+## Map progress contrast
+
+Actual hosted mobile screenshot showed Journey Map completed-count text inheriting light forest muted text (rgb208/211/197) on light paper (rgb244/240/229), despite structural checks passing. Scope an explicit dark-green, fully opaque completion label inside the Map header only. Require measured text/paper contrast>=4.5 at all five widths and actual screenshot inspection. This changes presentation only, never completion counts or gate rules.

@@ -181,7 +181,7 @@
 .mapDialog::backdrop { background: rgb(16 30 23 / 72%); }
 .mapHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 .mapHeader h2 { margin: 0 0 8px; color: #273c30; }
-.mapHeader p { margin: 0; }
+.mapDialog .mapHeader.mapHeader p { margin: 0; color: #41533f !important; opacity: 1 !important; text-shadow: none !important; }
 .mapHeader button { min-height: 44px; padding: 10px 16px; border: 1px solid #65775c; border-radius: 6px; background: #f5f1e6; color: #243b2c; font: inherit; cursor: pointer; }
 .savedReports { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .savedReports a { display: inline-flex; align-items: center; min-height: 44px; color: #294f38; text-decoration: underline; }

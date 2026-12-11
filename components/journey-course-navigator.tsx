@@ -670,7 +670,7 @@ export function JourneyCourseNavigator({
                   {careOrder.filter(stage => workbookExperience.care[stage] || workbookExperience.prompts.some(p => p.careStep === stage)).map(stage => <section className={`journey-care-response-cell ${stage}`} key={stage} data-care-stage={stage}>
                     <h4>{careLabels[stage]}</h4>
                     <div className="journey-care-response-content">{workbookExperience.care[stage] ? <p>{workbookExperience.care[stage]}</p> : null}
-                      {workbookExperience.prompts.filter(p => p.careStep === stage).map(p => <ReflectionAnswer key={p.id} questionId={p.id} />)}
+                      {workbookExperience.prompts.filter(p => p.careStep === stage).map(p => <ReflectionAnswer care key={p.id} questionId={p.id} />)}
                     </div>
                   </section>)}
                 </div>
@@ -690,7 +690,7 @@ export function JourneyCourseNavigator({
                 {workbookExperience.prompts.map((prompt) => (
                   <div key={prompt.id}>
                     {prompt.helper ? <small>{prompt.helper}</small> : null}
-                    <ReflectionAnswer questionId={prompt.id} />
+                    <ReflectionAnswer care questionId={prompt.id} />
                   </div>
                 ))}
               </div>

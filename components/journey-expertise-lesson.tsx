@@ -36,7 +36,7 @@ export function JourneyExpertiseCare({ lesson, reflectionNames }: { lesson: Expe
           return <section className="journey-care-response-cell reflect" key={item.questionId}>
             <h5 id={`${item.questionId}-label`}>{item.title} — {name || "Not available in your saved report"}</h5>
             {!name ? <p role="status">Your {item.title.toLowerCase()} reflection will appear when your saved DesignID report is connected to this account.</p> : null}
-            <div role="group" aria-labelledby={`${item.questionId}-label`} aria-describedby="identity-expertise-reflect-prompt"><ReflectionAnswer questionId={item.questionId} showQuestion={false} /></div>
+            <div role="group" aria-labelledby={`${item.questionId}-label`} aria-describedby="identity-expertise-reflect-prompt"><ReflectionAnswer care questionId={item.questionId} showQuestion={false} /></div>
           </section>;
         })}</div>
       </section>
@@ -44,7 +44,7 @@ export function JourneyExpertiseCare({ lesson, reflectionNames }: { lesson: Expe
       <h4>{item.title}</h4><div className="journey-care-response-content">
         {item.explanation ? <AuthoredCopy text={item.explanation} /> : null}
         <div className="journey-expertise-prompt" id={`${item.questionId}-prompt`}><AuthoredCopy text={item.prompt} /></div>
-        <div role="group" aria-labelledby={`${item.questionId}-prompt`}><ReflectionAnswer questionId={item.questionId} showQuestion={false} /></div>
+        <div role="group" aria-labelledby={`${item.questionId}-prompt`}><ReflectionAnswer care questionId={item.questionId} showQuestion={false} /></div>
       </div>
     </section>)}</div>}
     {lesson.prayer ? <aside className="journey-who-whose-prayer"><h4>Prayer</h4><AuthoredCopy text={lesson.prayer} /></aside> : null}

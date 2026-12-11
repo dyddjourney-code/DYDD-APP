@@ -16,7 +16,7 @@ export function JourneyReviewCare({lesson}: {lesson: JourneyReviewLesson}) {
         <p>{lesson.care.find(item => item.stage === stage)?.explanation}</p>
         {lesson.prompts.filter(p => p.careStep === stage).map(prompt => <div key={prompt.id}>
           <p className="journey-review-prompt" id={prompt.id + "-prompt"}>{prompt.label}</p>
-          <div role="group" aria-labelledby={prompt.id + "-prompt"}><ReflectionAnswer questionId={prompt.id} showQuestion={false} /></div>
+          <div role="group" aria-labelledby={prompt.id + "-prompt"}><ReflectionAnswer care questionId={prompt.id} showQuestion={false} /></div>
         </div>)}
       </div>
     </section>)}</div>

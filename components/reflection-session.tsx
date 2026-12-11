@@ -741,11 +741,13 @@ export function ReflectionAnswer({
   showQuestion = true,
   reading = false,
   entryPoint = false,
+  care = false,
 }: {
   questionId: string;
   showQuestion?: boolean;
   reading?: boolean;
   entryPoint?: boolean;
+  care?: boolean;
 }) {
   const inputId = useId();
   const [editingHere, setEditingHere] = useState(false);
@@ -801,9 +803,9 @@ export function ReflectionAnswer({
         </>
       ) : (
         <>
-          {s.data.preview ? <small>Review only · Not saved. Reloading or leaving this course clears your writing.</small> : s.automatic ? <small>Saved when you complete or leave this lesson. You can edit again when you return.</small> : null}
+          {s.data.preview ? <small>Review only · Not saved. Reloading or leaving this course clears your writing.</small> : s.automatic && !care ? <small>Saved when you complete or leave this lesson. You can edit again when you return.</small> : null}
           <label htmlFor={inputId}>
-            Your reflection
+            <span className={care ? "journey-care-answer-label" : undefined}>Your reflection</span>
             <textarea
               id={inputId}
               value={value}
@@ -813,7 +815,7 @@ export function ReflectionAnswer({
               onChange={(e) => s.setDraft(q.id, e.target.value)}
               placeholder={
                 s.round
-                  ? "Write what you want to remember…"
+                  ? care ? "Your reflection…" : "Write what you want to remember…"
                   : s.automatic ? "Your workbook is opening…" : "Begin a reflection round above to write here."
               }
             />

@@ -22063,3 +22063,34 @@ body:has(.mobile-nav-drawer[open]) { overflow: hidden; }
 /* Journey Lens: authentic saved-score ring stays available without chart hosting. */
 .journey-designid-donut svg[data-saved-designid-doughnut]{display:block;width:min(100%,300px);height:auto;margin:0 auto 14px;overflow:visible}
 .journey-designid-capacities dd small{font-weight:400;font-size:.8em}
+
+/* CARE help stays with the shared workbook, outside its authored questions. */
+.journey-active-workbook:has(> .journey-care-help) { position: relative; }
+.journey-active-workbook:has(> .journey-care-help) > .journey-care-heading { padding-right: 44px; }
+.journey-care-help {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; border-radius: 50%;
+  border: 1px solid #788b70; color: #29462d; background: #fffef9;
+  font: 700 1rem/1 sans-serif; cursor: pointer;
+}
+.journey-care-help:hover { background: #e6eedf; }
+.journey-care-help:focus-visible, .journey-care-help-dialog button:focus-visible { outline: 3px solid #29462d; outline-offset: 3px; }
+.journey-care-answer-label {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+html:has(.journey-care-help-dialog[open]) { overflow: hidden; }
+.journey-care-help-dialog {
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+  width: min(540px, calc(100% - 24px)); max-width: none;
+  max-height: calc(100dvh - 32px); padding: 24px;
+  overflow: auto; overscroll-behavior: contain; border: 1px solid #788b70;
+  border-radius: 12px; background: #fffef9; color: #29402d;
+  box-shadow: 0 16px 60px #162a2040;
+}
+.journey-care-help-dialog::backdrop { background: #14231999; }
+.journey-care-help-dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.journey-care-help-dialog .journey-care-help-dialog-heading h2 { margin: 0; font-size: 1.35rem; line-height: 1.3; color: #29402d; }
+.journey-care-help-dialog-heading button { flex: 0 0 auto; min-width: 64px; white-space: nowrap; min-height: 44px; padding: 8px 12px; border: 1px solid #788b70; border-radius: 6px; background: #f0f4e9; color: #29402d; cursor: pointer; }
+.journey-active-workbook .journey-care-help-dialog p { margin: 16px 0 0; max-width: none; font-size: 1rem; line-height: 1.65; color: #40503e; }
+@media (max-width: 480px) { .journey-care-help-dialog { padding: 18px; } }

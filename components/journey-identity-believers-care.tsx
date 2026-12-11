@@ -12,7 +12,7 @@ export function JourneyIdentityBelieversCare() {
         <h4>{item.title}</h4>
         <div className="journey-care-response-content">
           {item.explanation ? <p>{item.explanation}</p> : null}
-          <ReflectionAnswer questionId={item.questionId} />
+          <ReflectionAnswer care questionId={item.questionId} />
         </div>
       </section>)}
     </div>

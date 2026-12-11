@@ -18,3 +18,17 @@ Checks:
 - Hosted repeat adds `CARE_BASE=https://dydd-online-school-sandbox-2.vercel.app` to both browser commands. Chromium mobile emulation, not physical Safari. No claim of real account/database-save certification.
 
 Evidence: workspace `outputs/desire-row45-care/`. Final exact application SHA/deployment/alias receipt and hosted acceptance appended after release.
+
+## Released and hosted verified
+
+Application SHA `489537e6e9b5e16a5f4c8c92463103b865487b60`, deployment `dpl_FEw58hjsBrR9YkLNCC8cvu4gubo3`, project `prj_OIFpZrQcv3uqs14PEiBD1lVngXrH`; canonical stable alias verified by guard. Original sandbox, production and owner deployments unchanged.
+
+Review: https://dydd-online-school-sandbox-2.vercel.app/journey?lesson=desire-desire-why-you-say-think-live-and-love-the-way-you-do-48
+
+Local and published1920/1280/768/390/320 matrices PASS: all five authored prompt controls, two stages, complete teaching and16chartcells, keyboard controls, image loads, no document overflow and zero runtime errors. Retained companion audio clock advances; actual hosted desktop+390CARE screenshots visually inspected. Published actual reader's isolated five-answer failure/retry/Next/reopen test PASS. Field Notes current/history/archive at1280/390/320 and explicit fixture save/reopen PASS.32protected product files (including lantern/Pathfinder/save paths) remain byte-identical to baseline; two intentional shared metadata adapters are separately tested with unchanged neighboring runtime lesson mappings.
+
+`CARE_OUT=<dir> node scripts/verify-desire-row45-care-anonymous.mjs` PASS: real empty-browser Trails book → Journey → native Course Outline → target Desire lesson, exactly Connect/Reflect and five controls, no course API/mutation requests. This is the real no-login review path, not an invented learner report. Anonymous review intentionally does not persist; ordinary authenticated controls retain established persistence behavior.
+
+Test-only corrections: first persistence harness assertion ran before its asynchronous five-answer retry finished; corrected harness awaits completion. Existing Field Notes browser harness used outdated `Edit my reflections` text; corrected to current `Edit reflections`. First new anonymous harness tried matching the whole button text rather than the actual nested title; corrected to exact native sidebar title. All final reruns PASS; no application changes or additional deployment were needed for these harness fixes. No real learner persistence or physical Safari certification claimed.
+
+Final D45/F45/H45 rich source recheck byte-identical. Source spreadsheet and real learner data never modified. Docs/test-only follow-up commit does not replace the exact application deployment SHA above.

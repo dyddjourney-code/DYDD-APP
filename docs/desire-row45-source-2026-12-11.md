@@ -30,3 +30,7 @@ Application commit `0fbd5878cd2c914aa16d427bf3f2253ee62cf4f6`, deployment `dpl_H
 The previous December11 source contract now delegates the authorized later row45 replacement to its dedicated exact-source test; it still checks all original Story changes and immutable neighboring lessons. Hosted repeat acceptance is recorded below after completion. Repository follow-up is documentation-only and does not replace the exact application release SHA.
 
 Hosted stable-alias acceptance: five widths1920/1280/768/390/320 PASS; all four native selector states and full16comparison cells/source teaching/stable field IDs/images;0runtime errors/no horizontal document overflow with comparison expanded. Explorer width equals its reading-column width at every viewport. Actual hosted desktop source/explorer/matrix and390/320explorer screenshots visually inspected. Existing24second companion audio playback verified by advancing media clock (muted browser check, not physical speaker verification). In-memory request fixtures remain explicit; no learner persistence claims. A verification-only card-prose selector correction avoids CSS selector ancestor leakage in metrics and does not change/redeploy the application.
+
+## Later authorized CARE follow-up
+
+The author completed H45 after this teaching release. The fresh five-question Connect/Reflect CARE update is now released separately; see `desire-row45-care-2026-12-11.md`. Its current application SHA supersedes this page's earlier deployment. All pending-CARE descriptions above describe the earlier teaching release only.

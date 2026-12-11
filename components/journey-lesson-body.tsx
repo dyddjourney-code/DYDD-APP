@@ -1,3 +1,4 @@
+import { DesireReferenceExplorer } from "@/components/desire-reference-explorer";
 import type { JourneyLessonBlock } from "@/lib/journey/dydd-course-outline";
 import { ReviewAwareLink } from "@/components/review-aware-link";
 
@@ -6,6 +7,8 @@ export function JourneyLessonBody({ blocks, closingCallout = false, identityPath
   const teaching = closingCallout ? blocks.slice(0, -3) : blocks;
   return <>{teaching.map((block, index) => {
     switch (block.type) {
+      case "desire-explorer":
+        return <DesireReferenceExplorer key={index} />;
       case "table":
         return <div key={index} className="journey-authored-table-scroll" role="region" aria-label={block.label} tabIndex={0}><table className="journey-authored-table mobile-comparison-table"><caption>{block.label}</caption><thead><tr>{block.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex} data-reflection={["Architect", "Artisan", "Shepherd", "Steward"].includes(row[0].trim()) ? row[0].trim().toLowerCase() : undefined}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex} data-label={block.headers[cellIndex]}>{cell}</td>)}</tr>)}</tbody></table></div>;
       case "heading":

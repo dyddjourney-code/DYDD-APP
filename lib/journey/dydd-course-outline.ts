@@ -14,6 +14,7 @@ export type DyddCourseUnitType =
   | "pathfinder"
   | "completion";
 export type JourneyLessonBlock =
+  | { type: "desire-explorer" }
   | { type: "paragraph" | "heading"; text: string }
   | { type: "table"; headers: string[]; rows: string[][]; label: string }
   | { type: "list"; items: string[] }

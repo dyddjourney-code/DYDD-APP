@@ -522,12 +522,12 @@ export function JourneyCourseNavigator({
 
         <div className={`journey-active-body has-care${active.module.slug === "niche" || active.unit.slug.includes("niche") || isPathfinder ? " journey-niche-prose" : ""}`}>
           <section className="journey-teaching-card assessment-teaching-card">
-            <p className="section-label">Lesson focus</p>
+            {lessonFocus.some(item => item.trim()) ? <><p className="section-label">Lesson focus</p>
             <div className="journey-active-focus" aria-label="Lesson focus">
               {(isDesignIdLens ? ["DesignID results"] : lessonFocus).map((item) => (
                 <span key={item}>{item}</span>
               ))}
-            </div>
+            </div></> : null}
 
             {active.module.slug === "gifts" && spiritualGiftsSnapshotHtml ? <div dangerouslySetInnerHTML={{ __html: spiritualGiftsSnapshotHtml }} /> : null}
 

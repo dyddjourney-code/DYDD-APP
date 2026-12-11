@@ -99,3 +99,8 @@
 @media(max-width:700px){.layer .page[data-mobile-excerpt]{padding:30px 26px;display:block!important}.layer .page[data-mobile-excerpt]>:not([data-phone-scene-excerpt]){display:none!important}.layer .page[data-mobile-excerpt]>[data-phone-scene-excerpt]{white-space:pre-line;display:block!important;color:#35291c;font:90px/1.12 Georgia,serif;text-align:left;text-shadow:none}}
 
 .phoneExcerpt{display:none}
+
+/* Very narrow phones keep the authentic full-bleed camera. Inset the short
+   practice excerpt onto the visible paper, rather than shrinking the scene. */
+@media(max-width:360px){.layer[data-trail="gifts"][data-stop="4"] .book>foreignObject:first-child .page[data-mobile-excerpt]{padding:30px 26px 30px 110px}}
+@media(max-width:360px){.layer[data-trail="gifts"][data-stop="4"] .book>foreignObject:first-child [data-phone-scene-excerpt]{font-size:80px}}

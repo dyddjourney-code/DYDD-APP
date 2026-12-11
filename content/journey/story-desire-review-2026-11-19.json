@@ -922,12 +922,8 @@
   },
   "desire-aligning-desire-with-purpose-49": {
     "title": "Aligning Desire with Purpose",
-    "focus": [
-      "Delight and surrender",
-      "Desire tested in service",
-      "Purpose beyond self-interest"
-    ],
-    "lessonMainIdea": "Desire becomes a useful clue to purpose as it is surrendered to God and tested by Scripture, character, community, and loving service.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
@@ -956,84 +952,165 @@
       },
       {
         "type": "heading",
-        "text": "Put one desire through a loving test"
+        "text": "How to Align Desire with Purpose"
+      },
+      {
+        "type": "heading",
+        "text": "1. Start with surrender"
       },
       {
         "type": "paragraph",
-        "text": "Name one desire as plainly as possible. Instead of “I want to make a difference,” describe the people or need that draws you. Then ask: Does the way I want to pursue this agree with Jesus’ teaching? Does it produce greater honesty, patience, and love? Am I willing to serve in an unseen way? Can I listen when someone says my proposed help is not what they need?"
+        "text": "God, is this about you or about me? Passion without surrender can lead to selfish ambition."
+      },
+      {
+        "type": "scripture",
+        "text": "Trust in the Lord with all your heart and lean not on your own understanding.",
+        "reference": "Proverbs 3:5"
+      },
+      {
+        "type": "heading",
+        "text": "2. Test it with Scripture"
       },
       {
         "type": "paragraph",
-        "text": "Bring the desire to a wise person who knows your life, including your present responsibilities and limits. Ask them to notice both promise and blind spots. Their agreement is not automatic proof of God’s will, and disagreement is not automatic rejection. Community gives you another perspective while you remain responsible for prayerful discernment."
+        "text": "Filter your desires by asking: Does this reflect God's heart, truth, and character? Scripture helps purify motives and guide next steps."
+      },
+      {
+        "type": "scripture",
+        "text": "Your word is a lamp to my feet and a light to my path.",
+        "reference": "Psalm 119:105"
+      },
+      {
+        "type": "heading",
+        "text": "3. Seek wise counsel"
       },
       {
         "type": "paragraph",
-        "text": "Finally, try a small act of service before making a large promise. Spend an hour helping, ask a thoughtful question, or assist an established effort. Notice whether you remain willing when the task becomes ordinary. Some desires will deepen, some will change shape, and some will be released. Alignment grows as you walk with God, not by securing an unchangeable verdict before you begin."
+        "text": "Does this align with how you've seen God shape me? Talk with spiritually mature people you can trust."
+      },
+      {
+        "type": "scripture",
+        "text": "Plans fail for lack of counsel, but with many advisers they succeed.",
+        "reference": "Proverbs 15:22"
+      },
+      {
+        "type": "heading",
+        "text": "4. Consider your fruitfulness"
       },
       {
         "type": "paragraph",
-        "text": "Enjoyment does not disqualify a contribution from being service. Nor does difficulty automatically prove that a task is your calling. Look for the combination of love, responsible capacity, genuine need, and growing fruit rather than using either pleasure or strain as the only measure."
+        "text": "Does or will this produce fruit? Passion from God brings perseverance and peace, even in difficulty. Get to know the Fruits of the Spirit."
+      },
+      {
+        "type": "scripture",
+        "text": "Let the peace of Christ rule in your hearts…",
+        "reference": "Colossians 3:15"
+      },
+      {
+        "type": "heading",
+        "text": "5. Look at the pattern of your design"
+      },
+      {
+        "type": "paragraph",
+        "text": "Filter your passion through the pattern of how God has already been preparing you. Ask: Does this opportunity feel consistent with how He's made and matured me?"
+      },
+      {
+        "type": "scripture",
+        "text": "For we are God’s handiwork, created… to do good works…",
+        "reference": "Ephesians 2:10"
+      },
+      {
+        "type": "scripture",
+        "text": "In their hearts humans plan their course, but the Lord establishes their steps.",
+        "reference": "Proverbs 16:9"
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
-    "care": [
-      {
-        "stage": "connect",
-        "explanation": "Name a desire precisely enough to examine it.",
-        "prompt": "What person, group, cause, or kind of work consistently draws your attention?"
-      },
-      {
-        "stage": "act",
-        "explanation": "Test desire through a bounded act of service.",
-        "prompt": "What small action will you try, and whose actual need will guide it?"
-      },
-      {
-        "stage": "reflect",
-        "explanation": "Notice motives and fruit with honesty.",
-        "prompt": "What part of this desire draws you nearer to God, and what part needs refining?"
-      },
-      {
-        "stage": "explore",
-        "explanation": "Invite wise feedback and permission to revise.",
-        "prompt": "Who can help you evaluate Scripture, fruit, responsibilities, and capacity as you discern?"
-      }
-    ],
-    "prayer": "Father, shape what I want as I learn to delight in You. Purify mixed motives without extinguishing the good desires You are growing. Lead me toward a contribution marked by love, truth, and humility. Amen.",
-    "nextStep": "Choose one recurring desire and test it through one small, accountable act of service.",
+    "careIntro": "",
+    "care": [],
+    "prayer": "",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; What Is Desire?; Desire and God’s Will",
       "DYDD__Books__Leaders__Playbook.docx.txt — Session 5 — Desire; Key Concepts and Areas Leaders Should Watch For",
       "lib/journey/dydd-journey.ts — Desire Aligned with God’s Design"
-    ]
+    ],
+    "activityRemoved": true
   },
   "desire-will-vs-ways-50": {
     "title": "Will Vs. Ways",
-    "focus": [
-      "God’s revealed will",
-      "God’s ways",
-      "Daily obedience"
-    ],
-    "lessonMainIdea": "You can participate in God’s will by walking in His revealed ways while discerning particular decisions with humility and wisdom.",
+    "focus": [],
+    "lessonMainIdea": "",
     "lessonBody": [
       {
         "type": "heading",
-        "text": "Move from decoding to participating"
+        "text": "God’s Will: Where We Fit in His Story"
       },
       {
         "type": "paragraph",
-        "text": "It is easy to hear “God’s will” and picture one hidden route through life. Which job, school, location, or opportunity is the correct one? If every choice feels like a test with only one safe answer, discernment can become exhausting. Distinguishing God’s will from His ways offers a steadier starting place: attend first to the character and purposes God has already revealed."
+        "text": "We often talk about wanting to know “God’s will for my life.” Those three extra words—for my life—can lead us into a world of worry and confusion. We begin to believe that God’s will is a hidden map we have to decode: Which school should I attend? Which job should I take? Should I move, marry, or change direction? We analyze every opportunity as if one wrong turn might knock us out of God’s perfect plan."
       },
       {
         "type": "paragraph",
-        "text": "Jesus teaches His followers to pray for the Father’s will to be done on earth as in heaven. He also calls them to seek God’s kingdom and righteousness. These are not secret instructions reserved for unusually spiritual people. Loving God and neighbor, practicing truth, pursuing justice and mercy, forgiving, and serving are directions available to every believer."
+        "text": "We often imagine God's will as a tiny target:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Hard to find",
+          "Easy to miss",
+          "Pressure to choose perfectly",
+          "Fear that one wrong turn ruins everything"
+        ]
       },
       {
         "type": "paragraph",
-        "text": "This does not mean particular decisions are unimportant or that prayer for guidance is unnecessary. It means you do not have to solve your entire future before you can obey today. There may be several responsible options. You can investigate them, seek counsel, consider obligations, and make a choice without assuming that uncertainty means God has withdrawn."
+        "text": "This view of God's will often creates anxiety more than trust."
       },
       {
         "type": "paragraph",
-        "text": "Proverbs 3:5–6 calls for trust rather than self-sufficient understanding. Trust includes acknowledging God across our ways, not merely asking Him to endorse a preferred result. His guidance is not a guarantee of an easy path or a feeling of certainty before every step. It is an invitation to walk in relationship with Him, receptive to correction and willing to learn."
+        "text": "But here’s the good news: Nowhere in Scripture does God command us to find His will for our lives. Instead, Jesus calls us to something far greater, to “seek the kingdom of God above all else” (Matthew 6:33)."
+      },
+      {
+        "type": "paragraph",
+        "text": "And when He teaches us to pray, Jesus doesn’t say, “Lord, show me Your will for my future.” He says, “Your will be done on earth as it is in heaven” (Matthew 6:10)."
+      },
+      {
+        "type": "paragraph",
+        "text": "God’s will is not a secret blueprint we’re trying to unlock; it’s a way of life revealed through His Word. His will is clear, simple, and profound: love God and love people. Every other decision flows from that foundation."
+      },
+      {
+        "type": "heading",
+        "text": "A Better Way"
+      },
+      {
+        "type": "paragraph",
+        "text": "When we walk in His ways, we are already walking in His will."
+      },
+      {
+        "type": "paragraph",
+        "text": "God's ways are not outside His will, they are at the center of it:"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Walk in love",
+          "Practice wisdom",
+          "Seek first the Kingdom",
+          "Become more like Jesus",
+          "Steward what He has placed in your hands"
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "We don’t have to agonize over whether we missed the one perfect path. God is far more concerned with the condition of your heart than the coordinates of your address. His purpose is not limited by your choices; it’s revealed through your obedience."
+      },
+      {
+        "type": "paragraph",
+        "text": "So instead of asking, “What is God’s will for my life?” try asking, “Where do I fit into God’s will for His world?” That shift changes everything. It moves us from self-focus to kingdom-focus, from fear to faith, from paralysis to participation."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because it’s really like this: If you follow God’s ways, you’ll always be in God’s will."
       },
       {
         "type": "scripture",
@@ -1041,56 +1118,46 @@
         "reference": "Proverbs 3:5–6"
       },
       {
-        "type": "heading",
-        "text": "Evaluate the way you are walking"
-      },
-      {
         "type": "paragraph",
-        "text": "Take one real decision and make two lists. In the first, name what is already clear from Scripture: tell the truth, honor commitments, protect vulnerable people, avoid exploiting others, and love those affected. In the second, name what requires judgment: timing, budget, training, location, or which opportunity fits your capacity. Keeping these separate prevents an unresolved practical detail from obscuring an obvious moral responsibility."
-      },
-      {
-        "type": "paragraph",
-        "text": "Then compare the available options. Which can be pursued with integrity? What counsel or information is still missing? What impact would each have on the people entrusted to your care? Do not use “God told me” to avoid accountability or to pressure someone else. Humble language leaves room for a faithful decision to be revised when new facts become clear."
-      },
-      {
-        "type": "paragraph",
-        "text": "Choose the next responsible action: ask a question, seek advice, calculate a cost, repair a promise, or make a bounded commitment. You may still feel uncertainty. Peace can accompany obedience, but emotional ease alone cannot certify an option as right. The deeper aim is not to decode a perfect private map; it is to participate in God’s purposes by walking in His ways today."
-      },
-      {
-        "type": "paragraph",
-        "text": "You can also distinguish a closed opportunity from a closed future. One unavailable role may require disappointment and adjustment without becoming a verdict that you missed God permanently. Return to the ways of Jesus and ask what faithful participation is possible in the situation now."
+        "text": "Desire points to your heart. God’s will sets your course. When both are aligned, peace follows. You don’t have to chase God’s plan; you simply walk with Him. As your desires are shaped by His presence, you’ll find yourself living right in the center of His will."
       }
     ],
-    "careIntro": "Make room to listen to God, name what is true, and choose a faithful response. Write only what you are ready to put into words.",
+    "careIntro": "",
     "care": [
       {
         "stage": "connect",
-        "explanation": "Name a decision that has become tangled with fear of missing God.",
-        "prompt": "Where are you waiting for certainty before taking a responsible step?"
+        "explanation": "God created desire as part of your design. It’s not something to hide or fear; it’s something to bring before Him. “Take delight in the Lord, and he will give you the desires of your heart” (Psalm 37:4).",
+        "prompt": "Spend a few quiet moments in prayer today asking God to show you one desire that draws you nearer to Him and one that needs His refining touch.",
+        "questionId": "desire-will-vs-ways-50-desire-design-connect"
       },
       {
         "stage": "act",
-        "explanation": "Separate revealed direction from practical judgment.",
-        "prompt": "What is already clear about how to act, and what information or counsel do you still need?"
+        "explanation": "When you act from surrendered desire, you step into alignment with God’s will. His will isn’t a hidden mystery; it’s a daily invitation to love, serve, and trust Him. The more you follow His ways, the more clearly you’ll see His direction. “Trust in the Lord with all your heart and lean not on your own understanding” (Proverbs 3:5).",
+        "prompt": "Act on one small prompting of obedience (a conversation to have, a person to help, or a quiet moment to pray) and trust that as you walk, He will guide your steps.",
+        "questionId": "desire-will-vs-ways-50-desire-design-act"
       },
       {
         "stage": "reflect",
-        "explanation": "Examine the means as well as the hoped-for result.",
-        "prompt": "Would your preferred option be pursued with honesty, love, and care for those affected?"
+        "explanation": "Your desires reveal where your heart is rooted. When they are centered on self, they can lead to striving and restlessness. When they are centered on God, they lead to peace and purpose. “Create in me a pure heart, O God, and renew a steadfast spirit within me” (Psalm 51:10).",
+        "prompt": "Ask the Holy Spirit to search your heart. Are there desires you’ve been chasing that bring anxiety rather than peace? Write down one and release it to God’s care.",
+        "questionId": "desire-will-vs-ways-50-desire-design-reflect"
       },
       {
         "stage": "explore",
-        "explanation": "Take one accountable step without claiming complete certainty.",
-        "prompt": "What action will you take next, and when will you review the decision?"
+        "explanation": "God’s will is less about where you go and more about who you’re becoming as you go. When desire and obedience walk together, your steps naturally align with His purpose. “Your kingdom come, your will be done, on earth as it is in heaven” (Matthew 6:10).",
+        "prompt": "Explore one area of your life, work, relationships, or service where your natural desires could be used for kingdom good. Ask God to guide you in turning that desire into a reflection of His love.",
+        "questionId": "desire-will-vs-ways-50-desire-design-explore"
       }
     ],
-    "prayer": "Father, let Your will be done in my life as part of Your work in the world. Teach me to walk in Your ways, seek wisdom without fear, and remain open to correction. Give me faithfulness for today. Amen.",
-    "nextStep": "Make the two lists for one decision and complete the next responsible action.",
+    "prayer": "“Lord, shape my desires until they mirror Your heart. Teach me to trust that Your will is not distant but discovered in daily obedience. Free me from chasing what does not satisfy and help me to delight in You above all. May my longings lead me closer to Your purpose, and my every step rest in the peace of walking with You. Amen.”",
+    "nextStep": "",
     "sources": [
       "DYDD__Books__Discover__Your__Divine__Design__Edit__3-26-26.docx.txt — Chapter Four: DESIRE; God’s Will: Where We Fit in His Story",
       "Workshops__Slides__DYDD__Class__2-26.pptx.txt — Desire week; Way Vs. Will",
       "lib/journey/dydd-course-outline.ts — Desire; Will Vs. Ways"
-    ]
+    ],
+    "authoredActivity": true,
+    "careTitle": "Desire Aligned with God’s Design"
   },
   "desire-identity-and-desire-51": {
     "title": "Identity & Desire",

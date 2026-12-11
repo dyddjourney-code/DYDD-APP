@@ -230,6 +230,7 @@ export function getWorkbookExperience(
 ): WorkbookExperience | null {
   const { module, unit } = active;
   const review = journeyReviewLessons[unit.slug];
+  if (review?.kind === "teaching") return null;
   if (review?.kind === "care") return {
     kind: "care", title: review.title, purpose: review.careIntro,
     care: Object.fromEntries(review.care.map(item => [item.stage, item.explanation])) as JourneyCarePerspective,
@@ -256,6 +257,11 @@ export function getWorkbookExperience(
   const stage = dyddJourney.stages.find((item) => item.slug === stageSlug);
 
   if (unit.type === "pathfinder") {
+    if (review?.pathfinderIntro) {
+      const original = defaultPathfinderExperience(unit);
+      const prompts = dyddJourney.stages.find(s => s.slug === "story")!.pathfinder!.prompts;
+      return {...original, title: "Coming From…", purpose: review.pathfinderIntro, prompts};
+    }
     if (unit.row === 24) return { ...defaultPathfinderExperience(unit), title: "Niche Pathfinder", purpose: "", prompts: identityPathfinderPrompts };
     if (module.slug === "niche" && laterPathfinderIds[unit.slug]) {
       const prompts = [...identityPathfinderPrompts, ...dyddJourney.stages.flatMap(s => s.pathfinder?.prompts ?? [])];

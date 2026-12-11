@@ -1,5 +1,5 @@
 export const appliedCapacitySlug = "expertise-applied-capacity-31";
-export const appliedCapacityImage = "https://images.squarespace-cdn.com/content/v1/685da500fbad741e29c08c78/f6369ba4-2812-4e2b-98d3-1b3113fb6e3b/image-gen+%284%2922.png?format=2500w";
+export const appliedCapacityImage = "/images/journey-dec11/expertise-applied-capacity-31.png";
 export const capacityBands = [
   { name: "Drained", range: "0–9", phrase: "Grace that invites rest & partnership" },
   { name: "Limited", range: "10–24", phrase: "Grace that cultivates dependence" },

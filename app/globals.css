@@ -22132,3 +22132,16 @@ html:has(.journey-care-help-dialog[open]) { overflow: hidden; }
 .course-cabin .journey-active-lesson .journey-care-introduction .journey-care-process h4 {font-size:1.2rem!important;margin:0!important;line-height:1.3!important}
 .course-cabin .journey-active-lesson .journey-active-workbook.pathfinder .journey-pathfinder-number {background:#e8d8b6;border-color:#9a783c;color:#5b4224!important}
 .course-cabin .journey-active-lesson .journey-pathfinder-waypoint:not(:last-child)::before {background:#c7ad75}
+
+/* December11 authored Shadows illustration: uncropped, between first two paragraphs. */
+.journey-active-lesson .lesson-source .journey-inline-book:has(img[src*="story-shadows-anxiety-and-fear-44"]) { float:none!important; clear:both; width:min(100%, 760px)!important; max-width:100%!important; margin:24px auto!important; }
+.journey-active-lesson .lesson-source .journey-inline-book img[src*="story-shadows-anxiety-and-fear-44"] { display:block!important; width:100%!important; max-width:100%!important; height:auto!important; object-fit:contain; }
+
+/* Row30 authored bulb illustration must remain visible in the forest theme. */
+.journey-active-lesson .capacity-bulbs img { display:block!important; width:100%; height:auto; object-fit:contain; }
+
+/* Authored replacement activities retain source line breaks; a sole Connect fills its row. */
+.journey-source-replacement-care .journey-care-response-cell:only-child { grid-column:1 / -1; }
+.journey-source-replacement-care .journey-review-prompt,
+.journey-source-replacement-care .journey-expertise-care-intro p,
+.journey-active-workbook.pathfinder .journey-care-heading p { white-space:pre-line; }

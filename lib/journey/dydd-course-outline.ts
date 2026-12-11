@@ -1,3 +1,4 @@
+import dec11Images from "@/content/journey/dec11-image-source.json";
 import dec10ReviewImages from "@/content/journey/dec10-review-images.json";
 import { expertiseLessons } from "./expertise-lessons";
 import { journeyReviewLessons } from "./review-lessons";
@@ -2461,6 +2462,17 @@ for (const module of dyddMainCourseOutline) {
 for (const module of dyddMainCourseOutline) for (const unit of module.units) {
   const artwork = (dec10ReviewImages as Record<string, {image:string;label:string}>)[unit.slug];
   if (artwork) unit.media = {type:"image",image:artwork.image,label:artwork.label};
+}
+
+// Cache exact existing/source artwork to avoid third-party browser delivery failures.
+for (const module of dyddMainCourseOutline) for (const unit of module.units) {
+  const artwork = (dec11Images as Record<string, {image:string;label:string}>)[unit.slug];
+  if (artwork) unit.media = {type:"image", image:artwork.image, label:artwork.label};
+}
+
+// December11: Shadows artwork is authored inline between its first two paragraphs.
+for (const module of dyddMainCourseOutline) for (const unit of module.units) {
+  if (unit.slug === "story-shadows-anxiety-and-fear-44") unit.media = undefined;
 }
 
 export const dyddMainCourseStats = {

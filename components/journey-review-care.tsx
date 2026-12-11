@@ -7,9 +7,9 @@ export function JourneyReviewPrayer({lesson}: {lesson: JourneyReviewLesson}) {
 }
 export function JourneyReviewCare({lesson}: {lesson: JourneyReviewLesson}) {
   return <section className="journey-active-workbook care journey-who-whose-care journey-expertise-care journey-review-care" aria-label={lesson.title + " CARE reflection"}>
+    <JourneyCareDirections />
     <div className="journey-care-heading"><div><p className="section-label">CARE reflection</p><h3>{lesson.title}</h3></div></div>
     {lesson.careIntro ? <div className="journey-expertise-care-intro"><p>{lesson.careIntro}</p></div> : null}
-    <JourneyCareDirections />
     <div className="journey-care-response-grid">{stages.map(stage => <section className={"journey-care-response-cell " + stage} data-care-stage={stage} key={stage}>
       <h4>{stage[0].toUpperCase() + stage.slice(1)}</h4>
       <div className="journey-care-response-content">

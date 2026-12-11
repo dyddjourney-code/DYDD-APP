@@ -22,9 +22,9 @@ export function JourneyExpertiseBody({ blocks }: { blocks: JourneyLessonBlock[] 
 export function JourneyExpertiseCare({ lesson, reflectionNames }: { lesson: ExpertiseLesson; reflectionNames?: {primary: string; secondary: string} }) {
   const identityExpertise = lesson.sourceRow === 31;
   return <section className="journey-active-workbook care journey-who-whose-care journey-expertise-care" aria-label={`${lesson.title} CARE reflection`}>
+    <JourneyCareDirections />
     <div className="journey-care-heading"><div><p className="section-label">CARE reflection</p><h3>{lesson.careTitle}</h3></div></div>
     {lesson.careIntro ? <div className="journey-expertise-care-intro"><AuthoredCopy text={lesson.careIntro} /></div> : null}
-    <JourneyCareDirections />
     {identityExpertise ? <>
       <div className="journey-expertise-matrix" aria-label="Reflection talent, competency, and expertise continuum">
         <table><caption>The Reflections: Talent – Competency – Expertise</caption><thead><tr>{identityExpertiseMatrix.headers.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{identityExpertiseMatrix.rows.map(row => <tr key={row[0]} data-reflection={row[0].toLowerCase()}><th scope="row">{row[0]}</th>{row.slice(1).map(cell => <td key={cell}>{cell}</td>)}</tr>)}</tbody></table>

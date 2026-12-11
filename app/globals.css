@@ -22094,3 +22094,41 @@ html:has(.journey-care-help-dialog[open]) { overflow: hidden; }
 .journey-care-help-dialog-heading button { flex: 0 0 auto; min-width: 64px; white-space: nowrap; min-height: 44px; padding: 8px 12px; border: 1px solid #788b70; border-radius: 6px; background: #f0f4e9; color: #29402d; cursor: pointer; }
 .journey-active-workbook .journey-care-help-dialog p { margin: 16px 0 0; max-width: none; font-size: 1rem; line-height: 1.65; color: #40503e; }
 @media (max-width: 480px) { .journey-care-help-dialog { padding: 18px; } }
+
+/* Approved CARE / Niche trail headers: presentation only, shared across workbooks. */
+.journey-workbook-top-slice { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:0 0 20px; margin:0 0 22px; border-bottom:2px solid #b8c8ab; }
+.journey-care-badges { display:flex; gap:7px; }
+.journey-care-badges > span { display:grid; place-items:center; position:relative; width:43px; height:47px; border-radius:9px; background:#29462d; color:#fffef7; font-size:1.55rem; font-weight:800; box-shadow:inset 0 0 0 1px #ffffff30; }
+.journey-care-badges > span:nth-child(2) {background:#315d3c}.journey-care-badges > span:nth-child(3) {background:#476b42}.journey-care-badges > span:nth-child(4) {background:#739d5e;color:#172d1c}
+.journey-care-badges small {position:absolute;right:5px;bottom:9px;font-size:1rem}
+.journey-workbook-top-slice .journey-care-help { position:static; display:flex; gap:9px; width:auto; height:auto; min-height:46px; padding:10px 14px; border:1px solid #9e8247; border-radius:7px; background:#203f2d; color:#f8edce; font-size:.9rem; line-height:1.3; }
+.journey-workbook-top-slice .journey-care-help svg {color:#dbb96b;flex-shrink:0}
+.journey-workbook-top-slice .journey-care-help:hover {background:#31543a}
+.journey-workbook-top-slice.pathfinder {border-color:#b69b62}
+.journey-pathfinder-sign {margin:0!important; color:#695025!important; font-size:1.05rem!important; letter-spacing:.1em; font-weight:800!important}
+.journey-active-workbook > .journey-care-divider {display:none}
+.journey-care-introduction .journey-care-process section {background:#edf2e5; border:1px solid #b8c8ab; padding:20px; border-radius:8px}
+.journey-care-introduction .journey-care-process h4,.journey-care-introduction .journey-care-process li {color:#29402d;background:none}
+.journey-care-saving {padding:20px;border-left:4px solid #476b42;background:#f1f4e9}
+.journey-niche-prose .journey-teaching-card p:not(.section-label), .journey-niche-prose .journey-teaching-card li {font-size:1rem;line-height:1.75;font-weight:400}
+.journey-niche-prose .journey-teaching-card p:not(.section-label) strong, .journey-niche-prose .journey-teaching-card li strong {font-weight:inherit}
+@media(max-width:480px){.journey-workbook-top-slice{gap:12px}.journey-care-badges > span{width:38px;height:43px}.journey-workbook-top-slice .journey-care-help{padding:9px 11px}.journey-care-introduction .journey-care-process section{padding:16px}}
+.journey-active-workbook > .journey-workbook-top-slice { margin:-18px -18px 0; padding:18px; border-radius:7px 7px 0 0; border-bottom:2px solid #ad9156; background:#e3ebd7; }
+.journey-active-workbook > .journey-workbook-top-slice.pathfinder { background:#f1e7cd; }
+.journey-workbook-top-slice.pathfinder .journey-care-help {background:#71512d;border-color:#9a783c;color:#fff7e2}
+.journey-workbook-top-slice.pathfinder .journey-care-help:hover {background:#604323}
+/* The cabin's broad paper-ink rule is intentionally overridden only inside these dark badges/buttons. */
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-badges > span,
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-badges small {color:#fffef7!important}
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-badges > span:nth-child(4),
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-badges > span:nth-child(4) small {color:#172d1c!important}
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-help > span {color:#fff7e2!important}
+.course-cabin .journey-active-lesson .journey-niche-prose .readable-lesson-body p,
+.course-cabin .journey-active-lesson .journey-niche-prose .readable-lesson-body li {font-size:1rem!important;font-weight:400!important;line-height:1.75!important}
+.course-cabin .journey-active-lesson .journey-niche-prose .readable-lesson-body :is(strong,b) {font-size:inherit!important;font-weight:inherit!important}
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-care-help {color:#fff7e2!important}
+.course-cabin .journey-active-lesson .journey-workbook-top-slice .journey-pathfinder-sign {color:#695025!important}
+.course-cabin .journey-active-lesson .journey-care-introduction .journey-care-process > section {background:#edf2e5!important;border:1px solid #b8c8ab!important;border-radius:8px!important;padding:20px!important}
+.course-cabin .journey-active-lesson .journey-care-introduction .journey-care-process h4 {font-size:1.2rem!important;margin:0!important;line-height:1.3!important}
+.course-cabin .journey-active-lesson .journey-active-workbook.pathfinder .journey-pathfinder-number {background:#e8d8b6;border-color:#9a783c;color:#5b4224!important}
+.course-cabin .journey-active-lesson .journey-pathfinder-waypoint:not(:last-child)::before {background:#c7ad75}

@@ -11,9 +11,6 @@ export function JourneyCareIntroduction({ blocks }: { blocks: JourneyLessonBlock
     <div className="journey-care-introduction">
       <JourneyLessonBody blocks={blocks.slice(0, definitionsIndex)} />
       <section className="journey-care-demonstration" aria-label="The CARE process">
-        <div className="journey-care-divider" aria-hidden="true">
-          {["C", "A", "R", "E"].map((letter) => <span key={letter}>{letter}</span>)}
-        </div>
         <div className="journey-care-process">
           {definitions.items.map((definition) => {
             const separator = definition.indexOf(":");
@@ -29,6 +26,7 @@ export function JourneyCareIntroduction({ blocks }: { blocks: JourneyLessonBlock
       <aside className="reflection-answer journey-care-information" aria-label="Using the CARE process">
         <JourneyLessonBody blocks={blocks.slice(definitionsIndex + 1)} />
       </aside>
+      <aside className="journey-care-saving"><h4>Saving your reflections</h4><p>Your answers save together when you mark the lesson complete, choose Next, or leave the lesson—not when you pause or switch between boxes. Check for Saved. If saving fails, stay in the lesson and retry. Find and edit your saved answers in Field Notes.</p></aside>
       <aside className="journey-care-record" aria-labelledby="journey-care-record-title">
         <p className="section-label">Your growing personal record</p>
         <h4 id="journey-care-record-title">Small reflections. A clearer picture of your design.</h4>

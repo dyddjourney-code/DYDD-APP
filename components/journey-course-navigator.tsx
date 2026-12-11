@@ -1,4 +1,5 @@
 "use client";
+import { learnerReference } from "@/lib/journey/learner-reference";
 import { journeyDesignIdAllows } from "@/lib/journey/designid-gate-access";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
@@ -509,17 +510,17 @@ export function JourneyCourseNavigator({
             {!usesApprovedLessonFormat ? <span>{active.unit.typeLabel}</span> : null}
             <span>{usesApprovedLessonFormat && !isDesignReflectionsLove && !expertiseLesson && !reviewLesson && !isOneAnother && !isNeighbor && active.unit.slug !== "identity-identity-among-believers-20" ? "3–5 minutes" : active.unit.duration}</span>
             {active.unit.bookPages ? (
-              <span>Book {active.unit.bookPages}</span>
+              <span>{learnerReference("Book " + active.unit.bookPages)}</span>
             ) : null}
             {active.unit.workbookPages ? (
-              <span>Workbook {active.unit.workbookPages}</span>
+              <span>{learnerReference("Workbook " + active.unit.workbookPages)}</span>
             ) : null}
           </div>
         </header>
 
         <LessonPacing lessonKey={active.unit.slug} hasAudio={Boolean(active.unit.companionMoment)} />
 
-        <div className="journey-active-body has-care">
+        <div className={`journey-active-body has-care${active.module.slug === "niche" || active.unit.slug.includes("niche") || isPathfinder ? " journey-niche-prose" : ""}`}>
           <section className="journey-teaching-card assessment-teaching-card">
             <p className="section-label">Lesson focus</p>
             <div className="journey-active-focus" aria-label="Lesson focus">
@@ -623,15 +624,7 @@ export function JourneyCourseNavigator({
             <section
               className={`journey-active-workbook ${workbookExperience.kind}${(isDesignIdLens || isDesignReflectionsLove) ? " journey-who-whose-care journey-designid-lens-care" : ""}`}
             >
-              {!isPathfinder && !isDesignIdLens && !isDesignReflectionsLove ? <div
-                className="journey-care-divider"
-                aria-label="CARE workbook section"
-              >
-                <span>C</span>
-                <span>A</span>
-                <span>R</span>
-                <span>E</span>
-              </div> : null}
+              <JourneyCareDirections pathfinder={workbookExperience.kind === "pathfinder"} />
               <div className="journey-care-heading">
                 <div>
                   <p className="section-label">
@@ -642,9 +635,9 @@ export function JourneyCourseNavigator({
                         : "Workbook CARE reflection"}
                   </p>
                   <h3>{workbookExperience.title}</h3>
-                  <p>{workbookExperience.purpose}</p>
+                  <p>{workbookExperience.purpose.replace("Preserve this Pathfinder line so it can be pulled into the final niche builder.", "Preserve this Pathfinder line as a working piece of your niche declaration.")}</p>
                   {workbookExperience.sourceRef ? (
-                    <span>{workbookExperience.sourceRef}</span>
+                    <span>{learnerReference(workbookExperience.sourceRef)}</span>
                   ) : null}
                 </div>
                 {workbookExperience.marker ? (
@@ -658,9 +651,7 @@ export function JourneyCourseNavigator({
                 ) : null}
               </div>
 
-              {workbookExperience.kind !== "pathfinder" ? <JourneyCareDirections /> : null}
               {isPathfinder ? <div className="journey-pathfinder-waypoints">
-                <p className="journey-pathfinder-saving">Your changed words save together when you complete or leave this lesson, including Next. {isIdentityPathfinder || isExpertisePathfinder ? "These same pieces are ready to edit in section 8.2 and your Field Kit." : "Review your saved pieces in your Field Kit."}</p>
                 {workbookExperience.prompts.map((prompt, index) => <section className="journey-pathfinder-waypoint" key={prompt.id}>
                   <span className="journey-pathfinder-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
                   <div><h4>{prompt.label}</h4>{prompt.helper ? <p>{prompt.helper}</p> : null}<ReflectionAnswer questionId={prompt.id} showQuestion={false} /></div>

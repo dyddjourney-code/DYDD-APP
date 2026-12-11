@@ -5,8 +5,8 @@ import { whoWhoseCare, whoWhosePrayer } from "@/lib/journey/who-whose-care";
 /** Available stages flow in CARE order without missing-stage placeholders. */
 export function JourneyWhoWhoseCare() {
   return <section className="journey-active-workbook care journey-who-whose-care" aria-label="Who vs. Whose CARE reflection">
-    <div className="journey-care-heading"><div><p className="section-label">CARE reflection</p><h3>Who Are You and Whose Are You?</h3></div></div>
     <JourneyCareDirections />
+    <div className="journey-care-heading"><div><p className="section-label">CARE reflection</p><h3>Who Are You and Whose Are You?</h3></div></div>
     <div className="journey-care-response-grid">
       {(["connect", "act", "reflect", "explore"] as const).map(stage => {
         const item = whoWhoseCare.find(item => item.stage === stage);

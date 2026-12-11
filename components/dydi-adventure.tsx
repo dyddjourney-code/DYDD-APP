@@ -16,6 +16,7 @@ import { FiresideAtmosphere } from "./fireside-atmosphere";
 import { WaypointsAtmosphere, WaypointsBook } from "./waypoints-overlook";
 import { HubNature } from "./hub-nature";
 import { FieldNotesScene } from "./field-notes-scene";
+import { RangerWelcome } from "./ranger-welcome";
 import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit" | "fieldnotes" | "fireside" | "waypoints";
@@ -179,6 +180,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {/* The forward timber occludes the shutter light behind it. */}
           {scene==="camp"&&<img className={styles.stationSign} src="/brand/environments/ranger-hanging-sign.webp" alt="DYDD Ranger Station — weathered wood suspended from the upper roof-support crossbeam" width={370} height={300} draggable={false}/>}
           {sceneAccess&&!walking&&stop==="camp"&&<button className={styles.stationEntrance} aria-label="Enter Ranger Station" onClick={()=>travel("station")}>Enter <span aria-hidden="true">→</span></button>}
+          {sceneAccess&&!walking&&stop==="station"&&<RangerWelcome/>}
           {sceneAccess&&!walking&&stop==="station"&&<nav className={styles.objects} aria-label="Ranger Station actions">
             <button className={styles.mapObject} onClick={()=>travel("relief")}>Discovery Map</button>
             <button className={styles.deskObject} onClick={()=>travel("desk")}><span aria-hidden="true">← </span>Ranger Desk</button>

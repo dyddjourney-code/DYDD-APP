@@ -620,7 +620,7 @@ export function JourneyCourseNavigator({
             </aside>
           ) : null}
 
-          {["niche-encouraged-by-74", "niche-congratulations-75", "niche-whats-next-77"].includes(active.unit.slug) && <aside className="notice"><h3>Your Pathfinder declaration</h3><p>Gather your existing saved answers into a private, living document for each expression of service. Return here to review or edit the same source answers.</p><ReviewAwareLink className="button primary" href="/pathfinder">Open my declarations</ReviewAwareLink></aside>}
+          {["niche-encouraged-by-74", "niche-congratulations-75", "niche-whats-next-77"].includes(active.unit.slug) && <aside className={styles.builderEntry}><h3>Your Pathfinder declaration</h3><p>Gather your existing saved answers into a private, living document for each expression of service. Return here to review or edit the same source answers.</p><ReviewAwareLink className="button primary" href="/pathfinder">Open my declarations</ReviewAwareLink></aside>}
 
           {isAppliedCapacity ? null : reviewLesson?.kind === "care" ? <JourneyReviewCare lesson={reviewLesson} /> : expertiseLesson ? <JourneyExpertiseCare lesson={expertiseLesson} reflectionNames={reflectionNames} /> : isOneAnother ? <JourneyOneAnotherCare /> : active.unit.slug === "identity-identity-among-believers-20" ? <JourneyIdentityBelieversCare /> : isWhoWhose ? <JourneyWhoWhoseCare /> : workbookExperience ? (
             <section

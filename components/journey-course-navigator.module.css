@@ -206,3 +206,5 @@
 .assessmentGateStatus{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:24px 0;color:#273c30}
 .assessmentGateStatus button{min-height:44px;padding:9px 14px;border:1px solid #65775c;border-radius:6px;background:#f5f1e6;color:#243b2c;font:inherit;cursor:pointer}
 @media(max-width:640px){.assessmentStep{align-items:flex-start;flex-direction:column;padding:22px}.assessmentStep a{max-width:100%}}
+
+.builderEntry{margin:24px 0;padding:20px;background:#e3ebd7;border:1px solid #adba9e;border-left:4px solid #718a71;border-radius:6px;color:#344032}.builderEntry h3{margin:0 0 10px}.builderEntry p{margin:0 0 18px;line-height:1.75}

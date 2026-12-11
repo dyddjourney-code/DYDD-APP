@@ -80,3 +80,15 @@ Local Chromium found three existing external Squarespace image loads failing; Py
 - Local screenshot review led to full-width sole Connect and retained source line breaks (not new content). Final scoped style checks and hosted acceptance are recorded with release receipt.
 
 Review entry: https://dydd-online-school-sandbox-2.vercel.app/journey ; use the established owner account and Course Outline. Targeted links include `?lesson=story-pauls-testimony-38`, `?lesson=story-shadows-anxiety-and-fear-44`, and `?lesson=story-niche-preparation-story-46`. Links never grant save/completion privileges.
+
+## No-write verification boundary
+
+The existing authenticated GET `/api/course-reflections` may update current prompt snapshots/recover legacy Pathfinder aliases, and GET `/api/course-progress` may sync awards. Consequently every browser request to those endpoints (including GET) is intercepted in the course matrix. Browser non-GET requests and metadata reads are also intercepted. Existing owner cookies/SSR rendering and real static assets are used; round/progress/question response fixtures are in-memory only. This verifies actual deployed reader/source rendering and sidebar behavior, not real learner saves or unchanged owner eligibility. No actual learner save/round/progress/award call is used as a test. An additional proposed real-GET owner test was NOT run after this side-effect inspection.
+
+## Published release acceptance
+
+Application commit `d639a257c36f62bfcceb99f69e40fd562ac1a181`; deployment `dpl_GCRpy1jumMRnBRhQwHhyaU4YmCkb`, exact project `prj_OIFpZrQcv3uqs14PEiBD1lVngXrH`, canonical https://dydd-online-school-sandbox-2.vercel.app . Guard verified exact pushed Git SHA, project, stable alias and unchanged original sandbox/live/owner production deployment IDs.
+
+Hosted actual UI: 14marked/reconciledlessons×1920/1280/768/390/320 =70cases PASS. Exact teaching/activity text and saved control IDs; five removed activities absent; one Connect only; instruction-only stages field-free; all images loaded; no runtime errors/horizontal overflow. Real hosted desktop Paul's testimony,320oneConnect and uncropped Shadows screenshots personally inspected. Local70fullmatrix+20finalstylecases PASS. All tests use isolated browser round/progress fixtures, not real learner persistence writes. Latest source formatted text, hyperlinks and text runs re-fetched read-only before release and unchanged.
+
+Workspace receipts/evidence: `outputs/course-dec11/FINAL-RELEASE.json`, `FINAL-QA.json`, `source-recheck.json`, `save-boundary-proof.json`, `hosted-wide/`, `hosted-mobile/`, row-by-row audit. A tests/docs-only follow-up records this receipt and extra source assertions without replacing the application deployment.

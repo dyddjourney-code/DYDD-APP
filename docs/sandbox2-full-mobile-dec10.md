@@ -15,3 +15,11 @@ A first camera-shrink diagnostic was visually rejected (inset scene borders); a 
 All nonread transports and progress/reflection metadata GETs are isolated in browser memory. Ordinary learner gate/bypass/save/failure/history tests are fixtures; actual saved owner report reads are read-only. No real learner progress, reflection, email or assessment submission is triggered. Native headless pinch synthesis may leave visualViewport.scale=1: record INFO and verify200% CDP page-scale zoom separately; do not mislabel this physical touch/Safari certification.
 
 Required widths320/375/390/430 and844x390; exact hosted release rerun and screenshot review required. Preserve earlier failed diagnostic evidence separately. Complete audit TXT, QA JSONs, screenshot boards, source/release proof under workspace outputs/sandbox2-full-mobile-dec10.
+
+## Short landscape Notes map
+
+Independent native QA found a real844x390 Field Notes map defect: desktop height-based paper cap shrank the map below its absolutely positioned legend, clipping the first three trail controls. Extend the established in-flow mobile legend/layout to short landscape viewports up to1100px wide, and apply the desktop height-fit cap only above600px high. No trail IDs, notebook answers, iframe contents, return routes or source art changes. Native close→all-five-legend-reopen is required at844x390 before release. Initial failing independent evidence retained under kit-notes/.
+
+Short-landscape native regression: `KIT_MAP_ONLY=1 KIT_MAP_WIDTHS=320,375,390,430,844 NOTES_BASE=https://dydd-online-school-sandbox-2.vercel.app NOTES_OUT=<output> node scripts/verify-sandbox2-notes-mobile-dec10.mjs`. It verifies actual legend center hit ownership, Explore/Whole map zoom, full paper capture, native close/reopen for all five trails, writing-only summaries and no document overflow; all browser writes/metadata reads remain isolated. Full lifecycle/Kit/25-return mode remains available without KIT_MAP_ONLY.
+
+Scene harness uses actual visible desktop lettering as the landscape book hit target; mobile excerpts are hidden above700px. Dialog scrolling is driven until the actual content end and compositor readiness, rather than assuming five swipes or window.scrollY identifies an inner scroller. Native touch movement/actual200% zoom evidence is distinct from synthetic-pinch support.

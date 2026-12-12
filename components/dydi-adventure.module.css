@@ -252,3 +252,17 @@
 .fieldNotesObject:hover{background:#293d2e;border-color:#e9d49d}
 
 .sceneBack{position:absolute;left:22px;top:88px;display:grid;place-items:center;min-width:44px;min-height:44px;border:1px solid #ceb77c66;background:#1b3028d9;color:#f4e8cc;font-size:23px;border-radius:3px;cursor:pointer;z-index:3}.sceneSupport{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:14px 20px;background:#14251c;font:400 11px/1.5 "DM Sans",sans-serif}.sceneSupport a{color:#d3d6c6;text-decoration:none;min-height:24px;display:inline-flex;align-items:center}@media(max-width:700px){.sceneBack{left:15px;top:86px}.sceneSupport{gap:18px;padding:12px 15px}}
+
+/* Original chapel, unaltered glass: no motion, play buttons or lighting overlays.
+   Full source on desktop; native registered horizontal exploration on phones. */
+.chapelFrame{height:calc(100dvh - 68px);min-height:0;overflow:hidden;background:#171b16}
+.chapelPlane{position:absolute;inset:0;display:flex;align-items:center}
+.chapelPlane .art{height:auto;max-height:100%;object-fit:contain}
+.chapelTitle{position:absolute;left:4%;top:12%;margin:0;color:#fff3d8;font:500 26px/1.2 "DM Sans",sans-serif;text-shadow:0 2px 12px #171b16;outline:none}
+.chapelReturn{position:absolute;left:4%;bottom:30px;z-index:3;min-height:44px;border:1px solid #d9c69299;border-radius:3px;padding:10px 16px;background:#203027ed;color:#fff0cf;font:500 14px/1.4 "DM Sans",sans-serif;cursor:pointer}
+@media(max-width:700px),(max-aspect-ratio:6/5){
+ .chapelFrame{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x pan-y pinch-zoom}
+ .chapelPlane{position:relative;inset:auto;width:calc((100dvh - 68px)*1.77683);height:100%;display:block}
+ .chapelPlane .art{width:100%;height:100%;max-height:none;object-fit:fill}
+ .chapelTitle{top:15%;left:5%}.chapelReturn{position:fixed;left:5%;bottom:24px}
+}

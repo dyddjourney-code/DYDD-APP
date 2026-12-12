@@ -1,0 +1,9 @@
+# Restore exact previously reviewed Ranger plaque — Sandbox2 only
+
+Recovered through mandatory memory search and bounded session search/history, including premium-authentic-ranger-plaque session `91af954c-135d-4a1f-b094-89dbee4c8a65`, final message `28bccdaf-3ede-4a4e-ad01-6921357d8b33`, and main-session user placement corrections. Session indexing was in progress, but these concrete sources and all original local deliverables were recovered.
+
+Exact source: workspace `outputs/ranger-premium-bronze/ranger-revised-clean-background.png` (3344×1882), with `compose.py`, `composition-verification.json`, full actual-app render `ranger-final-scene.jpg`, and `plaque-in-actual-scene-closeup.jpg`. Source SHA and asset SHA recorded in restoration output source-evidence.json. Reuse exact crop (2731,860)–(2986,1091), including its existing local contact shadow, at the same normalized scene coordinates. Original ranger.webp remains byte-identical. No new artwork generated or redesign introduced.
+
+Removed incorrect center table-fascia Welcome substitute. Entire recovered walnut/bronze plaque, including its integrated circular play button, is now one keyboard/touch-accessible image button. Title/subtitle unchanged: Ranger’s Welcome / A quick look around. Physical placement on right desktop is exactly the recovered composition; front edge remains visible, no hanging plaque. Native optional Daniel video/modal unchanged; no preload before activation, no autoplay, Escape/close cleanup and focus restoration preserved. Existing book, all three navigation buttons, natural history overlay and motion remain unchanged.
+
+Release evidence: `outputs/ranger-approved-restoration-20261212/`. Build/typecheck/access fixtures and four-size native browser playback validation required before commit/deploy. Only scripts/deploy-sandbox2.mjs may release; guard verifies canonical Sandbox2 project/alias/exact SHA and three protected project targets.

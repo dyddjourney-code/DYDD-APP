@@ -1,3 +1,4 @@
+import s from "@/components/fireside-hub.module.css";
 import { FiresideOwnerEntry } from "@/components/fireside-owner-entry";
 import { ReviewAwareLink } from "@/components/review-aware-link";
 
@@ -6,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default function FiresidePage() {
   return (
-    <main className="journey-shell hq-standalone-page fireside-page">
+    <main className={`journey-shell hq-standalone-page fireside-page ${s.home}`}>
       <header className="standalone-hero fireside-page-hero">
         <div>
           <p className="eyebrow">Fireside</p>

@@ -46,3 +46,42 @@
 
 .signIn{padding:clamp(24px,5vw,70px);flex:1;background:#f5efdf;color:#30432f}.signIn h3{font:500 28px/1.25 Georgia,serif;color:#30432f}.signIn p{font:16px/1.75 "DM Sans",sans-serif;color:#44543c}.signIn a{display:inline-flex;margin-top:16px;min-height:44px;align-items:center;padding:12px 18px;background:#344d38;color:#fff6dc;text-decoration:none;border-radius:3px}
 
+
+/* Shared reading/action rhythm; kept local to the Waypoints experience. */
+.explorer{display:grid;gap:24px;color:#2d402f;min-width:0}
+.explorer *{box-sizing:border-box}
+.explorer :is(button,input,select,a):focus-visible,.open:focus-visible{outline:3px solid #8b6029;outline-offset:4px}
+.explorer :global(.waypoint-display-card){margin:0;padding:clamp(20px,4vw,38px);border-radius:7px;border:1px solid #c7b999;background:#fbf6e9;box-shadow:none}
+.explorer :global(.waypoint-card-topline){display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;line-height:1.6;margin-bottom:22px}
+.explorer :global(.waypoint-body){max-width:70ch;margin-block:24px}
+.explorer :global(.waypoint-body p){font-size:16px;line-height:1.8}
+.explorer :global(.waypoint-scripture-passage){margin-block:24px;padding:20px;border-radius:5px}
+.explorer :global(.waypoint-scripture-attribution){overflow-wrap:anywhere}
+.explorer :global(.waypoint-reflection-box){display:grid;gap:8px;padding:20px;line-height:1.75;border-radius:5px}
+.explorer :global(.waypoint-tag-row){display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.explorer :global(.waypoint-quick-actions){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.explorer :global(.waypoint-quick-actions)>:is(button,form,div){min-width:0;margin:0;padding:20px;border:1px solid #c7b999;border-radius:5px;text-align:left;box-shadow:none}
+.explorer :global(.waypoint-quick-actions)>button{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;min-height:44px;font:inherit;line-height:1.5}
+.explorer :global(.waypoint-quick-actions)>button strong{font-size:17px}
+.explorer :global(.waypoint-quick-actions)>:is(form,div){grid-column:1/-1}
+.explorer :global(.waypoint-subscribe-card)>div{display:flex;flex-wrap:wrap;gap:10px}
+.explorer :global(.waypoint-subscribe-card input){flex:1;min-width:min(100%,220px)}
+.explorer :global(.waypoint-subscribe-card button){min-height:44px}
+.explorer :global(.waypoint-quick-actions)>button[aria-pressed=true],.explorer :global(.waypoint-result-card)[aria-pressed=true]{border:2px solid #496043;background:#e9e3cd}
+.explorer :global(.waypoint-similar-strip){margin:0;padding:20px;border-radius:5px}
+.explorer :global(.waypoint-similar-strip)>div:last-child{display:flex;gap:12px;overflow-x:auto;padding:4px 4px 12px;scroll-snap-type:x proximity}
+.explorer :global(.waypoint-similar-strip button){flex:0 0 min(260px,85%);white-space:normal;scroll-snap-align:start;border-radius:5px;min-height:44px}
+.explorer :global(.waypoint-archive-panel){margin:0;padding:clamp(18px,3vw,28px);border:1px solid #c7b999;border-radius:7px;background:#fbf6e9}
+.archiveHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.archiveHeading h2{font-size:24px;margin:0;line-height:1.3}.archiveHeading p{font-size:13px;margin:0}
+.explorer :global(.waypoint-search-row){display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.explorer :global(.waypoint-search-row label){display:grid;gap:8px;min-width:0;font-size:13px}
+.explorer :is(input,select){width:100%;min-height:44px;font:inherit;padding:10px 12px;border-radius:4px}
+.explorer :global(.waypoint-results){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.explorer :global(.waypoint-result-card){min-width:0;text-align:left;padding:20px;border:1px solid #c7b999;border-radius:5px;box-shadow:none}
+.explorer :global(.waypoint-result-card h3){font-size:19px;line-height:1.35}
+.explorer :global(.waypoint-result-card p){line-height:1.65}
+.explorer :global(.waypoint-meta-row){display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px}
+.clearFilters{min-height:44px;margin:0 0 16px;padding:10px 14px;border:1px solid #a59a7f;border-radius:4px;font:inherit;cursor:pointer}
+.explorer :is(h2,h3,p,strong,small,span){overflow-wrap:anywhere}
+@media(max-width:700px){.explorer{gap:18px}.explorer :global(.waypoint-quick-actions),.explorer :global(.waypoint-search-row),.explorer :global(.waypoint-results){grid-template-columns:1fr}.explorer :global(.waypoint-quick-actions)>:is(button,form,div){padding:16px}.explorer :global(.waypoint-subscribe-card)>div{flex-direction:column}.bookHeader{flex-shrink:0}.bookHeader>div{min-width:0}.bookHeader button{flex-shrink:0}}

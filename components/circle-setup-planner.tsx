@@ -391,6 +391,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
               </div>
               <div
                 className="circle-action-row"
+                role="group"
                 aria-label="Circle workspace sections"
               >
                 {["Progress", "Data", "Schedule", "People", "Messages", "Field Guide"].map((t) => (
@@ -471,7 +472,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
               </ol>
               <div className="circle-planner-body">
                 <div className="circle-planner-fields">
-                  <h3>{stages[step]}</h3>
+                  <h3 aria-live="polite">{stages[step]}</h3>
                   {step === 0 && (
                     <div className="circle-builder-form">
                       <label htmlFor="plan-name">

@@ -1,0 +1,55 @@
+/* Circle-local reading and action treatment, matching course/reflection controls.
+   The scene and its dialog remain structurally unchanged. */
+.surface { color: #28392e; }
+.surface :global(.camp-circle-page) { line-height: 1.65; overflow-wrap: anywhere; }
+.surface :global(.camp-circle-page) :is(section,article,form,fieldset,div) { min-width: 0; }
+.surface :global(.camp-circle-page) :is(h2,h3) { line-height: 1.3; }
+.surface :global(.camp-circle-page) :is(button,input,select,textarea) { font: inherit; max-width: 100%; box-sizing: border-box; }
+.surface :global(.camp-circle-page) :is(button,.button,summary) { min-height: 44px; }
+.surface :global(.camp-circle-page) :is(button,.button) { border-radius: 8px; box-shadow: none; white-space: normal; text-align: center; }
+.surface :global(.camp-circle-page) :is(button,a,input,select,textarea,summary):focus-visible { outline: 3px solid #846c40; outline-offset: 4px; }
+.surface :global(.camp-circle-page) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) { min-height: 44px; padding: 11px 12px; border: 1px solid #aab8a2; border-radius: 8px; width: 100%; }
+.surface :global(.camp-circle-page) :is(input[type=checkbox],input[type=radio]) { accent-color: #35573d; flex: 0 0 auto; width: 18px; height: 18px; }
+.surface :global(.circle-overview-section) { margin-block: 32px; }
+.surface :global(.circle-overview-section)>p { max-width: 78ch; }
+.surface :global(.circle-tile) { padding: clamp(18px,2.5vw,28px); border-radius: 12px; box-shadow: none; }
+.surface :global(.circle-before-start) { gap: 28px; padding: clamp(18px,3vw,32px); border-radius: 12px; }
+.surface :global(.camp-circle-page) details { border: 1px solid #ccd4c4; border-radius: 10px; background: #fffef8; margin-block: 10px; padding: 0 18px; }
+.surface :global(.camp-circle-page) details>summary { padding-block: 14px; cursor: pointer; font-weight: 600; }
+.surface :global(.camp-circle-page) details[open]>summary { border-bottom: 1px solid #dce3d5; margin-bottom: 16px; }
+.surface :global(.camp-circle-page) details>p:last-child { padding-bottom: 10px; }
+.surface :global(.circle-action-row) { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-block: 18px; }
+.surface :global(.circle-action-row)[aria-label="Circle workspace sections"] { padding: 12px; background: #e9eddf; border: 1px solid #cbd4c3; border-radius: 10px; }
+.surface :global(.circle-action-row)[aria-label="Circle workspace sections"] button { flex: 1 1 100px; }
+.surface :global(.circle-setup) { padding: clamp(16px,3vw,28px); border-radius: 12px; background: #fffef8; border: 1px solid #ccd4c4; margin-top: 24px; }
+.surface :global(.circle-dashboard-heading) { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-bottom: 18px; border-bottom: 1px solid #dce3d5; }
+.surface :global(.circle-planner-body) { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; }
+.surface :global(.circle-planner-fields) { max-width: 860px; width: 100%; }
+.surface :global(.circle-builder-form) { display: grid; gap: 20px; }
+.surface :global(.circle-builder-form) label { display: grid; gap: 7px; font-weight: 600; }
+.surface :global(.circle-field-pair) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.surface :global(.circle-type-options) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; border: 1px solid #cbd4c3; padding: 16px; border-radius: 10px; }
+.surface :global(.circle-type-options) label { grid-template-columns: auto minmax(0,1fr); align-items: center; padding: 14px; border: 1px solid #cbd4c3; border-radius: 8px; cursor: pointer; background: #fffef8; }
+.surface :global(.circle-type-options) label span { grid-column: 2; font-weight: 400; }
+.surface :global(.circle-type-options) label:global(.selected) { border-color: #35573d; background: #edf2e7; box-shadow: inset 3px 0 #35573d; }
+.surface :global(.circle-setup-stages) { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; margin-block: 24px; }
+.surface :global(.circle-setup-stages) li { flex: 1 1 120px; padding: 12px; background: #f1f2ea; border-bottom: 3px solid #d4dccb; }
+.surface :global(.circle-setup-stages) li[aria-current=step] { border-color: #35573d; background: #e7eedf; font-weight: 700; }
+.surface :global(.circle-selected-summary) { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 16px; margin-block: 18px; background: #edf1e6; border-radius: 8px; }
+.surface :global(.camp-circle-page) :global(.circle-saved-item) { text-align: left; border-radius: 10px; box-shadow: none; padding: 18px; }
+.surface :global(.circle-saved-item)[aria-pressed=true] { border-color: #35573d; box-shadow: inset 3px 0 #35573d; }
+.surface :global(.email-workspace) { max-width: 760px; margin: 24px auto; padding: clamp(18px,3vw,32px); background: #fffef8; border: 1px solid #cbd4c3; border-radius: 12px; line-height: 1.65; }
+.surface :global(.email-actions) { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+.surface :global(.email-actions) button { min-height: 44px; padding: 10px 16px; border: 1px solid #35573d; border-radius: 8px; color: #fffef8; background: #35573d; }
+.surface :global(.email-actions) button+button { color: #35573d; background: #fffef8; }
+@media(max-width:640px) {
+ .surface :global(.circle-field-pair),.surface :global(.circle-type-options) { grid-template-columns: minmax(0,1fr); }
+ .surface :global(.circle-dashboard-heading) { align-items: start; }
+ .surface :global(.circle-action-row)>:global(.button) { flex: 1 1 auto; }
+ .surface :global(.circle-builder-form) :is(input,select,textarea) { font-size: 16px; }
+}
+
+/* Keep the next action close to the heading inside the existing scene dialog. */
+.surface :global(.camp-circle-page) :global(.camp-circle-hero){padding:0 0 20px;margin:0 0 20px;min-height:0}
+.surface :global(.camp-circle-page) :global(.camp-circle-hero h1){font-size:clamp(28px,3.5vw,40px);line-height:1.15;margin:0 0 12px;max-width:none}
+.surface :global(.camp-circle-page) :global(.camp-circle-hero .lede){font-size:16px;line-height:1.65;margin:0;max-width:68ch}

@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./waypoints-overlook.module.css";
 import { formatWaypointScripture } from "@/lib/waypoints/scripture-format";
 import type { FormEvent } from "react";
 import { useMemo, useState } from "react";
@@ -182,7 +183,7 @@ export function WaypointExplorer({
   }
 
   return (
-    <>
+    <div className={styles.explorer}>
       <article className="waypoint-display-card" data-waypoint-id={selectedWaypoint.id}>
         <div className="waypoint-card-topline">
           <span>
@@ -236,6 +237,7 @@ export function WaypointExplorer({
               ? "waypoint-current-button is-active"
               : "waypoint-current-button"
           }
+          aria-pressed={selectedWaypoint.id === currentId}
           onClick={() => selectWaypoint(currentId)}
           type="button"
         >
@@ -253,6 +255,7 @@ export function WaypointExplorer({
                 ? "waypoint-last-week-card is-active"
                 : "waypoint-last-week-card"
             }
+            aria-pressed={selectedWaypoint.id === previousWaypoint.id}
             onClick={() => selectWaypoint(previousWaypoint.id)}
             type="button"
           >
@@ -338,7 +341,8 @@ export function WaypointExplorer({
         </aside>
       ) : null}
 
-      <div className="waypoint-archive-panel">
+      <section className="waypoint-archive-panel" aria-labelledby="waypoint-archive-title">
+        <header className={styles.archiveHeading}><h2 id="waypoint-archive-title">Explore the archive</h2><p role="status">{visibleWaypoints.length} {visibleWaypoints.length === 1 ? "Waypoint" : "Waypoints"}</p></header>
         <div className="waypoint-explorer">
           <div className="waypoint-search-row">
             <label>
@@ -366,7 +370,8 @@ export function WaypointExplorer({
             </label>
           </div>
 
-          <div className="waypoint-results" aria-live="polite">
+          {(query || category !== "All") && <button type="button" className={styles.clearFilters} onClick={() => { setQuery(""); setCategory("All"); }}>Clear filters</button>}
+          <div className="waypoint-results">
             {visibleWaypoints.length > 0 ? (
               visibleWaypoints.map((waypoint) => (
                 <button
@@ -375,6 +380,7 @@ export function WaypointExplorer({
                       ? "waypoint-result-card is-selected"
                       : "waypoint-result-card"
                   }
+                  aria-pressed={waypoint.id === selectedWaypoint.id}
                   data-waypoint-id={waypoint.id}
                   key={waypoint.id}
                   onClick={() => selectWaypoint(waypoint.id)}
@@ -400,7 +406,7 @@ export function WaypointExplorer({
             )}
           </div>
         </div>
-      </div>
-    </>
+      </section>
+    </div>
   );
 }

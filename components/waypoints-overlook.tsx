@@ -52,7 +52,7 @@ export function WaypointsLanding({children}:{children:ReactNode}) {
   function closeBook(){setOpen(false);if(pushed.current){pushed.current=false;history.back();}else{const url=new URL(location.href);url.searchParams.delete("book");history.replaceState(null,"",url.pathname+url.search);}}
   return <section className={s.landing} aria-label="Waypoints hillside overlook">
     <div className={s.landscape}><img src="/brand/waypoints/overlook.webp" alt="A quiet hillside rest stop with a roofed three-sided shelter and bench, an old cold fire ring and a continuing trail toward Discover Your Divine Design peak"/><WaypointsAtmosphere/></div>
-    <h1 className={s.srOnly}>Waypoints</h1><button className={s.open} onClick={openBook} aria-haspopup="dialog">Open Waypoints</button>
+    <h1 className={s.srOnly}>Waypoints</h1><button className={s.open} onClick={openBook} aria-haspopup="dialog" aria-expanded={open}>Open Waypoints</button>
     {open&&<WaypointsBook onClose={closeBook}>{children}</WaypointsBook>}
   </section>;
 }

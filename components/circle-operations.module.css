@@ -5,3 +5,35 @@
 
 /* Keep capacity detail readable on phones without splitting every table word. */
 @media(max-width:600px){.dialog .table thead{display:none}.dialog .table,.dialog .table tbody{display:block;width:100%}.dialog .table tr{display:block;padding:12px 0;border-bottom:1px solid #dce3d8}.dialog .table th{display:block;padding:8px 0;border:0;overflow-wrap:normal;word-break:normal}.dialog .table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:8px 0;border:0;overflow-wrap:normal;word-break:normal}.dialog .table td::before{content:attr(data-label);font-weight:600}.dialog .table th p{line-height:1.5}}
+
+/* Course-like operations: one clear reading column with quieter administration. */
+.workspace{padding:clamp(16px,3vw,36px);line-height:1.65}
+.panel,.card{border-radius:12px;background:#fffef8;box-shadow:none}
+.panel{padding:clamp(18px,2.4vw,28px);margin-bottom:20px}
+.panel p{max-width:78ch}
+.heading{align-items:flex-start;flex-wrap:wrap}
+.circleTitle{font-size:clamp(1.5rem,3vw,2.1rem)!important;margin:8px 0 12px!important;line-height:1.2}
+.button{min-height:44px;border-radius:8px;font-weight:600;line-height:1.4;white-space:normal;text-align:center}
+.button:hover:not(:disabled){filter:brightness(.95)}
+.secondary{background:#fffef8}
+.form{max-width:860px;gap:18px;margin-block:20px}
+.form input,.form select{min-height:44px}
+.form textarea{min-height:120px;resize:vertical}
+.check{line-height:1.6;padding:10px 0;cursor:pointer}
+.check input{min-height:0;flex:0 0 auto;width:18px;height:18px;accent-color:#425b39}
+.disclosure{padding-block:0}
+.disclosure>summary{cursor:pointer;padding:18px 0;font-weight:600;min-height:44px}
+.disclosure>summary h2{display:inline;font-size:1.15rem;margin:0}
+.disclosure[open]>summary{border-bottom:1px solid #dce3d8;margin-bottom:18px}
+.disclosure[open]{padding-bottom:20px}
+.rail{gap:12px}
+.card{line-height:1.5}
+.card strong{font-size:1.05rem}
+.card:hover{background:#f1f4eb}
+.card[aria-pressed=true]{background:#edf2e7}
+.scroll{max-width:100%;overscroll-behavior-inline:contain}
+.dialog{border:1px solid #bbc7b6;border-radius:12px}
+@media(min-width:1000px){.rail{position:sticky;top:16px;max-height:80dvh;overflow-y:auto}}
+@media(max-width:600px){.rail{grid-template-columns:minmax(0,1fr)}.actions>.button{flex:1 1 auto}.form input,.form select,.form textarea{font-size:16px}.table{min-width:460px}.dialog .table{min-width:0}}
+
+.workspace .rail .card{text-align:left}

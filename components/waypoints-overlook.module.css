@@ -85,3 +85,7 @@
 .clearFilters{min-height:44px;margin:0 0 16px;padding:10px 14px;border:1px solid #a59a7f;border-radius:4px;font:inherit;cursor:pointer}
 .explorer :is(h2,h3,p,strong,small,span){overflow-wrap:anywhere}
 @media(max-width:700px){.explorer{gap:18px}.explorer :global(.waypoint-quick-actions),.explorer :global(.waypoint-search-row),.explorer :global(.waypoint-results){grid-template-columns:1fr}.explorer :global(.waypoint-quick-actions)>:is(button,form,div){padding:16px}.explorer :global(.waypoint-subscribe-card)>div{flex-direction:column}.bookHeader{flex-shrink:0}.bookHeader>div{min-width:0}.bookHeader button{flex-shrink:0}}
+
+/* The archive's nested explorer must stay paper, not inherit the forest's
+   global .waypoint-explorer dark panel beneath dark search/category labels. */
+.library :global(.waypoint-explorer){background:transparent!important}

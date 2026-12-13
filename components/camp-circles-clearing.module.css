@@ -10,7 +10,7 @@
 
 
 /* Overlay-local reading surface. Other scenes retain their approved theme. */
-.content{--ink:#28392e;--muted:#526352;--green-dark:#294a32;--green:#35573d;--paper:#f4f1e8;--panel:#e9efdf;--surface:#f8f8f0;--white:#fffef8;--forest-gold:#846c40;--line:#c7d0bd;color:#28392e;font-family:"DM Sans",Arial,sans-serif}
+.content{--green-soft:#e8eddf;--ink:#28392e;--muted:#526352;--green-dark:#294a32;--green:#35573d;--paper:#f4f1e8;--panel:#e9efdf;--surface:#f8f8f0;--white:#fffef8;--forest-gold:#846c40;--line:#c7d0bd;color:#28392e;font-family:"DM Sans",Arial,sans-serif}
 .content :global(.circle-header-art){display:none!important}.content :global(.camp-circle-hero)::before,.content :global(.camp-circle-hero)::after{display:none!important}.content :global(.camp-circle-hero){padding:0 0 24px!important;margin:0!important;min-height:0!important;display:block!important;background:none!important}.content :global(.camp-circle-hero) h1{font-family:"DM Sans",Arial,sans-serif;font-size:clamp(25px,3vw,37px);line-height:1.18;color:#294a32!important}.content :global(.camp-circle-hero) :global(.eyebrow){display:none}.content :is(h1,h2,h3,h4,h5){color:#294a32!important;font-family:"DM Sans",Arial,sans-serif;letter-spacing:-.025em}.content :is(p,li,small,label,summary){color:#465347!important}.content :global(:is(.circle-journey-note,.circle-tile,.circle-before-start,.circle-preview-sample,.circle-overview-privacy,.circle-field-guide,.circle-overview-closing)){background:#e8eddf!important;color:#28392e!important;border-color:#c8d2bd!important}.content :global(:is(.circle-field-guide,.circle-overview-closing)) :is(h2,h3,p){color:#294a32!important}.content :is(input,select,textarea){color:#28392e!important;background:#fffef8!important}.content :global(.button){background:#35573d!important;color:#fff8e8!important;border-color:#35573d!important}.content :global(.button.secondary){background:#fffef8!important;color:#35573d!important}.content :global(.circle-overview-cards){grid-template-columns:repeat(2,minmax(0,1fr))}.content :global(.circle-header-copy){padding:0!important}.content :global(.circle-overview-cards)>:last-child:nth-child(odd){grid-column:1/-1}.content>main{padding:clamp(20px,3vw,40px)!important}.content :is(button,a,summary){scroll-margin:20px}.content :global(.circle-overview-closing) a{color:#35573d}.content :global(.camp-circle-hero) :is(h1,p){color:#294a32!important}.header h2{font-family:"DM Sans",Arial,sans-serif}
 @media(max-width:700px){.content :global(.circle-overview-cards){grid-template-columns:minmax(0,1fr)}.content>main{padding:20px 16px!important}}
 
@@ -25,3 +25,10 @@
 @media(max-width:700px),(max-aspect-ratio:6/5){.plane{top:0;transform:none;height:100%;width:max(100%,calc((100dvh - var(--camp-navigation-height,68px))*1.77683316))}}
 
 .support{flex-wrap:wrap;gap:8px 18px;padding:8px 16px}.support a{display:inline;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+
+/* Pair paper text with paper surfaces. Forest's global !important purchase
+   background otherwise survives the dialog's local dark-ink palette, including
+   the unboxed subscription status below the offer cards. */
+.content :global(.contextual-purchases){background:#f4f1e8!important;color:#28392e!important}
+.content :global(.contextual-purchases a:not(.button)){color:#294a32;text-decoration:underline;text-underline-offset:3px}
+.content :global(.circle-finish-summary){background:#e8eddf;color:#28392e}

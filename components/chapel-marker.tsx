@@ -1,8 +1,14 @@
 import styles from "./chapel-marker.module.css";
 
-// Complete original prop fits inside each supporting timber, in source pixels.
-const mounts = { station: [313, 500, 34], desk: [844, 741, 38] } as const;
-export function ChapelMarker({scene,onEnter}:{scene:"station"|"desk";onEnter:()=>void}) {
- const [x,y,w]=mounts[scene];
- return <button type="button" className={styles.marker} data-chapel-marker={scene} aria-label="Enter Chapel" title="Enter Chapel" onClick={onEnter} style={{left:`${x/16.72}%`,top:`${y/9.41}%`,width:`${w/16.72}%`,aspectRatio:"775 / 1366"}}><img src="/brand/chapel/marker.png" alt="" width={775} height={1366} draggable={false}/></button>;
+// Registered to supporting timber in the original 1672 × 941 scene images.
+// Station: directly below its existing lantern; desk: adjacent counter posts.
+const mounts = {
+ station: [[302, 337, 40]],
+ desk: [[844, 741, 38], [468, 741, 38]],
+ classroom: [[1080, 370, 32]],
+ fireside: [[458, 355, 32]],
+} as const;
+type ChapelEntryScene = keyof typeof mounts;
+export function ChapelMarker({scene,onEnter}:{scene:ChapelEntryScene;onEnter:()=>void}) {
+ return <>{mounts[scene].map(([x,y,w],i)=><button key={i} type="button" className={styles.marker} data-chapel-marker={scene} data-chapel-mount={i} aria-label={scene==="desk"?`Enter Chapel — ${i===0?"right":"left"} counter post`:"Enter Chapel"} title="Enter Chapel" onClick={onEnter} style={{left:`${x/16.72}%`,top:`${y/9.41}%`,width:`${w/16.72}%`,aspectRatio:"815 / 1406"}}><img src="/brand/chapel/marker-bronze.png" alt="" width={815} height={1406} draggable={false}/></button>)}</>;
 }

@@ -2,7 +2,7 @@ import fs from 'node:fs';import assert from 'node:assert/strict';import crypto f
 import {launchReviewBrowser,authenticateReviewPage} from './journey-review-browser.mjs';
 const base=process.env.OWNER_CIRCLE_BASE||'http://localhost:3158';assert(['http://localhost:3158','https://dydd-online-school-sandbox-2.vercel.app'].includes(base));
 const out='/home/openclaw/.openclaw/workspace/outputs/sandbox2-full-circles-20261214';
-const name='QA owner '+crypto.randomUUID().slice(0,8),report={base,name,checks:[],errors:[],writes:[],screenshots:[]};
+const name='QA owner '+crypto.randomUUID().slice(0,8),report={base,name,checks:[],errors:[],writes:[],createdIds:[],screenshots:[]};
 const browser=await launchReviewBrowser();const cookies=JSON.parse(fs.readFileSync('/home/openclaw/.openclaw/workspace/.secrets/sandbox2-circle-owner-session.json')).cookies;
 await browser.setCookie(...cookies.map(c=>({name:c.name,value:c.value,domain:new URL(base).hostname,path:'/',secure:base.startsWith('https:')})));
 const click=async(page,text)=>{const button=await page.waitForFunction(t=>[...document.querySelectorAll('button')].find(b=>b.innerText.trim()===t),{},text);await button.asElement().click();};
@@ -10,7 +10,7 @@ const set=async(page,selector,value)=>{await page.waitForSelector(selector);awai
 let page,id;
 try{
  page=await browser.newPage();await authenticateReviewPage(page);page.on('pageerror',e=>report.errors.push(e.message));await page.setViewport({width:1280,height:1000});
- await page.setRequestInterception(true);page.on('request',r=>{const u=new URL(r.url());if(!['GET','HEAD','OPTIONS'].includes(r.method())){if(u.origin===base&&u.pathname==='/api/circles/owner-workspace'){report.writes.push(r.method()+' '+u.pathname);return r.continue();}report.errors.push('Denied unexpected mutation '+u.pathname);return r.abort();}if(u.pathname==='/api/course-progress'){report.errors.push('Unexpected real learner sync GET');return r.abort();}return r.continue();});
+ await page.setRequestInterception(true);page.on('request',r=>{const u=new URL(r.url());if(!['GET','HEAD','OPTIONS'].includes(r.method())){if(u.origin===base&&u.pathname==='/api/circles/owner-workspace'){report.writes.push(r.method()+' '+u.pathname);try{const b=JSON.parse(r.postData()||'{}');if(b.id)report.createdIds.push(b.id);}catch{}return r.continue();}report.errors.push('Denied unexpected mutation '+u.pathname);return r.abort();}if(u.pathname==='/api/course-progress'){report.errors.push('Unexpected real learner sync GET');return r.abort();}return r.continue();});
  await page.goto(base+'/camp-circle/my-circles#start-circle',{waitUntil:'networkidle2',timeout:90000});await page.waitForFunction(()=>document.body.innerText.includes('Private Sandbox2 owner workspace'));
  await click(page,'Start another Circle');await set(page,'#plan-name',name);await click(page,'Continue');await page.waitForSelector('#plan-date');await set(page,'#plan-date',new Date(Date.now()+86400000*10).toISOString().slice(0,10));
  await page.select('select[id$="-hour"]','6');await page.select('select[id$="-minute"]','30');await page.select('select[id$="-period"]','PM');
@@ -19,6 +19,13 @@ try{
  await page.waitForFunction(n=>document.body.innerText.includes(n)&&document.body.innerText.includes('Leader workspace')&&!document.body.innerText.includes('Circle setup & leader toolkit'),{timeout:30000},name);
  id=new URL(page.url()).searchParams.get('circle');assert(id);report.circleId=id;report.checks.push('Native four-stage create -> persisted leader workspace, no payment');
  await page.reload({waitUntil:'networkidle2'});await page.waitForFunction(()=>document.body.innerText.includes('Leader workspace'));assert((await page.$eval('body',e=>e.innerText)).includes(name));report.checks.push('Reload reopens saved owner Circle');
+ const savedSource=await page.evaluate(async()=>{const v=await(await fetch('/api/circles/owner-workspace')).json();return v.savedTeachingPlans?.find(s=>s.status==='active')});assert(savedSource,'Established saved teaching plans are accessible');
+ const oldPlans=await page.waitForFunction(()=>[...document.querySelectorAll('summary')].find(e=>e.innerText.includes('Earlier saved teaching Circles')));await oldPlans.asElement().click();await click(page,'Open owner copy of '+savedSource.name);await page.waitForFunction(()=>document.body.innerText.includes('Private owner copy opened'));
+ await page.waitForFunction(({id,sourceId})=>{const current=new URL(location.href).searchParams.get('circle');return current&&current!==id&&current!==sourceId},{timeout:30000},{id,sourceId:savedSource.id});
+ const copiedId=new URL(page.url()).searchParams.get('circle');assert(copiedId&&copiedId!==id&&copiedId!==savedSource.id);report.copiedFixtureId=copiedId;
+ await page.evaluate(async({copiedId,name})=>{const endpoint='/api/circles/owner-workspace';const d=await(await fetch(endpoint+'?circleId='+copiedId)).json();const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:copiedId,revision:d.circle.revision,status:d.circle.status,plan:{...d.circle.plan,name:name+' copy'}})});if(!r.ok)throw Error('Cannot rename copied task fixture')},{copiedId,name});report.checks.push('Native earlier saved teaching plan -> distinct persistent owner copy; original untouched');
+ await page.goto(base+'/camp-circle/my-circles?circle='+id,{waitUntil:'networkidle2'});await page.waitForFunction(()=>document.body.innerText.includes('Leader workspace'));
+
  for(const width of [1280,390]){
   await page.setViewport({width,height:1000});
   const summary=await page.waitForFunction(()=>[...document.querySelectorAll('summary')].find(e=>e.innerText.includes('Gathering calendar')));await summary.asElement().click();await click(page,'Open leader Field Guide');await page.waitForSelector('.fg-header');const sessionButton=await page.waitForFunction(()=>[...document.querySelectorAll('.fg-areas button')].find(b=>b.innerText.includes('Session Guides')));await sessionButton.asElement().click();

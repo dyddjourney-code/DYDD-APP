@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { sameOrigin } from '@/lib/circles/server';
 import { ownerWorkspaceActor, loadOwnerCircleHome, loadOwnerCircleDetail, saveOwnerCirclePlan, operateOwnerCircle, reserveOwnerCircleReport, OwnerCircleError } from '@/lib/circles/owner-workspace';
+import { savedOwnerTeachingPlans, copyOwnerTeachingPlan } from '@/lib/circles/owner-saved-plans';
 import content from '@/lib/circles/field-guide-content.json';
 import { circlePlanHtml } from '@/lib/circles/pdf';
 export const dynamic = 'force-dynamic';
@@ -20,7 +21,7 @@ export async function GET(request:Request){
    if(detail.circle.status!=='active')return reply({error:'Start your Circle before opening its leader Field Guide.'},404);
    return reply({content});
   }
-  return reply(id?await loadOwnerCircleDetail(actor.userId,id):{...await loadOwnerCircleHome(actor.userId),userId:actor.userId});
+  return reply(id?await loadOwnerCircleDetail(actor.userId,id):{...await loadOwnerCircleHome(actor.userId),userId:actor.userId,savedTeachingPlans:await savedOwnerTeachingPlans(actor.userId)});
  }catch(e){return failed(e);}
 }
 export async function POST(request:Request){
@@ -43,6 +44,7 @@ export async function POST(request:Request){
     return new NextResponse(new Uint8Array(bytes),{headers:{...headers,'Content-Type':'application/pdf','Content-Disposition':'attachment; filename="owner-circle-plan.pdf"'}});
    }finally{await browser?.close();}
   }
+  if(body?.action==='import_saved_plan')return reply(await copyOwnerTeachingPlan(actor.userId,body.sourceId,body.id));
   return reply(body?.action?await operateOwnerCircle(actor.userId,body):await saveOwnerCirclePlan(actor.userId,body));
  }catch(e){return failed(e);}
 }

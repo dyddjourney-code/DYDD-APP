@@ -3,6 +3,7 @@ let actor=null,calls=[];class OwnerCircleError extends Error{constructor(message
 const route=load('app/api/circles/owner-workspace/route.ts',{
  'next/server':{NextResponse:{json:(body,opts)=>Response.json(body,opts)}},
  '@/lib/circles/server':{sameOrigin:r=>!r.headers.get('origin')||r.headers.get('origin')===new URL(r.url).origin},
+ '@/lib/circles/owner-saved-plans':{savedOwnerTeachingPlans:async()=>[{id:'source',name:'Earlier saved plan'}],copyOwnerTeachingPlan:async()=>({circle:{id:'new-copy'}})},
  '@/lib/circles/pdf':{circlePlanHtml:()=>''},
  '@/lib/circles/field-guide-content.json':{steps:['real guide']},
  '@/lib/circles/owner-workspace':{OwnerCircleError,reserveOwnerCircleReport:async()=>({reserved:true}),ownerWorkspaceActor:async()=>actor,loadOwnerCircleHome:async id=>({owner:true,circles:[],userId:id}),loadOwnerCircleDetail:async(id,cid)=>{if(cid==='foreign')throw new OwnerCircleError('Not available',404);return{circle:{id:cid,status:'active',plan:{name:'Safe'}}}},saveOwnerCirclePlan:async(id,b)=>{calls.push({id,b});return{circle:b}},operateOwnerCircle:async(id,b)=>{calls.push({id,b});return{saved:true}}}

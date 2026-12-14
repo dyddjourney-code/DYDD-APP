@@ -38,7 +38,7 @@ function ReadingLayout({ items, children }: { items: GuideArticle[]; children: R
   return <div className={items.length ? "fg-reading-layout" : "fg-reading-layout fg-no-readings"}><div className="fg-main-guidance">{children}</div>{items.length > 0 && <Reading items={items} />}</div>;
 }
 
-export function CircleFieldGuide({ circleId, plan, onSchedule }: { circleId: string; plan: CirclePlan; onSchedule: () => void }) {
+export function CircleFieldGuide({ circleId, plan, onSchedule, ownerWorkspace = false }: { circleId: string; plan: CirclePlan; onSchedule: () => void; ownerWorkspace?: boolean }) {
   const params = useSearchParams();
   const [content, setContent] = useState<FieldGuideContent | null>(null);
   const [error, setError] = useState("");
@@ -59,14 +59,14 @@ export function CircleFieldGuide({ circleId, plan, onSchedule }: { circleId: str
     if (review && key) { q.set("review", review); q.set("key", key); }
     (async () => {
       try {
-        const response = await fetch("/api/circles/field-guide?" + q, { cache: "no-store", signal: controller.signal });
+        const response = await fetch((ownerWorkspace ? "/api/circles/owner-workspace?guide=1&" : "/api/circles/field-guide?") + q, { cache: "no-store", signal: controller.signal });
         const data = await response.json();
         if (!response.ok) throw Error(data.error || "Your Field Guide could not be loaded.");
         if (!controller.signal.aborted) setContent(data.content);
       } catch (e) { if (!controller.signal.aborted) setError((e as Error).message); }
     })();
     return () => controller.abort();
-  }, [circleId, review, key, retry]);
+  }, [circleId, review, key, retry, ownerWorkspace]);
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(memoryKey) || "null");

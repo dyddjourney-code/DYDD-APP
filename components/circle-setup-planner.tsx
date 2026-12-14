@@ -21,20 +21,20 @@ import { CircleMessages } from "@/components/circle-messages";
 import { CircleFieldGuide } from "@/components/circle-field-guide";
 import { ContextualPurchases } from "@/components/contextual-purchases";
 const stages = ["Circle details", "Meeting schedule", "People", "Review"];
-export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: { testPurchases?: boolean; renderDashboard?: (plan: CirclePlan, tab: string, samples: boolean, circleId?: string) => ReactNode }) {
+export function CircleSetupPlanner({ renderDashboard, testPurchases = false, ownerWorkspace = false, onSaved }: { ownerWorkspace?: boolean; onSaved?: (circle: SavedCircle) => void; testPurchases?: boolean; renderDashboard?: (plan: CirclePlan, tab: string, samples: boolean, circleId?: string) => ReactNode }) {
   const params = useSearchParams();
   const query = new URLSearchParams();
   for (const key of ["review", "key"])
     if (params.get(key)) query.set(key, params.get(key)!);
-  const api = "/api/circles" + (query.size ? "?" + query.toString() : "");
-  const storageKey = `dydd-circle-plan-v1:${params.get("review") || "learner"}`;
+  const api = (ownerWorkspace ? "/api/circles/owner-workspace" : "/api/circles") + (query.size ? "?" + query.toString() : "");
+  const storageKey = `dydd-circle-plan-v1:${ownerWorkspace ? "sandbox2-owner" : params.get("review") || "learner"}`;
   const [plan, setPlan] = useState<CirclePlan>(blankCirclePlan),
     [step, setStep] = useState(0);
   const [circles, setCircles] = useState<SavedCircle[]>([]),
     [selected, setSelected] = useState<SavedCircle | null>(null);
   const [newId, setNewId] = useState(""),
     [workspace, setWorkspace] = useState(false),
-    [tab, setTab] = useState(params.get("fieldGuide") === "1" ? "Field Guide" : "Progress");
+    [tab, setTab] = useState(params.get("fieldGuide") === "1" ? "Field Guide" : ownerWorkspace ? "Schedule" : "Progress");
   const [showSetup, setShowSetup] = useState(true);
   const [samples, setSamples] = useState(false);
   const [participant, setParticipant] = useState({ name: "", email: "" });
@@ -114,7 +114,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
   }
   function open(circle: SavedCircle) {
     setShowSetup(true);
-    setTab("Progress");
+    setTab(ownerWorkspace ? "Schedule" : "Progress");
     setSamples(false);
     rememberCircle(circle.id);
     setSelected(circle);
@@ -205,14 +205,15 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
       ]);
       setPlan(normalizePlan(circle.plan));
       setWorkspace(circle.status !== "draft");
-      if (!workspace) setTab("Messages");
+      if (!workspace) setTab(ownerWorkspace ? "Schedule" : "Messages");
+      onSaved?.(circle);
       try {
         localStorage.removeItem(storageKey);
       } catch {}
       setNotice(
         circle.status === "draft"
           ? "Draft saved to your account."
-          : "Circle saved. Review and approve your messages before finalizing its communication schedule.",
+          : ownerWorkspace ? "Circle saved in your private Sandbox2 owner workspace. Open its leader controls above." : "Circle saved. Review and approve your messages before finalizing its communication schedule.",
       );
     } catch (e) {
       setError((e as Error).message);
@@ -225,7 +226,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
     setError("");
     try {
       const response = await fetch(
-        "/api/circles/export" + (query.size ? "?" + query : ""),
+        (ownerWorkspace ? "/api/circles/owner-workspace?export=1&" : "/api/circles/export") + (query.size ? "?" + query : ""),
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -365,7 +366,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
           {circles.length > 0 && <section className="circle-saved-list" aria-label="Your saved Circles"><div className="circle-current-heading"><h3>Current Circles</h3><span>{circles.filter(c => c.status !== "archived").length} Circles</span></div><div>{circles.filter(c => c.status !== "archived").map(c => {
             const ds = scheduledDates(c.plan), today = new Date().toLocaleDateString("en-CA", { timeZone: c.plan.timezone }), upcoming = ds.find(d => d >= today), number = upcoming ? ds.indexOf(upcoming) + 1 : 0;
             const modules = number ? [...new Set(meetingLessons(c.plan, number).map(l => l.moduleTitle))].join(" · ") : "";
-            return <button type="button" className={`circle-saved-item${selected?.id === c.id && showSetup ? " selected" : ""}`} key={c.id} onClick={() => open(c)} disabled={busy} aria-pressed={selected?.id === c.id && showSetup}><span className="circle-card-topline">{c.plan.format}<b>{c.status === "draft" ? "Draft" : ds[0] && ds[0] > today ? "Not started" : "Scheduled"}</b></span><strong>{c.plan.name}</strong><span>{c.plan.expectedPeople} planned · {c.plan.participants.length + 1} listed</span><span>Start: {ds[0] || "Not set"} · Finish: {ds.at(-1) || "Not set"}</span><span className="circle-card-next"><b>Next meeting</b>{upcoming ? `${upcoming}${c.plan.time ? ` · ${displayCircleTime(c.plan.time)}` : ""} · ${c.plan.timezone}` : "No upcoming meeting scheduled"}</span>{modules && <small>{modules}</small>}<span>{c.status === "draft" ? "Continue setup" : "Progress · Data · Schedule · People · Messages · Field Guide"}</span></button>;
+            return <button type="button" className={`circle-saved-item${selected?.id === c.id && showSetup ? " selected" : ""}`} key={c.id} onClick={() => open(c)} disabled={busy} aria-pressed={selected?.id === c.id && showSetup}><span className="circle-card-topline">{c.plan.format}<b>{c.status === "draft" ? "Draft" : ds[0] && ds[0] > today ? "Not started" : "Scheduled"}</b></span><strong>{c.plan.name}</strong><span>{c.plan.expectedPeople} planned · {c.plan.participants.length + 1} listed</span><span>Start: {ds[0] || "Not set"} · Finish: {ds.at(-1) || "Not set"}</span><span className="circle-card-next"><b>Next meeting</b>{upcoming ? `${upcoming}${c.plan.time ? ` · ${displayCircleTime(c.plan.time)}` : ""} · ${c.plan.timezone}` : "No upcoming meeting scheduled"}</span>{modules && <small>{modules}</small>}<span>{c.status === "draft" ? "Continue setup" : ownerWorkspace ? "Schedule · People · Leader Field Guide" : "Progress · Data · Schedule · People · Messages · Field Guide"}</span></button>;
           })}</div><details className="circle-archive-drawer"><summary>Archived Circles ({circles.filter(c => c.status === "archived").length})</summary>{circles.filter(c => c.status === "archived").map(c => <button className="circle-saved-item" type="button" key={c.id} onClick={() => open(c)}><strong>{c.plan.name}</strong><span>{c.plan.expectedPeople} planned · View archive</span></button>)}{!circles.some(c => c.status === "archived") && <p>No archived Circles.</p>}</details></section>}
           {!signedIn && (
             <p className="circle-form-error">
@@ -394,7 +395,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
                 role="group"
                 aria-label="Circle workspace sections"
               >
-                {["Progress", "Data", "Schedule", "People", "Messages", "Field Guide"].map((t) => (
+                {(ownerWorkspace ? ["Schedule", "People", "Field Guide"] : ["Progress", "Data", "Schedule", "People", "Messages", "Field Guide"]).map((t) => (
                   <button
                     type="button"
                     className={`button${t === tab ? "" : " secondary"}`}
@@ -406,7 +407,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
                   </button>
                 ))}
               </div>
-              {(tab === "Progress" || tab === "Data") && <>{params.get("review") && <label className="circle-sample-toggle"><input type="checkbox" checked={samples} onChange={e => setSamples(e.target.checked)} />Show explicitly fictional demo assessments ({plan.expectedPeople})</label>}{renderDashboard?.(plan, tab, Boolean(params.get("review")) && samples, selected?.id)}</>}
+              {!ownerWorkspace && (tab === "Progress" || tab === "Data") && <>{params.get("review") && <label className="circle-sample-toggle"><input type="checkbox" checked={samples} onChange={e => setSamples(e.target.checked)} />Show explicitly fictional demo assessments ({plan.expectedPeople})</label>}{renderDashboard?.(plan, tab, Boolean(params.get("review")) && samples, selected?.id)}</>}
               <div className="circle-selected-summary"><strong>{plan.name}</strong><span>{Number(plan.expectedPeople)} planned · {plan.participants.length + 1} listed</span><span>Next: {dates.find(d => d >= new Date().toLocaleDateString("en-CA", {timeZone: plan.timezone})) || "No upcoming meeting"}{plan.time ? ` · ${displayCircleTime(plan.time)}` : ""} · {plan.timezone}</span></div>
               {tab === "Schedule" && (
                 <>
@@ -420,7 +421,7 @@ export function CircleSetupPlanner({ renderDashboard, testPurchases = false }: {
               {tab === "People" && people}
               {tab === "Messages" && selected && <CircleMessages circleId={selected.id} revision={selected.revision} query={query.toString()} hasUnsavedChanges={JSON.stringify(plan)!==JSON.stringify(normalizePlan(selected.plan))} />}
               {tab === "Field Guide" && selected?.status === "active" && (
-                <CircleFieldGuide key={selected.id} circleId={selected.id} plan={plan} onSchedule={() => setTab("Schedule")} />
+                <CircleFieldGuide ownerWorkspace={ownerWorkspace} key={selected.id} circleId={selected.id} plan={plan} onSchedule={() => setTab("Schedule")} />
               )}
               {tab === "Field Guide" && selected?.status !== "active" && <p>The full Field Guide is available inside a started Circle.</p>}
               <div className="circle-action-row">

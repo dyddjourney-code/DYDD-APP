@@ -32,7 +32,7 @@ export function OutfitterRoom() {
  useEffect(() => {
   const el = viewport.current;
   if (!el) return;
-  const center = () => { el.scrollLeft = close ? 0 : (el.scrollWidth-el.clientWidth)/2; el.scrollTop=0; };
+  const center = () => { el.scrollLeft = close ? 0 : (window.matchMedia("(max-width: 640px)").matches?Math.max(0,el.scrollWidth*(361.5/1024)-el.clientWidth/2):(el.scrollWidth-el.clientWidth)/2); el.scrollTop=0; };
   center(); const observer = new ResizeObserver(center); observer.observe(el);
   return () => observer.disconnect();
  }, [close]);
@@ -45,15 +45,10 @@ export function OutfitterRoom() {
    onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}
    onKeyDown={e=>{if(e.target!==e.currentTarget)return;const moves:Record<string,[number,number]>={ArrowLeft:[-150,0],ArrowRight:[150,0],ArrowUp:[0,-100],ArrowDown:[0,100]};if(moves[e.key]){e.preventDefault();e.currentTarget.scrollBy({left:moves[e.key][0],top:moves[e.key][1],behavior:"instant"});}}}>
    <div className={styles.plane} style={close?{"--zoom":zoom} as React.CSSProperties:undefined}>
-    {close?<img className={styles.art} src="/scenes/outfitter/shelves-four-collections.webp" alt="The same warm timber room, closer to twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, and four collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>:<picture><source media="(max-width: 640px)" srcSet="/scenes/outfitter/room-immersive-phone.webp"/><img className={styles.art} src="/scenes/outfitter/room-stocked.webp" alt="A warmly lit mountain-lodge Outfitter, with twelve timber cubbies, an oak worktable and an alpine forest outside the window." width="1672" height="941" fetchPriority="high" draggable={false}/></picture>}
+    {close?<img className={styles.art} src="/scenes/outfitter/shelves-continuity.webp" alt="The same warm timber room, closer to twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, and four collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>:<picture><source media="(max-width: 640px)" srcSet="/scenes/outfitter/room-continuity-phone.webp"/><img className={styles.art} src="/scenes/outfitter/room-continuity.webp" alt="The same twelve stocked timber cubbies seen from across the warm mountain-lodge room: Scripture cards and Bibles, reflection journals, DYDD books, a chapel, CARE study cards, testimony keepsakes, resource folios and a capacity planner, with an oak worktable and alpine forest window." width="1672" height="941" fetchPriority="high" draggable={false}/></picture>}
     {!close&&<><span className={`${styles.lamplight} ${styles.hangingLight}`} aria-hidden="true"/><span className={`${styles.lamplight} ${styles.tableLight}`} aria-hidden="true"/></>}
     {close&&<div className={styles.shelfDetails}>
-     <div className={styles.memoryCard}><strong>Ephesians 2:10 · NIV</strong><span>{verse}</span></div>
-     <span className={styles.date2023}>2023</span><span className={styles.date2025}>2025</span>
-     <div className={styles.journalCover}><span>DYDD</span><strong>Reflection<br/>Journal</strong></div>
-     <img className={styles.bookCover} src="/scenes/outfitter/dydd-book.webp" alt="Original approved Discover Your Divine Design book cover" draggable={false}/>
-     <img className={styles.workbookCover} src="/scenes/outfitter/dydd-workbook.webp" alt="Original approved DYDD workbook cover" draggable={false}/>
-     <div className={styles.careCards} aria-label="CARE study cards: Connect, Act, Reflect, Explore"><span>Connect</span><span>Act</span><span>Reflect</span><span>Explore</span></div>
+     <p className={styles.srOnly}>Ephesians 2:10 · NIV. {verse} Reflection journals: 2023 and 2025. CARE study cards: Connect, Act, Reflect, Explore.</p>
      {upcomingTools.map((tool,i)=><button key={tool.id} type="button" data-upcoming={tool.id} className={`${styles.plaque} ${styles.upcomingPlaque}`} style={{left:`${[15,35.5,48,61][i]}%`}} aria-haspopup="dialog" onClick={()=>{setSelected(tool);dialog.current?.showModal();}}>{tool.label}<span aria-hidden="true"> ›</span></button>)}
      {outfitterTools.slice(0,4).map((tool,i)=>tool.href?<ReviewAwareLink key={tool.id} className={styles.plaque} style={{left:`${[15,32,48,61][i]}%`}} href={tool.href} target={tool.id==="books"?"_blank":undefined} rel={tool.id==="books"?"noopener noreferrer":undefined} aria-label={tool.id==="books"?"DYDD Books — John Willoughby’s author page (opens in a new tab)":tool.id==="notes"?"Reflections — open Field Notes":tool.label!}>{tool.label}<span aria-hidden="true"> ›</span></ReviewAwareLink>:<span key={tool.id} className={styles.plaque} style={{left:`${[15,32,48,61][i]}%`}} title="Book destination is not available in this room yet">{tool.label}</span>)}
     </div>}

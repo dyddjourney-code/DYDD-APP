@@ -43,3 +43,5 @@
    Nonmodal: it never steals focus and all three actions resolve the prompt. */
 .due{position:fixed;right:20px;bottom:20px;width:min(420px,calc(100vw - 40px));box-sizing:border-box;max-height:calc(100dvh - 110px);overflow:auto;margin:0;z-index:20;box-shadow:0 12px 48px #10221b50}
 @media(max-width:640px){.due{right:16px;bottom:16px;width:calc(100vw - 32px)}}
+
+.experience :global([data-testid="subtopic"]){color:var(--cardmuted)!important;font-size:14px!important;letter-spacing:.2px}

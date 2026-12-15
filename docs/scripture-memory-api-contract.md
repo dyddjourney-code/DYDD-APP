@@ -1,0 +1,10 @@
+# Scripture Memory backend contract — final
+
+Frontend contract is `lib/scripture/shared-memory-types.ts`. GET `/api/scripture-memory` returns SharedMemoryState; POST sends SharedMemoryAction and returns refreshed SharedMemoryResponse. All require actual verified account cookies; no preview credentials. POST same-origin only. New set revision=0; update uses current revision. Server creates IDs. Challenge date fields accept ISO timestamps or YYYY-MM-DD (UTC end date inclusive). The browser sends organizer-local day boundaries as exact ISO instants. Selected cards are immutable snapshots. Members have no arbitrary seat limit. Accept by signed-in verified matching email. `ordered_recall` takes answer string (ordered text); `grade_partner` requires distinct accepted subjectId. requestId UUID required for attempts/delivery. Sends always explicit; dryRun previews without email-table/provider writes. delivery.enabled is policy/provider readiness, still recipient-specific sandbox allowlist. Backend uses isolated private Storage namespace and exclusive lock, no existing schema modifications.
+
+## Integration additions
+
+- `create_challenge` permits `setIds: []` for DESIGN-only. `cardIds`, when supplied, is an explicit union of selected cards from the selected owned sets and canonical `design-###` IDs. Server sources DESIGN wording/metadata from the canonical JSON, never from client text. Omit cardIds to include all cards in selected saved sets. Empty selection rejected.
+- `setSnapshots` preserves original named sets and their selected cards. `cards` is the flat immutable practice snapshot.
+- Owner-only `remove_member {challengeId,memberId}` sets status `removed`, preserves historical attempts, blocks further practice/acceptance and removes participant from leaderboard. Owner cannot be removed. `invite_members` can re-invite removed/declined people with a new explicit acceptance.
+- Shared ordered-recall percent is ordered longest-common-subsequence / max(expected, answer words), not edit distance. Exact normalized word sequence alone earns 100%; no word-bag shortcut.

@@ -1,8 +1,8 @@
-"""One stocked cabinet master; arrival is a perspective derivative, never regenerated."""
+"""One stocked cabinet, registered through the entire cornice; close is an exact room camera crop."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from pathlib import Path
 import json, textwrap
-root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-continuity-20261215');out.mkdir(parents=True,exist_ok=True)
+root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-brass-alignment-20261215');out.mkdir(parents=True,exist_ok=True)
 master=Image.open(root/'shelves-four-collections.webp').convert('RGB')
 d=ImageDraw.Draw(master)
 font='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
@@ -23,8 +23,8 @@ d=ImageDraw.Draw(master)
 for i,s in enumerate(['Connect','Act','Reflect','Explore']):d.text((155,483+i*11),s,font=f(8),fill='#493c29')
 master.save(root/'shelves-continuity.webp',lossless=True,method=6)
 # Gaussian elimination: output coordinates to master coordinates, so PIL samples the exact cabinet.
-src=[(112,96),(1498,161),(1498,550),(112,583)]
-dst=[(147,184),(1020,215),(1020,440),(147,475)]
+src=[(112,0),(1498,103),(1498,550),(112,583)]
+dst=[(147,77),(1020,174),(1020,440),(147,475)]
 a=[]
 for (x,y),(u,v) in zip(dst,src):a.extend([[x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]])
 for k in range(8):
@@ -36,6 +36,9 @@ coeff=[a[k][-1] for k in range(8)]
 room=Image.open(root/'room-stocked.webp').convert('RGB')
 warp=master.transform(room.size,Image.Transform.PERSPECTIVE,coeff,Image.Resampling.BICUBIC)
 mask=Image.new('L',room.size);md=ImageDraw.Draw(mask);md.polygon(dst,fill=255);mask=mask.filter(ImageFilter.GaussianBlur(.7))
+# Preserve original wall fixture; the cabinet master contains its own differently framed lamp.
+ImageDraw.Draw(mask).rectangle((118,110,194,280),fill=0)
+ImageDraw.Draw(mask).polygon([(825,0),(881,0),(884,24),(904,42),(909,120),(898,146),(878,161),(830,161),(806,149),(800,123),(800,42),(822,24)],fill=0)
 # Preserve the entire original foreground oil lamp, including its glass neck.
 ImageDraw.Draw(mask).polygon([(326,377),(370,376),(372,408),(385,466),(389,507),(379,545),(371,560),(391,580),(403,617),(297,621),(291,594),(309,564),(314,537),(305,502),(309,459),(325,410)],fill=0)
 arrival=Image.composite(warp,room,mask);arrival.save(root/'room-continuity.webp',lossless=True,method=6)
@@ -45,7 +48,7 @@ diff=ImageChops.difference(arrival,room);outside=Image.new('RGB',room.size);outs
 (out/'composition-proof.json').write_text(json.dumps({'status':'PASS','master':'shelves-continuity.webp','arrival':'room-continuity.webp','sourceSize':master.size,'sourceCabinet':src,'arrivalCabinet':dst,'perspectiveCoefficients':coeff,'outsideCabinetChangedPixels':0,'cardBounds':card,'originalAssetsUnchanged':True,'method':'Deterministic perspective resampling of identical stocked master; no separate image generation.'},indent=2))
 # The approved portrait room gets the exact same master cabinet, including all SIX columns.
 phone=Image.open(root/'room-immersive-phone.webp').convert('RGB')
-pdst=[(86,510),(637,541),(637,731),(86,746)]
+pdst=[(86,475),(637,519),(637,731),(86,746)]
 a=[]
 for (x,y),(u,v) in zip(pdst,src):a.extend([[x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]])
 for k in range(8):
@@ -55,10 +58,24 @@ for k in range(8):
    q=a[r][k];a[r]=[v-q*w for v,w in zip(a[r],a[k])]
 pc=[a[k][-1] for k in range(8)];pw=master.transform(phone.size,Image.Transform.PERSPECTIVE,pc,Image.Resampling.BICUBIC)
 pm=Image.new('L',phone.size);ImageDraw.Draw(pm).polygon(pdst,fill=255);pm=pm.filter(ImageFilter.GaussianBlur(.7))
+# Preserve the portrait room's original wall and hanging fixtures in front of the cornice.
+ImageDraw.Draw(pm).rectangle((48,465,118,625),fill=0)
+ImageDraw.Draw(pm).polygon([(517,360),(540,360),(542,382),(560,398),(567,471),(560,501),(542,515),(511,515),(489,504),(483,475),(483,401),(504,381)],fill=0)
 # Portrait foreground lamp is in front of the cabinet too.
 ImageDraw.Draw(pm).polygon([(197,719),(225,719),(227,747),(237,774),(238,801),(227,830),(192,830),(183,798),(190,766),(197,747)],fill=0)
 phone=Image.composite(pw,phone,pm);phone.save(root/'room-continuity-phone.webp',lossless=True,method=6);phone.resize((800,1200)).save(out/'phone-review.jpg',quality=94)
 original_phone=Image.open(root/'room-immersive-phone.webp').convert('RGB')
 pdiff=ImageChops.difference(phone,original_phone);poutside=Image.new('RGB',phone.size);poutside.paste(pdiff,mask=pm.point(lambda n:255 if n==0 else 0));assert poutside.getbbox() is None
 proof=json.loads((out/'composition-proof.json').read_text());proof.update({'portraitSize':phone.size,'portraitCabinet':pdst,'portraitPerspectiveCoefficients':pc,'portraitOutsideCabinetChangedPixels':0,'sameMasterForAllViews':True,'cubbies':12,'arrivalPlaquesBakedIntoArtwork':False,'cardInsideFirstUpperCubby':True,'cardLastTextBaseline':296})
+(out/'composition-proof.json').write_text(json.dumps(proof,indent=2))
+
+# Close inspection is an exact camera crop of the wide room. The earlier independent
+# close illustration cropped its pendant and used a different cornice perspective.
+# One camera now owns ceiling, cornice, fixtures, timber, contents and foreground.
+close_camera=(65,0,1153,612)
+close=arrival.crop(close_camera).resize(master.size,Image.Resampling.LANCZOS)
+close.save(root/'shelves-continuity.webp',lossless=True,method=6)
+close.resize((1200,675)).save(out/'close-camera-review.jpg',quality=94)
+proof=json.loads((out/'composition-proof.json').read_text())
+proof.update({'master':'in-memory authored shelves-four-collections.webp cabinet','closeAsset':'shelves-continuity.webp','closeCameraCrop':close_camera,'closeDerivedFromArrival':True,'cabinetTopDestinationCorrected':dst,'completePendantInClose':True})
 (out/'composition-proof.json').write_text(json.dumps(proof,indent=2))

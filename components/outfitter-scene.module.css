@@ -24,3 +24,21 @@
 
 /* Keep the testimony label on the timber rail, clear of the foreground lamp. */
 .upcomingPlaque[data-upcoming="testimonies"]{box-sizing:border-box;width:10.8%;min-width:0;padding-inline:5px}
+
+/* Hardware follows the exact wide-room camera crop, not the retired independent crop.
+   The transparent 44px hit area surrounds a smaller inset brass label holder. */
+.plaque{top:49.5%;translate:-50% -50%;transform:none;min-height:44px;padding:0 8px;border:0;border-radius:0;background:none;box-shadow:none;text-shadow:none;gap:0;isolation:isolate;color:#2d2519!important;font-size:clamp(13px,1.1vw,17px);font-weight:600;letter-spacing:.015em;transition:filter 160ms ease}
+.plaque::before{inset:9px 0;top:9px;width:auto;height:auto;border-radius:2px;border:1px solid #6a5836;background:linear-gradient(115deg,#827750 0%,#b8a578 20%,#cab98c 47%,#a59569 73%,#8b8058 100%);box-shadow:0 1px 1px #24190fc0,inset 0 1px #e0cfa766,inset 0 -1px #5a503866;z-index:-1}
+.plaque::after{left:5px;right:5px;top:50%;width:auto;height:4px;border-radius:0;background:radial-gradient(circle at 2px 2px,#4b442f 0 1px,#d5c190 1.3px 2px,transparent 2.1px),radial-gradient(circle at calc(100% - 2px) 2px,#4b442f 0 1px,#d5c190 1.3px 2px,transparent 2.1px);box-shadow:none;pointer-events:none}
+.engraving{padding:0 8px;text-shadow:0 1px #e2d1a780;line-height:1.15}
+.upcomingPlaque{top:76.5%}
+.plaque:hover,a.plaque:hover,.upcomingPlaque:hover{filter:brightness(1.08)}
+.plaque:active{filter:brightness(.92)}
+@media(max-width:640px){.plaque{font-size:13px}}
+/* The fixed site navigation must not crop the room's ceiling or lamp glass. */
+.room{top:70px}
+.plane{width:max(100%,calc((100dvh - 70px)*1.777778));height:max(calc(100dvh - 70px),56.28vw);min-height:calc(100dvh - 70px)}
+.inspect .viewport{padding-top:0}
+.back{top:15px}
+@media(max-width:640px){.plane{width:max(100%,calc((100dvh - 70px)*.666667));height:max(calc(100dvh - 70px),150vw)}.back{top:8px}}
+@media(max-height:550px){.back{top:auto}}

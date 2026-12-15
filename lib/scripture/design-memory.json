@@ -1,0 +1,845 @@
+{
+  "id": "dydd-design",
+  "title": "DYDD DESIGN",
+  "translation": "NIV",
+  "sourceWorkbook": "DYDD_complete_scripture_library---621be8ac-7ef2-41f6-934e-10d09fc015b6.xlsx",
+  "sourceWorkbookSha256": "0748af260a126e71a357874f311da13db9d9a635e0112535a9c4236864575657",
+  "sourceSheet": "DYDD Scripture Library",
+  "verifiedAt": "2026-12-15T17:44:29.561854+00:00",
+  "verificationSource": "Bible Gateway, New International Version (publisher-licensed NIV); no locally configured Biblia credential found. Workbook defines categories/references, not verified translation wording.",
+  "cardOrder": "topic → text → reference",
+  "cards": [
+    {
+      "sourceRow": 2,
+      "category": "Grace",
+      "sourceTopic": "Saved by Grace",
+      "reference": "Ephesians 2:8-9",
+      "workbookText": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God—not by works, so that no one can boast.",
+      "id": "design-002",
+      "topic": "Salvation",
+      "translation": "NIV",
+      "text": "For it is by grace you have been saved, through faith—and this is not from yourselves, it is the gift of God— not by works, so that no one can boast.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Ephesians+2%3A8-9&version=NIV",
+      "sourceHtmlSha256": "517acd6bae6fbbae830ba93d6c9a140fd7acc274d4accf286917ce77e5f62bbe",
+      "verifiedVerseNumbers": [
+        8,
+        9
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 3,
+      "category": "Grace",
+      "sourceTopic": "Created for Good Works",
+      "reference": "Ephesians 2:10",
+      "workbookText": "For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.",
+      "id": "design-003",
+      "topic": "Good Works",
+      "translation": "NIV",
+      "text": "For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Ephesians+2%3A10&version=NIV",
+      "sourceHtmlSha256": "f22a7546983b4c4bececf4bf88cd690c5779b624d72714470ace678e8a412088",
+      "verifiedVerseNumbers": [
+        10
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 4,
+      "category": "Grace",
+      "sourceTopic": "Grace Abounds",
+      "reference": "2 Corinthians 9:8",
+      "workbookText": "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.",
+      "id": "design-004",
+      "topic": "Abundance",
+      "translation": "NIV",
+      "text": "And God is able to bless you abundantly, so that in all things at all times, having all that you need, you will abound in every good work.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2+Corinthians+9%3A8&version=NIV",
+      "sourceHtmlSha256": "f6fb0ac05c76e940eef3b602c5c39d8f4f6d28d03af6ca8fdc73c47ecf53f17d",
+      "verifiedVerseNumbers": [
+        8
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 5,
+      "category": "Grace",
+      "sourceTopic": "Grace Invites Rest",
+      "reference": "Matthew 11:28",
+      "workbookText": "Come to me, all you who are weary and burdened, and I will give you rest.",
+      "id": "design-005",
+      "topic": "Rest",
+      "translation": "NIV",
+      "text": "“Come to me, all you who are weary and burdened, and I will give you rest.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+11%3A28&version=NIV",
+      "sourceHtmlSha256": "689ed7f35c2a82a024ae285a66059b5deb1bfa850b618e927da60eb09894bb45",
+      "verifiedVerseNumbers": [
+        28
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 6,
+      "category": "Grace",
+      "sourceTopic": "Grace Activates Purpose",
+      "reference": "Philippians 2:13",
+      "workbookText": "For it is God who works in you to will and to act in order to fulfill his good purpose.",
+      "id": "design-006",
+      "topic": "Purpose",
+      "translation": "NIV",
+      "text": "for it is God who works in you to will and to act in order to fulfill his good purpose.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Philippians+2%3A13&version=NIV",
+      "sourceHtmlSha256": "9811ae37b516ab2f9759ef1e6769fb37925ec92dbaea5c0daeeede11533bab47",
+      "verifiedVerseNumbers": [
+        13
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 7,
+      "category": "Grace",
+      "sourceTopic": "Grace Sustains Weakness",
+      "reference": "2 Corinthians 12:9",
+      "workbookText": "My grace is sufficient for you, for my power is made perfect in weakness.",
+      "id": "design-007",
+      "topic": "Weakness",
+      "translation": "NIV",
+      "text": "But he said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Therefore I will boast all the more gladly about my weaknesses, so that Christ’s power may rest on me.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2+Corinthians+12%3A9&version=NIV",
+      "sourceHtmlSha256": "3ce47045a040a988bcdecd99e71083291dffcbdfaea52edb1f17f3eb65cf1728",
+      "verifiedVerseNumbers": [
+        9
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 8,
+      "category": "Grace",
+      "sourceTopic": "Grace Restores Story",
+      "reference": "Romans 8:28",
+      "workbookText": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+      "id": "design-008",
+      "topic": "Providence",
+      "translation": "NIV",
+      "text": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+8%3A28&version=NIV",
+      "sourceHtmlSha256": "3f1cc2848bf0e6286a9471249a2a07ad6e1784e395aca4f55242ec874e0f39db",
+      "verifiedVerseNumbers": [
+        28
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 9,
+      "category": "Identity",
+      "sourceTopic": "New Creation",
+      "reference": "2 Corinthians 5:17",
+      "workbookText": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
+      "id": "design-009",
+      "topic": "New Creation",
+      "translation": "NIV",
+      "text": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2+Corinthians+5%3A17&version=NIV",
+      "sourceHtmlSha256": "314c19b383266fac4338cc55a60672e3dc4912d9e6e42279a9272a271aac625f",
+      "verifiedVerseNumbers": [
+        17
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 10,
+      "category": "Identity",
+      "sourceTopic": "Chosen People",
+      "reference": "1 Peter 2:9",
+      "workbookText": "But you are a chosen people, a royal priesthood, a holy nation, God’s special possession.",
+      "id": "design-010",
+      "topic": "Belonging",
+      "translation": "NIV",
+      "text": "But you are a chosen people, a royal priesthood, a holy nation, God’s special possession, that you may declare the praises of him who called you out of darkness into his wonderful light.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Peter+2%3A9&version=NIV",
+      "sourceHtmlSha256": "25fb87061a72364fe68bbbd6d4e784d39ef8cd27802495c073296fac7db1f8d9",
+      "verifiedVerseNumbers": [
+        9
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 11,
+      "category": "Identity",
+      "sourceTopic": "No Condemnation",
+      "reference": "Romans 8:1",
+      "workbookText": "Therefore, there is now no condemnation for those who are in Christ Jesus.",
+      "id": "design-011",
+      "topic": "Freedom",
+      "translation": "NIV",
+      "text": "Therefore, there is now no condemnation for those who are in Christ Jesus,",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+8%3A1&version=NIV",
+      "sourceHtmlSha256": "e6241099a82ce3640024cf2c8fbb9ac01f6ef63814428982b199abffc8041553",
+      "verifiedVerseNumbers": [
+        1
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 12,
+      "category": "Identity",
+      "sourceTopic": "Redeemed and Called by Name",
+      "reference": "Isaiah 43:1",
+      "workbookText": "Do not fear, for I have redeemed you; I have summoned you by name; you are mine.",
+      "id": "design-012",
+      "topic": "Redemption",
+      "translation": "NIV",
+      "text": "But now, this is what the Lord says— he who created you, Jacob, he who formed you, Israel: “Do not fear, for I have redeemed you; I have summoned you by name; you are mine.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Isaiah+43%3A1&version=NIV",
+      "sourceHtmlSha256": "15b148a18759c49ca95eaecb6f1381024e39580ebfb3f98e6ab21ef44a89b4e8",
+      "verifiedVerseNumbers": [
+        1
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 13,
+      "category": "Design",
+      "sourceTopic": "Fearfully Made",
+      "reference": "Psalm 139:13-14",
+      "workbookText": "For you created my inmost being; you knit me together in my mother’s womb.",
+      "id": "design-013",
+      "topic": "Creation",
+      "translation": "NIV",
+      "text": "For you created my inmost being; you knit me together in my mother’s womb. I praise you because I am fearfully and wonderfully made; your works are wonderful, I know that full well.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Psalm+139%3A13-14&version=NIV",
+      "sourceHtmlSha256": "1450758cc417132a134831473b0c756db15b6e58179cd1c41e1e62e5294814f3",
+      "verifiedVerseNumbers": [
+        13,
+        14
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 14,
+      "category": "Design",
+      "sourceTopic": "Placed by God",
+      "reference": "1 Corinthians 12:18",
+      "workbookText": "God has placed the parts in the body, every one of them, just as he wanted them to be.",
+      "id": "design-014",
+      "topic": "Placement",
+      "translation": "NIV",
+      "text": "But in fact God has placed the parts in the body, every one of them, just as he wanted them to be.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Corinthians+12%3A18&version=NIV",
+      "sourceHtmlSha256": "48f3d29b1baad30cf0e287d3ecd9d4826f0923eb1bbb724ef891a9a31af23124",
+      "verifiedVerseNumbers": [
+        18
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 15,
+      "category": "Design",
+      "sourceTopic": "Different Gifts by Grace",
+      "reference": "Romans 12:6",
+      "workbookText": "We have different gifts, according to the grace given to each of us.",
+      "id": "design-015",
+      "topic": "Diversity",
+      "translation": "NIV",
+      "text": "We have different gifts, according to the grace given to each of us. If your gift is prophesying, then prophesy in accordance with your faith;",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+12%3A6&version=NIV",
+      "sourceHtmlSha256": "9f724054fb3cf132dbef11ceed0318a8f56356864aa982afa8a12aed8f38faca",
+      "verifiedVerseNumbers": [
+        6
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 16,
+      "category": "Design",
+      "sourceTopic": "Devoted to What Is Good",
+      "reference": "Titus 3:8",
+      "workbookText": "Those who have trusted in God may be careful to devote themselves to doing what is good.",
+      "id": "design-016",
+      "topic": "Devotion",
+      "translation": "NIV",
+      "text": "This is a trustworthy saying. And I want you to stress these things, so that those who have trusted in God may be careful to devote themselves to doing what is good. These things are excellent and profitable for everyone.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Titus+3%3A8&version=NIV",
+      "sourceHtmlSha256": "d58f23c3f106cabd2cb1d7e2d2debc8df421600f72a8362f886665b3cb0f5907",
+      "verifiedVerseNumbers": [
+        8
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 17,
+      "category": "Design",
+      "sourceTopic": "Architect of Creation",
+      "reference": "Hebrews 11:3",
+      "workbookText": "By faith we understand that the universe was formed at God’s command.",
+      "id": "design-017",
+      "topic": "Faith",
+      "translation": "NIV",
+      "text": "By faith we understand that the universe was formed at God’s command, so that what is seen was not made out of what was visible.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Hebrews+11%3A3&version=NIV",
+      "sourceHtmlSha256": "67480c827f0decf59190b3e08893d81da25c53dd3e897cedf7da86c2da6b94a6",
+      "verifiedVerseNumbers": [
+        3
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 18,
+      "category": "Design",
+      "sourceTopic": "Wisdom Builds Foundations",
+      "reference": "Proverbs 3:19",
+      "workbookText": "By wisdom the Lord laid the earth’s foundations.",
+      "id": "design-018",
+      "topic": "Wisdom",
+      "translation": "NIV",
+      "text": "By wisdom the Lord laid the earth’s foundations, by understanding he set the heavens in place;",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Proverbs+3%3A19&version=NIV",
+      "sourceHtmlSha256": "ccb0379f1b8cd04a7213ede41afb7df23e3389317bd6009e1377f026677c8e0e",
+      "verifiedVerseNumbers": [
+        19
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 19,
+      "category": "Design",
+      "sourceTopic": "Shepherding Care",
+      "reference": "Isaiah 40:11",
+      "workbookText": "He tends His flock like a shepherd.",
+      "id": "design-019",
+      "topic": "Care",
+      "translation": "NIV",
+      "text": "He tends his flock like a shepherd: He gathers the lambs in his arms and carries them close to his heart; he gently leads those that have young.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Isaiah+40%3A11&version=NIV",
+      "sourceHtmlSha256": "d32dbc4944471e18c9c65ba105412cc17518df7497760b97bb3f70651d6ade1a",
+      "verifiedVerseNumbers": [
+        11
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 20,
+      "category": "Design",
+      "sourceTopic": "Faithful Stewardship",
+      "reference": "1 Corinthians 4:2",
+      "workbookText": "It is required that those who have been given a trust must prove faithful.",
+      "id": "design-020",
+      "topic": "Faithfulness",
+      "translation": "NIV",
+      "text": "Now it is required that those who have been given a trust must prove faithful.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Corinthians+4%3A2&version=NIV",
+      "sourceHtmlSha256": "5c4020c08e787032d089fc0e9a164a0e337a54f791cad5280b0e72fa473f2dba",
+      "verifiedVerseNumbers": [
+        2
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 21,
+      "category": "Design",
+      "sourceTopic": "Peacemaker Calling",
+      "reference": "Matthew 5:9",
+      "workbookText": "Blessed are the peacemakers, for they will be called children of God.",
+      "id": "design-021",
+      "topic": "Peacemaking",
+      "translation": "NIV",
+      "text": "Blessed are the peacemakers, for they will be called children of God.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+5%3A9&version=NIV",
+      "sourceHtmlSha256": "d25e6fc513d53d369dffe47b23a0e79aa8bfc6b17ba2a0a64d2e52fd5b84cd99",
+      "verifiedVerseNumbers": [
+        9
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 22,
+      "category": "Design",
+      "sourceTopic": "Transformation of the Mind",
+      "reference": "Romans 12:2",
+      "workbookText": "Do not conform to the pattern of this world, but be transformed by the renewing of your mind.",
+      "id": "design-022",
+      "topic": "Renewal",
+      "translation": "NIV",
+      "text": "Do not conform to the pattern of this world, but be transformed by the renewing of your mind. Then you will be able to test and approve what God’s will is—his good, pleasing and perfect will.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+12%3A2&version=NIV",
+      "sourceHtmlSha256": "283900a22e4f1a8233d19a5309235bf9abc862ba74a57334d62a1a21589efec4",
+      "verifiedVerseNumbers": [
+        2
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 23,
+      "category": "Design",
+      "sourceTopic": "Purpose Through Process",
+      "reference": "Philippians 1:6",
+      "workbookText": "He who began a good work in you will carry it on to completion.",
+      "id": "design-023",
+      "topic": "Completion",
+      "translation": "NIV",
+      "text": "being confident of this, that he who began a good work in you will carry it on to completion until the day of Christ Jesus.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Philippians+1%3A6&version=NIV",
+      "sourceHtmlSha256": "09cf94c28b2e8dad68d1af04bd56eac3c315747b6b03424b55ebb8357c65f7d2",
+      "verifiedVerseNumbers": [
+        6
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 24,
+      "category": "Design",
+      "sourceTopic": "Seek the Kingdom First",
+      "reference": "Matthew 6:33",
+      "workbookText": "But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
+      "id": "design-024",
+      "topic": "Priorities",
+      "translation": "NIV",
+      "text": "But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+6%3A33&version=NIV",
+      "sourceHtmlSha256": "540449e8edae572723bacdef32cd15a562351a59a10cbfb6ad666eccf7915c30",
+      "verifiedVerseNumbers": [
+        33
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 25,
+      "category": "Expertise",
+      "sourceTopic": "Grow in Learning",
+      "reference": "Proverbs 1:5",
+      "workbookText": "Let the wise listen and add to their learning.",
+      "id": "design-025",
+      "topic": "Learning",
+      "translation": "NIV",
+      "text": "let the wise listen and add to their learning, and let the discerning get guidance—",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Proverbs+1%3A5&version=NIV",
+      "sourceHtmlSha256": "f873107a7742723bc4da5a027b16e0225866e4182a768eef951d02dba8c413e1",
+      "verifiedVerseNumbers": [
+        5
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 26,
+      "category": "Expertise",
+      "sourceTopic": "Fan Into Flame",
+      "reference": "2 Timothy 1:6",
+      "workbookText": "Fan into flame the gift of God.",
+      "id": "design-026",
+      "topic": "Growth",
+      "translation": "NIV",
+      "text": "For this reason I remind you to fan into flame the gift of God, which is in you through the laying on of my hands.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=2+Timothy+1%3A6&version=NIV",
+      "sourceHtmlSha256": "30706f2e7cd6986d327c9419fba884b3b8b4ea42b80086f0e96da7c3f947a91d",
+      "verifiedVerseNumbers": [
+        6
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 27,
+      "category": "Expertise",
+      "sourceTopic": "Been With Jesus",
+      "reference": "Acts 4:13",
+      "workbookText": "They took note that these men had been with Jesus.",
+      "id": "design-027",
+      "topic": "Discipleship",
+      "translation": "NIV",
+      "text": "When they saw the courage of Peter and John and realized that they were unschooled, ordinary men, they were astonished and they took note that these men had been with Jesus.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Acts+4%3A13&version=NIV",
+      "sourceHtmlSha256": "9d654dc04f71d6cc3c602e9b8efae07a6a02a7a6763d21adfd85cd43e6027d2b",
+      "verifiedVerseNumbers": [
+        13
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 28,
+      "category": "Expertise",
+      "sourceTopic": "Skilled Work Honors God",
+      "reference": "Proverbs 22:29",
+      "workbookText": "Do you see someone skilled in their work? They will serve before kings.",
+      "id": "design-028",
+      "topic": "Skill",
+      "translation": "NIV",
+      "text": "Do you see someone skilled in their work? They will serve before kings; they will not serve before officials of low rank.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Proverbs+22%3A29&version=NIV",
+      "sourceHtmlSha256": "488c3307f743da0ca4657826235d54196df36e815f0e3f85e666435b28be35db",
+      "verifiedVerseNumbers": [
+        29
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 29,
+      "category": "Expertise",
+      "sourceTopic": "Work as Service to the Lord",
+      "reference": "Colossians 3:23",
+      "workbookText": "Whatever you do, work at it with all your heart, as working for the Lord.",
+      "id": "design-029",
+      "topic": "Work",
+      "translation": "NIV",
+      "text": "Whatever you do, work at it with all your heart, as working for the Lord, not for human masters,",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Colossians+3%3A23&version=NIV",
+      "sourceHtmlSha256": "5691904c4b3769ce2338cc9f10bf7bdbfd464d8e2bec1ac41afd0f9b77844960",
+      "verifiedVerseNumbers": [
+        23
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 30,
+      "category": "Gifts",
+      "sourceTopic": "Use Your Gift",
+      "reference": "1 Peter 4:10",
+      "workbookText": "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace.",
+      "id": "design-030",
+      "topic": "Service",
+      "translation": "NIV",
+      "text": "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace in its various forms.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Peter+4%3A10&version=NIV",
+      "sourceHtmlSha256": "1af5efb48a7b750a381b6564b13bfc1d97145ad671958b4d55ac2073ef9ebc8a",
+      "verifiedVerseNumbers": [
+        10
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 31,
+      "category": "Gifts",
+      "sourceTopic": "Equip the Saints",
+      "reference": "Ephesians 4:11-12",
+      "workbookText": "Christ gave the apostles, prophets, evangelists, pastors and teachers to equip his people for works of service.",
+      "id": "design-031",
+      "topic": "Equipping",
+      "translation": "NIV",
+      "text": "So Christ himself gave the apostles, the prophets, the evangelists, the pastors and teachers, to equip his people for works of service, so that the body of Christ may be built up",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Ephesians+4%3A11-12&version=NIV",
+      "sourceHtmlSha256": "c7a359b912c7cb73b53f549779f60c14971be0da148e8397c50f8df91c5eb7f3",
+      "verifiedVerseNumbers": [
+        11,
+        12
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 32,
+      "category": "Gifts",
+      "sourceTopic": "Varieties of Gifts",
+      "reference": "1 Corinthians 12:4",
+      "workbookText": "There are different kinds of gifts, but the same Spirit distributes them.",
+      "id": "design-032",
+      "topic": "Gifts",
+      "translation": "NIV",
+      "text": "There are different kinds of gifts, but the same Spirit distributes them.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Corinthians+12%3A4&version=NIV",
+      "sourceHtmlSha256": "48a1bea65d5595edebffbb930f59af9b201d8951f35a5232730c697050999d81",
+      "verifiedVerseNumbers": [
+        4
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 33,
+      "category": "Gifts",
+      "sourceTopic": "Variety of Spiritual Workings",
+      "reference": "1 Corinthians 12:6",
+      "workbookText": "There are different kinds of working, but in all of them and in everyone it is the same God at work.",
+      "id": "design-033",
+      "topic": "Empowerment",
+      "translation": "NIV",
+      "text": "There are different kinds of working, but in all of them and in everyone it is the same God at work.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Corinthians+12%3A6&version=NIV",
+      "sourceHtmlSha256": "3965490f40426475370e2019cf488c07fea954d7289a53402e7966f592d70987",
+      "verifiedVerseNumbers": [
+        6
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 34,
+      "category": "Gifts",
+      "sourceTopic": "Gift Distribution by the Spirit",
+      "reference": "1 Corinthians 12:11",
+      "workbookText": "He distributes them to each one, just as he determines.",
+      "id": "design-034",
+      "topic": "Distribution",
+      "translation": "NIV",
+      "text": "All these are the work of one and the same Spirit, and he distributes them to each one, just as he determines.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Corinthians+12%3A11&version=NIV",
+      "sourceHtmlSha256": "4c3528a25ebe976eab689bba051e22733bfeaebfb1d694e9cc88cb07ad9f6efa",
+      "verifiedVerseNumbers": [
+        11
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 35,
+      "category": "Story",
+      "sourceTopic": "God Works All Things",
+      "reference": "Romans 8:28",
+      "workbookText": "In all things God works for the good of those who love him.",
+      "id": "design-035",
+      "topic": "Providence",
+      "translation": "NIV",
+      "text": "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+8%3A28&version=NIV",
+      "sourceHtmlSha256": "3f1cc2848bf0e6286a9471249a2a07ad6e1784e395aca4f55242ec874e0f39db",
+      "verifiedVerseNumbers": [
+        28
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 36,
+      "category": "Story",
+      "sourceTopic": "Intended for Good",
+      "reference": "Genesis 50:20",
+      "workbookText": "You intended to harm me, but God intended it for good.",
+      "id": "design-036",
+      "topic": "Restoration",
+      "translation": "NIV",
+      "text": "You intended to harm me, but God intended it for good to accomplish what is now being done, the saving of many lives.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Genesis+50%3A20&version=NIV",
+      "sourceHtmlSha256": "2b1bba10e3eaeea9fb61b269f50e4a556f8a4eb94e492f3febccda81987460d6",
+      "verifiedVerseNumbers": [
+        20
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 37,
+      "category": "Story",
+      "sourceTopic": "Power of Testimony",
+      "reference": "Revelation 12:11",
+      "workbookText": "They triumphed over him by the blood of the Lamb and by the word of their testimony.",
+      "id": "design-037",
+      "topic": "Testimony",
+      "translation": "NIV",
+      "text": "They triumphed over him by the blood of the Lamb and by the word of their testimony; they did not love their lives so much as to shrink from death.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Revelation+12%3A11&version=NIV",
+      "sourceHtmlSha256": "4da18124f8d0bb6f2a02b19761b809d4a9f203893c28973b2f0a16df6e2d6926",
+      "verifiedVerseNumbers": [
+        11
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 38,
+      "category": "Story",
+      "sourceTopic": "One Body in Christ",
+      "reference": "Romans 12:4-5",
+      "workbookText": "Each member belongs to all the others.",
+      "id": "design-038",
+      "topic": "Unity",
+      "translation": "NIV",
+      "text": "For just as each of us has one body with many members, and these members do not all have the same function, so in Christ we, though many, form one body, and each member belongs to all the others.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Romans+12%3A4-5&version=NIV",
+      "sourceHtmlSha256": "dd347821abb039efc93ce5b6227eb69eaf55eee8db3a50ccc3e6263e5fd3ae7e",
+      "verifiedVerseNumbers": [
+        4,
+        5
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 39,
+      "category": "Story",
+      "sourceTopic": "Peace Over Anxiety",
+      "reference": "Philippians 4:6-7",
+      "workbookText": "Do not be anxious about anything, but present your requests to God.",
+      "id": "design-039",
+      "topic": "Peace",
+      "translation": "NIV",
+      "text": "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Philippians+4%3A6-7&version=NIV",
+      "sourceHtmlSha256": "5f23a0fce6173d444d749fd1f570b882caf78d866b8c6d536652b0c360e502f2",
+      "verifiedVerseNumbers": [
+        6,
+        7
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 40,
+      "category": "Story",
+      "sourceTopic": "Strength Over Fear",
+      "reference": "Isaiah 41:10",
+      "workbookText": "Do not fear, for I am with you; I will strengthen you and help you.",
+      "id": "design-040",
+      "topic": "Courage",
+      "translation": "NIV",
+      "text": "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you; I will uphold you with my righteous right hand.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Isaiah+41%3A10&version=NIV",
+      "sourceHtmlSha256": "eab864843b1f0ae6be505721016082e469115a556e19aec2bf5c4c16e979c1d4",
+      "verifiedVerseNumbers": [
+        10
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 41,
+      "category": "Desire",
+      "sourceTopic": "Delight Shapes Desire",
+      "reference": "Psalm 37:4",
+      "workbookText": "Take delight in the Lord, and he will give you the desires of your heart.",
+      "id": "design-041",
+      "topic": "Delight",
+      "translation": "NIV",
+      "text": "Take delight in the Lord, and he will give you the desires of your heart.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Psalm+37%3A4&version=NIV",
+      "sourceHtmlSha256": "d1ab61fa41f882c84ce3826b422f73b3650f9caa5a25c1dd7ceda4dff2dff45c",
+      "verifiedVerseNumbers": [
+        4
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 42,
+      "category": "Desire",
+      "sourceTopic": "Heart Alignment",
+      "reference": "Proverbs 16:9",
+      "workbookText": "In their hearts humans plan their course, but the Lord establishes their steps.",
+      "id": "design-042",
+      "topic": "Guidance",
+      "translation": "NIV",
+      "text": "In their hearts humans plan their course, but the Lord establishes their steps.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Proverbs+16%3A9&version=NIV",
+      "sourceHtmlSha256": "d87e6e9d1da0aa7448244846ba44347f7042e9cf46952c3d6af1786a1c9e64b8",
+      "verifiedVerseNumbers": [
+        9
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 43,
+      "category": "Desire",
+      "sourceTopic": "Treasure Reveals the Heart",
+      "reference": "Matthew 6:21",
+      "workbookText": "For where your treasure is, there your heart will be also.",
+      "id": "design-043",
+      "topic": "Treasure",
+      "translation": "NIV",
+      "text": "For where your treasure is, there your heart will be also.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+6%3A21&version=NIV",
+      "sourceHtmlSha256": "15ecce36e4e38ebbf447e48f421ee2fbbd133d0cad253912c74888e8aef21b2e",
+      "verifiedVerseNumbers": [
+        21
+      ],
+      "workbookTextStatus": "complete passage"
+    },
+    {
+      "sourceRow": 44,
+      "category": "Desire",
+      "sourceTopic": "Compassion Moves the Heart",
+      "reference": "Matthew 9:36",
+      "workbookText": "He had compassion on them, because they were harassed and helpless, like sheep without a shepherd.",
+      "id": "design-044",
+      "topic": "Compassion",
+      "translation": "NIV",
+      "text": "When he saw the crowds, he had compassion on them, because they were harassed and helpless, like sheep without a shepherd.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+9%3A36&version=NIV",
+      "sourceHtmlSha256": "c99535b6e1cb9337346c1e8e0f1baa9ff17593c100159f6f690053d637640359",
+      "verifiedVerseNumbers": [
+        36
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 45,
+      "category": "Niche",
+      "sourceTopic": "Let Your Light Shine",
+      "reference": "Matthew 5:16",
+      "workbookText": "Let your light shine before others.",
+      "id": "design-045",
+      "topic": "Light",
+      "translation": "NIV",
+      "text": "In the same way, let your light shine before others, that they may see your good deeds and glorify your Father in heaven.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Matthew+5%3A16&version=NIV",
+      "sourceHtmlSha256": "37eca0ae868a44c20787e0bbffb842535ac817fe54d30a4bf3361648ac7fe88e",
+      "verifiedVerseNumbers": [
+        16
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 46,
+      "category": "Niche",
+      "sourceTopic": "Remain in Christ",
+      "reference": "John 15:5",
+      "workbookText": "If you remain in me and I in you, you will bear much fruit.",
+      "id": "design-046",
+      "topic": "Fruitfulness",
+      "translation": "NIV",
+      "text": "“I am the vine; you are the branches. If you remain in me and I in you, you will bear much fruit; apart from me you can do nothing.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=John+15%3A5&version=NIV",
+      "sourceHtmlSha256": "732a934d6eae308804d2497f2117043fbada0f83e86385259a438b3cbf9d7d56",
+      "verifiedVerseNumbers": [
+        5
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 47,
+      "category": "Niche",
+      "sourceTopic": "The Lord's Requirement",
+      "reference": "Micah 6:8",
+      "workbookText": "Act justly, love mercy, and walk humbly with your God.",
+      "id": "design-047",
+      "topic": "Justice",
+      "translation": "NIV",
+      "text": "He has shown you, O mortal, what is good. And what does the Lord require of you? To act justly and to love mercy and to walk humbly with your God.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Micah+6%3A8&version=NIV",
+      "sourceHtmlSha256": "4d3f2904debb89319db808a8f7013e1154b69bfe829f356958a2d6e8b27bb849",
+      "verifiedVerseNumbers": [
+        8
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    },
+    {
+      "sourceRow": 48,
+      "category": "Niche",
+      "sourceTopic": "Gift Application",
+      "reference": "1 Peter 4:10",
+      "workbookText": "Use whatever gift you have received to serve others.",
+      "id": "design-048",
+      "topic": "Service",
+      "translation": "NIV",
+      "text": "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace in its various forms.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=1+Peter+4%3A10&version=NIV",
+      "sourceHtmlSha256": "1af5efb48a7b750a381b6564b13bfc1d97145ad671958b4d55ac2073ef9ebc8a",
+      "verifiedVerseNumbers": [
+        10
+      ],
+      "workbookTextStatus": "workbook excerpt or wording differs; complete verified NIV used"
+    }
+  ],
+  "starterCards": [
+    {
+      "id": "p11911",
+      "topic": "Faithfulness",
+      "subtopic": "",
+      "reference": "Psalm 119:11",
+      "translation": "NIV",
+      "text": "I have hidden your word in my heart that I might not sin against you.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Psalm+119%3A11&version=NIV",
+      "sourceHtmlSha256": "027ccadb183ca2cfb37df7ab1033e5fd19e6ed9ab873f11f4db129a343316706",
+      "verifiedVerseNumbers": [
+        11
+      ]
+    },
+    {
+      "id": "p563",
+      "topic": "Trust",
+      "subtopic": "",
+      "reference": "Psalm 56:3",
+      "translation": "NIV",
+      "text": "When I am afraid, I put my trust in you.",
+      "sourceUrl": "https://www.biblegateway.com/passage/?search=Psalm+56%3A3&version=NIV",
+      "sourceHtmlSha256": "27b6e1c3a85dcd51bb884ab6611e07d64b381bafc80320956d8429d39320a100",
+      "verifiedVerseNumbers": [
+        3
+      ]
+    }
+  ]
+}

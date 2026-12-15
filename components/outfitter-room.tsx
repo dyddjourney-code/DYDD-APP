@@ -18,7 +18,12 @@ export const outfitterTools = [
  ...upcomingTools.map(tool => ({...tool, href: null})),
  ...Array.from({ length: 2 }, (_, i) => ({ id: `character-${i + 11}`, label: null, href: null })),
 ] as const;
-const verse = "For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.";
+// Measured cubby centers and rail slopes projected through the shared cabinet camera.
+// Separate rotate/translate properties preserve anchoring during the global tactile press transform.
+const cubbyCenters = [17.6, 35.333, 49.974, 62.896];
+function plaquePosition(column: number, lower = false): React.CSSProperties {
+ return { left: `${cubbyCenters[column]}%`, top: `${(lower ? [76.787,75.527,74.486,73.567] : [48.654,49.409,50.033,50.583])[column]}%`, "--shelf-angle": lower ? "-2.29deg" : "1.372deg" } as React.CSSProperties;
+}
 
 export function OutfitterRoom() {
  const dialog = useRef<HTMLDialogElement>(null);
@@ -48,9 +53,9 @@ export function OutfitterRoom() {
     {close?<img className={styles.art} src="/scenes/outfitter/shelves-continuity.webp" alt="The same warm timber room, closer to twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, and four collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>:<picture><source media="(max-width: 640px)" srcSet="/scenes/outfitter/room-continuity-phone.webp"/><img className={styles.art} src="/scenes/outfitter/room-continuity.webp" alt="The same twelve stocked timber cubbies seen from across the warm mountain-lodge room: Scripture cards and Bibles, reflection journals, DYDD books, a chapel, CARE study cards, testimony keepsakes, resource folios and a capacity planner, with an oak worktable and alpine forest window." width="1672" height="941" fetchPriority="high" draggable={false}/></picture>}
     {!close&&<><span className={`${styles.lamplight} ${styles.hangingLight}`} aria-hidden="true"/><span className={`${styles.lamplight} ${styles.tableLight}`} aria-hidden="true"/></>}
     {close&&<div className={styles.shelfDetails}>
-     <p className={styles.srOnly}>Ephesians 2:10 · NIV. {verse} Reflection journals: 2023 and 2025. CARE study cards: Connect, Act, Reflect, Explore.</p>
-     {upcomingTools.map((tool,i)=><button key={tool.id} type="button" data-upcoming={tool.id} className={`${styles.plaque} ${styles.upcomingPlaque}`} style={{left:`${[16.5,35.5,47.3,61.6][i]}%`}} aria-haspopup="dialog" onClick={()=>{setSelected(tool);dialog.current?.showModal();}}><span className={styles.engraving}>{tool.label}</span></button>)}
-     {outfitterTools.slice(0,4).map((tool,i)=>tool.href?<ReviewAwareLink key={tool.id} className={styles.plaque} style={{left:`${[16.5,33.4,47.3,61.6][i]}%`}} href={tool.href} target={tool.id==="books"?"_blank":undefined} rel={tool.id==="books"?"noopener noreferrer":undefined} aria-label={tool.id==="books"?"DYDD Books — John Willoughby’s author page (opens in a new tab)":tool.id==="notes"?"Reflections — open Field Notes":tool.label!}><span className={styles.engraving}>{tool.label}</span></ReviewAwareLink>:<span key={tool.id} className={styles.plaque} style={{left:`${[16.5,33.4,47.3,61.6][i]}%`}} title="Book destination is not available in this room yet">{tool.label}</span>)}
+     <p className={styles.srOnly}>Reflection journals: 2023 and 2025. CARE study cards: Connect, Act, Reflect, Explore.</p>
+     {upcomingTools.map((tool,i)=><button key={tool.id} type="button" data-upcoming={tool.id} className={`${styles.plaque} ${styles.upcomingPlaque}`} style={plaquePosition(i, true)} aria-haspopup="dialog" onClick={()=>{setSelected(tool);dialog.current?.showModal();}}><span className={styles.engraving}>{tool.label}</span></button>)}
+     {outfitterTools.slice(0,4).map((tool,i)=>tool.href?<ReviewAwareLink key={tool.id} className={styles.plaque} style={plaquePosition(i)} href={tool.href} target={tool.id==="books"?"_blank":undefined} rel={tool.id==="books"?"noopener noreferrer":undefined} aria-label={tool.id==="books"?"DYDD Books — John Willoughby’s author page (opens in a new tab)":tool.id==="notes"?"Reflections — open Field Notes":tool.label!}><span className={styles.engraving}>{tool.label}</span></ReviewAwareLink>:<span key={tool.id} className={styles.plaque} style={plaquePosition(i)} title="Book destination is not available in this room yet">{tool.label}</span>)}
     </div>}
    </div>
   </div>

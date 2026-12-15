@@ -42,3 +42,7 @@
 .back{top:15px}
 @media(max-width:640px){.plane{width:max(100%,calc((100dvh - 70px)*.666667));height:max(calc(100dvh - 70px),150vw)}.back{top:8px}}
 @media(max-height:550px){.back{top:auto}}
+
+/* Every holder is centered on its own cubby and follows that row's timber perspective. */
+.plaque{rotate:var(--shelf-angle,0deg)}
+.upcomingPlaque[data-upcoming="care"]{box-sizing:border-box;width:9.8%;min-width:0}

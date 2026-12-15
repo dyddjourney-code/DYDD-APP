@@ -2,25 +2,35 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from pathlib import Path
 import json, textwrap
-root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-brass-alignment-20261215');out.mkdir(parents=True,exist_ok=True)
+root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-cubby-refinements-20261215');out.mkdir(parents=True,exist_ok=True)
 master=Image.open(root/'shelves-four-collections.webp').convert('RGB')
 d=ImageDraw.Draw(master)
 font='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
 f=lambda n:ImageFont.truetype(font,n)
-# Printed onto the actual upright cream card, wholly inside the first cubby.
-card=(300,193,377,301)
-d.polygon([(300,194),(372,191),(378,300),(304,302)], fill='#dfcfad')
-d.text((307,199),'Ephesians',font=f(8),fill='#493c29');d.text((307,210),'2:10 · NIV',font=f(8),fill='#493c29')
-verse='For we are God’s handiwork, created in Christ Jesus to do good works, which God prepared in advance for us to do.'
-for i,line in enumerate(textwrap.wrap(verse,15)): d.text((307,224+i*8),line,font=f(6),fill='#493c29')
+# The visual Ephesians card is removed only from the cabinet artwork.
+# Original blank stationery remains; the separate 47-card NIV application is untouched.
+card=None
 # Existing authored objects become part of this single master rather than close-only overlays.
 for x,year in [(515,'2023'),(551,'2025')]:
  t=Image.new('RGBA',(55,16)); ImageDraw.Draw(t).text((0,0),year,font=f(11),fill='#e8d9ba');t=t.rotate(-90,expand=True);master.paste(t,(x,188),t)
-d=ImageDraw.Draw(master);d.text((598,232),'DYDD',font=f(10),fill='#58452e');d.text((595,251),'Reflection',font=f(7),fill='#58452e');d.text((599,261),'Journal',font=f(7),fill='#58452e')
+# Center the white reflection-book lettering on its actual front cover.
+cover_text=Image.new('RGBA',(70,120))
+cd=ImageDraw.Draw(cover_text)
+for text,y,size in [('DYDD',46,10),('Reflection',63,8),('Journal',75,8)]:
+ cd.text((35,y),text,font=f(size),fill='#58452e',anchor='mm')
+# Match the slight clockwise inclination of the illustrated cover.
+cover_text=cover_text.rotate(-3,Image.Resampling.BICUBIC,expand=False)
+master.paste(cover_text,(587,193),cover_text)
 for name,box in [('dydd-book.webp',(766,172,835,314)),('dydd-workbook.webp',(833,188,893,318))]:
  cover=Image.open(root/name).convert('RGB').resize((box[2]-box[0],box[3]-box[1]),Image.Resampling.LANCZOS);master.paste(cover,box[:2])
-d=ImageDraw.Draw(master)
-for i,s in enumerate(['Connect','Act','Reflect','Explore']):d.text((155,483+i*11),s,font=f(8),fill='#493c29')
+# Each word is centered on its own cream tab sticker, alongside its colored section.
+# The source labels rise four degrees toward the right; do not stack text at uniform 11px gaps.
+care_centers=[(185,491),(187,510),(189,529),(191,548)]
+for word,(cx,cy) in zip(['Connect','Act','Reflect','Explore'],care_centers):
+ label=Image.new('RGBA',(76,20));ld=ImageDraw.Draw(label)
+ ld.text((38,10),word,font=f(8),fill='#493c29',anchor='mm')
+ label=label.rotate(4,Image.Resampling.BICUBIC,expand=False)
+ master.paste(label,(cx-38,cy-10),label)
 master.save(root/'shelves-continuity.webp',lossless=True,method=6)
 # Gaussian elimination: output coordinates to master coordinates, so PIL samples the exact cabinet.
 src=[(112,0),(1498,103),(1498,550),(112,583)]
@@ -66,7 +76,7 @@ ImageDraw.Draw(pm).polygon([(197,719),(225,719),(227,747),(237,774),(238,801),(2
 phone=Image.composite(pw,phone,pm);phone.save(root/'room-continuity-phone.webp',lossless=True,method=6);phone.resize((800,1200)).save(out/'phone-review.jpg',quality=94)
 original_phone=Image.open(root/'room-immersive-phone.webp').convert('RGB')
 pdiff=ImageChops.difference(phone,original_phone);poutside=Image.new('RGB',phone.size);poutside.paste(pdiff,mask=pm.point(lambda n:255 if n==0 else 0));assert poutside.getbbox() is None
-proof=json.loads((out/'composition-proof.json').read_text());proof.update({'portraitSize':phone.size,'portraitCabinet':pdst,'portraitPerspectiveCoefficients':pc,'portraitOutsideCabinetChangedPixels':0,'sameMasterForAllViews':True,'cubbies':12,'arrivalPlaquesBakedIntoArtwork':False,'cardInsideFirstUpperCubby':True,'cardLastTextBaseline':296})
+proof=json.loads((out/'composition-proof.json').read_text());proof.update({'portraitSize':phone.size,'portraitCabinet':pdst,'portraitPerspectiveCoefficients':pc,'portraitOutsideCabinetChangedPixels':0,'sameMasterForAllViews':True,'cubbies':12,'arrivalPlaquesBakedIntoArtwork':False,'foregroundVerseCardRemoved':True,'careStickerCenters':care_centers,'reflectionCoverTextCentered':True})
 (out/'composition-proof.json').write_text(json.dumps(proof,indent=2))
 
 # Close inspection is an exact camera crop of the wide room. The earlier independent

@@ -31,6 +31,7 @@ async function counts(){const out={};for(const table of ['dydd_email_messages','
  assert.equal((await post(b,{action:'save_set',set:{id:set.id,name:'Stolen',cards:[],revision:1}})).status,404);
  assert.equal((await post(a,{action:'save_set',set:{id:set.id,name:'Conflict',cards:[],revision:0}})).status,409);
  assert.equal((await post(a,{action:'create_card',card})).status,400);checks.push('Named sets persist across GET; foreign ownership/stale revisions/orphan card action blocked');
+ assert.equal(backend.scoreOrderedRecall("God’s word remains","GODS WORD REMAINS!").percent,100);assert.equal(backend.scoreOrderedRecall("God's word remains","Gods word remains").correct,true);checks.push('Straight/curly apostrophes normalize consistently with the punctuation-ignored promise');
  const day=new Date().toISOString().slice(0,10);
  state=ok(await post(a,{action:'create_challenge',name:'QA challenge',setIds:[set.id],startsAt:day,endsAt:day,members:[{name:b.name,email:b.email}]}));const challengeId=state.result.challengeId;
  assert.equal(ok(await get(outsider)).challenges.length,0);

@@ -112,7 +112,7 @@ function membership(c: ChallengeRecord, actor: MemoryUser) { return c.members.fi
 function owner(c: ChallengeRecord, actor: MemoryUser) { if (c.ownerId !== actor.id) fail('Only the challenge owner can do that.', 403); }
 function accepted(c: ChallengeRecord, actor: MemoryUser) { const m = membership(c, actor); if (!m) fail('Accept this invitation using your verified invited email first.', 403); return m!; }
 function active(c: ChallengeRecord, now: string) { if (now < c.startsAt || now > c.endsAt) fail('Practice results count only during this challenge timeframe.', 409); }
-const normalizedWords = (value: string) => value.normalize('NFKC').toLocaleLowerCase('en-US').replace(/[’‘]/g, "'").match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || [];
+const normalizedWords = (value: string) => value.normalize('NFKC').toLocaleLowerCase('en-US').replace(/[’‘']/g, "").match(/[\p{L}\p{N}]+/gu) || [];
 /** Ordered LCS credit, never bag-of-words credit. Exact completion requires the entire normalized sequence. */
 export function scoreOrderedRecall(expected: string, answer: string) {
  const target = normalizedWords(expected), supplied = normalizedWords(answer);

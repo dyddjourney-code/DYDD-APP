@@ -243,7 +243,8 @@ export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, i
   if (b.action === 'send_reminders' && now > c.endsAt) fail('This challenge timeframe has ended.', 409);
   const base = 'https://dydd-online-school-sandbox-2.vercel.app';
   const url = `${base}/outfitter/scripture-memory?challenge=${c.id}#shared-memory`;
-  const render = (value: string, m: MemoryMember) => value.replace(/\{\{(name|challenge|start|end|url)\}\}/g, (_, key: string) => ({name: m.name, challenge: c.name, start: c.startsAt.slice(0,10), end: c.endsAt.slice(0,10), url})[key]!);
+  const when = (date:string) => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(date))+' UTC';
+  const render = (value: string, m: MemoryMember) => value.replace(/\{\{(name|challenge|start|end|url)\}\}/g, (_, key: string) => ({name: m.name, challenge: c.name, start: when(c.startsAt), end: when(c.endsAt), url})[key]!);
   const invite = b.action === 'send_invites';
   const messages = members.map(m => ({memberId: m.id, to: m.email, subject: render(invite ? c.templates.inviteSubject : c.templates.reminderSubject, m), text: render(invite ? c.templates.inviteBody : c.templates.reminderBody, m), key: `scripture-${c.id}-${requestId}-${m.id}`}));
   if (b.dryRun === true) return {dryRun: true, sent: false, messages: messages.map(m => ({memberId: m.memberId, to: m.to, subject: m.subject, text: m.text, allowed: !sandboxTransportBlocked(m.to)}))};

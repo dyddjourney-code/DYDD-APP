@@ -10,7 +10,7 @@ Applied design-taste-frontend and Supabase skills; used the established CSS-modu
 
 New private Storage namespace `assessment-report-pdfs/sandbox2-scripture-memory-v1/`. Server-only service client reads/writes; actual verified Supabase cookie sessions authorize every operation. IDs and invitation links are identifiers, not bearer authorization. Preview/review access never authorizes account APIs. Cross-origin/missing-origin mutations are rejected.
 
-All custom authoring happens within a user-named account topic set. A card has its own main topic, subtopic, verse text, reference and translation/rights label. Sets reopen/edit with revision checks. Legacy browser cards remain untouched and are copied into a named account set only after explicit user action. New standalone/orphan card creation is removed.
+All custom authoring happens within a user-named account topic set. A card has its own main topic, subtopic, verse text, reference and translation/rights label. Sets reopen/edit with revision checks. Legacy browser cards remain untouched as import-only recovery data and are copied into a named account set only after explicit user action; no orphan practice kit remains. New standalone/orphan card creation is removed.
 
 A shared challenge saves selected canonical DESIGN and/or owned topic-set cards as immutable snapshots. Subsequent source edits/deletion do not alter an ongoing challenge. Owner adds names/emails without a seat-count ceiling. Invitation acceptance requires the matching verified account email. Owner removal blocks further practice without rewriting historical attempts. Accepted participants see aggregate group progress and redacted roster addresses; owners see their roster.
 
@@ -22,7 +22,7 @@ Server computes ordered longest-common-subsequence credit divided by the larger 
 
 ## Email: intentionally honest readiness
 
-Provider integration reuses existing `sendResendEmail`, durable intent/idempotency, suppression checks and exact-address sandbox transport policy. Creating a challenge, adding a roster or editing a template never sends email. Only an explicit send action can request invitations/reminders. Templates support `{{name}}`, `{{challenge}}`, `{{start}}`, `{{end}}`, `{{url}}`. Provider delivery remains subject to existing recipient policy; no unrelated app credential is copied or policy relaxed.
+Provider integration reuses existing `sendResendEmail`, durable intent/idempotency, suppression checks and exact-address sandbox transport policy. Creating a challenge, adding a roster or editing a template never sends email. Only an explicit send action can request invitations/reminders. Templates support `{{name}}`, `{{challenge}}`, `{{start}}`, `{{end}}`, `{{url}}`. Rendered message dates include explicit UTC times to preserve the exact shared interval across device timezones. Provider delivery remains subject to existing recipient policy; no unrelated app credential is copied or policy relaxed.
 
 Read-only Sandbox2 hosted environment metadata initially showed no Resend provider key. Therefore editable templates/provider wiring and membership work are implemented, while actual email delivery must remain visibly disabled on that runtime. Rendered no-send personalized previews and copyable shared links work without a provider. QA uses dry-run previews only; no real invitations, reminders, auth mail or device notifications are sent. A final runtime response/evidence records actual delivery readiness.
 

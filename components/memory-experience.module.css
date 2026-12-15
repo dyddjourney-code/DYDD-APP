@@ -39,3 +39,7 @@
 .experience :global([class*=verse])>p:not([class*=eyebrow]){line-height:1.65}
 @media(max-width:640px){.experience :global([class*=heading]){padding-block:26px}}
 .quickLinks{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 24px;border-bottom:1px solid var(--line);padding-bottom:12px}.quickLinks a{display:inline-flex;align-items:center;min-height:44px;font-size:13px;color:var(--quiet)!important}.experience :global(#practice-card),.experience :global(#memory-challenges),.experience :global(#memory-system-check){scroll-margin-top:90px}
+/* A saved, due check must be visible even while the learner is practicing.
+   Nonmodal: it never steals focus and all three actions resolve the prompt. */
+.due{position:fixed;right:20px;bottom:20px;width:min(420px,calc(100vw - 40px));box-sizing:border-box;max-height:calc(100dvh - 110px);overflow:auto;margin:0;z-index:20;box-shadow:0 12px 48px #10221b50}
+@media(max-width:640px){.due{right:16px;bottom:16px;width:calc(100vw - 32px)}}

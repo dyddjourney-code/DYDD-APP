@@ -21,3 +21,6 @@
 
 /* Typeset on the actual stacked cream study-card faces. */
 .careCards{left:9%;top:51.2%;width:5.1%;gap:0;font-size:calc(8px * var(--zoom,1));line-height:1.4;transform:rotate(-2deg)}.careCards span,.careCards span:nth-child(n){margin-left:0;padding:0 4px;border:0;box-shadow:none;background:#e7d6b5}
+
+/* Keep the testimony label on the timber rail, clear of the foreground lamp. */
+.upcomingPlaque[data-upcoming="testimonies"]{box-sizing:border-box;width:10.8%;min-width:0;padding-inline:5px}

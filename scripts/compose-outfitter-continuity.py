@@ -49,16 +49,20 @@ mask=Image.new('L',room.size);md=ImageDraw.Draw(mask);md.polygon(dst,fill=255);m
 # Preserve original wall fixture; the cabinet master contains its own differently framed lamp.
 ImageDraw.Draw(mask).rectangle((118,110,194,280),fill=0)
 ImageDraw.Draw(mask).polygon([(825,0),(881,0),(884,24),(904,42),(909,120),(898,146),(878,161),(830,161),(806,149),(800,123),(800,42),(822,24)],fill=0)
-# Preserve the entire original foreground oil lamp, including its glass neck.
-ImageDraw.Draw(mask).polygon([(326,377),(370,376),(372,408),(385,466),(389,507),(379,545),(371,560),(391,580),(403,617),(297,621),(291,594),(309,564),(314,537),(305,502),(309,459),(325,410)],fill=0)
-# The cabinet master also contains a foreground lamp. Its projected chimney is
-# offset from the room's original lamp. Restore the cabinet backdrop ONLY under
-# that residual silhouette, using adjacent same-row timber/book pixels, before
-# the existing original-lamp preservation mask is applied. No source lamp is redrawn.
-residual=Image.new('L',room.size)
-ImageDraw.Draw(residual).polygon([(364,374),(392,374),(394,405),(399,432),(409,463),(405,484),(380,486),(365,443)],fill=255)
-backdrop=warp.copy(); backdrop.paste(warp.crop((289,369,339,491)),(364,369))
-warp=Image.composite(backdrop,warp,residual.filter(ImageFilter.GaussianBlur(1.2)))
+# Preserve only the true glass silhouette, not the surrounding old satchel/rope.
+# The former loose polygon retained a ragged wedge of unrelated background.
+ImageDraw.Draw(mask).polygon([(329,378),(369,378),(371,382),(370,390),(369,407),(370,421),(374,436),(382,453),(390,470),(393,484),(392,497),(388,511),(381,525),(373,538),(379,545),(371,560),(391,580),(403,617),(297,621),(291,594),(309,564),(314,537),(318,526),(311,511),(307,498),(307,485),(310,471),(316,454),(323,438),(328,422),(331,408),(331,392),(329,383)],fill=0)
+# Rebuild the whole occluded cabinet backdrop from the intact neighboring
+# journal, not just the duplicate chimney. Its full top edge and strap now
+# continue behind the original lamp; no cropped rope/background mask remains.
+backdrop=warp.copy()
+book=warp.crop((286,348,329,444))
+backdrop.paste(book,(356,348))
+# Continue the pencil/shelf timber beneath the reconstructed journal as well.
+backdrop.paste(warp.crop((279,444,335,490)),(356,444))
+repair=Image.new('L',room.size)
+ImageDraw.Draw(repair).polygon([(357,350),(396,350),(398,374),(398,426),(410,463),(405,484),(380,486),(357,443)],fill=255)
+warp=Image.composite(backdrop,warp,repair.filter(ImageFilter.GaussianBlur(.6)))
 arrival=Image.composite(warp,room,mask);arrival.save(root/'room-continuity.webp',lossless=True,method=6)
 master.resize((1200,675)).save(out/'master-review.jpg',quality=94);arrival.resize((1200,675)).save(out/'arrival-review.jpg',quality=94)
 # Exact preservation outside the localized cabinet support.

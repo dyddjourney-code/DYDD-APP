@@ -1,3 +1,4 @@
+import { isolateSandbox2Email } from "./email-namespace";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { getSupabaseConfig } from "./config";
@@ -6,7 +7,8 @@ export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
   const { anonKey, url } = getSupabaseConfig();
 
-  return createServerClient(url, anonKey, {
+  return isolateSandbox2Email(createServerClient(url, anonKey, {
+    global: { headers: { "x-dydd-app": "sandbox2" } },
     cookies: {
       getAll() {
         return cookieStore.getAll();
@@ -22,5 +24,5 @@ export async function createSupabaseServerClient() {
         }
       },
     },
-  });
+  }));
 }

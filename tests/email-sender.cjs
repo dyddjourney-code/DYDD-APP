@@ -10,7 +10,7 @@ const input={to:'qa@example.com',subject:'QA',html:'<html><body><p>Report</p></b
  mode='timeout';assert.equal((await sendResendEmail(input)).sent,false);assert.equal(rows.length,1);
  mode='500';assert.equal((await sendResendEmail(input)).sent,false);
  mode='ok';assert.equal((await sendResendEmail(input)).sent,true);assert.equal(rows[0].status,'accepted');
- assert(requests.every(r=>r.headers['Idempotency-Key']==='qa-stable'));assert(requests.every(r=>r.body===requests[0].body));const body=JSON.parse(requests[0].body);assert.equal(body.from,'Discover Your Divine Design <reports@mail.discoverdivine.design>');assert(!('reply_to' in body));assert(body.html.includes('unmonitored'));assert(body.html.includes('https://school.example.com/contact'));assert(body.text.includes('Contact form'));
+ assert(requests.every(r=>r.headers['Idempotency-Key']==='sandbox2:qa-stable'));assert(requests.every(r=>r.body===requests[0].body));const body=JSON.parse(requests[0].body);assert.equal(body.from,'Discover Your Divine Design <reports@mail.discoverdivine.design>');assert(!('reply_to' in body));assert(body.html.includes('unmonitored'));assert(body.html.includes('https://school.example.com/contact'));assert(body.text.includes('Contact form'));
  rows[0].status='delivered';assert.equal((await sendResendEmail(input)).sent,true);assert.equal(calls,3);assert.equal(rows[0].status,'delivered');
  assert.equal((await sendResendEmail({...input,subject:'Changed'})).sent,false);assert.equal(calls,3);
  rows[0].provider_id=null;rows[0].created_at=new Date(Date.now()-24*3600000).toISOString();assert.equal((await sendResendEmail(input)).sent,false);assert.equal(calls,3);assert.equal(rows[0].status,'review');
@@ -25,7 +25,7 @@ const input={to:'qa@example.com',subject:'QA',html:'<html><body><p>Report</p></b
  // A pre-tag durable sandbox intent must retry its exact legacy payload, not
  // conflict after activation or acquire changed provider idempotency bytes.
  process.env.NEXT_PUBLIC_SUPABASE_URL='https://atemrshtshxoqnuevvqu.supabase.co';
- const tagged=JSON.parse(requests.at(-1).body);assert.deepEqual(tagged.tags,[{name:'dydd_environment',value:'sandbox'}]);
+ const tagged=JSON.parse(requests.at(-1).body);assert.deepEqual(tagged.tags,[{name:'dydd_environment',value:'sandbox2'}]);
  const legacy={...tagged};delete legacy.tags;rows[0].payload_hash=crypto.createHash('sha256').update(JSON.stringify(legacy)).digest('hex');rows[0].provider_id=null;
  assert((await sendResendEmail({...input,idempotencyKey:'qa-controlled'})).sent);assert.equal(requests.at(-1).body,JSON.stringify(legacy));assert.equal(calls,7);
  assert((await sendResendEmail({...input,idempotencyKey:'qa-controlled'})).sent);assert.equal(calls,7);

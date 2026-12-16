@@ -297,7 +297,7 @@ export async function saveDesignIdResponse(formData: FormData) {
   // Artifact state must be durable BEFORE a report-ready email can be opened.
   if (["ready", "success"].includes(String(pdfMetadata.status))) {
     try {
-      const email = await sendAssessmentReportEmail({ assessmentName: "DesignID", participantEmail, participantName, reportUrl: reportAccessUrl });
+      const email = await sendAssessmentReportEmail({ assessmentName: "DesignID", participantEmail, participantName, reportUrl: reportAccessUrl, snapshotId: snapshot.id, userId: user.id });
       emailMetadata = { error: email.message ?? null, resendId: email.id ?? null, sent: email.sent, skipped: email.skipped };
     } catch { emailMetadata = { sent: false, skipped: false, error: "Report is saved; delivery needs retry." }; }
     const { data: saved } = await supabase.from("assessment_snapshots").select("scores").eq("id", snapshot.id).eq("user_id", user.id).single();

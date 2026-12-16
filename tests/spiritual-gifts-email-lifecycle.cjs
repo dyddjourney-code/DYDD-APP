@@ -49,6 +49,9 @@ const actions=load('app/spiritual-gifts/actions.ts',{
     assert.equal(session.metadata.pdfMonkey.storage.path,'spiritual_gifts/snapshot/report.pdf','emailed token locator can already resolve the archived PDF');
     assert.equal(session.report_status,'ready');
     assert.equal(session.result_snapshot_id,'snapshot');
+    assert.equal(input.deliveryContext.snapshotId,'snapshot');
+    assert.equal(input.deliveryContext.sessionId,'session');
+    assert.equal(input.deliveryContext.assessmentType,'spiritual_gifts');
     snapshot.scores.pdfRecovery={documentId:'concurrent'};session.metadata.concurrent='preserved';
     if(mode==='mail-throws')throw Error('unavailable');
     if(mode==='413'&&mailCalls===1)return {sent:false,skipped:false,message:'Provider HTTP 413; retry with the same idempotency key.'};

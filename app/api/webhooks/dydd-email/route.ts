@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
     // Provider webhooks are account-wide. Never import unrelated production/DPG
     // traffic. A signed sandbox tag handles webhook-before-acceptance races;
     // untagged historical traffic must already belong to this sandbox's ledger.
-    const tagged = event.data.tags?.dydd_environment === 'sandbox' &&
+    const tagged = event.data.tags?.dydd_environment === 'sandbox2' &&
       Array.isArray(event.data.to) && event.data.to.length === 1 &&
       typeof event.data.to[0] === 'string' && sandboxRecipientAllowed(event.data.to[0]);
     if (!tagged) {

@@ -235,6 +235,9 @@ async function sendSpiritualGiftsResultEmail({
   participantEmail,
   participantName,
   reportUrl,
+  snapshotId,
+  sessionId,
+  userId,
 }: {
   attachment?: {
     content: string;
@@ -243,13 +246,16 @@ async function sendSpiritualGiftsResultEmail({
   participantEmail: string;
   participantName: string;
   reportUrl?: string;
+  snapshotId: string;
+  sessionId: string;
+  userId?: string | null;
 }) {
   if(!attachment&&!reportUrl)return {sent:false,skipped:true,message:"The report is not ready; no report-ready email was sent."};
   try {
     return await sendResendEmail({
     templateId:"B01-spiritual-gifts",
     idempotencyKey:"spiritual-report-"+crypto.createHash("sha256").update(participantEmail.toLowerCase()+"|"+(reportUrl||attachment?.filename||"")+"|"+(attachment?"attachment":"link")).digest("hex"),
-    deliveryContext:{type:"spiritual_report",reportUrl},
+    deliveryContext:{type:"spiritual_report",reportUrl,snapshotId,sessionId,userId,assessmentType:"spiritual_gifts"},
     ...spiritualGiftsResultEmail({ participantName, reportUrl }),
     ...(attachment ? { attachments: [attachment] } : {}),
     to: participantEmail,
@@ -528,6 +534,7 @@ async function saveCompletedSpiritualGiftsResponse({
   }
   let emailResult = participantEmail
     ? await sendSpiritualGiftsResultEmail({
+        snapshotId: snapshot.id, sessionId, userId,
         attachment: pdfAttachment,
         participantEmail,
         participantName,
@@ -542,6 +549,7 @@ async function saveCompletedSpiritualGiftsResponse({
   > | null = null;
   if (participantEmail && !emailResult.sent && pdfAttachment && /Provider HTTP (413|422)\b/.test(emailResult.message ?? "")) {
     emailRetryResult = await sendSpiritualGiftsResultEmail({
+        snapshotId: snapshot.id, sessionId, userId,
       participantEmail,
       participantName,
       reportUrl:

@@ -7,9 +7,9 @@ function request(data={}){const raw=JSON.stringify({type:'email.delivered',creat
 (async()=>{
  assert.equal((await POST(new Request('https://example.test',{method:'POST',body:'{}'}))).status,401);
  assert((await (await POST(request({from:'DPG <reports@developingpeoplegroup.com>',to:['dyddjourney@gmail.com']}))).json()).ignored);assert.equal(stored,0);
- assert((await (await POST(request({tags:{dydd_environment:'sandbox'},to:['outsider@example.test']}))).json()).ignored);assert.equal(stored,0);
+ assert((await (await POST(request({tags:{dydd_environment:'sandbox2'},to:['outsider@example.test']}))).json()).ignored);assert.equal(stored,0);
  assert((await (await POST(request({tags:{dydd_environment:'production'},to:['dyddjourney@gmail.com']}))).json()).ignored);assert.equal(stored,0);
- assert((await (await POST(request({tags:{dydd_environment:'sandbox'},to:['dyddjourney@gmail.com']}))).json()).received);assert.equal(stored,1);
+ assert((await (await POST(request({tags:{dydd_environment:'sandbox2'},to:['dyddjourney@gmail.com']}))).json()).received);assert.equal(stored,1);
  known=true;assert((await (await POST(request())).json()).received);assert.equal(stored,2);
  console.log('PASS signed shared-account DPG/production/outsider events ignored without writes; tagged exact-owner race and known historical sandbox IDs project');
 })().catch(e=>{console.error(e);process.exitCode=1});

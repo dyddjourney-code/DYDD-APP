@@ -23,8 +23,8 @@ export async function sendResendEmail(input: SendEmailInput): Promise<SendEmailR
   const footer = `<p style="font-size:13px;color:#667085">This automated mailbox is unmonitored. For help, use the <a href="${contact}">DYDD Contact form</a>.</p>`;
   const html = /<\/body>/i.test(input.html) ? input.html.replace(/<\/body>/i,footer+'</body>') : input.html+footer;
   const legacyBody = {from:assessmentEmailSender(input.from),to:input.to.trim().toLowerCase(),subject:(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === 'sandbox' ? '[SANDBOX] ' : '')+input.subject,html,text:input.text+'\n\n'+notice,...(input.attachments?.length?{attachments:input.attachments}:{}),...(input.headers?{headers:input.headers}:{})};
-  let body = {...legacyBody, ...(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === 'sandbox' ? {tags:[{name:'dydd_environment',value:'sandbox'}]} : {})};
-  const key = input.idempotencyKey ?? `dydd-${randomUUID()}`;
+  let body = {...legacyBody, ...(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === 'sandbox' ? {tags:[{name:'dydd_environment',value:'sandbox2'}]} : {})};
+  const key = 'sandbox2:' + (input.idempotencyKey ?? `dydd-${randomUUID()}`);
   let hash = createHash('sha256').update(JSON.stringify(body)).digest('hex');
   const db = createSupabaseAdminClient();
   const fail = (message:string): SendEmailResult => ({sent:false,skipped:false,message});

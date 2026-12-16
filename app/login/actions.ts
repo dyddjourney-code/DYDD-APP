@@ -1,4 +1,6 @@
 "use server";
+
+import {createHash} from "node:crypto";
 import { signedInAccountDestination } from "@/lib/commerce/account-access";
 
 import { headers } from "next/headers";
@@ -169,9 +171,20 @@ export async function createPasswordAccount(formData: FormData) {
     loginRedirect("The passwords do not match.", next, "signup");
   }
 
+  if(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" && !sandboxRecipientAllowed(email)) {
+    loginRedirect("Account creation is restricted to approved sandbox addresses.",next,"signup");
+  }
   const requestHeaders = await headers();
   const appBaseUrl = getAppBaseUrl(requestHeaders);
   const supabase = await createSupabaseServerClient();
+  // Persist trusted signup attribution BEFORE Auth can dispatch confirmation.
+  // The DB timestamp is earlier than any newly created account, even if verification races the response.
+  const signupEmailHash = createHash("sha256").update(email).digest("hex");
+  const cleanup = await createSupabaseAdminClient().from("dydd_s2_signup_intents").delete().eq("email_hash",signupEmailHash).lt("expires_at",new Date().toISOString());
+  if(cleanup.error) loginRedirect("Account setup is temporarily unavailable. Please retry shortly.",next,"signup");
+  const attribution = await createSupabaseAdminClient().from("dydd_s2_signup_intents")
+    .upsert({email_hash:signupEmailHash},{onConflict:"email_hash",ignoreDuplicates:true});
+  if(attribution.error) loginRedirect("Account setup is temporarily unavailable. Please retry shortly.",next,"signup");
   const { data, error } = await supabase.auth.signUp({
     email,
     password,

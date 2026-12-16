@@ -1,3 +1,4 @@
+import {reportEmailEligibility} from './report-eligibility';
 import 'server-only';
 import {sandboxJobTransportBlocked} from '@/lib/email/sandbox-policy';
 import {createSupabaseAdminClient} from '@/lib/supabase/admin';
@@ -96,6 +97,8 @@ export async function lifecycleEligibility(job:any,now=Date.now()):Promise<{stop
  }
  if(job.context.kind==='application'){
   const context=job.context.deliveryContext||{},type=context.type;
+  if(type==='scripture_memory'){const memory=await import('@/lib/scripture/shared-memory-server');return memory.memoryLifecycleEligibility(context as any,job.email,now);}
+  if(type==='assessment_report'||type==='spiritual_report')return reportEmailEligibility(context,job.email);
   if(type==='waypoint_confirmation'){const confirmation=must(await db.from('dydd_waypoint_confirmations').select('email,expires_at,used_at').eq('id',context.confirmationId).maybeSingle()) as any;if(!confirmation||confirmation.email!==job.email||confirmation.used_at||confirmation.expires_at<=iso(now))return {stop:'Waypoint confirmation used, replaced or expired.'};}
   if(type==='account_service'){const account=await userById(context.userId);if(!account?.email_confirmed_at||account.email?.toLowerCase()!==job.email)return {stop:'Verified account or requested export recipient changed.'};}
   if(type==='fruitlife_observer'||type==='fruitlife_report'){
@@ -257,11 +260,16 @@ export async function runLifecycleWorker({limit=10}:{limit?:number}={}){
     await finish({status:'sandbox_ready',error_message:'Eligibility verified; sandbox delivery guard prevented provider request.'});sandboxReady++;continue;
    }
    const text=j.body+(optional?`\n\nEmail preferences / unsubscribe from this category: ${unsubscribe}\nStop all optional email: ${appBase()}/email-preferences?token=${globalToken}`:''),html=lifecycleHtml(j.subject,text);
-   const result=j.context.kind==='application'?await sendResendEmail(j.context.senderInput):await sendResendEmail({to:j.email,subject:j.subject,text,html,idempotencyKey:'dydd-lifecycle-'+j.id,...(optional?{headers:{'List-Unsubscribe':`<${oneClick}>`,'List-Unsubscribe-Post':'List-Unsubscribe=One-Click'}}:{})});
+   const result=j.context.kind==='application'?await submitApplicationLifecycleEmail(j):await sendResendEmail({to:j.email,subject:j.subject,text,html,idempotencyKey:'dydd-lifecycle-'+j.id,...(optional?{headers:{'List-Unsubscribe':`<${oneClick}>`,'List-Unsubscribe-Post':'List-Unsubscribe=One-Click'}}:{})});
    if(result.sent){if(await finish({status:'accepted',provider_id:result.id,accepted_at:iso(Date.now()),error_message:null}))accepted++;}
    else if(result.skipped){await finish({status:'skipped',error_message:result.message});skipped++;}
    else {const permanent=/Provider HTTP (400|401|403|404|413|422)\b/.test(result.message||'');await finish({status:permanent?'failed':'retry',error_message:result.message,next_attempt_at:iso(Date.now()+Math.min(3600000,60000*2**j.attempts))});retries++;}
   }catch(e){await finish({status:'retry',error_message:(e as Error).message.slice(0,250),next_attempt_at:iso(Date.now()+Math.min(3600000,60000*2**j.attempts))});retries++;}
  }
  return {events,claimed:claimed.length,accepted,sandboxReady,skipped,retries,deferred,sandbox:process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT==='sandbox'};
+}
+
+async function submitApplicationLifecycleEmail(job:any){
+ if(job.context.deliveryContext?.type==='scripture_memory'){const memory=await import('@/lib/scripture/shared-memory-server');return memory.submitMemoryLifecycleEmail(job.context.deliveryContext,job.email,()=>sendResendEmail(job.context.senderInput));}
+ return sendResendEmail(job.context.senderInput);
 }

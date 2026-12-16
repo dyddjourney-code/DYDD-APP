@@ -4,7 +4,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { sandboxRecipientAllowed, sandboxTransportBlocked } from '@/lib/email/sandbox-policy';
-import { sendResendEmail } from '@/lib/email/resend';
+import { queueMemoryEmail, type MemoryMailContext, type MemoryMailResult } from './shared-memory-mail';
 import type { MemoryAttempt, MemoryCard, MemoryChallenge, MemoryDelivery, MemoryMember, MemoryTemplates, MemoryTopicSet, MemoryUser, SharedMemoryState } from './shared-memory-types';
 
 export class SharedMemoryError extends Error { constructor(message: string, public status = 400) { super(message); } }
@@ -14,7 +14,7 @@ const bucketName = 'assessment-report-pdfs';
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 type ChallengeRecord = Omit<MemoryChallenge, 'role' | 'attempts' | 'leaderboard'>;
 type Receipt = { key: string; actorId: string; hash: string; result: Record<string, unknown> };
-type DeliveryIntent = { key: string; hash: string; actorId: string; challengeId: string; messages: Array<{memberId: string; to: string; subject: string; text: string; key: string; result?: {sent: boolean; skipped: boolean; message?: string; id?: string}}> };
+type DeliveryIntent = { key: string; hash: string; actorId: string; challengeId: string; messages: Array<{memberId: string; to: string; subject: string; text: string; key: string; context?: MemoryMailContext; result?: MemoryMailResult}> };
 export type MemoryWorkspace = { version: 1; sets: MemoryTopicSet[]; challenges: ChallengeRecord[]; attempts: (MemoryAttempt & {challengeId: string})[]; receipts: Receipt[]; deliveries: DeliveryIntent[] };
 export const emptyMemoryWorkspace = (): MemoryWorkspace => ({version: 1, sets: [], challenges: [], attempts: [], receipts: [], deliveries: []});
 export const defaultMemoryTemplates: MemoryTemplates = {
@@ -104,7 +104,7 @@ function addMembers(c: ChallengeRecord, rows: Array<{name: string; email: string
  for (const row of rows) {
   const existing = c.members.find(m => m.email === row.email);
   if (!existing) c.members.push({id: randomUUID(), userId: null, ...row, status: 'invited', acceptedAt: null});
-  else if (existing.status === 'declined' || existing.status === 'removed') { existing.status = 'invited'; existing.name = row.name; }
+  else if (existing.status === 'declined' || existing.status === 'removed') { existing.status = 'invited'; existing.name = row.name; existing.invitationRevision = (existing.invitationRevision || 1) + 1; }
  }
 }
 function findChallenge(w: MemoryWorkspace, value: unknown) { const challengeId = id(value); const c = w.challenges.find(c => c.id === challengeId); if (!c) fail('Challenge not found.', 404); return c!; }
@@ -138,11 +138,34 @@ export function memoryState(w: MemoryWorkspace, actor: MemoryUser): SharedMemory
  }
  return {user: actor, sets: w.sets.filter(s => s.ownerId === actor.id), challenges, delivery: memoryDelivery()};
 }
+/** Worker must recheck current storage on EVERY retry; a saved email is never membership authority. */
+export function memoryMailEligibility(w: MemoryWorkspace, context: MemoryMailContext, recipient: string, now = new Date().toISOString()): {stop?: string} {
+ const c = w.challenges.find(c => c.id === context.challengeId);
+ if (context.type !== 'scripture_memory' || !c || c.ownerId !== context.ownerId || c.revision !== context.revision) return {stop: 'Memory challenge changed; review a fresh message.'};
+ const m = c.members.find(m => m.id === context.memberId);
+ if (!m || m.email !== recipient || (m.invitationRevision || 1) !== context.invitationRevision) return {stop: 'Memory invitation or recipient changed.'};
+ if (!Number.isFinite(Date.parse(context.expiresAt)) || context.expiresAt <= now || c.endsAt <= now) return {stop: 'Memory message or challenge expired.'};
+ if (context.kind === 'invitation' ? m.status !== 'invited' : context.kind !== 'reminder' || m.status !== 'accepted' || !m.userId || m.reminders === false || m.userId === c.ownerId) return {stop: 'Memory membership or reminder preference changed.'};
+ return {};
+}
+export async function memoryLifecycleEligibility(context: MemoryMailContext, recipient: string, now = Date.now()) {
+ sandboxOnly();
+ return memoryMailEligibility(await readWorkspace(), context, recipient, new Date(now).toISOString());
+}
+/** Serialize final provider submission with roster/preference edits. A provider request already
+ * authorized under this lock cannot be recalled; edits acquire this same lock afterwards. */
+export async function submitMemoryLifecycleEmail(context: MemoryMailContext, recipient: string, submit: () => Promise<MemoryMailResult>): Promise<MemoryMailResult> {
+ return mutateWorkspace(async w => {
+  const eligibility = memoryMailEligibility(w, context, recipient);
+  if (eligibility.stop) return {sent:false, skipped:true, message:eligibility.stop};
+  return submit();
+ });
+}
 export async function loadSharedMemory(actor: MemoryUser) { return memoryState(await readWorkspace(), actor); }
 /** Pure action boundary (except explicit delivery via injected transport). Authenticated actor comes from getUser, never request JSON. */
-export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, input: unknown, checkpoint: () => Promise<void> = async () => {}, transport = sendResendEmail, now = new Date().toISOString()): Promise<Record<string, unknown>> {
+export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, input: unknown, checkpoint: () => Promise<void> = async () => {}, transport = queueMemoryEmail, now = new Date().toISOString()): Promise<Record<string, unknown>> {
  const b = record(input);
- if (!['save_set','delete_set','create_challenge','update_challenge','invite_members','remove_member','accept_invite','decline_invite','ordered_recall','grade_partner','send_invites','send_reminders'].includes(b.action)) fail('Choose a supported Scripture Memory action.');
+ if (!['save_set','delete_set','create_challenge','update_challenge','invite_members','remove_member','accept_invite','decline_invite','ordered_recall','grade_partner','send_invites','send_reminders','set_reminders'].includes(b.action)) fail('Choose a supported Scripture Memory action.');
  if (b.action === 'save_set') {
   const s = record(b.set), prior = s.id === undefined ? undefined : w.sets.find(sv => sv.id === id(s.id) && sv.ownerId === actor.id);
   if (s.id !== undefined && !prior) fail('Topic set not found in your account.', 404);
@@ -184,6 +207,10 @@ export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, i
   return {challengeId: c.id, created: true};
  }
  const c = findChallenge(w, b.challengeId);
+ if (b.action === 'set_reminders') {
+  const m = accepted(c, actor); if (typeof b.enabled !== 'boolean') fail('Choose a reminder preference.');
+  m.reminders = b.enabled; c.updatedAt = now; return {saved: true};
+ }
  if (b.action === 'update_challenge') {
   owner(c, actor); revision(b.revision, c.revision);
   const nextDates = dates(b.startsAt, b.endsAt);
@@ -233,20 +260,21 @@ export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, i
  }
  if (b.action === 'send_invites' || b.action === 'send_reminders') {
   owner(c, actor);
+  if (b.revision !== undefined) revision(b.revision, c.revision);
   const requestId = id(b.requestId);
   if (!Array.isArray(b.memberIds) || !b.memberIds.length) fail('Choose invitation or reminder recipients explicitly.');
   const chosenIds = [...new Set<string>(b.memberIds.map(id))];
   const members = chosenIds.map(value => {
-   const m = c.members.find(m => m.id === value && (b.action === 'send_invites' ? m.status === 'invited' : m.status === 'accepted' && m.userId !== actor.id));
+   const m = c.members.find(m => m.id === value && (b.action === 'send_invites' ? m.status === 'invited' : m.status === 'accepted' && m.userId !== actor.id && m.reminders !== false));
    if (!m) fail('Choose valid invited members, or accepted partners for reminders.'); return m!;
   });
-  if (b.action === 'send_reminders' && now > c.endsAt) fail('This challenge timeframe has ended.', 409);
+  if (now > c.endsAt) fail('This challenge timeframe has ended.', 409);
   const base = 'https://dydd-online-school-sandbox-2.vercel.app';
   const url = `${base}/outfitter/scripture-memory?challenge=${c.id}#shared-memory`;
   const when = (date:string) => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(date))+' UTC';
   const render = (value: string, m: MemoryMember) => value.replace(/\{\{(name|challenge|start|end|url)\}\}/g, (_, key: string) => ({name: m.name, challenge: c.name, start: when(c.startsAt), end: when(c.endsAt), url})[key]!);
   const invite = b.action === 'send_invites';
-  const messages = members.map(m => ({memberId: m.id, to: m.email, subject: render(invite ? c.templates.inviteSubject : c.templates.reminderSubject, m), text: render(invite ? c.templates.inviteBody : c.templates.reminderBody, m), key: `scripture-${c.id}-${requestId}-${m.id}`}));
+  const messages = members.map(m => ({memberId: m.id, to: m.email, subject: render(invite ? c.templates.inviteSubject : c.templates.reminderSubject, m), text: render(invite ? c.templates.inviteBody : c.templates.reminderBody, m), key: `scripture-${c.id}-${m.id}-${m.invitationRevision || 1}-${c.revision}-${invite ? 'invite' : 'reminder-' + now.slice(0,10)}`, context: {type: 'scripture_memory' as const, challengeId: c.id, memberId: m.id, ownerId: c.ownerId, revision: c.revision, invitationRevision: m.invitationRevision || 1, kind: invite ? 'invitation' as const : 'reminder' as const, expiresAt: new Date(Math.min(Date.parse(c.endsAt), Date.parse(now) + 23*3600000)).toISOString()}}));
   if (b.dryRun === true) return {dryRun: true, sent: false, messages: messages.map(m => ({memberId: m.memberId, to: m.to, subject: m.subject, text: m.text, allowed: !sandboxTransportBlocked(m.to)}))};
   if (b.dryRun !== undefined && b.dryRun !== false) fail('Choose a valid preview option.');
   if (!memoryDelivery().enabled) fail(memoryDelivery().reason, 409);
@@ -257,12 +285,15 @@ export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, i
   if (!intent) { intent = {key, hash, actorId: actor.id, challengeId: c.id, messages}; w.deliveries.push(intent); await checkpoint(); }
   // Persist the immutable payload before any external effects. Retry reuses provider idempotency keys.
   for (const message of intent.messages) {
-   if (message.result?.sent || message.result?.skipped) continue;
+   if (message.result?.sent || message.result?.skipped || message.result?.queued) continue;
+   if (!message.context) fail('This legacy delivery needs manual reconciliation before retry.', 409);
+   const eligibility = memoryMailEligibility(w, message.context, message.to, now);
+   if (eligibility.stop) { message.result = {sent:false, skipped:true, message:eligibility.stop}; await checkpoint(); continue; }
    const escaped = message.text.replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s]!);
-   message.result = await transport({to: message.to, subject: message.subject, text: message.text, html: `<div style="white-space:pre-wrap">${escaped}</div>`, idempotencyKey: message.key});
+   message.result = await transport({to: message.to, subject: message.subject, text: message.text, html: `<div style="white-space:pre-wrap">${escaped}</div>`, idempotencyKey: message.key, deliveryContext: message.context});
    await checkpoint();
   }
-  return {delivery: intent.messages.map(m => ({memberId: m.memberId, ...m.result})), sent: intent.messages.every(m => m.result?.sent)};
+  return {delivery: intent.messages.map(m => ({memberId: m.memberId, ...m.result})), sent: intent.messages.every(m => m.result?.sent), queued: intent.messages.some(m => m.result?.queued)};
  }
  return fail('Choose a supported Scripture Memory action.');
 }

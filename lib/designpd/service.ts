@@ -215,7 +215,7 @@ export async function generateDesignPdForUser(user: User, formData: FormData, ba
     if (!isDyddAdminEmail(user.email) || formData.get("emailReport") === "yes") {
       try {
         const email = await sendAssessmentReportEmail({ assessmentName: "DesignPD",
-          participantEmail, participantName, reportUrl: reportAccessUrl });
+          participantEmail, participantName, reportUrl: reportAccessUrl, snapshotId: savedSnapshotId, userId: ownerId });
         emailMetadata = { error: email.message ?? null, resendId: email.id ?? null,
           sent: email.sent, skipped: email.skipped };
       } catch (error) {

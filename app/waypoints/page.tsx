@@ -28,7 +28,7 @@ async function getWaypointSubscriptionState() {
   } = await serverClient.auth.getUser();
   const email = user?.email?.trim().toLowerCase() ?? "";
 
-  if (!user || !email) {
+  if (!user || !email || !user.email_confirmed_at) {
     return {
       savedPrimary: "",
       initialSubscribeEmail: "",
@@ -69,7 +69,8 @@ async function getWaypointSubscriptionState() {
       await supabase
         .from("dydd_waypoint_subscriptions")
         .update({ user_id: user.id })
-        .eq("id", emailSubscription.id);
+        .eq("id", emailSubscription.id)
+        .is("user_id", null);
     }
 
     return {

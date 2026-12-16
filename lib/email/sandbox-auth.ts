@@ -3,7 +3,7 @@ import { sandboxRecipientAllowed } from '@/lib/email/sandbox-policy';
 import { verifyEmailWebhook } from '@/lib/email/webhook-signature';
 import { sendResendEmail } from '@/lib/email/resend';
 
-const base = 'https://dydd-online-school-sandbox.vercel.app';
+const base = 'https://dydd-online-school-sandbox-2.vercel.app';
 const actions = new Map([
   ['signup', ['Confirm your sandbox account', 'Confirm account']],
   ['recovery', ['Reset your sandbox password', 'Choose a new password']],

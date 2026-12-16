@@ -1,0 +1,64 @@
+const assert = require('node:assert/strict');
+const {randomUUID} = require('node:crypto');
+const load = require('../scripts/fruitlife-test-load.cjs');
+const jobs = new Map();
+const store = {enqueue: async job => {if (!jobs.has(job.event_key)) jobs.set(job.event_key, structuredClone(job));}};
+const {queueMemoryEmail} = load('lib/scripture/shared-memory-mail.ts', {'@/lib/lifecycle/store':store});
+let stored, locked=false;
+const bucket={download:async()=>({data:{text:async()=>JSON.stringify(stored)}}),upload:async(path,body,options)=>{if(path.endsWith('.lock')){if(locked)return {error:{message:'locked'}};locked=true;}else stored=JSON.parse(body);return {error:null};},remove:async()=>{locked=false;return {error:null};}};
+const backend = load('lib/scripture/shared-memory-server.ts', {
+ '@/lib/supabase/server':{createSupabaseServerClient:()=>{throw Error('No network in fixture');}},
+ '@/lib/supabase/admin':{createSupabaseAdminClient:()=>({storage:{from:()=>bucket}})},
+ './shared-memory-mail': {queueMemoryEmail},
+});
+Object.assign(process.env,{NEXT_PUBLIC_DYDD_ENVIRONMENT:'sandbox', NEXT_PUBLIC_DYDD_SANDBOX_SUPABASE_REF:'atemrshtshxoqnuevvqu', NEXT_PUBLIC_SUPABASE_URL:'https://atemrshtshxoqnuevvqu.supabase.co',DYDD_SANDBOX_EMAIL_ENABLED:'true',DYDD_RESEND_API_KEY:'fixture-never-used',DYDD_SANDBOX_EMAIL_ALLOWLIST:'partner@example.invalid'});
+const owner={id:randomUUID(),email:'owner@example.invalid',name:'Owner'},partner={id:randomUUID(),email:'partner@example.invalid',name:'Partner'},other={id:randomUUID(),email:'other@example.invalid',name:'Other'};
+const now='2026-12-16T12:00:00.000Z';
+const w=backend.emptyMemoryWorkspace();
+const act=(actor,b,checkpoint=async()=>{},transport=queueMemoryEmail)=>backend.applyMemoryAction(w,actor,b,checkpoint,transport,now);
+(async()=>{
+ const set=await act(owner,{action:'save_set',set:{name:'Hope',revision:0,cards:[{topic:'Hope',subtopic:'Trust',text:'Trust in the Lord',reference:'Proverbs 3:5',translation:'KJV'}]}});
+ const created=await act(owner,{action:'create_challenge',name:'Shared hope',setIds:[set.setId],startsAt:'2026-12-16',endsAt:'2026-12-20',members:[{name:partner.name,email:partner.email}]});
+ assert.equal(jobs.size,0,'Saving roster is not sending');
+ const c=w.challenges[0],m=c.members.find(m=>m.email===partner.email);
+ const send={action:'send_invites',challengeId:created.challengeId,memberIds:[m.id],requestId:randomUUID(),revision:c.revision};
+ await assert.rejects(()=>act(partner,send),e=>e.status===403);
+ await assert.rejects(()=>act(other,{action:'accept_invite',challengeId:c.id}),e=>e.status===403);
+ const preview=await act(owner,{...send,dryRun:true}); assert.equal(preview.sent,false);assert.equal(jobs.size,0);assert(preview.messages[0].text.includes('UTC'));
+ let checkpoints=0;
+ const queued=await act(owner,send,async()=>{checkpoints++;},async input=>{assert(checkpoints>0);return queueMemoryEmail(input);});
+ assert.equal(queued.sent,false);assert.equal(queued.queued,true);assert.equal(jobs.size,1);
+ await act(owner,send);assert.equal(jobs.size,1,'Request retry cannot enqueue twice');
+ await act(owner,{...send,requestId:randomUUID()});assert.equal(jobs.size,1,'Business-event key also deduplicates separate clicks');
+ const job=[...jobs.values()][0],context=job.context.deliveryContext;
+ assert.equal(job.context.kind,'application');assert.equal(job.category,'service');assert.equal(job.template_id,'memory-card-invitation');assert.equal(job.context.senderInput.to,partner.email);assert.equal(job.expires_at,'2026-12-17T11:00:00.000Z');
+ assert.deepEqual(backend.memoryMailEligibility(w,context,partner.email,now),{});
+ assert(backend.memoryMailEligibility(w,context,other.email,now).stop);
+ await act(partner,{action:'accept_invite',challengeId:c.id});
+ assert(backend.memoryMailEligibility(w,context,partner.email,now).stop,'Acceptance cancels pending invitation');
+ const reminder={action:'send_reminders',challengeId:c.id,memberIds:[m.id],requestId:randomUUID(),revision:c.revision};
+ await act(owner,reminder);assert.equal(jobs.size,2);
+ const reminderJob=[...jobs.values()][1];assert.deepEqual(backend.memoryMailEligibility(w,reminderJob.context.deliveryContext,partner.email,now),{});
+ await assert.rejects(()=>act(other,{action:'set_reminders',challengeId:c.id,enabled:false}),e=>e.status===403);
+ await act(partner,{action:'set_reminders',challengeId:c.id,enabled:false});
+ assert(backend.memoryMailEligibility(w,reminderJob.context.deliveryContext,partner.email,now).stop);
+ await assert.rejects(()=>act(owner,{...reminder,requestId:randomUUID()}),e=>e.status===400);
+ await act(partner,{action:'set_reminders',challengeId:c.id,enabled:true});
+ await act(owner,{action:'remove_member',challengeId:c.id,memberId:m.id});
+ assert(backend.memoryMailEligibility(w,reminderJob.context.deliveryContext,partner.email,now).stop);
+ await act(owner,{action:'invite_members',challengeId:c.id,members:[{name:partner.name,email:partner.email}]});
+ assert.equal(m.invitationRevision,2);assert(backend.memoryMailEligibility(w,context,partner.email,now).stop);
+ await assert.rejects(()=>act(owner,{...send,requestId:randomUUID()}),e=>e.status===409,'Stale UI revision rejected');
+ const snapshot=JSON.stringify(w);process.env.DYDD_SANDBOX_EMAIL_ENABLED='false';
+ await assert.rejects(()=>act(owner,{...send,requestId:randomUUID(),revision:c.revision}),e=>e.status===409);
+ assert.equal(JSON.stringify(w),snapshot,'Disabled sends cannot mutate intents');
+ stored=structuredClone(w);
+ const liveContext={...context,revision:c.revision,invitationRevision:m.invitationRevision,expiresAt:new Date(Date.now()+86400000).toISOString()};
+ let submissions=0;
+ const submitted=await backend.submitMemoryLifecycleEmail(liveContext,partner.email,async()=>{assert(locked,'Final submission holds workspace lock');await assert.rejects(()=>backend.operateSharedMemory(owner,{action:'remove_member',challengeId:c.id,memberId:m.id}),e=>e.status===409);submissions++;return {sent:true,skipped:false,id:'fixture-provider-id'};});
+ assert.equal(submitted.sent,true);assert.equal(locked,false);
+ stored.challenges[0].members.find(member=>member.id===m.id).status='removed';
+ const stopped=await backend.submitMemoryLifecycleEmail(liveContext,partner.email,async()=>{submissions++;throw Error('Must not submit removed membership');});
+ assert.equal(stopped.skipped,true);assert.equal(submissions,1);
+ console.log('PASS: queue-only transport, no provider/network calls, recipient/owner checks, stable business deduplication, expiry, acceptance/removal/reinvite cancellation, member-only reminder opt-out, stale revision, disabled sends, preview and locked final submission versus concurrent removal.');
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -88,7 +88,11 @@ export async function sendAssessmentReportEmail({
   participantEmail,
   participantName,
   reportUrl,
+  snapshotId,
+  userId,
 }: {
+  snapshotId?: string;
+  userId?: string;
   assessmentName: string;
   participantEmail: string;
   participantName: string;
@@ -101,7 +105,7 @@ export async function sendAssessmentReportEmail({
   return sendResendEmail({
     templateId: "B01-"+assessmentName.toLowerCase(),
     idempotencyKey:"assessment-report-"+createHash("sha256").update(participantEmail.toLowerCase()+"|"+reportUrl).digest("hex"),
-    deliveryContext:{type:"assessment_report",reportUrl},
+    deliveryContext:{type:"assessment_report",reportUrl,snapshotId,userId,assessmentType:assessmentName.toLowerCase()},
     html: [
       `<p>Hi ${participantName},</p>`,
       `<p>Your ${assessmentName} report is ready.</p>`,

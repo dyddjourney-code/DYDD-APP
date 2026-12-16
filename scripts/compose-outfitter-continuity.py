@@ -51,6 +51,14 @@ ImageDraw.Draw(mask).rectangle((118,110,194,280),fill=0)
 ImageDraw.Draw(mask).polygon([(825,0),(881,0),(884,24),(904,42),(909,120),(898,146),(878,161),(830,161),(806,149),(800,123),(800,42),(822,24)],fill=0)
 # Preserve the entire original foreground oil lamp, including its glass neck.
 ImageDraw.Draw(mask).polygon([(326,377),(370,376),(372,408),(385,466),(389,507),(379,545),(371,560),(391,580),(403,617),(297,621),(291,594),(309,564),(314,537),(305,502),(309,459),(325,410)],fill=0)
+# The cabinet master also contains a foreground lamp. Its projected chimney is
+# offset from the room's original lamp. Restore the cabinet backdrop ONLY under
+# that residual silhouette, using adjacent same-row timber/book pixels, before
+# the existing original-lamp preservation mask is applied. No source lamp is redrawn.
+residual=Image.new('L',room.size)
+ImageDraw.Draw(residual).polygon([(364,374),(392,374),(394,405),(399,432),(409,463),(405,484),(380,486),(365,443)],fill=255)
+backdrop=warp.copy(); backdrop.paste(warp.crop((289,369,339,491)),(364,369))
+warp=Image.composite(backdrop,warp,residual.filter(ImageFilter.GaussianBlur(1.2)))
 arrival=Image.composite(warp,room,mask);arrival.save(root/'room-continuity.webp',lossless=True,method=6)
 master.resize((1200,675)).save(out/'master-review.jpg',quality=94);arrival.resize((1200,675)).save(out/'arrival-review.jpg',quality=94)
 # Exact preservation outside the localized cabinet support.

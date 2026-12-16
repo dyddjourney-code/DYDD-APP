@@ -266,3 +266,11 @@
  .chapelPlane .art{width:100%;height:100%;max-height:none;object-fit:fill}
  .chapelTitle{top:15%;left:5%}.chapelReturn{position:fixed;left:5%;bottom:24px}
 }
+
+/* Source-registered Outfitter access: trunk, open case lid, left bookshelf box. */
+.outfitterObject{position:absolute;z-index:3;display:block;width:max-content;min-height:44px;box-sizing:border-box;padding:9px 13px;border:1px solid #f7e7bd26;border-radius:3px;background:#17281e66;box-shadow:0 2px 8px #10201622;backdrop-filter:blur(2px);color:#fff4db;text-shadow:0 1px 3px #14251c;font:500 14px/1.4 "DM Sans",sans-serif;text-decoration:none;translate:-50% -50%;cursor:pointer}
+.outfitterObject:hover{background:#17281ea6;border-color:#f7e7bd66}.outfitterObject:focus-visible{outline:3px solid #ffe1a2;outline-offset:3px}
+.outfitterObject[data-outfitter-entry=station]{left:13%;top:66%}
+.outfitterObject[data-outfitter-entry=classroom]{left:10.8%;top:53.4%}
+.outfitterObject[data-outfitter-entry=desk]{left:25.1%;top:48.8%}
+@media(max-width:700px),(max-aspect-ratio:6/5){.outfitterObject{font-size:12px;padding:7px 10px}}

@@ -28,4 +28,3 @@ No test assessment submission, learner progress write, report recovery, email, o
 - Relevant source/server/client/return/ownership/Passport/environment/scoring regressions pass (see local `regressions.json`). Existing broad legacy fixture limits: `course-card-origins.cjs` cannot load CSS modules; `course-scene-navigation-fixture.cjs` assumes TSX-only dependency resolution and a Next navigation context; `journey-dec10-source.cjs` expects previously retired Story CARE content. These files/source behaviors are unchanged by this release.
 - Protected baseline: all 9 non-Sandbox2 projects and 59 aliases captured read-only; post-release equality guard required.
 - Deployment exact SHA/project/canonical alias receipt: `.vercel/sandbox2-last-deployment.json` (written by documented `scripts/deploy-sandbox2.mjs`); post-release guard and hosted browser evidence saved under local outputs.
-

@@ -31,6 +31,10 @@ try {
   for(const [slug,assessment] of [['gifts-the-spiritual-gifts-assessment-with-dydd-57',false],['gifts-what-are-and-are-not-the-spiritual-gifts-58',false],['gifts-assessment-time-spiritual-gifts',true]]){
    await page.goto(base+'/journey?lesson='+slug,{waitUntil:'domcontentloaded'});await page.waitForSelector('.journey-active-lesson');
    await page.waitForFunction(slug=>location.search.includes(slug)&&document.querySelector('.journey-active-lesson')?.textContent.includes(slug.includes('assessment-time')?'Discover your Spiritual Gifts':slug.includes('what-are')?'What are and are not':'The spiritual Gifts'),{},slug);
+   await page.waitForFunction(()=>[...document.querySelectorAll('button')].some(b=>b.textContent==='Continue with Gifts'&&!b.disabled));
+   const open=await page.evaluateHandle(()=>[...document.querySelectorAll('button')].find(b=>b.textContent==='Continue with Gifts'));
+   await open.asElement().click();await open.dispose();
+   await page.waitForSelector('.journey-active-lesson:not([hidden])',{visible:true});
    assert.equal(await page.$$eval('.journey-active-lesson [aria-haspopup="dialog"]',es=>es.filter(e=>/snapshot/i.test(e.textContent)).length),0,'No snapshot control before Unpack '+slug+'/'+width);
    if(assessment){const text=await page.$eval('.journey-active-lesson',e=>e.textContent);for(const t of ['1. Take the assessment.','2. Complete the Spiritual Gifts course.','3. Return to this lesson.'])assert(text.includes(t));assert(await page.$('.journey-active-lesson a[href*="/courses/arrival/spiritual-gifts"]'));}
    const dims=await overflow(slug);await page.$eval('.journey-active-lesson',e=>e.scrollIntoView());await page.screenshot({path:`${out}/journey-${slug}-${width}.png`,fullPage:true});results.push({kind:'actual-Journey',slug,width,...dims,noSnapshot:true,assessmentPrep:assessment});

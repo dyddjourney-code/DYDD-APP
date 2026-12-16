@@ -1,3 +1,4 @@
+import { completedJourneyGifts } from "@/lib/journey/designid-gate";
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState, spiritualGiftsTeachingModules } from "@/lib/spiritual-gifts/course-state";
@@ -39,6 +40,7 @@ type LearningCoursePageProps = {
   searchParams?: Promise<
     ReviewSearchParams & {
       lane?: string;
+      from?: string;
       origin?: string;
       lesson?: string;
     }
@@ -65,7 +67,8 @@ export default async function LearningCoursePage({
   searchParams,
 }: LearningCoursePageProps) {
   const { courseSlug } = await params;
-  const reviewParams = designIdCourseReviewParams(await searchParams);
+  const query = await searchParams;
+  const reviewParams = designIdCourseReviewParams(query);
   // The catalog's retired two-lesson Journey is not the canonical 71-lesson trail.
   if (courseSlug === "discover-your-divine-design") {
     redirect(withReviewQuery(`/journey${reviewParams?.lesson ? `?lesson=${encodeURIComponent(reviewParams.lesson)}` : ""}`, reviewParams));
@@ -104,11 +107,13 @@ export default async function LearningCoursePage({
   const reviewReport = await anonymousCourseReview() ? null :
     (await getHeatherReviewReport(reviewParams)) ??
     (await getNewReviewReport(reviewParams));
-  const assessmentReport =
+  const savedAssessmentReport =
     reviewReport ??
     (user
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
       : { all: [], latest: [] });
+  const journeySaved = query?.from === "journey" && isSpiritualGifts ? completedJourneyGifts(savedAssessmentReport.all) : undefined;
+  const assessmentReport = query?.from === "journey" && isSpiritualGifts ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : savedAssessmentReport;
   const accessReport =
     course.slug === "designpd-alignment" && reviewReport && user
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))

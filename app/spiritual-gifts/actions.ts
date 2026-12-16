@@ -1,4 +1,6 @@
 "use server";
+
+import { isJourneyOrigin, journeyCourseStart } from "@/lib/journey/course-return";
 import {
   archiveReportPdf,
   type StoredReport,
@@ -685,6 +687,16 @@ export async function createSpiritualGiftsSession(formData: FormData) {
   );
 }
 export async function saveSpiritualGiftsPublicResponse(formData: FormData) {
+  const fromJourney = isJourneyOrigin(formData.get("from"));
+  const fail: (path: string, message: string) => never = (path, message) => {
+    const params = new URLSearchParams({ message });
+    if (fromJourney) {
+      params.set("from", "journey");
+      params.set("channel", "app");
+      params.set("lane", "fruitlife");
+    }
+    redirect(`${path}?${params}`);
+  };
   const signupSource =
     getString(formData, "signup_source") || "public-spiritual-gifts-assessment";
   const isAppChannel = signupSource === "app-spiritual-gifts-assessment";
@@ -745,7 +757,7 @@ export async function saveSpiritualGiftsPublicResponse(formData: FormData) {
   if (!participantName) {
     fail("/spiritual-gifts", "Enter your name.");
   }
-  assertEmail(participantEmail, "/spiritual-gifts");
+  if (!participantEmail || !participantEmail.includes("@")) fail("/spiritual-gifts", "Enter a valid email address.");
   const linkedUserId = isSandbox() ? user!.id :
     user?.id ?? (await supabase.from("school_profiles").select("id").ilike("email", participantEmail).maybeSingle()).data?.id ?? null;
   let participant: { id: string } | null = null;
@@ -824,6 +836,7 @@ export async function saveSpiritualGiftsPublicResponse(formData: FormData) {
         : "Unable to save Spiritual Gifts response.",
     );
   }
+  if (isJourneyOrigin(formData.get("from"))) redirect(journeyCourseStart("gifts"));
   if (isAppChannel) redirect("/field-kit#collection-spiritual-gifts");
   const resultParams = new URLSearchParams({
     channel: "public",

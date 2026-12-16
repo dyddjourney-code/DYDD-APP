@@ -1,11 +1,11 @@
 'use client';
-import { journeyDesignIdAllows } from '@/lib/journey/designid-gate-access';
+import { journeyAssessmentAllows, journeyGiftsGateLesson } from '@/lib/journey/designid-gate-access';
 import { useAnonymousCourseReview } from './anonymous-course-review';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export function useCourseProgress(courseSlug:string, slugs:string[]) {
  const anonymousReview=useAnonymousCourseReview();
- const [state,setState]=useState<{completed:string[];awards:string[];legacyComplete:boolean;complete:boolean;signedIn:boolean;reviewAllLessons?:boolean;completionAllowed?:boolean;journeyAssessmentRequired?:boolean;journeyAssessmentComplete?:boolean;journeyAssessmentLessonSlug?:string;journeyAssessmentSnapshotId?:string|null;assessmentRequired?:boolean;assessmentComplete?:boolean;assessmentSnapshotId?:string|null;assessmentCompletedAt?:string|null;gifts?:{name:string;score:number|null;definition:string;scriptures:string}[]}|null>(null);
+ const [state,setState]=useState<{completed:string[];awards:string[];legacyComplete:boolean;complete:boolean;signedIn:boolean;reviewAllLessons?:boolean;completionAllowed?:boolean;journeyAssessmentRequired?:boolean;journeyAssessmentComplete?:boolean;journeyAssessmentSaved?:boolean;journeyCourseComplete?:boolean;journeyGiftsRequired?:boolean;journeyGiftsComplete?:boolean;journeyGiftsAssessmentSaved?:boolean;journeyGiftsCourseComplete?:boolean;journeyAssessmentLessonSlug?:string;journeyAssessmentSnapshotId?:string|null;assessmentRequired?:boolean;assessmentComplete?:boolean;assessmentSnapshotId?:string|null;assessmentCompletedAt?:string|null;gifts?:{name:string;score:number|null;definition:string;scriptures:string}[]}|null>(null);
  const [error,setError]=useState(''),[busy,setBusy]=useState(false);
  const [failedLesson,setFailedLesson]=useState<string|null>(null);
  const completionInFlight=useRef(false);
@@ -25,9 +25,9 @@ export function useCourseProgress(courseSlug:string, slugs:string[]) {
   if(activeCourse.current===courseSlug){setState(current=>current?{...current,...data,completed:[...new Set([...current.completed,...data.completed])],awards:[...new Set([...current.awards,...data.awards])]}:data);setError('');}return data;
  },[courseSlug,anonymousReview]);
  useEffect(()=>{let current=true;setState(null);request().catch(e=>{if(current)setError(e.message);});return()=>{current=false};},[request]);
- const assessmentAllows=(slug:string)=>(!state?.assessmentRequired || state.assessmentComplete || slug===slugs[0]) && (!state?.journeyAssessmentRequired || journeyDesignIdAllows(slug,slugs,Boolean(state.journeyAssessmentComplete)));
+ const assessmentAllows=(slug:string)=>(!state?.assessmentRequired || state.assessmentComplete || slug===slugs[0]) && (!state || journeyAssessmentAllows(slug,slugs,state));
  const canComplete=(slug:string)=>state?.completionAllowed!==false && assessmentAllows(slug) && Boolean(state && slugs.includes(slug) && (state.legacyComplete || state.completed.includes(slug) || slugs.slice(0,slugs.indexOf(slug)).every(s=>state.completed.includes(s))));
- const canVisit=(slug:string)=>Boolean(state?.reviewAllLessons && slugs.includes(slug) && (!state.assessmentRequired || state.assessmentComplete || slug===slugs[0])) || assessmentAllows(slug) && (canComplete(slug) || Boolean(state?.journeyAssessmentRequired && !state.journeyAssessmentComplete && slug===state.journeyAssessmentLessonSlug));
+ const canVisit=(slug:string)=>Boolean(state?.reviewAllLessons && slugs.includes(slug) && (!state.assessmentRequired || state.assessmentComplete || slug===slugs[0])) || assessmentAllows(slug) && (canComplete(slug) || Boolean(state?.journeyAssessmentRequired && (!state.journeyAssessmentComplete && slug===state.journeyAssessmentLessonSlug || state.journeyAssessmentComplete && !state.journeyGiftsComplete && slug===journeyGiftsGateLesson)));
  const complete=async(slug:string)=>{
   if(busy || completionInFlight.current || !state)return null;
   completionInFlight.current=true;setBusy(true);try{const result=await request({action:'complete-lesson',lessonSlug:slug});setFailedLesson(null);return result;}catch(e){setFailedLesson(slug);setError((e as Error).message);return null;}finally{completionInFlight.current=false;setBusy(false);}
@@ -59,7 +59,7 @@ export function CourseCompletionControls({progress,lessonSlug,nextTitle,onNext,f
    if(!nextTitle && progress.state?.complete){window.location.assign(completionHref);return;}
    const saved=done ? progress.state : await progress.complete(lessonSlug);if(!saved)return;
    if(onNext)if(!progress.state?.assessmentRequired || progress.state.assessmentComplete)onNext();
-  }}>{nextLocked?'Complete DesignID to continue':progress.busy?'Saving…':progress.state?.assessmentRequired && !progress.state.assessmentComplete?'Complete introduction':nextTitle?`Complete & Next: ${nextTitle}`:progress.state?.complete?'Course completed':'Complete Course'}</button>
+  }}>{nextLocked?'Complete assessment and course to continue':progress.busy?'Saving…':progress.state?.assessmentRequired && !progress.state.assessmentComplete?'Complete introduction':nextTitle?`Complete & Next: ${nextTitle}`:progress.state?.complete?'Course completed':'Complete Course'}</button>
   {progress.state?.assessmentRequired && !progress.state.assessmentComplete ? <p role="status">{done ? "Your introduction is saved. Stay at the Ranger Station for your assessment." : "Before leaving the Ranger Station, complete your Spiritual Gifts assessment."} <a href="/spiritual-gifts?channel=app&lane=fruitlife">Complete your assessment</a></p> : null}
   {!nextTitle && progress.state?.complete?<div role="status" style={{width:"100%",textAlign:"center"}}><p>All lessons complete. {progress.state.legacyComplete ? "Your previous course completion is preserved; this checklist is available for review." : "Your course milestone is saved."}</p><p style={{marginTop:12}}><a href={completionHref}>Continue</a></p></div>:null}
   {progress.error?<p role="alert">{progress.error} <button type="button" disabled={progress.busy} onClick={async()=>{if(progress.failedLesson===lessonSlug){if(flush && !await flush())return;const saved=await progress.complete(lessonSlug);if(saved && advanceAfterRetry.current && (!saved.assessmentRequired || saved.assessmentComplete))onNext?.();}else await progress.reload();}}>{progress.failedLesson===lessonSlug?"Retry saving lesson":"Retry loading"}</button></p>:null}

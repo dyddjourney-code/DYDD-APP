@@ -17,7 +17,8 @@ export const nicheRequiredPromptIds = [...new Set([...Object.values(laterPathfin
  'niche-resulting-in-my-73-pathfinder-line', 'niche-encouraged-by-74-pathfinder-line', 'niche-working-declaration'])];
 export function courseCompleted(courseSlug: string, completed: string[]) {
  const course = passportCurriculum.find(c => c.slug === courseSlug);
- return Boolean(course?.lessons.length && course.lessons.every(l => completed.includes(l.slug)));
+ const priorJourneyComplete = courseSlug === journeySlug && Boolean(course?.lessons.filter(l=>l.slug!=='gifts-assessment-time-spiritual-gifts').every(l=>completed.includes(l.slug)));
+ return priorJourneyComplete || Boolean(course?.lessons.length && course.lessons.every(l => completed.includes(l.slug)));
 }
 export function lessonAvailable(courseSlug: string, lessonSlug: string, completed: string[]) {
  const lessons = passportCurriculum.find(c => c.slug === courseSlug)?.lessons ?? [];

@@ -1,6 +1,7 @@
 "use client";
 import { learnerReference } from "@/lib/journey/learner-reference";
-import { journeyDesignIdAllows } from "@/lib/journey/designid-gate-access";
+import { JourneyGiftsSnapshot } from "./journey-gifts-snapshot";
+import { journeyAssessmentAllows } from "@/lib/journey/designid-gate-access";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
 import { TrailScenePan } from "./trail-scene-pan";
@@ -281,7 +282,7 @@ export function JourneyCourseNavigator({
   }
 
   const setLesson = async (item: FlatUnit, completedAdvance = false, openReader = false, enterScene = false) => {
-    if (checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyDesignIdAllows(item.unit.slug, checklistSlugs, Boolean(checklist.state.journeyAssessmentComplete))) return;
+    if (checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyAssessmentAllows(item.unit.slug, checklistSlugs, checklist.state)) return;
     if (!completedAdvance && !checklist.canVisit(item.unit.slug)) return;
     if (savedPosition.flush && !await savedPosition.flush()) return;
     const crossingModule = item.module.slug !== active.module.slug;
@@ -373,8 +374,8 @@ export function JourneyCourseNavigator({
           if(target) void setLesson(target, false, false, true);
         }} />
         <nav className={styles.savedReports} aria-label="Saved assessment reports">
-          {designIdSnapshotHtml && <ReviewAwareLink href="/courses/report/designid">Open my saved DesignID report</ReviewAwareLink>}
-          {spiritualGiftsSnapshotHtml && <ReviewAwareLink href="/courses/report/spiritual-gifts">Open my saved Spiritual Gifts report</ReviewAwareLink>}
+          {designIdSnapshotHtml && active.module.slug !== "gifts" && <ReviewAwareLink href="/courses/report/designid?from=journey">Open my saved DesignID report</ReviewAwareLink>}
+          {spiritualGiftsSnapshotHtml && active.module.slug !== "gifts" && <ReviewAwareLink href="/courses/report/spiritual-gifts?from=journey">Open my saved Spiritual Gifts report</ReviewAwareLink>}
         </nav>
       </dialog>
       <nav ref={curriculumDrawerRef} hidden={!curriculumOpen} className={styles.curriculum} aria-label="Journey Course Outline" aria-busy={!curriculumReady} onKeyDown={event => { if (event.key === "Escape" && curriculumOpen) { setCurriculumOpen(false); curriculumToggleRef.current?.focus(); } }}>
@@ -529,7 +530,7 @@ export function JourneyCourseNavigator({
               ))}
             </div></> : null}
 
-            {active.module.slug === "gifts" && spiritualGiftsSnapshotHtml ? <div dangerouslySetInnerHTML={{ __html: spiritualGiftsSnapshotHtml }} /> : null}
+            {active.module.slug === "gifts" && spiritualGiftsSnapshotHtml && !["gifts-the-spiritual-gifts-assessment-with-dydd-57","gifts-what-are-and-are-not-the-spiritual-gifts-58","gifts-assessment-time-spiritual-gifts"].includes(active.unit.slug) ? <JourneyGiftsSnapshot snapshotHtml={spiritualGiftsSnapshotHtml} variant={active.unit.slug === "gifts-unpack-your-spiritual-gifts-59" ? "unpack" : "compact"} /> : null}
 
             {isDesignIdLens ? (
               <div className="journey-designid-return">
@@ -581,10 +582,12 @@ export function JourneyCourseNavigator({
             ) : null}
           </section>
 
-          {active.unit.slug === "identity-assessment-time-designid" ? <section className={styles.assessmentStep} aria-label="DesignID assessment step"><div><h2>Discover your DesignID</h2><p>Open your DesignID book on the classroom desk and choose Start assessment. A saved, completed result with scores opens the next Journey lessons. Your existing completed result counts.</p></div><ReviewAwareLink className="button primary" href="/courses/arrival/designid?from=journey">Enter the DesignID Classroom</ReviewAwareLink></section> : null}
+          {active.unit.slug === "identity-assessment-time-designid" ? <section className={styles.assessmentStep} aria-label="DesignID assessment step"><div><h2>Discover your DesignID</h2><p>Open your DesignID book on the classroom desk and choose Start assessment. A saved, completed result and the DesignID course open the next Journey lessons. Your existing result and completed course count; resume any unfinished course lessons.</p></div><ReviewAwareLink className="button primary" href="/courses/arrival/designid?from=journey">Enter the DesignID Classroom</ReviewAwareLink></section> : null}
 
           {/* Keep the overview in class; connected trails remain available at the assessment introductions. */}
-          {beforeConnectedTrailBoundary && !isDesignIdLens && !isDesignReflectionsLove && !isOneAnother && active.unit.slug !== "what-is-dydd-dydd-assessments-11" && active.unit.slug !== "identity-assessment-time-designid" && active.unit.contentStatus !== "draft" && (active.unit.type === "assessment-link" ||
+          {active.unit.slug === "gifts-assessment-time-spiritual-gifts" ? <section className={styles.assessmentStep} aria-label="Spiritual Gifts assessment step"><div><h2>Discover your Spiritual Gifts</h2><p>Complete your assessment, then walk the Spiritual Gifts course before returning to unpack your gifts here. Your existing completed assessment and course count; there is no required retake.</p></div><ReviewAwareLink className="button primary" href="/courses/arrival/spiritual-gifts?from=journey">Enter the Spiritual Gifts Classroom</ReviewAwareLink><button type="button" disabled={checklist.busy} onClick={()=>{void checklist.reload();}}>Check my assessment and course</button><p role="status">{checklist.state?.journeyGiftsComplete ? "Your assessment and course are complete. Continue to Unpack Your Spiritual Gifts." : "Complete your saved Spiritual Gifts assessment and course to continue."}</p></section> : null}
+
+          {beforeConnectedTrailBoundary && active.module.slug !== "gifts" && !isDesignIdLens && !isDesignReflectionsLove && !isOneAnother && active.unit.slug !== "what-is-dydd-dydd-assessments-11" && active.unit.slug !== "identity-assessment-time-designid" && active.unit.contentStatus !== "draft" && (active.unit.type === "assessment-link" ||
           active.unit.type === "designid-reflection" ||
           active.unit.slug.includes("spiritual-gifts-assessment")) ? (
             <aside className="trail-fieldkit-note">
@@ -701,7 +704,7 @@ export function JourneyCourseNavigator({
           <p className="journey-active-note">{active.unit.notes}</p>
         ) : null}
 
-        {active.unit.slug === "identity-assessment-time-designid" && checklist.state?.journeyAssessmentRequired ? <p role="status" className={styles.assessmentGateStatus}>{checklist.state.journeyAssessmentComplete ? "Your completed DesignID scores are saved. You can continue with the Journey." : checklist.state.reviewAllLessons ? "Owner review · You may review the lessons without creating an assessment result. Learners need saved DesignID scores to continue." : "Complete DesignID and save your scores to open the next Journey lessons."} {!checklist.state.journeyAssessmentComplete && <button type="button" disabled={checklist.busy} onClick={()=>{void checklist.reload();}}>Check for my saved result</button>}</p> : null}
+        {active.unit.slug === "identity-assessment-time-designid" && checklist.state?.journeyAssessmentRequired ? <p role="status" className={styles.assessmentGateStatus}>{checklist.state.journeyAssessmentComplete ? "Your DesignID assessment and course are complete. You can continue with the Journey." : checklist.state.reviewAllLessons ? "Owner review · You may review the lessons without creating an assessment result. Learners need saved DesignID scores to continue." : "Complete your DesignID assessment and the corresponding course to open the next Journey lessons."} {!checklist.state.journeyAssessmentComplete && <button type="button" disabled={checklist.busy} onClick={()=>{void checklist.reload();}}>Check for my saved result</button>}</p> : null}
         <footer className="journey-active-pagination">
           {previous ? (
             <button onClick={() => setLesson(previous)} type="button">
@@ -710,7 +713,7 @@ export function JourneyCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} nextLocked={Boolean(next && checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyDesignIdAllows(next.unit.slug, checklistSlugs, Boolean(checklist.state.journeyAssessmentComplete)))} lessonSlug={active.unit.slug} nextTitle={next?.unit.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} />
+          <CourseCompletionControls progress={checklist} nextLocked={Boolean(next && checklist.state?.journeyAssessmentRequired && !checklist.state.reviewAllLessons && !journeyAssessmentAllows(next.unit.slug, checklistSlugs, checklist.state))} lessonSlug={active.unit.slug} nextTitle={next?.unit.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} />
         </footer>
       </article>
     </section>

@@ -1,3 +1,4 @@
+import { completedJourneyDesignId, completedJourneyGifts } from "@/lib/journey/designid-gate";
 import { notFound,redirect } from 'next/navigation';
 import { sandbox2SceneReviewEnabled } from '@/lib/basecamp/scene-review';
 import { trailDefinitions } from '@/lib/trails/catalog';
@@ -7,14 +8,15 @@ import { courseAssessmentEligibility } from '@/lib/trails/course-eligibility';
 import { storedReportUrl,type StoredReport } from '@/lib/assessments/report-storage';
 export const dynamic='force-dynamic';
 /** Select only the signed-in learner's real saved report. No preview scores. */
-export default async function TrailReport({params}:{params:Promise<{trail:string}>}) {
+export default async function TrailReport({params,searchParams}:{params:Promise<{trail:string}>;searchParams?:Promise<{from?:string}>}) {
  if(!await sandbox2SceneReviewEnabled())notFound();
  const {trail:id}=await params;const trail=trailDefinitions.find(t=>t.id===id);if(!trail)notFound();
  const db=await createSupabaseServerClient();const {data:{user}}=await db.auth.getUser();
  if(!user || !user.email_confirmed_at)redirect('/login?next='+encodeURIComponent('/courses/report/'+trail.id));
  const saved=await readOnlyTrailReports(user);
  const eligible=await courseAssessmentEligibility(trail.assessmentType,user,saved.all);
- const report=eligible.reports[0];
+ const journey=(await searchParams)?.from==='journey';
+ const report=journey&&id==='designid'?completedJourneyDesignId(saved.all):journey&&id==='spiritual-gifts'?completedJourneyGifts(saved.all):eligible.reports[0];
  if(report) {
   const pdf=report.scores.pdfMonkey as {storage?:StoredReport}|undefined;
   const artifact=(report.scores.reportArtifact??pdf?.storage) as StoredReport|undefined;

@@ -52,7 +52,7 @@ export type DyddCourseUnit = {
   };
   lessonBody?: JourneyLessonBlock[];
   contentStatus?: "draft";
-  assessmentTarget?: "designid";
+  assessmentTarget?: "designid" | "spiritual-gifts";
   teachingBlocks: string[];
 };
 export type DyddCourseModule = {
@@ -1292,7 +1292,7 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           },
           {
             "type": "paragraph",
-            "text": "Complete your DesignID assessment before continuing to the next lesson."
+            "text": "Complete your DesignID assessment and the corresponding course before continuing to the next Journey lesson. Your existing completed result and course count."
           }
         ],
         teachingBlocks: [],
@@ -2136,6 +2136,42 @@ export const dyddMainCourseOutline: DyddCourseModule[] = [
           "This lesson introduces What are and are not the Spiritual Gifts? as part of the Gifts movement of Discover Your Divine Design. It should give enough teaching to make the next reflection meaningful without overwhelming the learner.",
           "The rhythm is steady: teach the idea, name what to notice, invite a small act of reflection, then attach the relevant workbook section at the bottom so progress is captured in one place.",
         ],
+      },
+      {
+        // Appended stable ID; insertion order must not renumber existing workbook rows.
+        row: 78,
+        slug: "gifts-assessment-time-spiritual-gifts",
+        type: "assessment-link",
+        typeLabel: "Assessment step",
+        section: "From Preparation to Power",
+        title: "Assessment Time: Spiritual Gifts",
+        duration: "Assessment + course",
+        lessonMainIdea: "Prayerfully recognize how the Holy Spirit may be gifting you to strengthen others, then bring your saved results back to the Journey.",
+        assessmentTarget: "spiritual-gifts",
+        anchorScripture: "1 Peter 4:10",
+        focus: ["Reflect honestly", "Receive your saved gifts", "Discern through service"],
+        lessonBody: [
+          { type: "paragraph", text: "You may already be serving in ways that reveal a spiritual gift you cannot yet name. This assessment helps you notice those patterns and gives you language to explore how God may be equipping you for the good of others and the strengthening of the Church." },
+          { type: "paragraph", text: "Your results are a prayerful beginning, not a final label. A high-ranking gift is not a measure of spiritual worth or maturity, and a lower-ranking gift is not a limit on what the Holy Spirit can do through you." },
+          { type: "scripture", text: "Each of you should use whatever gift you have received to serve others, as faithful stewards of God’s grace in its various forms.", reference: "1 Peter 4:10" },
+          { type: "heading", text: "Gifts are grace to steward" },
+          { type: "paragraph", text: "The Spiritual Gifts assessment draws on a broad biblical understanding of gifts, including passages such as Romans 12, 1 Corinthians 12, Ephesians 4, and 1 Peter 4. It helps you recognize possible expressions of service, encouragement, leadership, mercy, care, and other Spirit-empowered contributions." },
+          { type: "paragraph", text: "The aim is not to settle every difference in how Christians understand spiritual gifts. It is to help you notice where God may already be working through your life and consider a faithful next step. Gifts become clearer through Scripture, prayer, service, trusted community, and the fruit that grows over time." },
+          { type: "heading", text: "Your next step: discover your Spiritual Gifts" },
+          { type: "paragraph", text: "We will use your saved Spiritual Gifts results in Unpack Your Spiritual Gifts and the lessons that follow. Give this step your attention before moving on." },
+          { type: "heading", text: "1. Take the assessment." },
+          { type: "paragraph", text: "Enter the Spiritual Gifts Classroom below and choose Start assessment when you are ready. Find a quiet space, pray for honesty and openness, and answer from your actual experience—not the gifts you admire most or feel you ought to have." },
+          { type: "paragraph", text: "Think about repeated patterns in everyday life and service: where you find yourself encouraging, caring, teaching, organizing, giving, or helping others grow. Do not rush to force a label; let your answers reflect what you have genuinely noticed." },
+          { type: "paragraph", text: "Already completed the Spiritual Gifts assessment? Your connected, saved result counts. You do not need to retake it just to continue this Journey." },
+          { type: "heading", text: "2. Complete the Spiritual Gifts course." },
+          { type: "paragraph", text: "Read your Top 5 gifts and their descriptions, then walk through the Spiritual Gifts course to explore what they may look like in practice. Give particular attention to your Top 3: their biblical grounding, opportunities for growth, and how maturity can shape their expression in love." },
+          { type: "paragraph", text: "Notice what resonates, what surprises you, and what needs confirmation. Ask a trusted believer who has seen you serve what they recognize. The report offers guidance for discernment, not certainty or permission to avoid other ways of loving your neighbor." },
+          { type: "heading", text: "3. Return to this lesson." },
+          { type: "paragraph", text: "Bring your saved results back into the Journey. The next lesson gives you space to unpack your gifts; later lessons connect them with your identity, expertise, story, and desire." },
+          { type: "list", items: ["Where have these gifts already helped someone else?", "Which result needs prayer, further experience, or a trusted person’s perspective?", "What small opportunity to serve could help you grow and notice the fruit?"] },
+          { type: "paragraph", text: "Complete your Spiritual Gifts assessment and its course before continuing to Unpack Your Spiritual Gifts. Your existing completed result and course count." },
+        ],
+        teachingBlocks: [],
       },
       {
         row: 59,

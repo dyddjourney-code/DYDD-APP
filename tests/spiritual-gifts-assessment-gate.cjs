@@ -4,6 +4,7 @@ let resultRows=[],participantRows=[],queries=[],writes=0,assessmentComplete=fals
 const user={id:'exact-owner',email:'learner@example.invalid'};
 const db={from(table){const q={select(){return q},eq(k,v){queries.push({table,k,v});return q},or(v){queries.push({table,or:v});return q},upsert(){writes++;return q},then(a,b){return Promise.resolve({data:table==='assessment_participants'?participantRows:resultRows,error:null}).then(a,b)}};return q}};
 const mocks={
+ '@/lib/trails/anonymous-review':{anonymousCourseReview:async()=>false},
  '@/lib/supabase/admin':{createSupabaseAdminClient:()=>db},
  '@/lib/supabase/server':{createSupabaseServerClient:async()=>({auth:{getUser:async()=>({data:{user}})}})},
  '@/lib/commerce/sandbox2-owner-access':{sandbox2OwnerRuntime:()=>true,hasSandbox2OwnerAccess:async()=>true},

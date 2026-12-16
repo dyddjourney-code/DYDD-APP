@@ -1,4 +1,5 @@
-import { journeyDesignIdAllows, journeyDesignIdGateState } from '@/lib/journey/designid-gate';
+import { journeyAssessmentAllows } from '@/lib/journey/designid-gate-access';
+import { journeyDesignIdGateState } from '@/lib/journey/designid-gate';
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
 import { spiritualGiftsCourseState } from "@/lib/spiritual-gifts/course-state";
@@ -38,7 +39,7 @@ export async function GET(request:Request){
  try{
   const gifts=slug==='spiritual-gifts-service' && sandbox2OwnerRuntime();
   const journey=slug===journeySlug && sandbox2OwnerRuntime();
-  const journeyGate=journey?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all):{};
+  const journeyGate=journey?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all,await readPassportState(user),passportCurriculum):{};
   const reviewAllLessons=await hasSandbox2OwnerAccess(user.id);
   // Teaching preview is not a completed report. Project the existing report
   // eligibility so an owner without Fruitful evidence uses read-only Next,
@@ -62,8 +63,8 @@ export async function POST(request:Request){
  try {
   if(membershipBackedCourse(b.courseSlug) && await personalMembershipExpired(user))return reply({error:'Renew your personal membership to continue. Saved progress is preserved.',renewalUrl:personalRenewalPath('/courses/'+b.courseSlug)},402);
   const state=await readPassportState(user),db=createSupabaseAdminClient();
-  const journeyGate=b.courseSlug===journeySlug && sandbox2OwnerRuntime()?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all):null;
-  if(journeyGate && !journeyGate.journeyAssessmentComplete && (b.action==='declare-niche' || b.action==='complete-lesson' && !journeyDesignIdAllows(b.lessonSlug,passportCurriculum.find(c=>c.slug===journeySlug)!.lessons.map(l=>l.slug),false)))return reply({error:'Complete and save your DesignID assessment before continuing beyond Assessment Time.'},403);
+  const journeyGate=b.courseSlug===journeySlug && sandbox2OwnerRuntime()?journeyDesignIdGateState((await getAssessmentSnapshotsForUser(user.id,user.email??'')).all,state,passportCurriculum):null;
+  if(journeyGate && (b.action==='declare-niche' && (!journeyGate.journeyAssessmentComplete || !journeyGate.journeyGiftsComplete) || b.action==='complete-lesson' && !journeyAssessmentAllows(b.lessonSlug,passportCurriculum.find(c=>c.slug===journeySlug)!.lessons.map(l=>l.slug),journeyGate)))return reply({error:'Complete the saved assessment and its corresponding course before continuing beyond Assessment Time.'},403);
   if(b.action==='declare-niche'){
    if(b.courseSlug!==journeySlug)return reply({error:'Open the Journey to complete your declaration.'},400);
    const round=await db.from('reflection_rounds').select('id').eq('user_id',user.id).eq('course_slug',journeySlug).order('started_at',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle();

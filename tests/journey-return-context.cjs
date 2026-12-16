@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),load=require('../scripts/fruitlife-test-load.cjs');
+const context=load('lib/journey/course-return.ts');
+for(const bad of [undefined,null,'Journey','journey?next=https://bad.invalid','https://bad.invalid','/journey',true])assert.equal(context.isJourneyOrigin(bad),false);
+assert(context.isJourneyOrigin('journey'));
+assert.equal(context.journeyCourseStart('designid'),'/courses/designid-foundations?from=journey&lesson=welcome-to-designid');
+assert.equal(context.journeyCourseStart('gifts'),'/courses/spiritual-gifts-service?from=journey&lesson=welcome-to-spiritual-gifts');
+assert.equal(context.journeyCourseReturn('gifts'),'/journey?lesson=gifts-unpack-your-spiritual-gifts-59');
+let state=false,navType='navigate';const storage=new Map();global.sessionStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
+global.performance={getEntriesByType:()=>[{type:navType}]};
+global.window={location:{href:'https://school.invalid/courses/spiritual-gifts-service?from=journey'},history:{state:{},replaceState(_s,_x,url){window.location.href=String(url)}}};
+const hook=load('components/use-journey-course-return.tsx',{react:{useState:()=>[state,next=>{state=next}],useEffect:fn=>fn()}}).useJourneyCourseReturn;
+hook('gifts');assert(state);assert.equal(storage.get('dydd-journey-course-return:gifts'),'journey');
+window.location.href='https://school.invalid/courses/spiritual-gifts-service?lesson=what-you-see';navType='reload';hook('gifts');assert(state);assert(new URL(window.location.href).searchParams.get('from')==='journey');
+navType='navigate';window.location.href='https://school.invalid/courses/spiritual-gifts-service';hook('gifts');assert(!state);assert.equal(storage.size,0,'Ordinary entry cannot inherit Journey context');
+window.location.href='https://school.invalid/courses/spiritual-gifts-service?from=https://bad.invalid';hook('gifts');assert(!state);
+console.log('PASS strict origin whitelist, correct first/unpack lesson, refresh context, ordinary-entry isolation; no requests.');

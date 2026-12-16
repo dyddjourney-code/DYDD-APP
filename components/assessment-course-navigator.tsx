@@ -1,4 +1,5 @@
 "use client";
+import { useJourneyCourseReturn, JourneyCourseReturnLink } from "./use-journey-course-return";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { ReviewAwareLink } from "./review-aware-link";
 import { SharedFieldKitScene } from "./shared-field-kit-scene";
@@ -147,6 +148,7 @@ export function AssessmentCourseNavigator({
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
   const checklist = useCourseProgress(courseSlug, checklistSlugs);
+  const journeyReturnHref = useJourneyCourseReturn(courseSlug === "spiritual-gifts-service" ? "gifts" : null);
   const results = (compact = true) => designPdImmersive ? <DesignPdResults connected={connected} insights={insights} compact={compact} reviewQuery={reviewQuery} /> : fruitfulImmersive ? <FruitfulLifeResults connected={connected} insights={insights} compact={compact} /> : <SpiritualGiftsResults progress={checklist} compact={true} />;
   useEffect(() => {
     if (!savedPosition.roundId) return;
@@ -293,6 +295,7 @@ export function AssessmentCourseNavigator({
           }, 0);
         }} />
       </> : null}
+      <JourneyCourseReturnLink href={journeyReturnHref} complete={Boolean(checklist.state?.complete)} />
       <CourseTrailNavigation immersive={immersive} current={active.module.title} position={activeIndex + 1} total={flatLessons.length} completed={checklistSlugs.filter(slug => checklist.done(slug)).length}>
       <aside className="journey-course-index assessment-course-index">
         <div className="journey-course-index-heading">
@@ -511,7 +514,7 @@ export function AssessmentCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref="/base-camp?scene=station" />
+          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref={journeyReturnHref ?? "/base-camp?scene=station"} />
           {showStandaloneLessonLink ? (
             <a
               href={withReview(

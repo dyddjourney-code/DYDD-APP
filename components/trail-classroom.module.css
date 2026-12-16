@@ -30,3 +30,5 @@
 
 /* Journey assessment entry keeps the authentic DesignID desk book visible. */
 .savedJourney{position:absolute;z-index:3;left:50%;bottom:1.6%;transform:translateX(-50%);max-width:90vw;width:max-content;text-align:center;padding:8px 12px;border-radius:5px;background:#213b2de8;color:#fff8df;font-size:13px;text-decoration:none}
+
+.savedJourney{box-sizing:border-box;width:min(580px,90vw);max-height:50dvh;overflow:auto}.savedJourney a:not(.button){color:inherit;text-decoration:underline}.savedJourney p{margin:8px 0}.savedJourney a:focus-visible{outline:3px solid #f5ce7a;outline-offset:3px}

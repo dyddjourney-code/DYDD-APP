@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),load=require('../scripts/fruitlife-test-load.cjs');
+const gate=load('lib/journey/designid-gate.ts'),access=load('lib/journey/designid-gate-access.ts');
+const curriculum=[{slug:'designid-foundations',lessons:[{slug:'d1'},{slug:'d2'}]},{slug:'spiritual-gifts-service',lessons:[{slug:'g1'},{slug:'g2'}]}];
+const result=(id,type,date,status)=>({id,assessment_type:type,created_at:date,source_submitted_at:date,source:null,scores:{...(status?{status}:{}),summary:{Primary:'Architect',Top1_Name:'Teaching'},scores:{Architect_Pts:24},topGifts:[{label:'Teaching',score:18}]}});
+const saved=[result('old','designid','2026-01-01'),result('pending','designid','2026-12-15','in_progress'),result('new','designid','2026-12-01'),result('gift-old','spiritual_gifts','2026-01-01'),result('gift-new','spiritual_gifts','2026-12-02'),result('gift-draft','spiritual_gifts','2026-12-16','draft')];
+assert.equal(gate.completedJourneyDesignId(saved).id,'new');assert.equal(gate.completedJourneyGifts(saved).id,'gift-new');
+const courses={progress:[],legacyCourses:[],awards:[]};
+let state=gate.journeyDesignIdGateState(saved,courses,curriculum);assert(state.journeyAssessmentSaved);assert(!state.journeyAssessmentComplete);assert(!state.journeyGiftsComplete);
+courses.progress=[{course_slug:'designid-foundations',lesson_slug:'d1'}];assert(!gate.journeyDesignIdGateState(saved,courses,curriculum).journeyAssessmentComplete,'Partial teaching does not unlock');
+courses.progress.push({course_slug:'designid-foundations',lesson_slug:'d2'});state=gate.journeyDesignIdGateState(saved,courses,curriculum);assert(state.journeyAssessmentComplete);assert(!state.journeyGiftsComplete);
+const slugs=['early',access.journeyDesignIdGateLesson,'identity-unpack','gifts-intro','gifts-teaching',access.journeyGiftsGateLesson,'gifts-unpack','later'];
+assert(access.journeyAssessmentAllows('gifts-intro',slugs,state));assert(access.journeyAssessmentAllows(access.journeyGiftsGateLesson,slugs,state));assert(!access.journeyAssessmentAllows('gifts-unpack',slugs,state));
+courses.legacyCourses=['spiritual-gifts-service'];state=gate.journeyDesignIdGateState(saved,courses,curriculum);assert(state.journeyGiftsComplete,'Existing completion counts without retake');assert(access.journeyAssessmentAllows('later',slugs,state));
+assert(!gate.journeyDesignIdGateState([],courses,curriculum).journeyGiftsComplete,'Course completion never fabricates assessment');
+courses.legacyCourses=[];courses.awards=[{badge_key:'spiritual-gifts-service'}];assert(gate.journeyDesignIdGateState(saved,courses,curriculum).journeyGiftsComplete,'Previously earned completion preserved');
+assert(!access.journeyAssessmentAllows('later',slugs,{journeyAssessmentRequired:true,journeyAssessmentComplete:false,journeyGiftsComplete:true}));
+console.log('PASS latest completed owned fixture selection; drafts ignored; partial/completed/legacy course; independent two-boundary gates; no database writes.');

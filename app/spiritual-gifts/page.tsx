@@ -1,3 +1,4 @@
+import { isJourneyOrigin, journeyCourseStart } from "@/lib/journey/course-return";
 import { AssessmentTimingStatus } from "@/components/assessment-timing-status";
 import { getAssessmentEligibility } from "@/lib/assessment-timing/policy";
 import { isSandbox } from "@/lib/environment";
@@ -36,6 +37,7 @@ type SpiritualGiftsPageProps = {
     channel?: string;
     key?: string;
     lane?: string;
+    from?: string;
     message?: string;
     review?: string;
   }>;
@@ -127,7 +129,7 @@ export default async function SpiritualGiftsPage({ searchParams }: SpiritualGift
   } = await supabase.auth.getUser();
 
   if (fruitLifeLane && channel !== "app" && !user && !reviewIdentity) {
-    redirect(`/login?next=${encodeURIComponent("/spiritual-gifts?lane=fruitlife")}`);
+    redirect(`/login?next=${encodeURIComponent(`/spiritual-gifts?lane=fruitlife${isJourneyOrigin(params?.from) ? "&from=journey" : ""}`)}`);
   }
 
   const { data: profile } = user
@@ -175,7 +177,7 @@ export default async function SpiritualGiftsPage({ searchParams }: SpiritualGift
         <p>Your saved results and course remain available.</p>
         <AssessmentTimingStatus assessment="spiritual_gifts" timing={timing} />
         <Link className="button primary" href={spiritualGiftsReportHref}>View your results</Link>
-        <Link className="button secondary" href={withReviewQuery("/courses/spiritual-gifts-service", params)}>Explore course</Link>
+        <Link className="button secondary" href={withReviewQuery(isJourneyOrigin(params?.from) ? journeyCourseStart("gifts") : "/courses/spiritual-gifts-service", params)}>Explore course</Link>
       </section>
     </main>
   );
@@ -193,7 +195,7 @@ export default async function SpiritualGiftsPage({ searchParams }: SpiritualGift
               receive a personal report, and continue into the Spiritual Gifts course.
             </p>
             <div className="spiritual-gifts-mini-actions">
-              <Link className="button primary" href={withReviewQuery("/spiritual-gifts?channel=app&lane=fruitlife", params)}>
+              <Link className="button primary" href={withReviewQuery(`/spiritual-gifts?channel=app&lane=fruitlife${isJourneyOrigin(params?.from) ? "&from=journey" : ""}`, params)}>
                 Take the free assessment
               </Link>
             </div>
@@ -287,6 +289,7 @@ export default async function SpiritualGiftsPage({ searchParams }: SpiritualGift
   return (
     <main className="fruitlife-shell fruitlife-public spiritual-gifts-shell spiritual-gifts-standalone">
       <SpiritualGiftsAssessmentForm
+        fromJourney={isJourneyOrigin(params?.from)}
         action={saveSpiritualGiftsPublicResponse}
         channel={channel}
         identitySignature={appIdentity?.signature}

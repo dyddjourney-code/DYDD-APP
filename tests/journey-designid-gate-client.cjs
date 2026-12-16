@@ -16,3 +16,8 @@ state={...state,journeyAssessmentComplete:false,reviewAllLessons:true,completion
 state={completed:[],awards:[],signedIn:true,legacyComplete:true,assessmentRequired:true,assessmentComplete:false,reviewAllLessons:true};
 p=useCourseProgress('spiritual-gifts-service',slugs);assert.equal(p.canVisit('early'),true);assert.equal(p.canVisit('later'),false,'Gifts index-zero gate unchanged for owner review');
 console.log('PASS client legacy/previous completion boundary, assessment fallback, genuine evidence unlock, read-only review and unchanged Gifts.');
+
+state={completed:['early','identity-assessment-time-designid','later'],awards:[],legacyComplete:false,complete:false,signedIn:true,journeyAssessmentRequired:true,journeyAssessmentComplete:true,journeyGiftsRequired:true,journeyGiftsComplete:false};
+const giftsSlugs=['early','identity-assessment-time-designid','later','gifts-assessment-time-spiritual-gifts','gifts-unpack'];
+p=useCourseProgress('discover-your-divine-design',giftsSlugs);assert.equal(p.canVisit('gifts-assessment-time-spiritual-gifts'),true);assert.equal(p.canVisit('gifts-unpack'),false);assert.equal(p.canComplete('gifts-unpack'),false);
+state={...state,legacyComplete:true,completed:[...state.completed,'gifts-unpack']};p=useCourseProgress('discover-your-divine-design',giftsSlugs);assert.equal(p.canVisit('gifts-unpack'),false,'Historical progress cannot bypass new independent Gifts prerequisite');

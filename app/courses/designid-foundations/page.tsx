@@ -1,3 +1,4 @@
+import { completedJourneyDesignId } from "@/lib/journey/designid-gate";
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { designIdAuthoredLessons } from "@/lib/courses/designid-authored-lessons";
 import { personalizeDesignIdAuthored } from "@/lib/courses/designid-authored-personalization";
@@ -35,13 +36,14 @@ import { DesignIdCourseNavigator } from "@/components/designid-course-navigator"
 export const dynamic = "force-dynamic";
 
 type DesignIdCoursePageProps = {
-  searchParams?: Promise<ReviewSearchParams>;
+  searchParams?: Promise<ReviewSearchParams & {from?:string}>;
 };
 
 export default async function DesignIdCoursePage({
   searchParams,
 }: DesignIdCoursePageProps) {
-  const reviewParams = designIdCourseReviewParams(await searchParams);
+  const query = await searchParams;
+  const reviewParams = designIdCourseReviewParams(query);
   const reviewReport = await anonymousCourseReview() ? null :
     (await getHeatherReviewReport(reviewParams)) ??
     (await getNewReviewReport(reviewParams));
@@ -49,11 +51,13 @@ export default async function DesignIdCoursePage({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const assessmentReport =
+  const savedAssessmentReport =
     reviewReport ??
     (user
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
       : { all: [], latest: [] });
+  const journeySaved = query?.from === "journey" ? completedJourneyDesignId(savedAssessmentReport.all) : undefined;
+  const assessmentReport = query?.from === "journey" ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : savedAssessmentReport;
   await requireTrailCourseAssessment({
     slug: "designid-foundations",
     snapshots: assessmentReport.all,

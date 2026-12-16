@@ -1,15 +1,42 @@
+import { journeyCompletedAt } from "./designid-gate";
 import { displayDateTime, getLatestSnapshot, snapshotSection, type StudentAssessmentReport } from '@/lib/assessments/student-context';
+
 const escape = (value: unknown) => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
-/** Read-only saved Spiritual Gifts, from the same round-specific result selection as DesignID. */
-export function journeySpiritualGiftsSnapshot(report: StudentAssessmentReport) {
+
+/** Serializable, read-only projection of the latest completed owned saved result selected by Journey. */
+export type JourneySpiritualGiftsSnapshotData = {
+  date: string;
+  topGifts: string[];
+  /** Canonical authenticated artifact renderer, not a reconstructed report. */
+  snapshotHref: string;
+};
+
+export function journeySpiritualGiftsSnapshotData(report: StudentAssessmentReport): JourneySpiritualGiftsSnapshotData | null {
   const snapshot = getLatestSnapshot(report, 'spiritual_gifts');
-  if (!snapshot) return '<section class="journey-gifts-snapshot" aria-label="Your Spiritual Gifts Snapshot"><h3>Your Spiritual Gifts Snapshot</h3><p>No completed Spiritual Gifts result is connected to this reflection round. You can continue reflecting, or choose an available result in Your Journey Reflections. No assessment retake is required.</p></section>';
+  if (!snapshot) return null;
   const summary = snapshotSection(snapshot, 'summary');
   const payload = snapshot.scores.reportPayload && typeof snapshot.scores.reportPayload === 'object' && !Array.isArray(snapshot.scores.reportPayload) ? snapshot.scores.reportPayload as Record<string, unknown> : {};
-  const rows = Array.isArray(snapshot.scores.topGifts) ? snapshot.scores.topGifts.slice(0, 5).flatMap(g => g && typeof g === 'object' && typeof g.label === 'string' ? [{name:g.label,score:g.score}] : []) : [];
-  const gifts = rows.length ? rows : [1,2,3,4,5].flatMap(n => {
-    const name = summary[`Top${n}_Name`] ?? payload[`Top${n}_Name`];
-    return typeof name === 'string' && name ? [{name,score:summary[`Top${n}_Score`] ?? payload[`Top${n}_Score`]}] : [];
+  const top = Array.isArray(snapshot.scores.topGifts) ? snapshot.scores.topGifts : [];
+  // Preserve saved rank, including partial native/historical topGifts records.
+  const topGifts = [1, 2, 3, 4, 5].flatMap(rank => {
+    const gift = top[rank - 1];
+    const name = gift && typeof gift === 'object' && 'label' in gift && typeof gift.label === 'string' && gift.label.trim()
+      ? gift.label : summary[`Top${rank}_Name`] ?? payload[`Top${rank}_Name`] ?? snapshot.scores[`Top${rank}_Name`];
+    return typeof name === 'string' && name.trim() ? [name] : [];
   });
-  return `<section class="journey-gifts-snapshot" aria-label="Your Spiritual Gifts Snapshot"><h3>Your Spiritual Gifts Snapshot</h3><p>Spiritual Gifts assessment — ${escape(displayDateTime(snapshot.source_submitted_at ?? snapshot.created_at))}. Saved result for this reflection round.</p>${gifts.length ? `<ol>${gifts.map(g => `<li><strong>${escape(g.name)}</strong>${typeof g.score === 'number' && Number.isFinite(g.score) || typeof g.score === 'string' && g.score.trim() ? ` — ${escape(g.score)}` : ''}</li>`).join('')}</ol>` : '<p>Your saved report is connected; individual gift labels are not available in this result version.</p>'}<p><a href="/field-kit#collection-spiritual-gifts">Review your Spiritual Gifts report collection</a></p></section>`;
+  return {
+    date: displayDateTime(journeyCompletedAt(snapshot)),
+    topGifts,
+    snapshotHref: `/api/artifacts/${encodeURIComponent(snapshot.id)}/download?view=snapshot`,
+  };
+}
+
+/**
+ * Backward-compatible HTML plus encoded compact data for JourneyGiftsSnapshot.
+ * The modal must use snapshotHref: this compact HTML is not the artifact report.
+ */
+export function journeySpiritualGiftsSnapshot(report: StudentAssessmentReport) {
+  const data = journeySpiritualGiftsSnapshotData(report);
+  if (!data) return '<section class="journey-gifts-snapshot" aria-label="Your Spiritual Gifts"><h3>Your Spiritual Gifts</h3><p role="status">No completed Spiritual Gifts result is connected yet. Return to Assessment Time to complete your assessment and course. Your existing completed result counts.</p></section>';
+  return `<section class="journey-gifts-snapshot" data-gifts-snapshot="${escape(encodeURIComponent(JSON.stringify(data)).replaceAll("'", "%27"))}" aria-label="Your Spiritual Gifts"><h3>Your Spiritual Gifts</h3><p>${escape(data.date)}</p>${data.topGifts.length ? `<ul>${data.topGifts.map(name => `<li>${escape(name)}</li>`).join('')}</ul>` : '<p>Your saved report is connected; individual gift labels are not available in this result version.</p>'}</section>`;
 }

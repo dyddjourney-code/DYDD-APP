@@ -12,12 +12,14 @@ type DesignIdAssessmentFormProps = {
     name: string;
   };
   message?: string;
+  fromJourney?: boolean;
   preview?: boolean;
   startAtSort?: boolean;
 };
 
 export function DesignIdAssessmentForm({
   action,
+  fromJourney = false,
   initialReviewer,
   message,
   preview = false,
@@ -119,6 +121,7 @@ export function DesignIdAssessmentForm({
 
   return (
     <form noValidate action={action} className="designid-form" onSubmit={handleSubmit}>
+      {fromJourney ? <input type="hidden" name="from" value="journey" /> : null}
       {Object.entries(mapsAssignments).map(([id, value]) => (
         <input key={id} name={mapsConfirmationField(id)} type="hidden" value={value} />
       ))}

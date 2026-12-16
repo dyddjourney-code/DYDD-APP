@@ -17,6 +17,7 @@ type SpiritualGiftsAssessmentFormProps = {
   };
   identitySignature?: string;
   message?: string;
+  fromJourney?: boolean;
   reviewKey?: string;
   reviewMode?: string;
   sessionId?: string;
@@ -38,6 +39,7 @@ const spiritualGiftsRatingScale = [
 
 export function SpiritualGiftsAssessmentForm({
   action,
+  fromJourney = false,
   channel = "public",
   identitySignature,
   initialReviewer,
@@ -169,6 +171,7 @@ export function SpiritualGiftsAssessmentForm({
 
   return (
     <form action={action} className="spiritual-gifts-form" onSubmit={handleSubmit} ref={formRef}>
+      {fromJourney ? <input type="hidden" name="from" value="journey" /> : null}
       <input name="session_id" type="hidden" value={sessionId ?? ""} />
       <input name="token" type="hidden" value={token ?? ""} />
       <input

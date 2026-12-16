@@ -1,4 +1,5 @@
 "use client";
+import { useJourneyCourseReturn, JourneyCourseReturnLink } from "./use-journey-course-return";
 import { useFieldNotesCourseReturn, fieldNotesClassroomLesson } from "./use-field-notes-course-return";
 import { ReviewAwareLink } from "./review-aware-link";
 import { useAnonymousCourseReview } from "./anonymous-course-review";
@@ -110,6 +111,7 @@ export function DesignIdCourseNavigator({
   const savedPosition = useReflectionPosition();
   const checklistSlugs = useMemo(() => flatLessons.map(item => item.lesson.slug), [flatLessons]);
   const checklist = useCourseProgress("designid-foundations", checklistSlugs);
+  const journeyReturnHref = useJourneyCourseReturn("designid");
   useEffect(() => {
     if (!savedPosition.roundId) return;
     const requested = fieldNotesClassroomLesson(flatLessons[0]?.lesson.slug, new URLSearchParams(window.location.search).get("lesson") ?? savedPosition.lessonSlug);
@@ -207,7 +209,7 @@ export function DesignIdCourseNavigator({
     window.setTimeout(() => continueButton.current?.focus({ preventScroll: true }), 0);
   };
   const openReader = () => { void setLesson(active, false, true); };
-  const reportHref = "/courses/report/designid";
+  const reportHref = "/courses/report/designid" + (journeyReturnHref ? "?from=journey" : "");
 
   return (
     <section
@@ -339,6 +341,7 @@ export function DesignIdCourseNavigator({
       </aside>
       </dialog>
 
+      <JourneyCourseReturnLink href={journeyReturnHref} complete={Boolean(checklist.state?.complete)} />
       {readerOpen && <button type="button" className={styles.closeReader} onClick={() => void closeReader()}>Close lesson</button>}
 
       {readerOpen && <div className={styles.readerProgress}><strong>Your trail {activeIndex + 1}/{flatLessons.length}</strong><span>{checklistSlugs.filter(slug=>checklist.done(slug)).length} lessons completed</span><button ref={outlineOpener} className={styles.outlineButton} type="button" disabled={!checklist.state || checklist.busy} aria-haspopup="dialog" onClick={() => outlineDialog.current?.showModal()}>Course Outline</button><div role="progressbar" aria-label="Saved DesignID lesson completion" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><i style={{width:`${progress}%`}} /></div></div>}
@@ -424,7 +427,7 @@ export function DesignIdCourseNavigator({
           ) : (
             <span>First lesson</span>
           )}
-          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref="/base-camp?scene=station" />
+          <CourseCompletionControls progress={checklist} lessonSlug={active.lesson.slug} nextTitle={next?.lesson.title} onNext={next ? () => { void setLesson(next, true); } : undefined} flush={savedPosition.flush} completionHref={journeyReturnHref ?? "/base-camp?scene=station"} />
 
         </footer>
       </article>}

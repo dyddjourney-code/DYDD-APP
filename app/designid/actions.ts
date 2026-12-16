@@ -1,4 +1,6 @@
 "use server";
+
+import { isJourneyOrigin, journeyCourseStart } from "@/lib/journey/course-return";
 import { standaloneDesignIdAccess } from "@/lib/public-assessments/access";
 import { requirePersonalMembershipContent } from "@/lib/commerce/account-access";
 import crypto from "node:crypto";
@@ -47,9 +49,6 @@ const designIdTemplateId =
 function getString(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
-function fail(message: string): never {
-  redirect(`/designid?message=${encodeURIComponent(message)}`);
-}
 async function getAppBaseUrl() {
   const requestHeaders = await headers();
   const configuredUrl =
@@ -73,12 +72,18 @@ async function getAppBaseUrl() {
     : "http://localhost:3000";
 }
 export async function saveDesignIdResponse(formData: FormData) {
+  const fromJourney = isJourneyOrigin(formData.get("from"));
+  const fail: (message: string) => never = (message) => {
+    const params = new URLSearchParams({ message });
+    if (fromJourney) params.set("from", "journey");
+    redirect(`/designid?${params}`);
+  };
   const serverSupabase = await createSupabaseServerClient();
   const {
     data: { user },
   } = await serverSupabase.auth.getUser();
   if (!user) {
-    redirect(`/login?next=${encodeURIComponent("/designid")}`);
+    redirect(`/login?next=${encodeURIComponent(fromJourney ? "/designid?from=journey" : "/designid")}`);
   }
   const standaloneAccess = await standaloneDesignIdAccess(user);
   if (!standaloneAccess.allowed) redirect("/assessments/designid");
@@ -298,5 +303,6 @@ export async function saveDesignIdResponse(formData: FormData) {
     const { data: saved } = await supabase.from("assessment_snapshots").select("scores").eq("id", snapshot.id).eq("user_id", user.id).single();
     if (saved) await supabase.from("assessment_snapshots").update({scores:{...saved.scores,resultEmail:emailMetadata}}).eq("id",snapshot.id).eq("user_id",user.id);
   }
+  if (isJourneyOrigin(formData.get("from"))) redirect(journeyCourseStart("designid"));
   redirect(`/designid/thanks?snapshot=${encodeURIComponent(snapshot.id)}`);
 }

@@ -1,3 +1,4 @@
+import { isJourneyOrigin, journeyCourseStart } from "@/lib/journey/course-return";
 import { standaloneDesignIdAccess } from "@/lib/public-assessments/access";
 import { AssessmentTimingStatus } from "@/components/assessment-timing-status";
 import { getAssessmentEligibility } from "@/lib/assessment-timing/policy";
@@ -15,6 +16,7 @@ import { DesignIdAssessmentForm } from "./assessment-form";
 
 type DesignIdPageProps = {
   searchParams?: Promise<{
+    from?: string;
     message?: string;
   }>;
 };
@@ -29,7 +31,7 @@ export default async function DesignIdPage({ searchParams }: DesignIdPageProps) 
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect(`/login?next=${encodeURIComponent("/designid")}`);
+    redirect(`/login?next=${encodeURIComponent(isJourneyOrigin(params?.from) ? "/designid?from=journey" : "/designid")}`);
   }
 
   const standaloneAccess = await standaloneDesignIdAccess(user);
@@ -55,12 +57,13 @@ export default async function DesignIdPage({ searchParams }: DesignIdPageProps) 
     <p>Your saved results and course remain available.</p>
     {isSandbox() ? <AssessmentTimingStatus assessment="designid" timing={eligibility} /> : <p>Your next assessment is available on <strong>{eligibility.nextEligibleLabel}</strong>.</p>}
     <Link className="button primary" href="/field-kit">View your results</Link>
-    <Link className="button secondary" href="/courses/designid-foundations">Explore course</Link>
+    <Link className="button secondary" href={isJourneyOrigin(params?.from) ? journeyCourseStart("designid") : "/courses/designid-foundations"}>Explore course</Link>
   </section></main>;
 
   return (
     <main className="fruitlife-shell fruitlife-public designid-shell">
       <DesignIdAssessmentForm
+        fromJourney={isJourneyOrigin(params?.from)}
         action={saveDesignIdResponse}
         initialReviewer={reviewer}
         message={params?.message}

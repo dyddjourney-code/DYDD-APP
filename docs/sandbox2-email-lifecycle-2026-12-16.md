@@ -1,5 +1,7 @@
 # Sandbox2 Resend lifecycle — 2026-12-16
 
+> Historical build receipt. The webhook-capacity blocker and no-real-delivery limitations below were resolved for owner-only application mail on December17; see [the activation receipt](sandbox2-email-activation-2026-12-17.md). Shared authentication remains separate.
+
 ## Scope and target
 
 Only `projects/dydd-sandbox2`, branch `sandbox2/immersive-forest-2026-11-24`, Vercel project `prj_OIFpZrQcv3uqs14PEiBD1lVngXrH`, canonical https://dydd-online-school-sandbox-2.vercel.app. Other application repositories were inspected read-only. Sandbox2 shares Supabase `atemrshtshxoqnuevvqu` with Sandbox1; an environment-variable switch alone cannot isolate durable jobs.

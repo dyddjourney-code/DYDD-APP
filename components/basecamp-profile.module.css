@@ -156,3 +156,7 @@
 :global(.hq-app-shell):has(.panel) :global(.passport-detail-sheet) :is(p,small,strong,span,h2,h3,h4) { color:var(--profile-text)!important; }
 :global(.hq-app-shell):has(.panel) :global(.button) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; }
 :global(.hq-app-shell):has(.panel) :global(.button.primary) { background:var(--profile-accent)!important; color:var(--profile-surface)!important; border-color:var(--profile-accent)!important; }
+/* Billing's existing status/error notices also retain the selected palette. */
+:global(.hq-app-shell):has(.panel) :is([role=alert],[role=status]),
+:global(.hq-app-shell):has(.panel) :global(.account-subscription-record),
+:global(.hq-app-shell):has(.panel) :global(.membership-cancel-dialog) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border-color:var(--profile-line)!important; }

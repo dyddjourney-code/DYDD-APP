@@ -32,3 +32,10 @@
 .content :global(.contextual-purchases){background:#f4f1e8!important;color:#28392e!important}
 .content :global(.contextual-purchases a:not(.button)){color:#294a32;text-decoration:underline;text-underline-offset:3px}
 .content :global(.circle-finish-summary){background:#e8eddf;color:#28392e}
+
+.content:has([data-camp-circle-introduction]){background:#eee8d9}.content [data-camp-circle-introduction] :is(h1,h2,h3,h4,p,li,small,label,summary){color:inherit!important}.content [data-camp-circle-introduction] :global(.account-subscription-status),.content [data-camp-circle-introduction] :global(.account-subscription-record){background:#eee8d9!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.account-subscription-status) :is(p,h3,strong){color:#2c3c2f!important}.content [data-camp-circle-introduction] [role=alert]{color:#6f3026!important;background:#eee8d9!important}.content [data-camp-circle-introduction] :global(.purchase-active){color:#294c3e!important;background:#e1dbc9!important}
+/* The root introduction owns its artwork bleed; retain legacy workspace padding. */
+.content>main[data-camp-circle-introduction]{padding:0 36px 32px!important}
+@media(max-width:700px){.content>main[data-camp-circle-introduction]{padding:0 18px 24px!important}}
+
+.content [data-camp-circle-introduction] :global(.contextual-purchases){background:#eee8d9!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.purchase-offer){background:#fff7e5!important;border-color:#a3aa93!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.button){background:#294c3e!important;color:#fff7e5!important;border-color:#294c3e!important}.content [data-camp-circle-introduction] :global(.button.secondary){background:#fff7e5!important;color:#294c3e!important}

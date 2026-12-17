@@ -22,7 +22,7 @@ export default function CampCirclePage() {
     preparation: guideContent.steps.map(step => step.title),
     toolkit: guideContent.resources.map(resource => resource.title),
     sessions: facilitatorPlaybookStages.map(stage => stage.title),
-    sample: { title: guideContent.steps[0].title, essentials: guideContent.steps[0].essentials, action: guideContent.steps[0].action },
+    sample: { title: "On Purpose, For Purpose", essentials: guideContent.sessionOne.prepare.slice(0, 2), action: "" },
   };
   return <CampCircleIntroduction curriculum={curriculum} companions={companions} guidePreview={guidePreview} testPurchases={testBillingEnabled()} />;
 }

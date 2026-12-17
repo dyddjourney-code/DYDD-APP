@@ -19,6 +19,7 @@ import { FieldNotesScene } from "./field-notes-scene";
 import { RangerWelcome } from "./ranger-welcome";
 import { ChapelMarker } from "./chapel-marker";
 import { ChapelScene } from "./chapel-scene";
+import { RangerScripture } from "./ranger-scripture";
 import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "chapel" | "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit" | "fieldnotes" | "fireside" | "waypoints";
@@ -173,7 +174,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
       <div className={styles.sceneFrame} data-scene-frame>
         <div key={scene} className={styles.camera} data-scene-plane data-art={scene}>
           <img className={styles.art} data-source-book={scene==="classroom"?"closed":undefined} src={art[scene]} alt={scene==="waypoints"?"A quiet hillside overlook with a three-sided trail shelter, cold stone fire ring and a winding path toward Discover Your Divine Design peak":scene==="fireside"?"The original lakeside Fireside clearing, with a campfire, seats, water and forest":scene==="desk"?"A welcoming timber Ranger Desk counter in the same forest station, with maps spread out and folded maps ready to take":scene==="fieldkit"?"A close-up writing table beneath the Discovery Center window, with a leather journal, expedition finds and the waterfall outside":scene==="camp"?"Forest walkway leading to the Ranger Station steps":scene==="station"?"Ranger Station with a relief map table, back-left Ranger Desk hallway, back-right Discovery Center passage and a relief map table":"Discovery Center with a closed Trails book on the reading desk"} width={scene==="fireside"?1200:1672} height={scene==="fireside"?675:941} fetchPriority="high" draggable={false}/>
-          {sceneAccess&&!walking&&(stop==="station"||stop==="desk"||stop==="classroom"||stop==="fireside")&&<ChapelMarker scene={stop} onEnter={()=>travel("chapel")}/>}
+          {sceneAccess&&!walking&&(stop==="station"||stop==="desk"||stop==="classroom")&&<ChapelMarker scene={stop} onEnter={()=>travel("chapel")}/>}
           {scene==="desk"&&<RangerPortrait/>}
           {scene==="station"&&<img className={styles.curiosities} data-ranger-curiosities src="/brand/environments/ranger-natural-history-overlay.webp" alt="" aria-hidden="true" draggable={false} width={1672} height={941}/>}
           {scene==="station"&&<div inert={walking} style={{display:"contents"}}><RangerReadingBook scene="station"/></div>}
@@ -199,6 +200,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore trails</button>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.fieldNotesObject} data-field-notes-table onClick={()=>travel("fieldnotes")}>Field Notes <span aria-hidden="true">↗</span></button>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.fieldKitObject} data-fieldkit-table onClick={()=>travel("fieldkit")}>Field Kit <span aria-hidden="true">↗</span></button>}
+          {sceneAccess&&!walking&&stop==="desk"&&<RangerScripture/>}
           {sceneAccess&&!walking&&stop==="desk"&&<RangerCounter onMap={()=>travel("relief")}/>}{sceneAccess&&!walking&&stop==="fieldkit"&&<button className={styles.journalObject} data-open-journal disabled={camera==="journal"} aria-haspopup="dialog" onClick={openBook}>Open your journal</button>}
         </div>
         <div className={styles.shade} aria-hidden="true"/>

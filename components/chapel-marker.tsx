@@ -4,9 +4,8 @@ import styles from "./chapel-marker.module.css";
 // Station: directly below its existing lantern; desk: adjacent counter posts.
 const mounts = {
  station: [[302, 337, 40]],
- desk: [[844, 741, 38], [468, 741, 38]],
+ desk: [[844, 741, 38]],
  classroom: [[1080, 370, 32]],
- fireside: [[458, 355, 32]],
 } as const;
 type ChapelEntryScene = keyof typeof mounts;
 export function ChapelMarker({scene,onEnter}:{scene:ChapelEntryScene;onEnter:()=>void}) {

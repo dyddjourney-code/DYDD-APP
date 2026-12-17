@@ -1,37 +1,37 @@
-.panel { padding:clamp(20px,3vw,36px); margin:24px 0; background:var(--surface,#fffdf7); border:1px solid rgba(32,67,48,.18); border-radius:22px; min-width:0; color:var(--ink,#253b30); }
+.panel { padding:clamp(20px,3vw,36px); margin:24px 0; background:var(--profile-panel); border:1px solid var(--profile-line); border-radius:22px; min-width:0; color:var(--profile-text); }
 .heading { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:24px; }
 .heading h2 { margin:6px 0 8px; font-size:1.65rem; }
 .heading p { margin-bottom:0; }
 .heading > button { flex-shrink:0; }
 .introduction { display:grid; grid-template-columns:104px minmax(0,1fr); gap:24px; align-items:start; }
-.avatar { width:104px; height:104px; border-radius:50%; overflow:hidden; background:#dce7dc; color:#284d3b; display:grid; place-items:center; font-size:2rem; font-weight:650; border:3px solid #fff; box-shadow:0 0 0 1px #c7d5c9; }
+.avatar { width:104px; height:104px; border-radius:50%; overflow:hidden; background:var(--profile-card); color:var(--profile-cardtext); display:grid; place-items:center; font-size:2rem; font-weight:650; border:3px solid var(--profile-panel); box-shadow:0 0 0 1px var(--profile-line); }
 .avatar img { width:100%; height:100%; object-fit:cover; }
 .summary { min-width:0; overflow-wrap:anywhere; }
 .summary h3 { margin:0 0 8px; font-size:1.25rem; }
 .summary p { margin:0; white-space:pre-wrap; line-height:1.65; max-width:65ch; }
 .facts { display:flex; flex-wrap:wrap; list-style:none; padding:0; gap:8px; margin:16px 0 0; }
-.facts li { padding:6px 12px; border-radius:14px; background:#eef1e7; font-size:.9rem; max-width:100%; overflow-wrap:anywhere; }
-.form { margin-top:28px; border-top:1px solid #d9dfd3; padding-top:24px; }
+.facts li { padding:6px 12px; border-radius:14px; background:var(--profile-surface); font-size:.9rem; max-width:100%; overflow-wrap:anywhere; }
+.form { margin-top:28px; border-top:1px solid var(--profile-line); padding-top:24px; }
 .fields { padding:0; border:0; margin:0; display:grid; gap:20px; min-width:0; }
 .fields label { display:grid; gap:8px; font-weight:600; font-size:.95rem; min-width:0; }
-.fields input:not([type=file]), .fields textarea { width:100%; min-width:0; box-sizing:border-box; background:white; color:#253b30; border:1px solid #a9b9ac; border-radius:9px; padding:11px 12px; font:inherit; font-weight:400; }
+.fields input:not([type=file]), .fields textarea { width:100%; min-width:0; box-sizing:border-box; background:var(--profile-surface); color:var(--profile-text); border:1px solid var(--profile-line); border-radius:9px; padding:11px 12px; font:inherit; font-weight:400; }
 .fields textarea { resize:vertical; }
-.fields input:focus-visible, .fields textarea:focus-visible { outline:3px solid #7caa8c; outline-offset:2px; }
-.fields small { font-weight:400; color:#536454; }
-.optional { font-weight:400; color:#657160; }
+.fields input:focus-visible, .fields textarea:focus-visible { outline:3px solid var(--profile-accent); outline-offset:2px; }
+.fields small { font-weight:400; color:var(--profile-quiet); }
+.optional { font-weight:400; color:var(--profile-quiet); }
 .photoControls { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
 .photoControls label { cursor:pointer; display:inline-flex; }
 .photoControls input[type=file] { position:absolute; width:1px; height:1px; opacity:0; }
-.photoControls:focus-within label { outline:2px solid #48735a; outline-offset:3px; }
-.photoControls p { width:100%; font-size:.88rem; margin:0; color:#536454; }
+.photoControls:focus-within label { outline:2px solid var(--profile-accent); outline-offset:3px; }
+.photoControls p { width:100%; font-size:.88rem; margin:0; color:var(--profile-quiet); }
 .funFacts { display:grid; gap:14px; }
 .funFacts > p { margin:0; font-weight:600; }
-.note { margin:22px 0 0; color:#536454; font-size:.88rem; line-height:1.6; }
+.note { margin:22px 0 0; color:var(--profile-quiet); font-size:.88rem; line-height:1.6; }
 .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
-.error { color:#9d3026; line-height:1.6; }
-.success { color:#2c6040; margin:12px 0 0; }
+.error { color:var(--profile-text); line-height:1.6; }
+.success { color:var(--profile-text); margin:12px 0 0; }
 .success:empty { display:none; }
-.skeleton { height:104px; border-radius:12px; background:linear-gradient(90deg,#e5eadd,#f4f5ef,#e5eadd); }
+.skeleton { height:104px; border-radius:12px; background:var(--profile-surface); }
 .panel button:disabled { opacity:.65; cursor:wait; }
 @media(max-width:600px) { .heading { flex-direction:column; gap:16px; } .introduction { grid-template-columns:72px minmax(0,1fr); gap:16px; } .avatar { width:72px; height:72px; font-size:1.4rem; } .heading h2 { font-size:1.4rem; } .summary h3 { font-size:1.1rem; } }
 
@@ -49,3 +49,97 @@
 .compact .note { margin-top:12px; font-size:.8rem; }
 .compact .skeleton { height:64px; }
 @media(max-width:600px) { .compact { padding:18px; } .compact .heading { flex-direction:row; } }
+
+/* Exact Scripture Memory palette structure; appearance never changes account data.
+   Source: memory-experience.module.css and lib/scripture/memory-experience.ts. */
+.panel, :global(.hq-app-shell):has(.panel), :global(.game-reading):has(.panel), :global(.game-account-content):has(.panel) {
+  --profile-surface:#eee8d9; --profile-panel:#e1dbc9; --profile-text:#2c3c2f;
+  --profile-quiet:#5e6654; --profile-line:#a3aa93; --profile-accent:#745524;
+  --profile-card:#294c3e; --profile-cardtext:#fff7e5;
+}
+.panel[data-profile-palette=forest], :global(.hq-app-shell):has(.panel[data-profile-palette=forest]), :global(.game-reading):has(.panel[data-profile-palette=forest]), :global(.game-account-content):has(.panel[data-profile-palette=forest]) {
+  --profile-surface:#142b26; --profile-panel:#1e3830; --profile-text:#f1ecdf;
+  --profile-quiet:#c4caba; --profile-line:#567162; --profile-accent:#d4ad62;
+  --profile-card:#203f34; --profile-cardtext:#fff8e7;
+}
+.panel[data-profile-palette=daylight], :global(.hq-app-shell):has(.panel[data-profile-palette=daylight]), :global(.game-reading):has(.panel[data-profile-palette=daylight]), :global(.game-account-content):has(.panel[data-profile-palette=daylight]) {
+  --profile-surface:#f4f0e6; --profile-panel:#e9e6d8; --profile-text:#243b2d;
+  --profile-quiet:#53604e; --profile-line:#a4ad96; --profile-accent:#6d5424;
+  --profile-card:#fffcf3; --profile-cardtext:#253f30;
+}
+.panel[data-profile-palette=campfire], :global(.hq-app-shell):has(.panel[data-profile-palette=campfire]), :global(.game-reading):has(.panel[data-profile-palette=campfire]), :global(.game-account-content):has(.panel[data-profile-palette=campfire]) {
+  --profile-surface:#272c29; --profile-panel:#353d35; --profile-text:#f5edde;
+  --profile-quiet:#d4cfbe; --profile-line:#7c8370; --profile-accent:#deb976;
+  --profile-card:#eee1c3; --profile-cardtext:#333e2e;
+}
+.panel { border-radius:12px; border-top:3px solid var(--profile-accent); font-family:var(--font-dm-sans),Arial,sans-serif; }
+.panel h2,.panel h3 { color:var(--profile-text)!important; font-family:inherit!important; letter-spacing:-.025em; }
+.panel p { color:var(--profile-text); }
+.panel .note,.panel .optional,.panel .photoControls p { color:var(--profile-quiet); }
+.panel :global(.section-label) { color:var(--profile-accent)!important; font-size:.7rem; letter-spacing:.14em; }
+.panel :global(.button) { min-height:44px; background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; box-shadow:none; font-family:inherit; font-size:.82rem; font-weight:600; line-height:1.35; transition:transform .2s cubic-bezier(.16,1,.3,1); }
+.panel :global(.button.primary) { background:var(--profile-accent)!important; color:var(--profile-surface)!important; border-color:var(--profile-accent)!important; }
+.panel button:active { transform:scale(.98); }
+.panel button:focus-visible,.panel :global(.button):focus-visible { outline:2px solid var(--profile-accent); outline-offset:3px; }
+.panel input::placeholder,.panel textarea::placeholder { color:var(--profile-quiet); opacity:1; }
+.error { padding:14px 16px; background:var(--profile-surface); border-left:3px solid var(--profile-accent); }
+.palettes { border:0; padding:0 0 22px; margin:0 0 22px; min-width:0; border-bottom:1px solid var(--profile-line); }
+.palettes legend { padding:0; font-size:.72rem; font-weight:650; letter-spacing:.08em; margin-bottom:12px; }
+.palettes>div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.palette { display:flex; align-items:center; gap:8px; padding:9px; min-height:44px; min-width:0; background:var(--profile-surface); border:1px solid var(--profile-line); border-radius:6px; color:var(--profile-text); cursor:pointer; font:600 .72rem/1.35 Arial,sans-serif; text-align:left; }
+.palette[aria-pressed=true] { outline:2px solid var(--profile-accent); outline-offset:2px; }
+.swatch { flex:0 0 16px; width:16px; height:22px; border:1px solid var(--profile-line); border-radius:3px; }
+.swatch[data-palette=forest] { background:linear-gradient(90deg,#142b26 50%,#d4ad62 50%); }
+.swatch[data-palette=daylight] { background:linear-gradient(90deg,#f4f0e6 50%,#36533d 50%); }
+.swatch[data-palette=campfire] { background:linear-gradient(90deg,#272c29 50%,#eee1c3 50%); }
+.swatch[data-palette=fieldnotes] { background:linear-gradient(90deg,#eee8d9 50%,#294c3e 50%); }
+.palettes>p { margin:10px 0 0; color:var(--profile-quiet); font-size:.7rem; line-height:1.5; }
+/* Theme the existing server-composed Profile account surfaces without moving,
+   hiding, duplicating, or replacing purchases, membership, Passport or links. */
+:global(.hq-app-shell):has(.panel) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line); border-radius:14px; }
+:global(.hq-app-shell):has(.panel) :global(.hq-content) { background:transparent!important; }
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card),
+:global(.hq-app-shell):has(.panel) :global(.personal-membership-offer),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-ranger-launch-card),
+:global(.hq-app-shell):has(.panel) :global(.admin-panel) { background:var(--profile-panel)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; box-shadow:none!important; }
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card h2),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card h3),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-ranger-launch-card h2),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-ranger-launch-card p),
+:global(.hq-app-shell):has(.panel) :global(.account-detail-list dd),
+:global(.hq-app-shell):has(.panel) :global(.purchase-price) { color:var(--profile-text)!important; }
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card p),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card li),
+:global(.hq-app-shell):has(.panel) :global(.account-detail-list dt) { color:var(--profile-quiet)!important; }
+:global(.hq-app-shell):has(.panel) :global(.basecamp-account-card .button),
+:global(.hq-app-shell):has(.panel) :global(.basecamp-ranger-launch-card .button) { background:var(--profile-accent)!important; color:var(--profile-surface)!important; border:1px solid var(--profile-accent)!important; }
+@media(max-width:600px) { .palettes>div { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .palettes { margin-bottom:18px; padding-bottom:18px; } .palette { padding:10px; } }
+@media(prefers-reduced-motion:reduce) { .panel button { transition:none; transform:none; } }
+
+/* Account-scoped overrides of the inherited forest skin. Keep real controls and
+   account content; only their existing surfaces and ink follow the selected kit. */
+:global(.game-reading):has(.panel),:global(.game-account-content):has(.panel) { background:var(--profile-surface)!important; color:var(--profile-text)!important; }
+:global(.hq-app-shell):has(.panel) :global(#your-profile) { background:var(--profile-panel)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; border-top:3px solid var(--profile-accent)!important; }
+:global(.hq-app-shell):has(.panel) :global(#your-profile) :is(p,small,label,legend,li,h2,h3,span) { color:var(--profile-text)!important; }
+:global(.hq-app-shell):has(.panel) :global(#your-profile) :is(input:not([type=file]),textarea) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; }
+:global(.hq-app-shell):has(.panel) :global(#your-profile) :is(input,textarea)::placeholder { color:var(--profile-quiet)!important; }
+:global(.hq-app-shell):has(.panel) :global(#your-profile) [class*=avatar] { background:var(--profile-card)!important; color:var(--profile-cardtext)!important; }
+:global(.hq-app-shell):has(.panel) :global(.contextual-purchases),
+:global(.hq-app-shell):has(.panel) :global(.passport-book),
+:global(.hq-app-shell):has(.panel) :global(.passport-book-cover),
+:global(.hq-app-shell):has(.panel) :global(.passport-earned-page),
+:global(.hq-app-shell):has(.panel) :global(.passport-upcoming-page),
+:global(.hq-app-shell):has(.panel) :global(.passport-badge-detail),
+:global(.hq-app-shell):has(.panel) :global(.passport-record-notice),
+:global(.hq-app-shell):has(.panel) :global(.passport-count-stamp),
+:global(.hq-app-shell):has(.panel) :global(.account-detail-list)>div,
+:global(.hq-app-shell):has(.panel) :global(#on-the-horizon),
+:global(.hq-app-shell):has(.panel) :global(#on-the-horizon) :is(summary,article,footer) { background:var(--profile-panel)!important; color:var(--profile-text)!important; border-color:var(--profile-line)!important; }
+:global(.hq-app-shell):has(.panel) :is(h1,h2,h3,h4,p,small,label,legend,dt,dd,li,summary,span) { color:var(--profile-text)!important; }
+:global(.hq-app-shell):has(.panel) a:not(:global(.button)) { color:var(--profile-accent)!important; }
+:global(.hq-app-shell):has(.panel) :is(input:not([type=file]),textarea,select) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; }
+:global(.hq-app-shell):has(.panel) :global(.passport-badge-slot) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border-color:var(--profile-line)!important; }
+@media(max-width:600px) {
+ :global(.hq-app-shell):has(.panel) :global(#your-profile) [class*=introduction] { grid-template-columns:minmax(0,1fr)!important; gap:16px!important; }
+ :global(.hq-app-shell):has(.panel) :global(#your-profile) [class*=avatar] { align-self:start; justify-self:start; }
+}

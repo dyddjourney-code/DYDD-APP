@@ -12,7 +12,7 @@ async function screen(name){const file=prefix+'-'+name+'.png';await page.screens
 async function close(){await page.keyboard.press('Escape');await page.waitForFunction(()=>!document.querySelector('dialog[role="dialog"]'));assert(await page.$eval('[data-camp-circles-dialog]',e=>e.open));}
 try{
 for(const width of [1440,768,390,320]){
- await page.setViewport({width,height:width<701?900:1000});await page.goto(base+'/camp-circle',{waitUntil:'networkidle2',timeout:90000});await click('Open Camp Circles');await page.waitForSelector(main);
+ await page.setViewport({width,height:width<701?900:1000});await page.goto(base+'/camp-circle',{waitUntil:'networkidle2',timeout:90000});await click('Open Camp Circles');await page.waitForSelector(main);await page.waitForFunction(()=>{const image=document.querySelector('[data-camp-circle-introduction] figure img');return image&&image.complete&&image.naturalWidth>0;});
  assert.equal(await page.$eval(main+' h1',e=>e.textContent),'Camp Circles');const text=await page.$eval(main,e=>e.innerText);for(const t of ['Do life together.','Designed for the main DYDD Journey.','Discover your design.','Walk it out together.','Couple','Small Group','Class','Cohort','$5 once','$20 / month','Approval required','$10/month'])assert(text.includes(t),t);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert(await page.$eval(main,e=>e.scrollWidth<=e.clientWidth+1));report.checks.push(width+' exact header, concise overview, all formats/prices visible, no page overflow');
  if(width===1440||width===390)await screen(width+'-introduction');

@@ -2,6 +2,7 @@ import {sandboxTransportBlocked} from '@/lib/email/sandbox-policy';
 import { createHash, randomUUID } from 'node:crypto';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 export type SendEmailInput = {
+  timeoutMs?: number;
   attachments?: Array<{content: string; filename: string}>;
   from?: string; idempotencyKey?: string; html: string; subject: string; text: string; to: string;
   headers?: Record<string,string>;
@@ -58,7 +59,7 @@ export async function sendResendEmail(input: SendEmailInput): Promise<SendEmailR
     return fail('Provider idempotency window exceeded; manual reconciliation required.');
   }
   try {
-    const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+    const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify(body),signal:AbortSignal.timeout(input.timeoutMs ?? 20000)});
     const payload=await response.json().catch(()=>({}));
     if(!response.ok || !payload.id) {
       // Keep intent pending: provider 429/5xx and transport ambiguity reuse exactly the same key.

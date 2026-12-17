@@ -24,10 +24,13 @@ export async function routeSandboxAuthEmail(request: Request) {
   for (const name of ['webhook-id', 'webhook-timestamp', 'webhook-signature']) headers.set(name, request.headers.get(name) || '');
   if (isSandbox2) return handleSandboxAuthEmail(new Request(sandbox2 + '/api/sandbox/auth-email', {method:'POST',headers,body:raw}));
   try {
-    const result = await fetch(original, {method:'POST', headers, body:raw, redirect:'error', signal:AbortSignal.timeout(8000)});
-    return new Response(await result.text(), {status:result.status,headers:{'Content-Type':'application/json'}});
+    const result = await fetch(original, {method:'POST', headers, body:raw, redirect:'error', signal:AbortSignal.timeout(3500)});
+    const responseHeaders = new Headers({'Content-Type':'application/json'});
+    const retryAfter = result.headers.get('retry-after');
+    if (retryAfter || [429,503].includes(result.status)) responseHeaders.set('Retry-After', retryAfter || '1');
+    return new Response(await result.text(), {status:result.status,headers:responseHeaders});
   } catch {
     // No fallback send: ambiguity must retain original provider idempotency on retry.
-    return Response.json({error:{http_code:503,message:'Sandbox authentication mail temporarily unavailable.'}}, {status:503});
+    return Response.json({error:{http_code:503,message:'Sandbox authentication mail temporarily unavailable.'}}, {status:503,headers:{'Retry-After':'1'}});
   }
 }

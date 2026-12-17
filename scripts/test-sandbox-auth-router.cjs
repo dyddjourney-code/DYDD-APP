@@ -7,5 +7,8 @@ function request(redirect){const raw=JSON.stringify({user:{email:'dyddjourney@gm
 (async()=>{
 assert.equal((await handle(new Request('https://test.invalid',{method:'POST',body:'{}'}))).status,401);assert.equal(calls.length,0);
 for(const [redirect,lane] of [['https://dydd-online-school-sandbox-2.vercel.app/auth/callback','s2'],['https://dydd-online-school-sandbox.vercel.app/auth/callback','s1'],['https://dydd-online-school-sandbox-2.vercel.app.evil.test','s1'],[undefined,'s1']]){const r=request(redirect),raw=await r.clone().text(),headers=r.headers;assert.equal((await handle(r)).status,200);const c=calls.at(-1);assert.equal(c.lane,lane);assert.equal(c.body,raw);assert.equal(c.headers.get('webhook-signature'),headers.get('webhook-signature'));}
+global.fetch=async()=>new Response('{}',{status:503,headers:{'Retry-After':'2'}});
+const retry=await handle(request('https://dydd-online-school-sandbox.vercel.app'));assert.equal(retry.status,503);assert.equal(retry.headers.get('retry-after'),'2');
+global.fetch=async()=>{throw Error('network');};const failed=await handle(request('https://dydd-online-school-sandbox.vercel.app'));assert.equal(failed.status,503);assert.equal(failed.headers.get('retry-after'),'1');
 process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT='production';assert.equal((await handle(request('https://dydd-online-school-sandbox-2.vercel.app'))).status,503);
 console.log(JSON.stringify({status:'PASS',checks:['unsigned denied before routing','exact S2 signed origin only','S1/unknown/default preserved','raw bytes/signatures identical','production disabled'],sends:0}));})().catch(e=>{console.error(e);process.exitCode=1});

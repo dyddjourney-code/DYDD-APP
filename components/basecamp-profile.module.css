@@ -143,3 +143,16 @@
  :global(.hq-app-shell):has(.panel) :global(#your-profile) [class*=introduction] { grid-template-columns:minmax(0,1fr)!important; gap:16px!important; }
  :global(.hq-app-shell):has(.panel) :global(#your-profile) [class*=avatar] { align-self:start; justify-self:start; }
 }
+/* Existing Passport components have independent forest overrides; include every
+   expanded reading surface and its native badge dialog in the selected kit. */
+:global(.hq-app-shell):has(.panel) {
+ --ink:var(--profile-text); --muted:var(--profile-quiet); --paper:var(--profile-surface); --panel:var(--profile-panel); --line:var(--profile-line); --green:var(--profile-accent); --green-dark:var(--profile-text); --green-soft:var(--profile-panel); --forest-gold:var(--profile-accent);
+}
+:global(.hq-app-shell):has(.panel) :global(#passport) :is(aside,article,button,dialog),
+:global(.hq-app-shell):has(.panel) :global(.passport-detail-sheet),
+:global(.hq-app-shell):has(.panel) :global(.passport-sheet-header),
+:global(.hq-app-shell):has(.panel) :global(.passport-sheet-body) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border-color:var(--profile-line)!important; }
+:global(.hq-app-shell):has(.panel) :global(#passport) :is(p,small,strong,span,h2,h3,h4),
+:global(.hq-app-shell):has(.panel) :global(.passport-detail-sheet) :is(p,small,strong,span,h2,h3,h4) { color:var(--profile-text)!important; }
+:global(.hq-app-shell):has(.panel) :global(.button) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border:1px solid var(--profile-line)!important; }
+:global(.hq-app-shell):has(.panel) :global(.button.primary) { background:var(--profile-accent)!important; color:var(--profile-surface)!important; border-color:var(--profile-accent)!important; }

@@ -39,3 +39,5 @@
 @media(max-width:700px){.content>main[data-camp-circle-introduction]{padding:0 18px 24px!important}}
 
 .content [data-camp-circle-introduction] :global(.contextual-purchases){background:#eee8d9!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.purchase-offer){background:#fff7e5!important;border-color:#a3aa93!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.button){background:#294c3e!important;color:#fff7e5!important;border-color:#294c3e!important}.content [data-camp-circle-introduction] :global(.button.secondary){background:#fff7e5!important;color:#294c3e!important}
+/* Root-only chrome uses the same exact Field Notes card/paper pair. */
+.clearing:has([data-camp-circle-introduction]) .header{background:#294c3e;color:#fff7e5;border-color:#a3aa93}.clearing:has([data-camp-circle-introduction]) .header button{background:#fff7e5;color:#294c3e;border-color:#a3aa93}.clearing:has([data-camp-circle-introduction]) .dialog{background:#eee8d9;border-color:#a3aa93}

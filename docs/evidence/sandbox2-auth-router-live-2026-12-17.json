@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-17T17:46:50.196Z",
+  "base": "https://dydd-online-school-sandbox-2.vercel.app",
+  "checks": [
+    "Hosted signed S2 and forwarded original S1 reject outsider without sends; unsigned rejects401",
+    "Actual hosted Forgot password => signed shared GoTrue router => isolated S2 ledger/provider",
+    "GET preview non-consuming; POST verifies token, establishes owner cookie session and reset form; no password save",
+    "Actual direct GoTrue outsider signup rejects, no account retained or message intent",
+    "Fresh replacement owner recovery email left unconsumed; newest email is usable; shared sandbox password unchanged"
+  ],
+  "realRecipientCount": 1,
+  "ownerPasswordChanged": false,
+  "historicalSends": false,
+  "firstProviderId": "01a2851d-3119-7da1-a40e-d54652c00162",
+  "replacementRecoveryProviderId": "01a2851e-3a4a-79bb-ac0d-fec35e1e0b6f",
+  "latestRecoveryEmailIsUsable": true,
+  "latestRecoveryReplacesPriorSharedOwnerAccessLinks": true,
+  "genuineProviderAndLedgerDelivered": true,
+  "freshOwnerSignupNotExercised": true,
+  "inboxPlacementObserved": false,
+  "status": "PASS",
+  "replacementRecoveryTotalWithThrottleMs": 60762,
+  "replacementRecoveryThrottleWaitMs": 60000,
+  "totalOwnerAuthProviderMessagesThisTask": 3
+}

@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-17T17:44:34.696Z",
+  "status": "activated",
+  "ref": "atemrshtshxoqnuevvqu",
+  "hookUri": "https://dydd-online-school-sandbox-2.vercel.app/api/sandbox/shared-auth-email",
+  "changedKeys": [
+    "hook_send_email_uri"
+  ],
+  "siteURLUnchanged": true,
+  "secretUnchanged": true,
+  "redirectAllowlistUnchanged": true,
+  "productionAuthUnchanged": true,
+  "noEmailRequests": true
+}

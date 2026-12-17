@@ -1,6 +1,6 @@
 # Sandbox2 Resend lifecycle — 2026-12-16
 
-> Historical build receipt. The webhook-capacity blocker and no-real-delivery limitations below were resolved for owner-only application mail on December17; see [the activation receipt](sandbox2-email-activation-2026-12-17.md). Shared authentication remains separate.
+> Historical build receipt. The webhook-capacity blocker and no-real-delivery limitations below were resolved for owner-only application mail on December17; see [the activation receipt](sandbox2-email-activation-2026-12-17.md). Shared authentication was subsequently routed safely to Sandbox2 on December17; see [the auth routing release](sandbox2-auth-routing-2026-12-17.md).
 
 ## Scope and target
 

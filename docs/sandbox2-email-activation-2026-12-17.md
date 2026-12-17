@@ -1,5 +1,7 @@
 # Sandbox2 Resend activation — December 17, 2026
 
+> Application-mail activation receipt. The authentication boundary described below was subsequently resolved with a reviewed URI-only shared Auth router; see [the authentication routing release](sandbox2-auth-routing-2026-12-17.md). The owner-only recipient policy remains unchanged.
+
 ## Deployed
 
 Canonical app: https://dydd-online-school-sandbox-2.vercel.app

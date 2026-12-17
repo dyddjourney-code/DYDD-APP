@@ -20,6 +20,7 @@ function request(data=payload,{timestamp=Math.floor(Date.now()/1000),bad=false,u
  assert.equal((await handle(request())).status,200);assert(sent[0].text.includes('token_type=recovery'));assert(sent[0].text.includes('next=%2Freset-password'));
  assert.equal((await handle(request())).status,200);assert.equal(sent[0].idempotencyKey,sent[1].idempotencyKey);
  assert.equal((await handle(request({...payload,email_data:{...payload.email_data,email_action_type:'signup'}}))).status,200);assert(sent[2].text.includes('token_type=signup'));
- process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT='production';assert.equal((await handle(request())).status,503);assert.equal(sent.length,3);
+ assert.equal((await handle(request({...payload,email_data:{...payload.email_data,site_url:'https://dydd-online-school-sandbox.vercel.app'}}))).status,200);
+ process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT='production';assert.equal((await handle(request())).status,503);assert.equal(sent.length,4);
  console.log(JSON.stringify({status:'PASS',checks:['unsigned/tampered/stale denied','outsider/plus/suffix denied','email-change all-or-nothing denied','external redirect denied','recovery/signup token types correct','retry stable business key','production disabled'],realSends:0}));
 })().catch(e=>{console.error(e);process.exitCode=1});

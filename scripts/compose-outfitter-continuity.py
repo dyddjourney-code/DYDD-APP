@@ -2,7 +2,7 @@
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 from pathlib import Path
 import json, textwrap
-root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-cubby-refinements-20261215');out.mkdir(parents=True,exist_ok=True)
+root=Path('public/scenes/outfitter'); out=Path('outputs/outfitter-bible-plans-20261217');out.mkdir(parents=True,exist_ok=True)
 master=Image.open(root/'shelves-four-collections.webp').convert('RGB')
 d=ImageDraw.Draw(master)
 font='/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf'
@@ -13,11 +13,11 @@ card=None
 # Existing authored objects become part of this single master rather than close-only overlays.
 for x,year in [(515,'2023'),(551,'2025')]:
  t=Image.new('RGBA',(55,16)); ImageDraw.Draw(t).text((0,0),year,font=f(11),fill='#e8d9ba');t=t.rotate(-90,expand=True);master.paste(t,(x,188),t)
-# Center the white reflection-book lettering on its actual front cover.
+# High-contrast authored Bible Plan lettering on the original cream booklet.
 cover_text=Image.new('RGBA',(70,120))
 cd=ImageDraw.Draw(cover_text)
-for text,y,size in [('DYDD',46,10),('Reflection',63,8),('Journal',75,8)]:
- cd.text((35,y),text,font=f(size),fill='#58452e',anchor='mm')
+for text,y,size in [('DYDD',42,14),('Bible',63,14),('Plan',84,14)]:
+ cd.text((35,y),text,font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',size),fill='#302719',anchor='mm')
 # Match the slight clockwise inclination of the illustrated cover.
 cover_text=cover_text.rotate(-3,Image.Resampling.BICUBIC,expand=False)
 master.paste(cover_text,(587,193),cover_text)
@@ -28,7 +28,7 @@ for name,box in [('dydd-book.webp',(766,172,835,314)),('dydd-workbook.webp',(833
 care_centers=[(185,491),(187,510),(189,529),(191,548)]
 for word,(cx,cy) in zip(['Connect','Act','Reflect','Explore'],care_centers):
  label=Image.new('RGBA',(76,20));ld=ImageDraw.Draw(label)
- ld.text((38,10),word,font=f(8),fill='#493c29',anchor='mm')
+ ld.text((38,10),word,font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',12),fill='#302719',anchor='mm')
  label=label.rotate(4,Image.Resampling.BICUBIC,expand=False)
  master.paste(label,(cx-38,cy-10),label)
 master.save(root/'shelves-continuity.webp',lossless=True,method=6)
@@ -45,7 +45,9 @@ for k in range(8):
 coeff=[a[k][-1] for k in range(8)]
 room=Image.open(root/'room-stocked.webp').convert('RGB')
 warp=master.transform(room.size,Image.Transform.PERSPECTIVE,coeff,Image.Resampling.BICUBIC)
-mask=Image.new('L',room.size);md=ImageDraw.Draw(mask);md.polygon(dst,fill=255);mask=mask.filter(ImageFilter.GaussianBlur(.7))
+mask=Image.new('L',room.size);md=ImageDraw.Draw(mask);md.polygon([(147,119),(1020,203),(1020,440),(147,475)],fill=255);mask=mask.filter(ImageFilter.GaussianBlur(.7))
+# Retain the original continuous cornice through its measured lower edge.
+# Cabinet interiors start immediately beneath it: no doubled beam or angled overlap.
 # Preserve original wall fixture; the cabinet master contains its own differently framed lamp.
 ImageDraw.Draw(mask).rectangle((118,110,194,280),fill=0)
 ImageDraw.Draw(mask).polygon([(825,0),(881,0),(884,24),(904,42),(909,120),(898,146),(878,161),(830,161),(806,149),(800,123),(800,42),(822,24)],fill=0)
@@ -79,7 +81,7 @@ for k in range(8):
   if r!=k:
    q=a[r][k];a[r]=[v-q*w for v,w in zip(a[r],a[k])]
 pc=[a[k][-1] for k in range(8)];pw=master.transform(phone.size,Image.Transform.PERSPECTIVE,pc,Image.Resampling.BICUBIC)
-pm=Image.new('L',phone.size);ImageDraw.Draw(pm).polygon(pdst,fill=255);pm=pm.filter(ImageFilter.GaussianBlur(.7))
+pm=Image.new('L',phone.size);ImageDraw.Draw(pm).polygon([(86,488),(637,538),(637,731),(86,746)],fill=255);pm=pm.filter(ImageFilter.GaussianBlur(.7))
 # Preserve the portrait room's original wall and hanging fixtures in front of the cornice.
 ImageDraw.Draw(pm).rectangle((48,465,118,625),fill=0)
 ImageDraw.Draw(pm).polygon([(517,360),(540,360),(542,382),(560,398),(567,471),(560,501),(542,515),(511,515),(489,504),(483,475),(483,401),(504,381)],fill=0)
@@ -88,7 +90,7 @@ ImageDraw.Draw(pm).polygon([(197,719),(225,719),(227,747),(237,774),(238,801),(2
 phone=Image.composite(pw,phone,pm);phone.save(root/'room-continuity-phone.webp',lossless=True,method=6);phone.resize((800,1200)).save(out/'phone-review.jpg',quality=94)
 original_phone=Image.open(root/'room-immersive-phone.webp').convert('RGB')
 pdiff=ImageChops.difference(phone,original_phone);poutside=Image.new('RGB',phone.size);poutside.paste(pdiff,mask=pm.point(lambda n:255 if n==0 else 0));assert poutside.getbbox() is None
-proof=json.loads((out/'composition-proof.json').read_text());proof.update({'portraitSize':phone.size,'portraitCabinet':pdst,'portraitPerspectiveCoefficients':pc,'portraitOutsideCabinetChangedPixels':0,'sameMasterForAllViews':True,'cubbies':12,'arrivalPlaquesBakedIntoArtwork':False,'foregroundVerseCardRemoved':True,'careStickerCenters':care_centers,'reflectionCoverTextCentered':True})
+proof=json.loads((out/'composition-proof.json').read_text());proof.update({'portraitSize':phone.size,'portraitCabinet':pdst,'portraitPerspectiveCoefficients':pc,'portraitOutsideCabinetChangedPixels':0,'sameMasterForAllViews':True,'cubbies':12,'arrivalPlaquesBakedIntoArtwork':False,'foregroundVerseCardRemoved':True,'careStickerCenters':care_centers,'biblePlanCoverText':'DYDD Bible Plan','careTypeSize':12,'originalCornicePreserved':True})
 (out/'composition-proof.json').write_text(json.dumps(proof,indent=2))
 
 # Close inspection is an exact camera crop of the wide room. The earlier independent

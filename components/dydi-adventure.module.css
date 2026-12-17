@@ -255,6 +255,7 @@
 
 /* Original chapel, unaltered glass: no motion, play buttons or lighting overlays.
    Full source on desktop; native registered horizontal exploration on phones. */
+.adventure[data-stop=chapel]{min-height:0}
 .chapelFrame{height:calc(100dvh - 68px);min-height:0;overflow:hidden;background:#171b16}
 .chapelPlane{position:absolute;inset:0;display:flex;align-items:center}
 .chapelPlane .art{height:auto;max-height:100%;object-fit:contain}

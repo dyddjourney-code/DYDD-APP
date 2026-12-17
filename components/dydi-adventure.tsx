@@ -18,6 +18,7 @@ import { HubNature } from "./hub-nature";
 import { FieldNotesScene } from "./field-notes-scene";
 import { RangerWelcome } from "./ranger-welcome";
 import { ChapelMarker } from "./chapel-marker";
+import { ChapelScene } from "./chapel-scene";
 import { BaseCampNature } from "./base-camp-nature";
 
 export type SceneStop = "chapel" | "camp" | "station" | "desk" | "relief" | "classroom" | "fieldkit" | "fieldnotes" | "fireside" | "waypoints";
@@ -164,11 +165,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
   }
   function closeBook(){if(bookHistory.current){bookHistory.current=false;history.back();}else {const url=new URL(location.href);url.searchParams.delete("book");history.replaceState(null,"",url.pathname+url.search+url.hash);}restoreBookFocus.current=true;cancel();setBook(false);setCamera("rest");}
   return <section ref={atmosphere} className={`${styles.adventure} ${reduced?styles.quiet:""}`} data-stop={stop} data-ready={ready} data-destination={destination??""} data-motion={reduced?"reduced":"full"} data-camera={camera} aria-labelledby="adventure-title">
-    {sceneAccess&&stop==="chapel"?<div className={`${styles.sceneFrame} ${styles.chapelFrame}`} data-scene-frame data-chapel>
-      <div className={styles.chapelPlane} data-scene-plane><img src="/brand/chapel/chapel-scene.png" alt="A quiet timber chapel with its original stained-glass side windows, wooden cross, mountain view, individual armchairs and short benches" width={1672} height={941} className={styles.art} fetchPriority="high" draggable={false}/></div>
-      <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.chapelTitle}>Chapel</h1>
-      <button type="button" className={styles.chapelReturn} onClick={()=>travel(chapelReturn.current)}>← Back to {titles[chapelReturn.current]}</button>
-    </div>:sceneAccess&&stop==="fieldnotes"?<FieldNotesScene onReturn={()=>travel("classroom")}/>:sceneAccess&&stop==="relief"?<div className={styles.mapScene} data-map-scene>
+    {sceneAccess&&stop==="chapel"?<ChapelScene headingRef={heading} returnTitle={titles[chapelReturn.current]} onReturn={()=>travel(chapelReturn.current)}/>:sceneAccess&&stop==="fieldnotes"?<FieldNotesScene onReturn={()=>travel("classroom")}/>:sceneAccess&&stop==="relief"?<div className={styles.mapScene} data-map-scene>
       <h1 ref={heading} tabIndex={-1} id="adventure-title" className={styles.mapTitle}>Discovery Map</h1>
       <ArrivalReliefMap reducedMotion={reduced} onOrient={place=>travel(place==="desk"?"station":"camp")} onPassport={onPassport} onWaypoints={()=>travel("waypoints")}/>
       {sceneAccess&&<div className={styles.destinationDock}>{dock}</div>}

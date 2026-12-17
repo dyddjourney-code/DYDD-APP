@@ -195,7 +195,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
             <button className={styles.deskObject} onClick={()=>travel("desk")}><span aria-hidden="true">← </span>Ranger Desk</button>
             <button className={styles.hallObject} onClick={()=>travel("classroom")}>Discovery Center <span aria-hidden="true">→</span></button>
           </nav>}
-          {sceneAccess&&!walking&&["station","classroom","desk"].includes(stop)&&<ReviewAwareLink className={styles.outfitterObject} data-outfitter-entry={stop} href="/outfitter">Outfitter</ReviewAwareLink>}
+          {sceneAccess&&!walking&&stop==="station"&&<ReviewAwareLink className={styles.outfitterObject} data-outfitter-entry={stop} href="/outfitter">Outfitter</ReviewAwareLink>}
           {sceneAccess&&!walking&&stop==="waypoints"&&<button className={styles.waypointsOpen} aria-haspopup="dialog" onClick={openBook}>Open Waypoints</button>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.bookObject} data-explore-courses disabled={camera==="book"} aria-haspopup="dialog" onClick={openBook}>Explore trails</button>}
           {sceneAccess&&!walking&&stop==="classroom"&&<button className={styles.fieldNotesObject} data-field-notes-table onClick={()=>travel("fieldnotes")}>Field Notes <span aria-hidden="true">↗</span></button>}

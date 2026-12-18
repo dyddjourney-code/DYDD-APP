@@ -10,3 +10,7 @@
 /* The full translucent plate extends beyond the opaque original plaque artwork. */
 .plaque::before{content:"";position:absolute;inset:-9px -12px;background:#20372abf;border:1px solid #f6e1b760;border-radius:4px;box-shadow:0 5px 20px #10201844;z-index:-1}
 .plaque{isolation:isolate;background:transparent;border:0;box-shadow:none}
+/* The recovered RGB crop includes opaque lamp/table pixels. Mask only those
+   surrounding pixels, retaining the complete original wood/bronze silhouette,
+   so the backing reads as a filled plate rather than an outline around a photo. */
+.plaque img{clip-path:polygon(19.6% .4%,85.4% .4%,87.8% 2.5%,82.1% 79.5%,86.5% 80.5%,87.3% 90%,78.2% 92.2%,5.6% 88.6%,5.6% 80.8%,9.5% 79.9%)}

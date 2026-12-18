@@ -3,10 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buildPassportBadges, type PassportBadge, type PassportBadgeState } from "@/lib/passport-badges";
 
-// A whole proof sheet is not an individual milestone icon. Keep the genuine
-// milestone records and use the existing DYDD trail emblem for these two covers.
-const badgeArtwork = (badge: PassportBadge) => badge.image === "/brand/badges/dydd-trail-badges-preview.png"
-  ? "/brand/tools/badge-icons/dydd-icon.png" : badge.image;
+import { passportInkArtwork } from "@/lib/passport/ink-artwork";
+
+const badgeArtwork = (badge: PassportBadge) => passportInkArtwork[badge.title] ?? badge.image;
 
 const badgeStatusLabel: Record<PassportBadgeState, string> = {
   ahead: "Ahead",
@@ -120,7 +119,12 @@ export function DydPassportBook({
     ...shortTrails.map(trail => ({ title: trail.title, note: "Short trails · the same milestone is earned wherever it appears", badges: badgesFor(trail.titles) })),
     { title: "DesignPD", note: "Dig deeper · included in your subscription. Complete DesignID first; no separate assessment.", badges: deeperBadges },
   ];
-  const leaves = chapters.flatMap(chapter => Array.from({ length: Math.ceil(chapter.badges.length / 4) }, (_, i) => ({ ...chapter, badges: chapter.badges.slice(i * 4, i * 4 + 4) })));
+  const badgeLeaves = chapters.flatMap(chapter => Array.from({ length: Math.ceil(chapter.badges.length / 4) }, (_, i) => ({ ...chapter, badges: chapter.badges.slice(i * 4, i * 4 + 4) })));
+  const leaves = [
+    { title: "Your journey, recorded", note: "A field guide to your progress", badges: [] as PassportBadge[], intro: "welcome" },
+    { title: "Inside your passport", note: "Your contents & trail guide", badges: [] as PassportBadge[], intro: "contents" },
+    ...badgeLeaves.map(leaf => ({ ...leaf, intro: "" })),
+  ];
   const spreadSize = mobile ? 1 : 2;
   const spreadCount = Math.ceil(leaves.length / spreadSize);
   const activePage = Math.min(page, spreadCount);
@@ -135,9 +139,18 @@ export function DydPassportBook({
         <p className="passport-record-notice">A record of your journey—not a way to access courses or assessments.</p>
         {activePage === 0 ? <div className="ranger-passport-cover-spread">
           <div className="ranger-passport-cover"><span className="passport-cover-series">Discover Your Divine Design</span><div className="passport-cover-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="53" stroke="currentColor"/><circle cx="60" cy="60" r="46" stroke="currentColor" strokeDasharray="2 5"/><path d="M25 80L49 41l16 25 10-15 23 29H25Zm35-62v14m0 56v14M18 60h14m56 0h14" stroke="currentColor" strokeWidth="2"/></svg></div><p>Ranger field records</p><h3>Passport</h3><span className="passport-cover-rule"/><strong>{_firstName}’s journey</strong><small>Faith · Formation · Purpose</small></div>
-          <article className="ranger-passport-inside"><p className="section-label">Issued for the trail</p><h3>A story worth remembering.</h3><p>Every badge records a real step. Keep your milestones here as you discover your design and put it into practice.</p><div className="ranger-earned-stamp"><strong>{earnedCount}</strong><span>Milestones earned</span></div><p><strong>Next marker</strong><br/>{nextBadge?.title ?? "Choose a trail"}</p><p className="passport-inside-note">Select a badge to read its meaning and how it is earned. Badges ahead are invitations, not locked doors.</p></article>
+
         </div> : <div className="ranger-passport-spread" aria-label={mobile ? "Passport page" : "Passport spread"}>
-          {visibleLeaves.map((leaf, i) => <article className="ranger-passport-page" key={`${activePage}-${i}`}><header><p className="section-label">Field record · {String((activePage - 1) * spreadSize + i + 1).padStart(2, '0')}</p><h3>{leaf.title}</h3><p>{leaf.note}</p></header><div className="passport-badge-grid">{leaf.badges.map(renderBadgeButton)}</div><footer>DYDD · Ranger passport <span>{(activePage - 1) * spreadSize + i + 1}</span></footer></article>)}
+          {visibleLeaves.map((leaf, i) => <article className="ranger-passport-page" key={`${activePage}-${i}`}><header><p className="section-label">Field record · {String((activePage - 1) * spreadSize + i + 1).padStart(2, '0')}</p><h3>{leaf.title}</h3><p>{leaf.note}</p></header>{leaf.intro === "welcome" ? <div className="passport-intro-copy">
+            <p>Every stamp remembers a real step in discovering your divine design. Your passport grows as you complete chapters, save reports, and finish courses.</p>
+            <div className="passport-progress-record"><strong>{earnedCount}</strong><span>milestones earned</span></div>
+            <dl><div><dt>Earned</dt><dd>You have completed the requirements for this milestone.</dd></div><div><dt>Ahead</dt><dd>A step still to come—not a locked door. Select any badge to see its meaning and exactly how it is earned.</dd></div></dl>
+            <p><strong>Next marker</strong><br />{nextBadge?.title ?? "Choose a trail"}</p>
+            <p className="passport-intro-note">This is your record, not a course launcher. Use the Journey and Trailheads to continue learning.</p>
+          </div> : leaf.intro === "contents" ? <div className="passport-intro-copy">
+            <ol className="passport-contents"><li><strong>The main journey</strong><span>Chapter milestones follow the Discover Your Divine Design trail, from orientation through Niche Declared.</span></li><li><strong>Additional reports & courses</strong><span>Spiritual Gifts, Fruitful Life 360, and DesignID short trails record saved results and course completion separately. The same milestone may appear on more than one trail; it is earned only once.</span></li><li><strong>Your DesignID reflection</strong><span>Architect, Artisan, Shepherd, or Steward: only your saved primary reflection is earned. Reflection writing itself is not graded.</span></li><li><strong>DesignPD · Dig deeper</strong><span>A report derived from your saved DesignID result—not a separate assessment. Its course has its own completion badge.</span></li></ol>
+            <p className="passport-intro-note">Turn the page for your stamps. Select any one for its overview, requirements, and connected trail.</p>
+          </div> : <div className="passport-badge-grid">{leaf.badges.map(renderBadgeButton)}</div>}<footer>DYDD · Ranger passport <span>{(activePage - 1) * spreadSize + i + 1}</span></footer></article>)}
         </div>}
         <nav className="ranger-passport-nav" aria-label="Passport pages"><button type="button" className="button secondary" disabled={activePage === 0} onClick={() => setPage(Math.max(0, activePage - 1))}>Previous</button><span role="status" aria-live="polite">{activePage === 0 ? "Cover" : `${mobile ? "Page" : "Spread"} ${activePage} of ${spreadCount}`}</span><button type="button" className="button secondary" disabled={activePage === spreadCount} onClick={() => setPage(activePage + 1)}>{activePage === 0 ? "Open book" : "Next"}</button></nav>
       {selectedBadge ? (

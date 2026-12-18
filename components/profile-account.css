@@ -128,3 +128,21 @@
  .ranger-passport-nav > span { text-align:center; font-size:.72rem; }
 }
 .profile-account-columns .profile-offer-note { font-size:.78rem; color:#5e6654!important; margin:-12px 0 20px; line-height:1.5; }
+
+/* Approved Passport rebuild: the closed book is one centered front cover. */
+.ranger-passport-cover-spread { display:block; width:min(100%,440px); margin:0 auto; }
+.ranger-passport-cover { box-sizing:border-box; }
+.passport-intro-copy { padding:20px 0; font-size:.9rem; line-height:1.65; }
+.passport-intro-copy p { margin:0 0 18px; }
+.passport-intro-copy dl { margin:20px 0; }
+.passport-intro-copy dt { font-weight:750; color:#294c3e; }
+.passport-intro-copy dd { margin:2px 0 14px; }
+.passport-progress-record { display:flex; align-items:baseline; gap:12px; border-block:1px solid #bfb49a; padding:12px 0; color:#294c3e; }
+.passport-progress-record strong { font-size:2rem; }
+.passport-progress-record span { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; }
+.passport-contents { padding-left:20px; margin:0; }
+.passport-contents li { margin-bottom:18px; padding-left:4px; }
+.passport-contents strong,.passport-contents span { display:block; }
+.passport-intro-copy .passport-intro-note { font-size:.8rem; color:#5e6654; margin:20px 0 0; }
+.ranger-passport .passport-badge-button img,.ranger-passport .passport-sheet-body > img { mix-blend-mode:multiply; }
+@media(max-width:400px) { .ranger-passport-nav { gap:6px; } .ranger-passport-nav .button { padding:8px 10px!important; } .ranger-passport-nav > span { font-size:.7rem; text-align:center; } }

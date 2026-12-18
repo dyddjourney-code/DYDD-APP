@@ -37,3 +37,17 @@
 @media(max-width:600px){.rail{grid-template-columns:minmax(0,1fr)}.actions>.button{flex:1 1 auto}.form input,.form select,.form textarea{font-size:16px}.table{min-width:460px}.dialog .table{min-width:0}}
 
 .workspace .rail .card{text-align:left}
+
+/* Only My Circles adopts Passport paper and cloth; admin retains its skin. */
+.workspace[data-circle-palette=passport]{background:#eee8d9;color:#2c3c2f}
+.workspace[data-circle-palette=passport] :is(.card,.panel,.dialog){background:#f1ecdf;border-color:#a3aa93;color:#2c3c2f}
+.workspace[data-circle-palette=passport] .card:hover{background:#e1dbc9}
+.workspace[data-circle-palette=passport] .card[aria-pressed=true]{background:#e1dbc9;border-color:#294c3e;box-shadow:inset 4px 0 #294c3e}
+.workspace[data-circle-palette=passport] :is(.muted,.small){color:#5e6654!important}
+.workspace[data-circle-palette=passport] :is(.tag,.notice,.skeleton,.track){background:#e1dbc9;color:#2c3c2f;border-color:#745524}
+.workspace[data-circle-palette=passport] .button{background:#294c3e;border-color:#294c3e;color:#fff7e5}
+.workspace[data-circle-palette=passport] .secondary{background:#eee8d9;color:#294c3e}
+.workspace[data-circle-palette=passport] .link{color:#294c3e}
+.workspace[data-circle-palette=passport] :is(.list li,.table th,.table td){border-color:#a3aa93}
+.workspace[data-circle-palette=passport] :focus-visible{outline-color:#745524}
+.workspace[data-circle-palette=passport] .overlay{background:#142b26a6}

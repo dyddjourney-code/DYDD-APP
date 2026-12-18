@@ -17,3 +17,11 @@
 .landscapePlane{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1.77683316;transform:translate(-50%,-50%)}@media(max-width:700px){.landscapePlane{width:108%}}
 /* Light focus ring on the forest chart; paper controls retain the ink ring. */
 .chart button:focus-visible{outline:3px solid #fff7e5;outline-offset:4px}
+
+/* Passport's existing Field Notes paper/cloth palette; imagery stays original. */
+.hero{background:#294c3e;color:#fff7e5;border-color:#a3aa93;padding:24px;border-radius:0 0 6px 6px}
+.hero h1{color:#dec88f}.hero .quietLink{color:#fff7e5}.hero .designed{color:#dfd2ac}
+.format{background:#f1ecdf}.includedAside,.samplePage{background:#e1dbc9}
+.page :is(h2,h3,h4){color:#2c3c2f}.chart :is(h2,h3,h4){color:#fff7e5}
+.primary:hover{background:#203f34}.primary:focus-visible{outline-color:#745524}
+@media(max-width:700px){.hero{padding:20px 16px;gap:12px;flex-wrap:wrap}}

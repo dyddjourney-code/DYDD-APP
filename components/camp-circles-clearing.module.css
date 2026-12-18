@@ -41,3 +41,23 @@
 .content [data-camp-circle-introduction] :global(.contextual-purchases){background:#eee8d9!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.purchase-offer){background:#fff7e5!important;border-color:#a3aa93!important;color:#2c3c2f!important}.content [data-camp-circle-introduction] :global(.button){background:#294c3e!important;color:#fff7e5!important;border-color:#294c3e!important}.content [data-camp-circle-introduction] :global(.button.secondary){background:#fff7e5!important;color:#294c3e!important}
 /* Root-only chrome uses the same exact Field Notes card/paper pair. */
 .clearing:has([data-camp-circle-introduction]) .header{background:#294c3e;color:#fff7e5;border-color:#a3aa93}.clearing:has([data-camp-circle-introduction]) .header button{background:#fff7e5;color:#294c3e;border-color:#a3aa93}.clearing:has([data-camp-circle-introduction]) .dialog{background:#eee8d9;border-color:#a3aa93}
+
+/* Passport UI palette is route-scoped; scene, map and Circle artwork untouched. */
+.clearing:has(:is([data-camp-circle-introduction],[data-circle-palette=passport])) .dialog{background:#eee8d9;color:#2c3c2f;border-color:#a3aa93}
+.clearing:has(:is([data-camp-circle-introduction],[data-circle-palette=passport])) .header{background:#294c3e;color:#dec88f;border-color:#a3aa93}
+.clearing:has(:is([data-camp-circle-introduction],[data-circle-palette=passport])) .header button{background:#eee8d9;color:#2c3c2f;border-color:#a3aa93}
+.content:has([data-circle-palette=passport]){--green-soft:#e1dbc9;--ink:#2c3c2f;--muted:#5e6654;--green-dark:#294c3e;--green:#294c3e;--paper:#eee8d9;--panel:#e1dbc9;--surface:#eee8d9;--white:#f1ecdf;--forest-gold:#745524;--line:#a3aa93;background:#eee8d9;color:#2c3c2f}
+.content [data-circle-palette=passport] :is(h1,h2,h3,h4,h5){color:#2c3c2f!important}
+.content [data-circle-palette=passport] :is(p,li,small,label,summary){color:inherit!important}
+.content [data-circle-palette=passport] :is(input,select,textarea){background:#f1ecdf!important;color:#2c3c2f!important;border-color:#a3aa93}
+.content [data-circle-palette=passport] :global(.button){background:#294c3e!important;border-color:#294c3e!important;color:#fff7e5!important}
+.content [data-circle-palette=passport] :global(.button.secondary){background:#eee8d9!important;color:#294c3e!important}
+.content:has([data-circle-palette=passport]) .support{background:#e1dbc9;border-color:#a3aa93}.content:has([data-circle-palette=passport]) .support a{color:#294c3e}
+.content [data-circle-palette=passport] :global(.contextual-purchases){background:#eee8d9!important;color:#2c3c2f!important}
+.content [data-circle-palette=passport] :global(.purchase-offer){background:#f1ecdf!important;border-color:#a3aa93!important;color:#2c3c2f!important}
+.content [data-circle-palette=passport] :global(:is(.circle-setup,.circle-type-options,.circle-type-options label,.circle-saved-item)),.content [data-circle-palette=passport] details{background:#f1ecdf;border-color:#a3aa93;color:#2c3c2f}
+.content [data-circle-palette=passport] :global(:is(.circle-selected-summary,.circle-setup-stages li,.circle-action-row[aria-label="Circle workspace sections"])){background:#e1dbc9;border-color:#a3aa93}
+.content [data-circle-palette=passport] :global(.circle-type-options label.selected),.content [data-circle-palette=passport] :global(.circle-setup-stages li[aria-current=step]){background:#e1dbc9;border-color:#294c3e;box-shadow:inset 3px 0 #294c3e}
+.content [data-circle-palette=passport] :is(button,a,input,select,textarea,summary):focus-visible{outline-color:#745524!important}
+.content [data-circle-palette=passport] :is(input[type=checkbox],input[type=radio]){accent-color:#294c3e}
+.content [data-camp-circle-introduction]>header h1{color:#dec88f!important}

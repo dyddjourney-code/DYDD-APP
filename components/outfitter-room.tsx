@@ -20,11 +20,11 @@ export const outfitterTools = [
  ...upcomingTools.map(tool => ({...tool, href: null})),
  ...Array.from({ length: 2 }, (_, i) => ({ id: `character-${i + 11}`, label: null, href: null })),
 ] as const;
-// Measured cubby centers and rail slopes projected through the shared cabinet camera.
+// Cubby rails mapped from the former crop back to the original complete room.
 // Separate rotate/translate properties preserve anchoring during the global tactile press transform.
 const cubbyCenters = [17.6, 35.333, 49.974, 62.896];
 function plaquePosition(column: number, lower = false): React.CSSProperties {
- return { left: `${cubbyCenters[column]}%`, top: `${(lower ? [76.787,75.527,74.486,73.567] : [48.654,49.409,50.033,50.583])[column]}%`, "--shelf-angle": lower ? "-2.29deg" : "1.372deg" } as React.CSSProperties;
+ return { left: `${(65 + cubbyCenters[column] * 10.88) / 16.72}%`, top: `${(lower ? [76.787,75.527,74.486,73.567] : [48.654,49.409,50.033,50.583])[column] * 612 / 941}%`, "--plaque-width": `${[10.2,8.7,7.8,8.1][column]}%`, "--shelf-angle": lower ? "-2.29deg" : "1.372deg" } as React.CSSProperties;
 }
 
 export function OutfitterRoom() {
@@ -42,7 +42,7 @@ export function OutfitterRoom() {
   return () => observer.disconnect();
  }, []);
  useEffect(()=>{const selectedTool=[biblePlans,...upcomingTools].find(item=>item.id===tool);if(selectedTool){setSelected(selectedTool);dialog.current?.showModal();}},[tool]);
- return <section className={`${styles.room} ${styles.inspect}`} aria-labelledby="outfitter-title" data-tool-capacity={outfitterTools.length} data-shelf-view="close">
+ return <section className={`${styles.room} ${styles.inspect}`} aria-labelledby="outfitter-title" data-tool-capacity={outfitterTools.length} data-shelf-view="room">
   <h1 id="outfitter-title" className={styles.srOnly}>Outfitter</h1>
   <div ref={viewport} className={styles.viewport} aria-label="Twelve timber cubbies. Swipe or use arrow keys to look along the shelves." tabIndex={0}
    onPointerDown={e=>{if(e.pointerType==="mouse"&&!(e.target as HTMLElement).closest("a,button")){drag.current={x:e.clientX,y:e.clientY,left:e.currentTarget.scrollLeft,top:e.currentTarget.scrollTop};e.currentTarget.setPointerCapture(e.pointerId);}}}
@@ -50,7 +50,7 @@ export function OutfitterRoom() {
    onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}
    onKeyDown={e=>{if(e.target!==e.currentTarget)return;const moves:Record<string,[number,number]>={ArrowLeft:[-150,0],ArrowRight:[150,0],ArrowUp:[0,-100],ArrowDown:[0,100]};if(moves[e.key]){e.preventDefault();e.currentTarget.scrollBy({left:moves[e.key][0],top:moves[e.key][1],behavior:"instant"});}}}>
    <div className={styles.plane}>
-    <img className={styles.art} src="/scenes/outfitter/shelves-continuity.webp" alt="The same warm timber room, closer to twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, and four collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>
+    <img className={styles.art} src="/scenes/outfitter/room-continuity.webp" alt="The full warm timber Outfitter room, with its desk, lamp, leather journal, window, trunk and twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, and four collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>
     <div className={styles.shelfDetails}>
      <p className={styles.srOnly}>Dated journals: 2023 and 2025. DYDD Bible Plan booklet. CARE study cards: Connect, Act, Reflect, Explore.</p>
      {upcomingTools.map((tool,i)=><button key={tool.id} type="button" data-upcoming={tool.id} className={`${styles.plaque} ${styles.upcomingPlaque}`} style={plaquePosition(i, true)} aria-haspopup="dialog" onClick={()=>{setSelected(tool);dialog.current?.showModal();}}><span className={styles.engraving}>{tool.label}</span></button>)}

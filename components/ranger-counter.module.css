@@ -41,7 +41,7 @@
 .guide footer{justify-content:flex-end}
 
 /* The guidance board rises from the desktop, without freestanding rear legs. */
-.boardAnchor{left:17%;top:8%;width:67%;height:57%}
+.boardAnchor{left:8%;top:8%;width:55%;height:57%}
 .supportLeft,.supportRight{display:none}
 @media(min-width:1001px) and (min-height:601px){
  .answers :global(.ranger-desk-copy){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px}
@@ -50,3 +50,8 @@
  .answers :global(.ranger-faq-answer) p{font-size:19px!important}
 }
 @media(max-width:700px) and (min-height:600px){.guide{top:43dvh;height:55dvh}}
+/* Tall desktop cameras may extend left of the viewport. Keep the board's
+   right edge registered beside Deedee while trimming only its offscreen width. */
+@media(min-width:1001px) and (min-height:601px){
+ .guide{left:max(16px,var(--board-left));width:min(var(--board-width),calc(var(--board-left) + var(--board-width) - 16px))}
+}

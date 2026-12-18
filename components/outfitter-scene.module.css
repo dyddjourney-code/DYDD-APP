@@ -50,3 +50,9 @@
 /* One immediately usable cabinet view, with native shelf panning only. */
 .inspect .plane{animation:none}
 .inspect .viewport{padding-bottom:16px}
+
+/* A single complete room, with every tool mounted on its original cubby rail. */
+.inspect .plane{width:max(1100px,100vw);height:calc(max(1100px,100vw) * 941 / 1672)}
+.inspect .viewport{padding-bottom:0}
+.plaque{width:var(--plaque-width);min-width:0;box-sizing:border-box;font-size:clamp(12px,.9vw,14px)}
+.upcomingPlaque[data-upcoming="care"],.upcomingPlaque[data-upcoming="testimonies"]{width:var(--plaque-width)}

@@ -6,3 +6,7 @@
 /* A restrained forest-green plate keeps the original welcome artwork readable. */
 .plaque{background:#244b36a8;border:1px solid #d6c18d70;border-radius:5px;box-shadow:inset 0 1px #ffffff14}
 .play{display:block;margin:12px auto 18px}
+
+/* The full translucent plate extends beyond the opaque original plaque artwork. */
+.plaque::before{content:"";position:absolute;inset:-9px -12px;background:#20372abf;border:1px solid #f6e1b760;border-radius:4px;box-shadow:0 5px 20px #10201844;z-index:-1}
+.plaque{isolation:isolate;background:transparent;border:0;box-shadow:none}

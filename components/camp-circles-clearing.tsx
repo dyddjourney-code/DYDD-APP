@@ -1,4 +1,5 @@
 "use client";
+import { SiteMap } from "./site-map";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
@@ -32,6 +33,7 @@ export function CampCirclesClearing({children}:{children:ReactNode}) {
   },[open]);
   function close(){dialog.current?.close();setOpen(false);}
   function dialogKey(e:KeyboardEvent<HTMLDialogElement>){
+    if(!e.currentTarget.contains(e.target as Node))return;
     const nested=dialog.current?.querySelector<HTMLElement>('[role="dialog"]');
     if(e.key==="Escape"&&nested){e.preventDefault();return;}
     if(e.key!=="Tab")return;
@@ -55,9 +57,9 @@ export function CampCirclesClearing({children}:{children:ReactNode}) {
       </div>
     </div></div>
     <button ref={opener} className={s.enter} onClick={()=>{setEntered(true);setOpen(true);}} aria-haspopup="dialog">Open Camp Circles</button>
-    {entered&&<dialog ref={dialog} className={s.dialog} data-camp-circles-dialog aria-labelledby="camp-circles-dialog-title" onKeyDownCapture={dialogKey} onCancel={e=>{e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
+    {entered&&<dialog ref={dialog} className={s.dialog} data-camp-circles-dialog aria-labelledby="camp-circles-dialog-title" onKeyDownCapture={dialogKey} onCancel={e=>{if(e.target!==e.currentTarget)return;e.preventDefault();if(!dialog.current?.querySelector('[role="dialog"]'))close();}}>
       <header className={s.header}><h2 id="camp-circles-dialog-title">Camp Circles</h2><button autoFocus onClick={close} aria-label="Close Camp Circles and return to clearing">Close <span aria-hidden="true">×</span></button></header>
-      <div className={s.content} data-circles-original>{children}{pathname!=="/camp-circle"&&<nav className={s.support} aria-label="Camp Circles support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms of Service</ReviewAwareLink></nav>}</div>
+      <div className={s.content} data-circles-original>{children}{pathname!=="/camp-circle"&&<nav className={s.support} aria-label="Camp Circles support"><ReviewAwareLink href="/contact">Contact</ReviewAwareLink><ReviewAwareLink href="/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="/terms">Terms of Service</ReviewAwareLink><SiteMap/></nav>}</div>
     </dialog>}
   </section>;
 }

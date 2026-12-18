@@ -1,4 +1,5 @@
 "use client";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ReviewAwareLink } from "@/components/review-aware-link";
 import styles from "./outfitter-scene.module.css";
@@ -27,6 +28,8 @@ function plaquePosition(column: number, lower = false): React.CSSProperties {
 }
 
 export function OutfitterRoom() {
+ const params=useSearchParams();
+ const tool=params.get("tool");
  const dialog = useRef<HTMLDialogElement>(null);
  const [selected, setSelected] = useState<(typeof upcomingTools)[number] | typeof biblePlans | null>(null);
  const viewport = useRef<HTMLDivElement>(null);
@@ -42,6 +45,7 @@ export function OutfitterRoom() {
   center(); const observer = new ResizeObserver(center); observer.observe(el);
   return () => observer.disconnect();
  }, [close]);
+ useEffect(()=>{const selectedTool=[biblePlans,...upcomingTools].find(item=>item.id===tool);if(selectedTool){setClose(true);setSelected(selectedTool);dialog.current?.showModal();}},[tool]);
  function stepBack(){setClose(false);setZoom(1);requestAnimationFrame(()=>explore.current?.focus());}
  return <section className={`${styles.room} ${close?styles.inspect:""}`} aria-labelledby="outfitter-title" data-tool-capacity={outfitterTools.length} data-shelf-view={close?"close":"arrival"} onKeyDown={e=>{if(e.key==="Escape"&&close&&!dialog.current?.open){e.preventDefault();stepBack();}}}>
   <h1 id="outfitter-title" className={styles.srOnly}>Outfitter</h1>

@@ -1,3 +1,4 @@
+import { SiteMap } from "./site-map";
 import Link from "next/link";
 
 export function FruitLifeMiniFooter() {
@@ -6,6 +7,7 @@ export function FruitLifeMiniFooter() {
       <Link href="/contact">Contact</Link>
       <Link href="/privacy">Privacy Policy</Link>
       <Link href="/terms">Terms of Service</Link>
+      <SiteMap/>
     </footer>
   );
 }

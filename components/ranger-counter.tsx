@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { RangerDesk } from "./ranger-desk";
 import styles from "./ranger-counter.module.css";
@@ -14,7 +15,9 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [open, setOpen] = useState(false);
+  const params=useSearchParams();
+  const [open, setOpen] = useState(params.get("ask")==="ranger");
+  useEffect(()=>{if(params.get("ask")==="ranger"){setPhase("parked");setOpen(true);}},[params]);
   const [phase, setPhase] = useState("parked");
   useLayoutEffect(() => {
     const target = anchor.current, board = dialog.current;

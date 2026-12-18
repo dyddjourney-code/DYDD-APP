@@ -21,3 +21,6 @@ html[data-appearance] body .hq-app-shell .profile-appearance .appearance-option[
 html[data-appearance] body .hq-app-shell .profile-appearance .appearance-option[data-appearance-option=campfire] .appearance-miniature>span{color:#f5edde!important}
 html[data-appearance] body .hq-app-shell .profile-appearance .appearance-option[data-appearance-option=campfire] .appearance-miniature>span:first-child{color:#333e2e!important;background:#eee1c3!important}
 html[data-appearance] body .hq-app-shell .profile-appearance .appearance-option[data-appearance-option=campfire] .appearance-miniature>span:nth-child(3){color:#d4cfbe!important;background:#353d35!important}
+
+/* Match the native, initially collapsed Profile account disclosure. */
+.profile-appearance.profile-account-section{padding:0}

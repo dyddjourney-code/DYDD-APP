@@ -1,0 +1,6 @@
+.back{position:absolute;left:22px;top:18px;z-index:4;display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;padding:10px;border:1px solid #d9c68c99;border-radius:3px;background:#1b3c2ee6;color:#faedc8!important;box-shadow:0 2px 10px #10211738;cursor:pointer;text-decoration:none;touch-action:manipulation}
+.back:hover{background:#2a503c;border-color:#ead395}
+.back:focus-visible{outline:3px solid #ffe3a2;outline-offset:4px}
+.back svg{display:block;pointer-events:none}
+.fixed{position:fixed;top:calc(var(--camp-navigation-height,68px) + 18px);z-index:12}
+@media(max-width:700px){.back{left:15px}}

@@ -9,5 +9,5 @@ const mounts = {
 } as const;
 type ChapelEntryScene = keyof typeof mounts;
 export function ChapelMarker({scene,onEnter}:{scene:ChapelEntryScene;onEnter:()=>void}) {
- return <>{mounts[scene].map(([x,y,w],i)=><button key={i} type="button" className={styles.marker} data-chapel-marker={scene} data-chapel-mount={i} aria-label={scene==="desk"?`Enter Chapel — ${i===0?"right":"left"} counter post`:"Enter Chapel"} title="Enter Chapel" onClick={onEnter} style={{left:`${x/16.72}%`,top:`${y/9.41}%`,width:`${w/16.72}%`,aspectRatio:"815 / 1406"}}><img src="/brand/chapel/marker-bronze.png" alt="" width={815} height={1406} draggable={false}/></button>)}</>;
+ return <>{mounts[scene].map(([x,y,w],i)=><button key={i} type="button" className={styles.marker} data-chapel-marker={scene} data-chapel-mount={i} aria-label={scene==="desk"?`Enter Chapel — ${i===0?"right":"left"} counter post`:"Enter Chapel"} title="Enter Chapel" onClick={onEnter} style={{left:`${x/16.72}%`,top:`${y/9.41}%`,width:`${w/16.72}%`}}><img src="/brand/chapel/marker-bronze.png" alt="" width={815} height={1406} draggable={false}/><span className={styles.label}>Chapel</span></button>)}</>;
 }

@@ -39,3 +39,14 @@
 
 .answers :global(.ranger-faq-answer)::before,.answers :global(.ranger-faq-answer)::after{content:none!important;display:none!important}
 .guide footer{justify-content:flex-end}
+
+/* The guidance board rises from the desktop, without freestanding rear legs. */
+.boardAnchor{left:17%;top:8%;width:67%;height:57%}
+.supportLeft,.supportRight{display:none}
+@media(min-width:1001px) and (min-height:601px){
+ .answers :global(.ranger-desk-copy){grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:18px}
+ .answers :global(.ranger-faq-questions){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:8px}
+ .answers :global(.ranger-faq-questions) button{min-height:48px;font-size:17px!important}
+ .answers :global(.ranger-faq-answer) p{font-size:19px!important}
+}
+@media(max-width:700px) and (min-height:600px){.guide{top:43dvh;height:55dvh}}

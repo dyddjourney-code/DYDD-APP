@@ -1,5 +1,6 @@
 "use client";
 import { SiteMap } from "./site-map";
+import { SceneBack } from "./scene-back";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ReviewAwareLink } from "./review-aware-link";
@@ -32,6 +33,7 @@ export function LiveClearing({ children }: { children: ReactNode }) {
   }, [open]);
   function close() { dialog.current?.close(); setOpen(false); }
   return <section className={s.clearing} data-live-clearing aria-label="Live Fireside jungle clearing">
+    <SceneBack label="Fireside" href="/base-camp?scene=fireside"/>
     <div ref={scene} className={s.scene} data-live-pan role="region" aria-label="Live Fireside landscape — scroll or swipe left and right to explore" tabIndex={0}>
       <div className={s.plane} data-clearing-plane aria-hidden="true">
         <picture><img className={s.art} src="/brand/live-clearing/clearing.webp" alt="" fetchPriority="high" draggable={false}/></picture>

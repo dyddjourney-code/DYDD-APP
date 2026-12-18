@@ -60,7 +60,6 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
   return <>
     <div ref={anchor} className={styles.boardAnchor} aria-hidden="true"/>
     <div className={styles.counterActions} data-ranger-counter>
-      <button type="button" className={styles.map} onClick={onMap}>Unfold the Discovery Map <span aria-hidden="true">↗</span></button>
       <button ref={opener} type="button" className={styles.help} aria-haspopup="dialog" aria-expanded={open} onClick={() => { setPhase("parked"); setOpen(true); }}>Ask the Ranger</button>
     </div>
     <dialog ref={dialog} className={styles.guide} data-ranger-guide data-phase={phase} aria-label="Ask the Ranger" onKeyDown={e => {
@@ -75,7 +74,6 @@ export function RangerCounter({ onMap }: { onMap: () => void }) {
       if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();
     }}>
       <img className={styles.frame} src="/brand/adventure/ranger/board-frame.webp" alt="" aria-hidden="true" draggable={false}/>
-      <span className={styles.supportLeft} aria-hidden="true"/><span className={styles.supportRight} aria-hidden="true"/>
       <div className={styles.slate}>
         <div className={styles.answers}>{open && <RangerDesk unhosted/>}</div>
         <footer><button type="button" onClick={close}>Back to the desk <span aria-hidden="true">→</span></button></footer>

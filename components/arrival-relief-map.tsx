@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { ReviewAwareLink } from "@/components/review-aware-link";
 import { mapTerrain, positions, trails, routeNotes } from "./arrival-map-geography";
 import { mapPoints } from "./arrival-map-places";
 import styles from "./arrival-relief-map.module.css";
@@ -195,7 +194,7 @@ export function ArrivalReliefMap({ reducedMotion, onOrient, onPassport, onWaypoi
 
     </div>
     <dialog ref={popup} id="arrival-map-selection" className={styles.popup} aria-labelledby="map-destination-title" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePopup();}}}>
-      {active && <><button autoFocus type="button" className={styles.close} aria-label="Close destination details" onClick={closePopup}>×</button><p className={styles.place}>{active.type === "trail" ? "Explore the trail" : "A place in the park"} · {active.label}</p><h2 id="map-destination-title">{active.title}</h2>{routeNotes[active.id] && <p className={styles.routeNote}>{routeNotes[active.id]}</p>}<p>{active.body}</p><ul>{active.bullets.map(b => <li key={b}>{b}</li>)}</ul>{active.id === "expedition" ? <p className={styles.routeNote}>Provisional expedition preview · route in development</p> : "href" in active && (active.id === "ranger-station" || active.id === "base-camp" || active.id === "start-here") ? <button type="button" className={styles.link} onClick={() => { closePopup(); setExpanded(false); if(document.fullscreenElement)void document.exitFullscreen(); onOrient(active.id === "ranger-station" ? "desk" : "camp"); }}>{active.cta}<span aria-hidden="true">↗</span></button> : active.id === "waypoints" && "href" in active && onWaypoints ? <button type="button" className={styles.link} onClick={()=>{closePopup();setExpanded(false);if(document.fullscreenElement)void document.exitFullscreen();onWaypoints();}}>{active.cta}<span aria-hidden="true">↗</span></button> : "href" in active ? <ReviewAwareLink href={active.href} className={styles.link}>{active.cta}<span aria-hidden="true">↗</span></ReviewAwareLink> : null}</>}
+      {active && <><button autoFocus type="button" className={styles.close} aria-label="Close destination details" onClick={closePopup}>×</button><p className={styles.place}>{active.type === "trail" ? "Explore the trail" : "A place in the park"} · {active.label}</p><h2 id="map-destination-title">{active.title}</h2>{routeNotes[active.id] && <p className={styles.routeNote}>{routeNotes[active.id]}</p>}<p>{active.body}</p><ul>{active.bullets.map(b => <li key={b}>{b}</li>)}</ul></>}
     </dialog>
   </section>;
 }

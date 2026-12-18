@@ -1,5 +1,6 @@
 "use client";
 import { SiteMap } from "./site-map";
+import { SceneBack } from "./scene-back";
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type KeyboardEvent } from "react";
 import { usePathname } from "next/navigation";
@@ -46,6 +47,7 @@ export function CampCirclesClearing({children}:{children:ReactNode}) {
     else if(!e.shiftKey&&(active===last||!scope?.contains(active))){e.preventDefault();first?.focus();}
   }
   return <section className={s.clearing} data-camp-circles-clearing aria-label="Camp Circles river plateau">
+    <SceneBack label="Fireside" href="/base-camp?scene=fireside"/>
     <div ref={scene} className={s.scene} data-circles-pan role="region" aria-label="Camp Circles landscape — scroll or swipe left and right to explore" tabIndex={0}><div className={s.plane} data-circles-plane aria-hidden="true">
       <picture><img className={s.art} src="/brand/camp-circles/plateau.webp" alt="" fetchPriority="high" draggable={false}/></picture>
       <div className={s.atmosphere} data-circles-motion>

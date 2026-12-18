@@ -46,3 +46,7 @@
 /* Every holder is centered on its own cubby and follows that row's timber perspective. */
 .plaque{rotate:var(--shelf-angle,0deg)}
 .upcomingPlaque[data-upcoming="care"]{box-sizing:border-box;width:9.8%;min-width:0}
+
+/* One immediately usable cabinet view, with native shelf panning only. */
+.inspect .plane{animation:none}
+.inspect .viewport{padding-bottom:16px}

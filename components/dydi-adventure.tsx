@@ -1,5 +1,6 @@
 "use client";
 import { SiteMap } from "./site-map";
+import { SceneBack } from "./scene-back";
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -216,7 +217,7 @@ export function DydiAdventure({sceneAccess,arrivalStatus,onPassport,onProfile,do
       </div>
     </>}
     {sceneAccess&&!walking&&<footer className={styles.sceneSupport} aria-label="Ranger Station support"><ReviewAwareLink href="https://app.discoverdivine.design/contact">Contact</ReviewAwareLink><ReviewAwareLink href="https://app.discoverdivine.design/privacy">Privacy Policy</ReviewAwareLink><ReviewAwareLink href="https://app.discoverdivine.design/terms">Terms of Service</ReviewAwareLink><SiteMap/></footer>}
-    {sceneAccess&&["classroom","fieldkit","relief","fireside","waypoints","desk"].includes(stop)&&!walking&&<button type="button" className={styles.sceneBack} onClick={()=>travel(stop==="fieldkit"?"classroom":stop==="waypoints"?"fireside":"station")} aria-label={`Back to ${stop==="fieldkit"?"Discovery Center":stop==="waypoints"?"Fireside":"Ranger Station"}`}>←</button>}
+    {sceneAccess&&["classroom","fieldkit","relief","waypoints","desk"].includes(stop)&&!walking&&<SceneBack label={stop==="fieldkit"?"Discovery Center":stop==="waypoints"?"Fireside":"Ranger Station"} onClick={()=>travel(stop==="fieldkit"?"classroom":stop==="waypoints"?"fireside":"station")}/>}
     {sceneAccess&&book&&(stop==="waypoints"?<WaypointsBook onClose={closeBook} signedIn={isLearnerArrival(arrivalStatus)}/>:stop==="fieldkit"?<FieldKitJournal arrivalStatus={arrivalStatus} onClose={closeBook}/>:<CourseBook courses={courses} onClose={closeBook}/>)}
   </section>;
 }

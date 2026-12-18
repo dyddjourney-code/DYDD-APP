@@ -1,7 +1,6 @@
 "use client";
 
-import { ReviewAwareLink } from "@/components/review-aware-link";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type MapPoint = {
   body: string;
@@ -436,9 +435,7 @@ export function RangerReliefMap() {
             ))}
           </ul>
         </div>
-        <Suspense fallback={<a className="button primary" href={activePoint.href}>{activePoint.cta}</a>}><ReviewAwareLink className="button primary" href={activePoint.href}>
-          {activePoint.cta}
-        </ReviewAwareLink></Suspense>
+
       </aside>
 
       <div className="relief-map-legend" aria-label="Map legend">

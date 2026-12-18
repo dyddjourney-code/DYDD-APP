@@ -10,9 +10,9 @@ const badgeArtwork = (badge: PassportBadge) => badge.image === "/brand/badges/dy
 
 const badgeStatusLabel: Record<PassportBadgeState, string> = {
   ahead: "Ahead",
-  locked: "Locked",
+  locked: "Ahead",
   earned: "Earned",
-  next: "Next",
+  next: "Ahead",
 };
 
 export function DydPassportBook({
@@ -36,13 +36,14 @@ export function DydPassportBook({
   const [expanded, setExpanded] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const [page, setPage] = useState(0);
   const [mobile, setMobile] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
 
   useEffect(() => {
     const query = window.matchMedia("(max-width: 980px)");
     const update = () => {
-      setMobile(query.matches || fieldGuide);
+      setMobile(query.matches);
       if (!query.matches && !fieldGuide) setDetailOpen(false);
     };
     update();
@@ -68,8 +69,8 @@ export function DydPassportBook({
     <>
       <p>{badge.summary}</p>
       <dl>
-        <div><dt>Earn it by</dt><dd>{badge.earnBy}</dd></div>
-        <div><dt>Connected to</dt><dd>{badge.connectedTo}</dd></div>
+        <div><dt>Earn it by</dt><dd>{badge.title === "DesignPD" ? "Complete DesignID, then unlock and save the DesignPD report derived from your saved DesignID result. Included in your subscription; there is no separate DesignPD assessment." : badge.earnBy}</dd></div>
+        <div><dt>Connected to</dt><dd>{badge.connectedTo.includes("DesignPD") ? "DesignPD · Dig Deeper trail · included in your subscription" : badge.connectedTo}</dd></div>
       </dl>
     </>
   );
@@ -93,13 +94,11 @@ export function DydPassportBook({
       key={badge.title}
       onClick={(event) => {
         setSelectedTitle(badge.title);
-        if (mobile) {
-          triggerRef.current = event.currentTarget;
-          setDetailOpen(true);
-        }
+        triggerRef.current = event.currentTarget;
+        setDetailOpen(true);
       }}
-      aria-haspopup={mobile ? "dialog" : undefined}
-      aria-controls={mobile ? detailId : undefined}
+      aria-haspopup="dialog"
+      aria-controls={detailId}
       onMouseEnter={() => setSelectedTitle(badge.title)}
       onFocus={() => setSelectedTitle(badge.title)}
       aria-pressed={selectedBadge?.title === badge.title}
@@ -112,92 +111,35 @@ export function DydPassportBook({
     </button>
   );
 
+  const mainBadges = journeyBadges.flatMap(badge => {
+    if (badge === primaryDesignBadge) return [];
+    return badge.title === "DesignID" && primaryDesignBadge ? [badge, primaryDesignBadge] : [badge];
+  });
+  const chapters = [
+    { title: "The main journey", note: "Discover Your Divine Design · your milestones in trail order", badges: mainBadges },
+    ...shortTrails.map(trail => ({ title: trail.title, note: "Short trails · the same milestone is earned wherever it appears", badges: badgesFor(trail.titles) })),
+    { title: "DesignPD", note: "Dig deeper · included in your subscription. Complete DesignID first; no separate assessment.", badges: deeperBadges },
+  ];
+  const leaves = chapters.flatMap(chapter => Array.from({ length: Math.ceil(chapter.badges.length / 4) }, (_, i) => ({ ...chapter, badges: chapter.badges.slice(i * 4, i * 4 + 4) })));
+  const spreadSize = mobile ? 1 : 2;
+  const spreadCount = Math.ceil(leaves.length / spreadSize);
+  const activePage = Math.min(page, spreadCount);
+  const visibleLeaves = leaves.slice((activePage - 1) * spreadSize, activePage * spreadSize);
   return (
-    <section className="passport-book" id="passport" aria-label="DYDD Passport Book">
+    <section className="passport-book ranger-passport" id="passport" aria-label="DYDD Passport Book">
       <header className="passport-book-heading">
-        <div><h2>DYDD Passport Book</h2><p>Your journey record · badges and milestones, not course navigation.</p></div>
-        <button type="button" className="button secondary passport-book-toggle" aria-expanded={expanded} aria-controls={bookletId} onClick={() => setExpanded(!expanded)}>{expanded ? "Close journey record" : "Open journey record"}<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
+        <div><p className="section-label">Your field record</p><h2>Passport</h2><p>Badges and milestones gathered along the way.</p></div>
+        <button type="button" className="button secondary passport-book-toggle" aria-expanded={expanded} aria-controls={bookletId} onClick={() => setExpanded(!expanded)}>{expanded ? "Close passport" : "Open passport"}<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
       </header>
-      <p className="passport-record-notice"><strong>This is a record of your journey—not a way to access courses or assessments.</strong></p>
       <div id={bookletId} hidden={!expanded} className="passport-book-content">
-      <div className="passport-book-cover">
-        <div>
-          <h3>Your milestones, collected.</h3>
-          <p>
-            Badges collect here as milestones are earned. Each marker shows what it means,
-            how it is earned, and which part of the journey it belongs to.
-          </p>
-        </div>
-        <aside className="passport-next-badge" aria-label="Next badge">
-          <span>Next marker</span>
-          <strong>{nextBadge?.title ?? "Choose a trail"}</strong>
-          <small>{nextBadge?.earnBy ?? "Open Ranger Station to choose a starting point."}</small>
-        </aside>
-      </div>
-
-      <div className="passport-layout">
-        <div className="passport-earned-page">
-          <div className="passport-count-stamp">
-            <span>{earnedCount}</span>
-            <small>Earned</small>
-          </div>
-          <p>
-            Your earned badges mark the steps you have taken. Select any badge to see
-            what it means and how to earn it.
-          </p>
-        </div>
-
-        <div className="passport-badge-stack" aria-label="Possible and earned badges">
-          <p className="passport-mobile-hint">Tap any badge for its meaning and how to earn it.</p>
-          <section aria-label="Main trail badges" className="passport-badge-group">
-            <p className="section-label">Main trail</p>
-            <h3>Discover Your Divine Design Journey Badges</h3>
-            <div className="passport-badge-grid journey">
-              {journeyBadges.map((badge) => {
-                if (badge === primaryDesignBadge) return null;
-                if (badge.title === "DesignID" && primaryDesignBadge) {
-                  return (
-                    <div className="passport-designid-markers" key={badge.title} aria-label="DesignID and your primary design">
-                      {renderBadgeButton(badge)}
-                      {renderBadgeButton(primaryDesignBadge)}
-                    </div>
-                  );
-                }
-                return renderBadgeButton(badge);
-              })}
-            </div>
-          </section>
-          <section aria-label="Short trail badges" className="passport-badge-group passport-trail-section">
-            <p className="section-label">Short trails</p>
-            <p className="passport-trail-note">Start here or along the main trail. The same milestone is earned everywhere it appears.</p>
-            <div className="passport-short-trails-row">
-              {shortTrails.map((trail) => (
-                <section className="passport-short-trail" aria-label={`${trail.title} trail badges`} key={trail.title}>
-                  <h3>{trail.title}</h3>
-                  <div className="passport-badge-grid">{badgesFor(trail.titles).map(renderBadgeButton)}</div>
-                </section>
-              ))}
-            </div>
-          </section>
-          <section aria-label="Dig deeper trail badges" className="passport-badge-group passport-trail-section passport-deeper-trail">
-            <p className="section-label">Dig deeper trails</p>
-            <h3>DesignPD · $15</h3>
-            <p className="passport-trail-note">Optional paid Dig Deeper trail. Complete DesignID first, then unlock a DesignPD report derived from your saved DesignID result and explore its course. No separate assessment.</p>
-            <div className="passport-badge-grid">{deeperBadges.map(renderBadgeButton)}</div>
-          </section>
-        </div>
-
-        {selectedBadge ? (
-          <article className="passport-badge-popover" aria-live="polite">
-            <img src={badgeArtwork(selectedBadge)} alt={`${selectedBadge.title} badge detail`} />
-            <div>
-              <span>{badgeStatusLabel[selectedBadge.state]}</span>
-              <h3>{selectedBadge.title}</h3>
-              {renderDetailCopy(selectedBadge)}
-            </div>
-          </article>
-        ) : null}
-      </div>
+        <p className="passport-record-notice">A record of your journey—not a way to access courses or assessments.</p>
+        {activePage === 0 ? <div className="ranger-passport-cover-spread">
+          <div className="ranger-passport-cover"><span className="passport-cover-series">Discover Your Divine Design</span><div className="passport-cover-emblem" aria-hidden="true"><svg viewBox="0 0 120 120" fill="none"><circle cx="60" cy="60" r="53" stroke="currentColor"/><circle cx="60" cy="60" r="46" stroke="currentColor" strokeDasharray="2 5"/><path d="M25 80L49 41l16 25 10-15 23 29H25Zm35-62v14m0 56v14M18 60h14m56 0h14" stroke="currentColor" strokeWidth="2"/></svg></div><p>Ranger field records</p><h3>Passport</h3><span className="passport-cover-rule"/><strong>{_firstName}’s journey</strong><small>Faith · Formation · Purpose</small></div>
+          <article className="ranger-passport-inside"><p className="section-label">Issued for the trail</p><h3>A story worth remembering.</h3><p>Every badge records a real step. Keep your milestones here as you discover your design and put it into practice.</p><div className="ranger-earned-stamp"><strong>{earnedCount}</strong><span>Milestones earned</span></div><p><strong>Next marker</strong><br/>{nextBadge?.title ?? "Choose a trail"}</p><p className="passport-inside-note">Select a badge to read its meaning and how it is earned. Badges ahead are invitations, not locked doors.</p></article>
+        </div> : <div className="ranger-passport-spread" aria-label={mobile ? "Passport page" : "Passport spread"}>
+          {visibleLeaves.map((leaf, i) => <article className="ranger-passport-page" key={`${activePage}-${i}`}><header><p className="section-label">Field record · {String((activePage - 1) * spreadSize + i + 1).padStart(2, '0')}</p><h3>{leaf.title}</h3><p>{leaf.note}</p></header><div className="passport-badge-grid">{leaf.badges.map(renderBadgeButton)}</div><footer>DYDD · Ranger passport <span>{(activePage - 1) * spreadSize + i + 1}</span></footer></article>)}
+        </div>}
+        <nav className="ranger-passport-nav" aria-label="Passport pages"><button type="button" className="button secondary" disabled={activePage === 0} onClick={() => setPage(Math.max(0, activePage - 1))}>Previous</button><span role="status" aria-live="polite">{activePage === 0 ? "Cover" : `${mobile ? "Page" : "Spread"} ${activePage} of ${spreadCount}`}</span><button type="button" className="button secondary" disabled={activePage === spreadCount} onClick={() => setPage(activePage + 1)}>{activePage === 0 ? "Open book" : "Next"}</button></nav>
       {selectedBadge ? (
         <dialog
           ref={dialogRef}

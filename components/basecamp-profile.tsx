@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { emptyProfile, type BaseCampProfile } from '@/lib/profile/types';
 import styles from './basecamp-profile.module.css';
-import { palettes, type Palette } from '@/lib/scripture/memory-experience';
+
 
 async function preparePhoto(file: File): Promise<Blob> {
   if (!['image/jpeg','image/png','image/webp'].includes(file.type)) throw Error('Choose a JPEG, PNG or WebP photo.');
@@ -23,17 +23,6 @@ async function preparePhoto(file: File): Promise<Blob> {
 
 export function BaseCampProfile({ initialName, preview = false, previewQuery = '', readOnly = false, compact = false }: { initialName: string; preview?: boolean; previewQuery?: string; readOnly?: boolean; compact?: boolean }) {
   const router = useRouter();
-  const [palette, setPalette] = useState<Palette>('fieldnotes');
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('dydd-profile-palette-v1');
-      if (palettes.some(option => option.id === saved)) setPalette(saved as Palette);
-    } catch { /* Color selection remains available for this visit. */ }
-  }, []);
-  function choosePalette(value: Palette) {
-    setPalette(value);
-    try { localStorage.setItem('dydd-profile-palette-v1', value); } catch { /* Session-only preference. */ }
-  }
   const canPersist = !preview || Boolean(previewQuery);
   const endpoint = '/api/profile' + previewQuery;
   const [profile, setProfile] = useState<BaseCampProfile>({ ...emptyProfile, display_name: initialName });
@@ -94,13 +83,8 @@ export function BaseCampProfile({ initialName, preview = false, previewQuery = '
   const shown = editing ? draft : profile;
   const image = editing && photoUrl ? photoUrl : shown.has_photo && !(editing && removePhoto) ? `/api/profile/photo${previewQuery || "?"}${previewQuery ? "&" : ""}v=${profile.revision}` : '';
   const initials = (shown.display_name || initialName).split(/\s+/).filter(Boolean).slice(0,2).map(word => word[0]).join('').toUpperCase();
-  return <section className={`${styles.panel} ${compact ? styles.compact : ""}`} data-profile-palette={palette} aria-label="Your Base Camp profile" id={readOnly ? "circle-profile-preview" : "your-profile"}>
-    <div className={styles.heading}><div>{compact ? <h2>Your profile</h2> : <><p className="section-label">Your profile</p><h2>A little about you.</h2><p>An introduction for the people walking alongside you.</p></>}</div>{!readOnly && !editing && !loading && !loadFailed && <button className="button secondary" onClick={() => { setDraft(profile); setEditing(true); setMessage(''); }}> {compact || profile.revision ? 'Edit profile' : 'Set up profile'}</button>}</div>
-    {!readOnly && <fieldset className={styles.palettes}>
-      <legend>Profile colors</legend>
-      <div>{palettes.map(option => <button type="button" key={option.id} className={styles.palette} aria-pressed={palette === option.id} onClick={() => choosePalette(option.id)}><span className={styles.swatch} data-palette={option.id} aria-hidden="true" /><span>{option.name}</span></button>)}</div>
-      <p>Appearance only · saved on this browser.</p>
-    </fieldset>}
+  return <section className={`${styles.panel} ${compact ? styles.compact : ""}`} data-profile-palette="fieldnotes" aria-label="Your Base Camp profile" id={readOnly ? "circle-profile-preview" : "your-profile"}>
+    <div className={styles.heading}><div>{compact ? <h2>Your profile</h2> : <><p className="section-label">Your profile</p><h2>A little about you.</h2><p>An introduction for the people walking alongside you.</p></>}</div>{!readOnly && !editing && !loading && !loadFailed && <button className="button secondary" onClick={() => { setDraft(profile); setEditing(true); setMessage(''); }}> Edit profile</button>}</div>
     {loading ? <div className={styles.skeleton} aria-label="Loading your profile" /> : <>
       <div className={styles.introduction}>
         <div className={styles.avatar}>{image ? <img src={image} alt={`${shown.display_name || initialName}'s profile`} /> : <span aria-label="Your initials">{initials}</span>}</div>

@@ -1,14 +1,12 @@
-import { AccountPurchases } from "@/components/account-purchases";
-import { ContextualPurchases } from "@/components/contextual-purchases";
+import { ProfileAccount } from "@/components/profile-account";
+import "@/components/profile-account.css";
 import { testBillingEnabled } from "@/lib/commerce/test-billing-config";
-import { BetaAccess } from "@/components/beta-access";
 import { hasLifetimePersonalAccess } from "@/lib/commerce/personal-access";
 import { syncPassportAwards } from "@/lib/passport/state";
 import { previewPassportState } from "@/lib/passport/preview";
 import { savedAssessmentComplete, savedPrimary, completedLegacyFruitSnapshot } from "@/lib/passport/evidence";
 import { isSandbox } from "@/lib/environment";
 import { getBaseCampAdminReports } from "@/lib/basecamp/admin-reports";
-import { OnTheHorizon } from "@/components/on-the-horizon";
 import { BaseCampProfile } from "@/components/basecamp-profile";
 import { redirect } from "next/navigation";
 import Link from "next/link";
@@ -650,6 +648,7 @@ export default async function HqPage({ searchParams }: HqPageProps) {
   return (
     <main className="hq-shell hq-app-shell basecamp-clean-layout">
       <div className="hq-content">
+      <div className="profile-page-top"><div><p className="section-label">Ranger records</p><h1>Profile &amp; Passport</h1></div><form action={signOut}><button className="button secondary" type="submit">Sign out</button></form></div>
       <section className="basecamp-hero" id="basecamp" aria-label="DYDD Base Camp">
         <div className="basecamp-copy">
           <h1>Welcome to<br />Base Camp.</h1>
@@ -669,38 +668,8 @@ export default async function HqPage({ searchParams }: HqPageProps) {
         <BaseCampProfile compact initialName={displayName} preview={Boolean(reviewReport)} previewQuery={isSandbox() && newPreview ? reviewQuery(reviewParams) : ""} />
       </section>
 
-      <section className="basecamp-account-card purchases" id="purchases" aria-label="Purchases">
-        <div className="card-heading"><h2>Purchases</h2></div>
-        {!testBillingEnabled() && <p className="empty-account-note">
-          {lifetimeAccess ? "Free lifetime personal all-access · No expiry · No payment required." : "Your purchased access will appear here."}
-        </p>}
-        {testBillingEnabled() ? <ContextualPurchases area="personal" preview={Boolean(reviewReport)} /> : null}
-        {user && !reviewReport ? <BetaAccess active={lifetimeAccess} verified={Boolean(user.email_confirmed_at)} /> : null}
-      </section>
-
+      <ProfileAccount name={displayName} email={user?.email ?? fruitLifeDashboardEmail ?? "Preview account"} preview={Boolean(reviewReport)} granted={Boolean(lifetimeAccess)} billingEnabled={testBillingEnabled()} />
       <DydPassportBook badges={passportBadges} firstName={welcomeName} fieldGuide />
-
-      <section className="basecamp-account-layout basecamp-account-billing-layout" aria-label="Base Camp account overview">
-        <article className="basecamp-account-card profile">
-          <div className="card-heading">
-            <h2>Account details</h2>
-          </div>
-          <dl className="account-detail-list">
-            <div>
-              <dt>Name</dt>
-              <dd>{displayName}</dd>
-            </div>
-            <div>
-              <dt>Email</dt>
-              <dd>{user?.email ?? fruitLifeDashboardEmail ?? "Preview account"}</dd>
-            </div>
-          </dl>
-          <form action={signOut}><button className="button secondary" type="submit">Sign out</button></form>
-        </article>
-        <article className="basecamp-account-card account-billing-records" aria-label="Your purchases and subscription">
-          {testBillingEnabled() ? <AccountPurchases preview={Boolean(reviewReport)} lifetime={Boolean(lifetimeAccess)} /> : <p>Your purchased access stays connected to this account.</p>}
-        </article>
-      </section>
 
       {isAdmin && adminReport ? (
         <section className="hq-grid" aria-label="Base Camp admin view">
@@ -779,7 +748,7 @@ export default async function HqPage({ searchParams }: HqPageProps) {
         </section>
       ) : null}
 
-      <OnTheHorizon />
+
 
       </div>
     </main>

@@ -21,3 +21,11 @@ Navigation mapping:
 The previously approved room-entry restriction is retained: the Outfitter entrance within the environment appears only in Ranger Station, not Ranger Desk or Discovery Center. Global sitemap navigation is intentionally available wherever an existing support footer appears.
 
 No auth/access policy, scoring, database, learner state, emails, billing, or integrations changed. Browser QA aborts mutations. Existing preparation/media placeholders and assessment login gates are explicitly not bypassed. Verification uses native headless Chromium mouse/touch emulation, not physical iOS Safari.
+
+## Verified release
+
+Application commit `11bd6c04a1782efa0332b07aab34412bf82f14c4`, deployment `dpl_4cAqARtPW2rJpq4ZhyRdpF8HgiEv`, exact canonical Sandbox2 alias. Build142routes/typecheck/access-boundary fixtures PASS; local86popup/navigation/touch/keyboard cases +15room-entry +2nestedLivecases PASS. All9otherprojectproductiontargets/58aliases unchanged; application SHA absent from other project recent deployments; four original hosted scene assets and linked SVG match repository bytes. Hosted acceptance artifacts and final handoff: workspace `outputs/sitemap-popup-20261218/`.
+
+Local reproduction: build/start with `VERCEL_PROJECT_ID=prj_OIFpZrQcv3uqs14PEiBD1lVngXrH NEXT_PUBLIC_DYDD_SANDBOX_SUPABASE_REF=atemrshtshxoqnuevvqu` to exercise the existing anonymous curriculum review policy; do not alter middleware gates to accommodate an incomplete QA environment. Run `node tests/sandbox2-site-map.cjs`, `node tests/sandbox2-site-map-nested.cjs`, `node tests/sandbox2-site-map-room-entry.cjs`; repeat with `MAP_QA_BASE=https://dydd-online-school-sandbox-2.vercel.app`. Use the configured hosted-browser proxy. Verify external links by the exact URL handed to a genuinely created browser tab; distinguish third-party page settlement from first-party navigation because proxy authentication can stall the external tab.
+
+Hosted final86popup/navigation cases +15station-entry +2nestedLive cases PASS, including all38titles with native desktop clicks/390phone taps, plus320/844keyboard checks and actual phone one-finger scrolling;0JSerrors/noapplication404/500. ExternalAmazonlink exact URL and actual new-tabcreation verified; third-party content settlement through the authenticated proxy is not certified.

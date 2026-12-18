@@ -1,0 +1,127 @@
+/* Account appearance is supplied by the provider on html. These are UI surfaces,
+   not scene artwork, assessment meanings, data visualizations or badge colors.
+   Keep this stylesheet after the legacy forest/room/record skins. */
+html[data-appearance] {
+  --ink:var(--app-text); --muted:var(--app-quiet); --paper:var(--app-surface);
+  --panel:var(--app-panel); --line:var(--app-line);
+  --green:var(--app-accent); --green-dark:var(--app-text);
+  --green-soft:var(--app-panel); --brass:var(--app-accent);
+  --brass-soft:var(--app-panel); --forest-gold:var(--app-accent);
+  --forest-reading:var(--app-surface);
+}
+html[data-appearance=forest],html[data-appearance=campfire] { color-scheme:dark; }
+html[data-appearance=daylight],html[data-appearance=fieldnotes] { color-scheme:light; }
+/* Opaque reading areas sit over the unchanged illustrated world. */
+html[data-appearance] body :is(.game-reading,.game-account-content,.hq-app-shell,.camp-circle-page[data-circle-palette=passport],.circle-operations-workspace,.readable-lesson-body,.reflection-workbook,.reflection-source-panel,.journey-active-lesson,.waypoint-reading,.profile-account-modal,.membership-cancel-dialog,.passport-detail-sheet) {
+  background:var(--app-surface)!important; color:var(--app-text)!important;
+  border-color:var(--app-line)!important;
+  --ink:var(--app-text); --muted:var(--app-quiet); --paper:var(--app-surface);
+  --panel:var(--app-panel); --line:var(--app-line); --green:var(--app-accent);
+  --green-dark:var(--app-text); --green-soft:var(--app-panel);
+}
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.readable-lesson-body,.reflection-workbook,.journey-active-lesson,.profile-account-modal,.passport-detail-sheet) :is(h1,h2,h3,h4,label,legend,dt,dd) {
+  color:var(--app-text)!important;
+}
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.readable-lesson-body,.profile-account-modal,.passport-detail-sheet) :is(p,li,small) {
+  color:var(--app-quiet)!important;
+}
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.reflection-workbook,.journey-active-lesson,.profile-account-modal,.membership-cancel-dialog,.passport-detail-sheet) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,option) {
+  background:var(--app-surface)!important; color:var(--app-text)!important;
+  border-color:var(--app-line)!important;
+}
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.reflection-workbook,.journey-active-lesson,.profile-account-modal) :is(input,textarea)::placeholder { color:var(--app-quiet)!important; opacity:1; }
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.reflection-workbook,.journey-active-lesson,.profile-account-modal) :is(input,select,textarea,button,a,summary):focus-visible { outline-color:var(--app-accent)!important; }
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.profile-account-modal,.membership-cancel-dialog) .button {
+  background:var(--app-panel)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+}
+html[data-appearance] body :is(.game-reading,.game-account-content,.camp-circle-page[data-circle-palette=passport],.profile-account-modal,.membership-cancel-dialog) .button.primary {
+  background:var(--app-accent)!important; color:var(--app-surface)!important; border-color:var(--app-accent)!important;
+}
+/* Actual lesson prose and workbook chrome only. Reflection identity rows, gift
+   categories, assessment matrices and chart SVG are deliberately not selected. */
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.lesson-source,.readable-lesson-body,.journey-active-workbook,.designid-lesson-reflections,.companion-audio-card,.reflection-answer,.journey-teaching-card,.lesson-scripture-callout,.journey-scripture-callout) {
+  background:var(--app-panel)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.lesson-source,.readable-lesson-body,.companion-audio-content,.companion-transcript) :is(p,li,h2,h3,h4,summary) { color:var(--app-text)!important; }
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.reflection-answer,.journey-active-workbook) :is(label,legend,summary) { color:var(--app-text)!important; }
+/* Circle pages share real forms with My Circles; no scene/art selectors here. */
+html[data-appearance] body .camp-circle-page[data-circle-palette=passport] :is(.circle-tile,.circle-before-start,.circle-journey-note,.circle-overview-section,.circle-overview-privacy,.circle-preview-sample,.circle-setup,.circle-selected-summary,.circle-saved-item,.circle-builder-form,.contextual-purchases,.account-subscription-status,.circle-setup-stages li,.circle-type-options label) {
+  background:var(--app-panel)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+}
+html[data-appearance] body .camp-circle-page[data-circle-palette=passport] :is(.circle-type-options label.selected,.circle-setup-stages li[aria-current=step],.circle-saved-item[aria-pressed=true]) { border-color:var(--app-accent)!important; box-shadow:inset 3px 0 var(--app-accent)!important; }
+/* Passport leaves follow the reader; the cloth cover and earned art remain intact. */
+html[data-appearance] body .hq-app-shell .ranger-passport :is(.ranger-passport-page,.ranger-passport-inside,.passport-detail-sheet,.passport-sheet-header,.passport-sheet-body) {
+  background:var(--app-surface)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+}
+html[data-appearance] body .hq-app-shell .ranger-passport .passport-badge-button :is(strong,span) { color:var(--app-text)!important; }
+html[data-appearance] body .hq-app-shell .ranger-passport .passport-badge-button.earned span { color:var(--app-accent)!important; }
+html[data-appearance] body .ranger-passport :is(.passport-badge-button img,.passport-sheet-body>img) { mix-blend-mode:normal; }
+/* Modal top layers do not necessarily live inside the account shell. */
+html[data-appearance] body .profile-account-modal>header { background:var(--app-surface)!important; border-color:var(--app-line)!important; }
+
+/* Explicit module/local-name pairs: native book, guide and scene dialogs. */
+html[data-appearance] body :is([class*="course-book"][class*="dialog"],[class*="ranger-scripture"][class*="dialog"],[class*="trail-scene-details"][class*="reader"],[class*="fruitful-life-expedition"][class*="bookReader"],[class*="field-kit-journal"][class*="dialog"],[class*="field-notes"][class*="dialog"],[class*="camp-circles-clearing"][class*="dialog"],[class*="fireside-hub"][class*="dialog"],[class*="live-clearing"][class*="dialog"],[class*="camp-circle-introduction"][class*="dialog"],[class*="ranger-welcome"][class*="dialog"],[class*="outfitter"][class*="dialog"],[class*="journey-gifts-snapshot"][class*="dialog"],[class*="circle-operations"][class*="workspace"][data-circle-palette=passport],[class*="circle-operations"][class*="dialog"]) { background:var(--app-surface)!important; color:var(--app-text)!important; border-color:var(--app-line)!important; color-scheme:inherit; --ink:var(--app-text); --muted:var(--app-quiet); --accent:var(--app-accent); }
+html[data-appearance] body :is([class*="course-book"][class*="dialog"],[class*="ranger-scripture"][class*="dialog"],[class*="trail-scene-details"][class*="reader"],[class*="fruitful-life-expedition"][class*="bookReader"],[class*="field-kit-journal"][class*="dialog"],[class*="field-notes"][class*="dialog"],[class*="camp-circles-clearing"][class*="dialog"],[class*="fireside-hub"][class*="dialog"],[class*="live-clearing"][class*="dialog"],[class*="camp-circle-introduction"][class*="dialog"],[class*="ranger-welcome"][class*="dialog"],[class*="outfitter"][class*="dialog"],[class*="journey-gifts-snapshot"][class*="dialog"],[class*="circle-operations"][class*="workspace"][data-circle-palette=passport],[class*="circle-operations"][class*="dialog"]) :is(h1,h2,h3,h4,p,li,small,label,legend,summary,dt,dd) { color:var(--app-text)!important; }
+html[data-appearance] body :is([class*="course-book"][class*="dialog"],[class*="ranger-scripture"][class*="dialog"],[class*="trail-scene-details"][class*="reader"],[class*="fruitful-life-expedition"][class*="bookReader"],[class*="field-kit-journal"][class*="dialog"],[class*="field-notes"][class*="dialog"],[class*="camp-circles-clearing"][class*="dialog"],[class*="fireside-hub"][class*="dialog"],[class*="live-clearing"][class*="dialog"],[class*="camp-circle-introduction"][class*="dialog"],[class*="ranger-welcome"][class*="dialog"],[class*="outfitter"][class*="dialog"],[class*="journey-gifts-snapshot"][class*="dialog"],[class*="circle-operations"][class*="workspace"][data-circle-palette=passport],[class*="circle-operations"][class*="dialog"]) :is(input:not([type=checkbox]):not([type=radio]),select,textarea,option) { background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important; }
+html[data-appearance] body :is([class*="course-book"][class*="dialog"],[class*="ranger-scripture"][class*="dialog"],[class*="trail-scene-details"][class*="reader"],[class*="fruitful-life-expedition"][class*="bookReader"],[class*="field-kit-journal"][class*="dialog"],[class*="field-notes"][class*="dialog"],[class*="camp-circles-clearing"][class*="dialog"],[class*="fireside-hub"][class*="dialog"],[class*="live-clearing"][class*="dialog"],[class*="camp-circle-introduction"][class*="dialog"],[class*="ranger-welcome"][class*="dialog"],[class*="outfitter"][class*="dialog"],[class*="journey-gifts-snapshot"][class*="dialog"],[class*="circle-operations"][class*="workspace"][data-circle-palette=passport],[class*="circle-operations"][class*="dialog"]) :is(button,.button) { background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-line)!important; }
+html[data-appearance] body :is([class*="course-book"][class*="dialog"],[class*="ranger-scripture"][class*="dialog"],[class*="trail-scene-details"][class*="reader"],[class*="fruitful-life-expedition"][class*="bookReader"],[class*="field-kit-journal"][class*="dialog"],[class*="field-notes"][class*="dialog"],[class*="camp-circles-clearing"][class*="dialog"],[class*="fireside-hub"][class*="dialog"],[class*="live-clearing"][class*="dialog"],[class*="camp-circle-introduction"][class*="dialog"],[class*="ranger-welcome"][class*="dialog"],[class*="outfitter"][class*="dialog"],[class*="journey-gifts-snapshot"][class*="dialog"],[class*="circle-operations"][class*="workspace"][data-circle-palette=passport],[class*="circle-operations"][class*="dialog"]) :is(input,textarea)::placeholder { color:var(--app-quiet)!important;opacity:1; }
+
+html[data-appearance] body [class*="course-book"]:is([class*="spread"],[class*="tab"],[class*="leftPage"],[class*="rightPage"]),
+html[data-appearance] body [data-circle-palette=passport] [class*="circle-operations"]:is([class*="card"],[class*="panel"],[class*="tag"],[class*="notice"],[class*="skeleton"],[class*="track"]),
+html[data-appearance] body [class*="camp-circles-clearing"]:is([class*="content"],[class*="header"],[class*="support"]) {
+ background:var(--app-panel)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+ --ink:var(--app-text); --muted:var(--app-quiet); --green:var(--app-accent); --green-dark:var(--app-text); --green-soft:var(--app-panel); --paper:var(--app-surface); --panel:var(--app-panel); --surface:var(--app-surface); --line:var(--app-line);
+}
+html[data-appearance] body [class*="course-book"][class*="tab"][aria-selected=true],
+html[data-appearance] body [class*="course-book"][class*="primaryLink"] {
+ background:var(--app-accent)!important; color:var(--app-surface)!important; border-color:var(--app-accent)!important;
+}
+html[data-appearance] body [data-circle-palette=passport] [class*="circle-operations"]:is([class*="muted"],[class*="small"]),
+html[data-appearance] body [class*="course-book"][class*="pageNumber"] { color:var(--app-quiet)!important; }
+html[data-appearance] body [data-circle-palette=passport] [class*="circle-operations"]:is([class*="table"],[class*="list"]) :is(th,td,li) { border-color:var(--app-line)!important; }
+html[data-appearance] body [data-circle-palette=passport] [class*="circle-operations"][class*="error"] { background:var(--app-panel)!important; color:var(--app-text)!important; border-left:3px solid var(--app-accent); }
+
+/* The legacy reader declares its own paper/ink below the global theme. Bind that
+   local pair too, instead of letting a light sheet survive a dark account. */
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson {
+ --reading-paper:var(--app-surface); --reading-ink:var(--app-text); --reading-muted:var(--app-quiet);
+ background:var(--app-surface)!important; color:var(--app-text)!important;
+}
+html[data-appearance] body .course-cabin .journey-active-lesson>header :is(h2,p,span),
+html[data-appearance] body .course-cabin .journey-active-lesson .journey-active-meta>span,
+html[data-appearance] body .course-cabin .journey-active-lesson .section-label {color:var(--app-text)!important}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-active-focus,.journey-active-focus>span,.journey-care-response-cell,.reflection-care-card,.journey-closing-scripture,blockquote) {
+ background:var(--app-panel)!important; color:var(--app-text)!important; border-color:var(--app-line)!important;
+}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-active-focus>span,.companion-audio-speakers,.companion-audio-content span,.journey-active-pagination>button) {color:var(--app-text)!important}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-expertise-matrix,[data-designid-matrix],.journey-designid-snapshot,.designid-score-matrix) {
+ --reading-ink:#28332b; --reading-muted:#465b49; background:#f4f0e5!important; color:#28332b!important;
+}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-expertise-matrix,[data-designid-matrix],.journey-designid-snapshot,.designid-score-matrix) :is(h2,h3,h4,h5,p,li,span,small,strong,dt,dd,td,th,caption) {color:#28332b!important}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-expertise-matrix,[data-designid-matrix]) {padding:12px;border-radius:6px}
+
+html[data-appearance] body [data-camp-circle-introduction]{background:var(--app-surface)!important;color:var(--app-text)!important}
+html[data-appearance] body [data-camp-circle-introduction] :is(h1,h2,h3,h4){color:var(--app-text)!important}
+html[data-appearance] body [data-camp-circle-introduction]>header[class*="hero"] :is(h1,p,a){color:var(--app-cardtext)!important}
+/* Outline/map dialog chrome follows the reader; their terrain/SVG artwork is not selected. */
+html[data-appearance] body :is(.course-map-dialog,.sg-scene-map,[class*="course-navigator"][class*="mapDialog"],[class*="course-navigator"][class*="curriculum"]){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+html[data-appearance] body [class*="course-navigator"][class*="curriculum"] :is(h2,h3,p,small,strong,span,button,summary){color:var(--app-text)!important}
+html[data-appearance] body [class*="course-navigator"][class*="curriculum"] :is(button,details,section){background:var(--app-panel)!important;border-color:var(--app-line)!important}
+html[data-appearance] body :is(.course-map-dialog,.sg-scene-map,[class*="course-navigator"][class*="mapDialog"])>header :is(h2,p,span,button),
+html[data-appearance] body :is(.course-map-dialog,.sg-scene-map,[class*="course-navigator"][class*="mapDialog"])>nav a{color:var(--app-text)!important;background:var(--app-surface)!important}
+html[data-appearance] body :is(.course-map-dialog,.sg-scene-map,[class*="course-navigator"][class*="mapDialog"])>button{background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+/* DesignID's authored module duplicates its course selector; match that local
+   reader boundary so its old dark-ink title cannot survive on forest paper. */
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson>header :is(h2,p,span){color:var(--app-text)!important}
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson :is(input:not([type=checkbox]):not([type=radio]),textarea,select){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+html[data-appearance] body :is([class*="designid-river-scenes"][class*="mapDialog"],[class*="designid-river-scenes"][class*="outlineDialog"]){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+html[data-appearance] body :is([class*="designid-river-scenes"][class*="mapDialog"],[class*="designid-river-scenes"][class*="outlineDialog"]) :is(h2,h3,p,small,span,strong,li,button,a){color:var(--app-text)!important}
+html[data-appearance] body :is([class*="designid-river-scenes"][class*="mapDialog"],[class*="designid-river-scenes"][class*="outlineDialog"]) :is(button,details){background:var(--app-panel)!important;border-color:var(--app-line)!important}
+/* Reader actions and saved-snapshot links must not retain legacy green ink in
+   the dark palettes. These selectors never enter assessment iframe documents. */
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson :is(button,.button){background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson a:not(.button){color:var(--app-accent)!important}
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson summary{color:var(--app-text)!important}
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson :is(.button.primary,button.primary,.course-completion-controls>button){background:var(--app-accent)!important;color:var(--app-surface)!important;border-color:var(--app-accent)!important}
+html[data-appearance] body .course-cabin.environment-route--journey article.journey-active-lesson.journey-active-lesson :is(.button.primary,button.primary,.course-completion-controls>button) :is(span,strong){color:var(--app-surface)!important}
+html[data-appearance] body .course-cabin .journey-active-lesson :is(.journey-expertise-matrix,[data-designid-matrix],.journey-designid-snapshot,.designid-score-matrix){--app-surface:#f4f0e5;--app-panel:#e9e6d8;--app-text:#28332b;--app-quiet:#465b49;--app-accent:#745524;--app-line:#a4ad96}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { emptyProfile, type BaseCampProfile } from '@/lib/profile/types';
 import styles from './basecamp-profile.module.css';
+import { useAppearance } from './appearance-provider';
 
 
 async function preparePhoto(file: File): Promise<Blob> {
@@ -23,6 +24,7 @@ async function preparePhoto(file: File): Promise<Blob> {
 
 export function BaseCampProfile({ initialName, preview = false, previewQuery = '', readOnly = false, compact = false }: { initialName: string; preview?: boolean; previewQuery?: string; readOnly?: boolean; compact?: boolean }) {
   const router = useRouter();
+  const { appearance } = useAppearance();
   const canPersist = !preview || Boolean(previewQuery);
   const endpoint = '/api/profile' + previewQuery;
   const [profile, setProfile] = useState<BaseCampProfile>({ ...emptyProfile, display_name: initialName });
@@ -83,7 +85,7 @@ export function BaseCampProfile({ initialName, preview = false, previewQuery = '
   const shown = editing ? draft : profile;
   const image = editing && photoUrl ? photoUrl : shown.has_photo && !(editing && removePhoto) ? `/api/profile/photo${previewQuery || "?"}${previewQuery ? "&" : ""}v=${profile.revision}` : '';
   const initials = (shown.display_name || initialName).split(/\s+/).filter(Boolean).slice(0,2).map(word => word[0]).join('').toUpperCase();
-  return <section className={`${styles.panel} ${compact ? styles.compact : ""}`} data-profile-palette="fieldnotes" aria-label="Your Base Camp profile" id={readOnly ? "circle-profile-preview" : "your-profile"}>
+  return <section className={`${styles.panel} ${compact ? styles.compact : ""}`} data-profile-palette={appearance} aria-label="Your Base Camp profile" id={readOnly ? "circle-profile-preview" : "your-profile"}>
     <div className={styles.heading}><div>{compact ? <h2>Your profile</h2> : <><p className="section-label">Your profile</p><h2>A little about you.</h2><p>An introduction for the people walking alongside you.</p></>}</div>{!readOnly && !editing && !loading && !loadFailed && <button className="button secondary" onClick={() => { setDraft(profile); setEditing(true); setMessage(''); }}> Edit profile</button>}</div>
     {loading ? <div className={styles.skeleton} aria-label="Loading your profile" /> : <>
       <div className={styles.introduction}>

@@ -53,24 +53,24 @@
 /* Exact Scripture Memory palette structure; appearance never changes account data.
    Source: memory-experience.module.css and lib/scripture/memory-experience.ts. */
 .panel, :global(.hq-app-shell):has(.panel), :global(.game-reading):has(.panel), :global(.game-account-content):has(.panel) {
-  --profile-surface:#eee8d9; --profile-panel:#e1dbc9; --profile-text:#2c3c2f;
-  --profile-quiet:#5e6654; --profile-line:#a3aa93; --profile-accent:#745524;
-  --profile-card:#294c3e; --profile-cardtext:#fff7e5;
+  --profile-surface:var(--app-surface,#eee8d9); --profile-panel:var(--app-panel,#e1dbc9); --profile-text:var(--app-text,#2c3c2f);
+  --profile-quiet:var(--app-quiet,#5e6654); --profile-line:var(--app-line,#a3aa93); --profile-accent:var(--app-accent,#745524);
+  --profile-card:var(--app-card,#294c3e); --profile-cardtext:var(--app-cardtext,#fff7e5);
 }
 .panel[data-profile-palette=forest], :global(.hq-app-shell):has(.panel[data-profile-palette=forest]), :global(.game-reading):has(.panel[data-profile-palette=forest]), :global(.game-account-content):has(.panel[data-profile-palette=forest]) {
-  --profile-surface:#142b26; --profile-panel:#1e3830; --profile-text:#f1ecdf;
-  --profile-quiet:#c4caba; --profile-line:#567162; --profile-accent:#d4ad62;
-  --profile-card:#203f34; --profile-cardtext:#fff8e7;
+  --profile-surface:var(--app-surface,#142b26); --profile-panel:var(--app-panel,#1e3830); --profile-text:var(--app-text,#f1ecdf);
+  --profile-quiet:var(--app-quiet,#c4caba); --profile-line:var(--app-line,#567162); --profile-accent:var(--app-accent,#d4ad62);
+  --profile-card:var(--app-card,#203f34); --profile-cardtext:var(--app-cardtext,#fff8e7);
 }
 .panel[data-profile-palette=daylight], :global(.hq-app-shell):has(.panel[data-profile-palette=daylight]), :global(.game-reading):has(.panel[data-profile-palette=daylight]), :global(.game-account-content):has(.panel[data-profile-palette=daylight]) {
-  --profile-surface:#f4f0e6; --profile-panel:#e9e6d8; --profile-text:#243b2d;
-  --profile-quiet:#53604e; --profile-line:#a4ad96; --profile-accent:#6d5424;
-  --profile-card:#fffcf3; --profile-cardtext:#253f30;
+  --profile-surface:var(--app-surface,#f4f0e6); --profile-panel:var(--app-panel,#e9e6d8); --profile-text:var(--app-text,#243b2d);
+  --profile-quiet:var(--app-quiet,#53604e); --profile-line:var(--app-line,#a4ad96); --profile-accent:var(--app-accent,#6d5424);
+  --profile-card:var(--app-card,#fffcf3); --profile-cardtext:var(--app-cardtext,#253f30);
 }
 .panel[data-profile-palette=campfire], :global(.hq-app-shell):has(.panel[data-profile-palette=campfire]), :global(.game-reading):has(.panel[data-profile-palette=campfire]), :global(.game-account-content):has(.panel[data-profile-palette=campfire]) {
-  --profile-surface:#272c29; --profile-panel:#353d35; --profile-text:#f5edde;
-  --profile-quiet:#d4cfbe; --profile-line:#7c8370; --profile-accent:#deb976;
-  --profile-card:#eee1c3; --profile-cardtext:#333e2e;
+  --profile-surface:var(--app-surface,#272c29); --profile-panel:var(--app-panel,#353d35); --profile-text:var(--app-text,#f5edde);
+  --profile-quiet:var(--app-quiet,#d4cfbe); --profile-line:var(--app-line,#7c8370); --profile-accent:var(--app-accent,#deb976);
+  --profile-card:var(--app-card,#eee1c3); --profile-cardtext:var(--app-cardtext,#333e2e);
 }
 .panel { border-radius:12px; border-top:3px solid var(--profile-accent); font-family:var(--font-dm-sans),Arial,sans-serif; }
 .panel h2,.panel h3 { color:var(--profile-text)!important; font-family:inherit!important; letter-spacing:-.025em; }

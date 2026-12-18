@@ -1,5 +1,7 @@
 # Profile / Account / Passport — Sandbox2, December 18
 
+> Later approved update: the fixed-Field-Notes-only appearance decision below is superseded by [Profile → Appearance](sandbox2-profile-appearance-2026-12-18.md). The original Passport artwork, account/billing boundaries and requirements remain in force.
+
 Scope is the existing Sandbox2 checkout, branch and guarded deployment only. Applied `design-taste-frontend` with the explicitly approved Field Notes/ranger visual language overriding generic software aesthetics. Read installed Next.js client-boundary documentation. No dependencies added.
 
 - Fixed Field Notes, no persisted browser color selector. Profile remains always visible, with its real edit/photo/save/cancel behavior. Sign out top right.

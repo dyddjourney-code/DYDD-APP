@@ -1,3 +1,4 @@
+import { ProfileAppearance } from "@/components/profile-appearance";
 import { ProfileAccount } from "@/components/profile-account";
 import "@/components/profile-account.css";
 import { testBillingEnabled } from "@/lib/commerce/test-billing-config";
@@ -668,6 +669,7 @@ export default async function HqPage({ searchParams }: HqPageProps) {
         <BaseCampProfile compact initialName={displayName} preview={Boolean(reviewReport)} previewQuery={isSandbox() && newPreview ? reviewQuery(reviewParams) : ""} />
       </section>
 
+      <ProfileAppearance preview={Boolean(reviewReport)} />
       <ProfileAccount name={displayName} email={user?.email ?? fruitLifeDashboardEmail ?? "Preview account"} preview={Boolean(reviewReport)} granted={Boolean(lifetimeAccess)} billingEnabled={testBillingEnabled()} />
       <DydPassportBook badges={passportBadges} firstName={welcomeName} fieldGuide />
 

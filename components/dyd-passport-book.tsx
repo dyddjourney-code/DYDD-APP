@@ -5,6 +5,9 @@ import { buildPassportBadges, type PassportBadge, type PassportBadgeState } from
 
 import { passportInkArtwork } from "@/lib/passport/ink-artwork";
 
+// Keep historical award keys stable; correct only the learner-facing brand label.
+const badgeTitle = (badge: PassportBadge) => badge.title === "DYD Journey Started" ? "DYDD Journey Started" : badge.title;
+
 const badgeArtwork = (badge: PassportBadge) => passportInkArtwork[badge.title] ?? badge.image;
 
 const badgeStatusLabel: Record<PassportBadgeState, string> = {
@@ -103,10 +106,10 @@ export function DydPassportBook({
       aria-pressed={selectedBadge?.title === badge.title}
       type="button"
     >
-      <img src={badgeArtwork(badge)} alt={`${badge.title} badge`} />
+      <img src={badgeArtwork(badge)} alt={`${badgeTitle(badge)} badge`} />
       {badge.kind === "course" ? <small className="passport-course-ribbon">Course</small> : null}
       <span>{badgeStatusLabel[badge.state]}</span>
-      <strong>{badge.title}</strong>
+      <strong>{badgeTitle(badge)}</strong>
     </button>
   );
 
@@ -145,7 +148,7 @@ export function DydPassportBook({
             <p>Every stamp remembers a real step in discovering your divine design. Your passport grows as you complete chapters, save reports, and finish courses.</p>
             <div className="passport-progress-record"><strong>{earnedCount}</strong><span>milestones earned</span></div>
             <dl><div><dt>Earned</dt><dd>You have completed the requirements for this milestone.</dd></div><div><dt>Ahead</dt><dd>A step still to come—not a locked door. Select any badge to see its meaning and exactly how it is earned.</dd></div></dl>
-            <p><strong>Next marker</strong><br />{nextBadge?.title ?? "Choose a trail"}</p>
+            <p><strong>Next marker</strong><br />{nextBadge ? badgeTitle(nextBadge) : "Choose a trail"}</p>
             <p className="passport-intro-note">This is your record, not a course launcher. Use the Journey and Trailheads to continue learning.</p>
           </div> : leaf.intro === "contents" ? <div className="passport-intro-copy">
             <ol className="passport-contents"><li><strong>The main journey</strong><span>Chapter milestones follow the Discover Your Divine Design trail, from orientation through Niche Declared.</span></li><li><strong>Additional reports & courses</strong><span>Spiritual Gifts, Fruitful Life 360, and DesignID short trails record saved results and course completion separately. The same milestone may appear on more than one trail; it is earned only once.</span></li><li><strong>Your DesignID reflection</strong><span>Architect, Artisan, Shepherd, or Steward: only your saved primary reflection is earned. Reflection writing itself is not graded.</span></li><li><strong>DesignPD · Dig deeper</strong><span>A report derived from your saved DesignID result—not a separate assessment. Its course has its own completion badge.</span></li></ol>
@@ -177,7 +180,7 @@ export function DydPassportBook({
           <header className="passport-sheet-header">
             <div>
               <span>{badgeStatusLabel[selectedBadge.state]} · Badge details</span>
-              <h3 id={`${detailId}-title`}>{selectedBadge.title}</h3>
+              <h3 id={`${detailId}-title`}>{badgeTitle(selectedBadge)}</h3>
             </div>
             <button type="button" autoFocus onClick={() => setDetailOpen(false)} aria-label="Close badge details">Close</button>
           </header>

@@ -39,3 +39,15 @@ existing `buildPassportBadges` without any DB mutations.
 Evidence: `outputs/passport-rebuild-20261218/` local/hosted PNGs and QA JSON.
 Deploy only via `node scripts/deploy-sandbox2.mjs` after scoped commit and push;
 the route checks exact branch/project/remote SHA, alias and three protected projects.
+
+## Authorized DYDD lettering correction
+
+The first badge artwork is replaced byte-for-byte with the corrected style 3
+`corrected/01-dydd-journey-started-style-3.png` (1254×1254): SHA256
+`3e33428ae93fe0a607b5043410a119373c48f2c7a4ae0bda26a0cbe95d026a97`.
+The existing public filename and historical `DYD Journey Started` award identity
+remain stable. A presentation-only label adapter shows **DYDD Journey Started**
+in the badge, accessible image text, introduction next marker, and detail dialog.
+The Passport audit found no other standalone three-letter brand in visible copy;
+internal names, mappings, migrations and award keys remain unchanged.
+The QA manifest expectation now explicitly uses this corrected approved asset.

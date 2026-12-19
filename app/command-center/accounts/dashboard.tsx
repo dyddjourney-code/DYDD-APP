@@ -21,7 +21,7 @@ export function AccountsDashboard({ data, overviewHref }: { data: AccountsDashbo
   const scenarioNumber = scenario.trim() && /^\d{1,7}$/.test(scenario) ? Number(scenario) : null;
   function chooseMonth(value: string) { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(value) && value <= currentMonth) { setMonth(value); setPage(1); } }
   return <main className={`${styles.shell} command-center-shell`}>
-    <nav className={styles.tabs} aria-label="Command Center views"><Link href={overviewHref}>Assessments & groups</Link><span aria-current="page">Accounts</span></nav>
+    <nav className={styles.tabs} aria-label="Command Center views"><Link href={overviewHref}>Assessments & groups</Link><span aria-current="page">Accounts</span><Link href="/owner/guest-access?beta_target=sandbox2">Sandbox2 invitations &amp; access</Link></nav>
     <header className={styles.hero}>
       <div><p className={styles.eyebrow}>Command Center / Owner only</p><h1>Accounts</h1><p>Signups, access and completed milestones.<br />A clear view of your original-school community.</p><span className={styles.tag}>LIVE OWNER DATA</span></div>
       <img src="/brand/dydd-ranger-station-header.png" alt="Illustrated DYDD ranger station in a green mountain landscape" />

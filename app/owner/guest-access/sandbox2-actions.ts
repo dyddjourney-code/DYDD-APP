@@ -22,11 +22,22 @@ export async function createSandbox2Invitation(_state:Sandbox2State,form:FormDat
 }
 export async function revokeSandbox2Invitation(_state:Sandbox2State,form:FormData):Promise<Sandbox2State>{
  await owner();
- try{await sandbox2OwnerRequest({action:'revoke',id:guestSessionId(String(form.get('id')||''))});revalidatePath('/owner/guest-access');return {message:'Sandbox2 invitation revoked. Published-app grants and saved work are unchanged.'};}
+ try{const result=await sandbox2OwnerRequest({action:'revoke',id:guestSessionId(String(form.get('id')||''))});revalidatePath('/owner/guest-access');return {message:result.message||'Sandbox2 request completed. Refresh to check its status.'};}
  catch{return {message:'Sandbox2 invitation could not be revoked. Refresh and check its status.'};}
 }
 export async function sendSandbox2Invitation(_state:Sandbox2State,form:FormData):Promise<Sandbox2State>{
  await owner();
- try{await sandbox2OwnerRequest({action:'send',id:guestSessionId(String(form.get('id')||'')),request_id:guestSessionId(String(form.get('request_id')||''))});revalidatePath('/owner/guest-access');return {message:'Sandbox2 invitation email requested. Inbox delivery is not confirmed; review the invitation status.'};}
+ try{const result=await sandbox2OwnerRequest({action:'send',id:guestSessionId(String(form.get('id')||'')),request_id:guestSessionId(String(form.get('request_id')||''))});revalidatePath('/owner/guest-access');return {message:result.message||'Sandbox2 invitation email requested. Inbox delivery is not confirmed; review the invitation status.'};}
  catch{return {message:'Sandbox2 email request could not be confirmed. Refresh before retrying with the same request.'};}
+}
+
+export async function assignSandbox2BaseRate(_state:Sandbox2State,form:FormData):Promise<Sandbox2State>{
+ await owner();
+ try{
+  const recipient=validateIndividualRecipient(String(form.get('recipient_email')||''),'');
+  const setting=String(form.get('enabled')||'');if(!['enable','disable'].includes(setting))throw Error('Choose a rate setting.');
+  const reason=String(form.get('reason')||'').trim();if(reason.length<8||reason.length>500)throw Error('Enter an audit reason of 8–500 characters.');
+  const result=await sandbox2OwnerRequest({action:'assign_rate',recipient_email:recipient.recipient_email,enabled:setting==='enable',reason});
+  revalidatePath('/owner/guest-access');return {message:result.message||'Owner rate request completed. Existing subscriptions and free grants are unchanged.',link:result.link};
+ }catch{return {message:'Owner rate assignment could not be confirmed. Use an exact recipient email and a reason of 8–500 characters. No free access was created.'};}
 }

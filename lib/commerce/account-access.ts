@@ -1,3 +1,6 @@
+import {hasSandbox2BetaAccess,betaRuntime} from '@/lib/beta/access';
+import {assertSandbox2BillingIdentity} from '@/lib/beta/billing-config';
+import {sandbox2PaidEvidence} from '@/lib/beta/billing-access';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 import { hasLifetimePersonalAccess } from './personal-access';
 import { assertTestBilling, testBillingEnabled } from './test-billing-config';
@@ -25,19 +28,21 @@ export function personalMembershipState(rows: PersonalMembershipEvidence[], revo
 }
 /** Only the isolated TEST ledger is consulted; legacy/production behavior is unchanged. */
 export async function getPersonalMembershipState(userId: string): Promise<PersonalMembershipState> {
-  if (!testBillingEnabled() || !userId) return { phase: 'untracked', paidThrough: null };
-  assertTestBilling();
+  if (!userId || !testBillingEnabled()&&!betaRuntime()) return { phase: 'untracked', paidThrough: null };
+  if(testBillingEnabled())assertTestBilling();else assertSandbox2BillingIdentity();
   if (await hasLifetimePersonalAccess(userId)) return { phase: 'lifetime', paidThrough: null };
+  const s2Rows=betaRuntime()?await sandbox2PaidEvidence(userId,'base',true):[];
   const db = createSupabaseAdminClient();
   const evidence = await db.from('dydd_test_billing_entitlements')
     .select('active,paid,expires_at,paid_through,order_id').eq('user_id', userId).eq('capability', 'personal').eq('scope_id', 'account');
   if (evidence.error) throw Error('Your personal membership could not be checked. Your saved work is unchanged. Please retry.');
-  const rows = (evidence.data || []) as PersonalMembershipEvidence[];
+  const legacyRows = (evidence.data || []) as PersonalMembershipEvidence[];
+  const rows = [...legacyRows,...s2Rows] as PersonalMembershipEvidence[];
   if (!rows.length) return personalMembershipState([]);
-  const orders = await db.from('dydd_test_billing_orders').select('id,status').eq('user_id', userId).in('id', rows.map(row => row.order_id));
+  const orders = await db.from('dydd_test_billing_orders').select('id,status').eq('user_id', userId).in('id', legacyRows.map(row => row.order_id));
   if (orders.error) throw Error('Your personal membership purchase could not be verified. Please retry.');
   // Missing evidence fails closed as well as explicitly revoked evidence.
-  const valid = new Set((orders.data || []).filter(order => order.status !== 'revoked').map(order => order.id));
+  const valid = new Set([...(orders.data || []).filter(order => order.status !== 'revoked').map(order => order.id),...s2Rows.map(row=>row.order_id)]);
   return personalMembershipState(rows, new Set(rows.filter(row => !valid.has(row.order_id)).map(row => row.order_id)));
 }
 
@@ -56,22 +61,24 @@ export function personalRenewalPath(next: unknown = '/hq') {
 export function membershipBackedCourse(slug: string) {
   return ['discover-your-divine-design', 'designid-foundations', 'fruitlife-360-formation'].includes(slug);
 }
-export async function personalMembershipExpired(user: { id: string; email?: string | null }) {
-  if (!testBillingEnabled() || isDyddAdminEmail(user.email)) return false;
-  return (await getPersonalMembershipState(user.id)).phase === 'expired';
+export async function personalMembershipExpired(user: { id: string; email?: string | null },includeUntracked=true) {
+  if ((!testBillingEnabled()&&!betaRuntime()) || isDyddAdminEmail(user.email)) return false;
+  const state=await getPersonalMembershipState(user.id);
+  return state.phase==='expired'||includeUntracked&&betaRuntime()&&state.phase==='untracked';
 }
 export async function requirePersonalMembershipContent(user: { id: string; email?: string | null } | null, next: string) {
-  if (!testBillingEnabled()) return;
+  if (!testBillingEnabled()&&!betaRuntime()) return;
   if (!user) redirect('/login?' + new URLSearchParams({ next: safeAccountReturn(next) }));
   if (await personalMembershipExpired(user)) redirect(personalRenewalPath(next));
 }
 export async function signedInAccountDestination(user: { id: string; email?: string | null } | null, next: unknown) {
+  if(user)await hasSandbox2BetaAccess(user.id);
   const requested = typeof next === 'string' && next.startsWith('/renew?')
     ? new URL(next, 'https://sandbox.invalid').searchParams.get('next') : next;
   const destination = safeAccountReturn(requested);
   // Recovery and password update must always remain possible on the same identity.
   const pathname = new URL(destination, 'https://sandbox.invalid').pathname;
-  const exempt = /^\/(?:reset-password|spiritual-gifts|designpd|camp-circle|field-kit|api\/artifacts)(?:\/|$)/.test(pathname) ||
+  const exempt = /^\/(?:hq|profile|reset-password|spiritual-gifts|designpd|camp-circle|field-kit|api\/artifacts)(?:\/|$)/.test(pathname) ||
     /^\/courses\/(?:designpd-alignment|spiritual-gifts-service)(?:[/?#]|$)/.test(destination);
   const report = /^\/(?:designid|fruitlife360)\/report(?:[/?#]|$)/.test(destination);
   return user && !exempt && !report && await personalMembershipExpired(user) ? personalRenewalPath(destination) : destination;
@@ -82,13 +89,15 @@ export async function signedInAccountDestination(user: { id: string; email?: str
  * Completed session status/report history and observer participation are unchanged.
  */
 export async function requireFruitLifeSelfMembership(sessionId: string) {
-  if (!testBillingEnabled()) return;
-  assertTestBilling();
+  if (!testBillingEnabled()&&!betaRuntime()) return;
+  if(testBillingEnabled())assertTestBilling();else assertSandbox2BillingIdentity();
   const db = createSupabaseAdminClient();
   const result = await db.from('fruitlife_360_sessions').select('created_by_user_id').eq('id', sessionId).maybeSingle();
   if (result.error) throw Error('Your assessment access could not be checked. Please retry.');
   const userId = result.data?.created_by_user_id;
-  if (!userId || (await getPersonalMembershipState(userId)).phase !== 'expired') return;
+  if (!userId) return;
+  const membership=await getPersonalMembershipState(userId);
+  if(membership.phase!=='expired'&&(!betaRuntime()||membership.phase!=='untracked'))return;
   const purchase = await db.from('fruitlife_360_entitlements').select('id').eq('user_id', userId)
     .eq('fruitlife_session_id', sessionId).in('status', ['active', 'consumed']).limit(1);
   if (purchase.error) throw Error('Your saved assessment purchase could not be checked. Please retry.');

@@ -1,7 +1,9 @@
-import {sandboxBetaTransportBlocked} from '@/lib/email/sandbox-policy';
+import {sandboxBetaTransportBlocked,sandboxAuthTransportBlocked} from '@/lib/email/sandbox-policy';
 import { createHash, randomUUID } from 'node:crypto';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 export type SendEmailInput = {
+  /** Server-only signed Auth hook path; never persisted as an application send. */
+  sandboxAuth?:boolean;
   timeoutMs?: number;
   attachments?: Array<{content: string; filename: string}>;
   from?: string; idempotencyKey?: string; html: string; subject: string; text: string; to: string;
@@ -15,7 +17,7 @@ export function assessmentEmailSender(value?: string) {
   return `Discover Your Divine Design <${address}>`;
 }
 export async function sendResendEmail(input: SendEmailInput): Promise<SendEmailResult> {
-  if (await sandboxBetaTransportBlocked(input.to)) return {sent:false,skipped:true,message:'Sandbox email delivery is disabled.'};
+  if (await (input.sandboxAuth?sandboxAuthTransportBlocked(input.to):sandboxBetaTransportBlocked(input.to))) return {sent:false,skipped:true,message:'Sandbox email delivery is disabled.'};
   const apiKey = process.env.RESEND_API_KEY ?? process.env.DYDD_RESEND_API_KEY ?? '';
   if (!apiKey) return {sent:false,skipped:true,message:'DYDD email delivery is not configured.'};
   const base = (process.env.DYDD_APP_URL ?? 'https://dydd-online-school.vercel.app').replace(/\/$/,'');

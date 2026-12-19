@@ -9,7 +9,7 @@ import {ReviewAwareLink} from "@/components/review-aware-link";
 import {TestSubscriptionControls} from "@/components/test-subscription-controls";
 import {TestCheckoutButton} from "@/app/memberships/checkout-button";
 type Access = {renewalReview:boolean;personal:boolean;lifetime:boolean;leadership:boolean;count:number;couples:boolean;verified:boolean};
-export function ContextualPurchases({area,circleId,format,preview=false,personalActionLabel="Start personal membership"}:{area:"personal"|"circles"|"designpd";circleId?:string;format?:string;preview?:boolean;personalActionLabel?:string}) {
+function LegacyContextualPurchases({area,circleId,format,preview=false,personalActionLabel="Start personal membership"}:{area:"personal"|"circles"|"designpd";circleId?:string;format?:string;preview?:boolean;personalActionLabel?:string}) {
  const params=useSearchParams(),[access,setAccess]=useState<Access|null>(null),[state,setState]=useState(preview?"preview":"loading"),[error,setError]=useState("");
  const reviewing=preview||Boolean(params.get("review"));
  useEffect(()=>{
@@ -46,4 +46,78 @@ export function ContextualPurchases({area,circleId,format,preview=false,personal
   {!reviewing&&area!=="personal"&&<TestSubscriptionControls area={area}/>}
   {area!=="personal"&&<small className="purchase-test-note">Sandbox test payments · No real charges</small>}
  </section>;
+}
+
+// The database ref is SHARED by S1+S2. Only an explicit S2 build namespace selects this UI.
+export function isSandbox2Billing() {
+ return isSandbox() && process.env.NEXT_PUBLIC_DYDD_SANDBOX_SUPABASE_REF === "atemrshtshxoqnuevvqu" && process.env.NEXT_PUBLIC_DYDD_BILLING_NAMESPACE === "sandbox2";
+}
+type BetaBillingStatus = {
+ baseActive:boolean;circlesActive:boolean;ownerDiscountEligible:boolean;qualifyingParticipants:number;
+ subscriptions:{id:string;capability:string;status:string;cancelAtPeriodEnd:boolean;periodEnd:string|null}[];
+ betaFree:boolean;configured:boolean;legacySubscriptionsPresent?:boolean;
+};
+export function Sandbox2Billing({area="all",preview=false,management=false}:{area?:"personal"|"circles"|"all";preview?:boolean;management?:boolean}) {
+ const params=useSearchParams();
+ const reviewing=preview||Boolean(params.get("review"));
+ const [status,setStatus]=useState<BetaBillingStatus|null>(null),[loading,setLoading]=useState(!reviewing),[error,setError]=useState(""),[busy,setBusy]=useState("");
+ const [interval,setInterval]=useState<"month"|"year">("month");
+ const [signedOut,setSignedOut]=useState(false);
+ async function load(signal?:AbortSignal) {
+  const response=await fetch("/api/beta/billing",{cache:"no-store",signal});
+  const body=await response.json();
+  if(response.status===401){setSignedOut(true);return;}
+  if(!response.ok)throw Error(body.error||"Your billing status could not be checked.");
+  setStatus(body);setSignedOut(false);
+ }
+ useEffect(()=>{if(reviewing)return;const controller=new AbortController();
+  load(controller.signal).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+  return()=>controller.abort();
+ },[reviewing]);
+ async function checkout(capability:"base"|"circles") {
+  setBusy(capability);setError("");try {
+   const response=await fetch("/api/beta/billing/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({capability,interval:capability==="circles"?"month":interval})});
+   const body=await response.json();if(!response.ok||!body.url)throw Error(body.error||"Checkout could not be opened.");
+   const url=new URL(body.url);if(url.protocol!=="https:"||url.hostname!=="checkout.stripe.com")throw Error("Checkout URL could not be verified.");
+   window.location.assign(url.toString());
+  } catch(e){setError((e as Error).message);setBusy("");}
+ }
+ async function cancel(subscriptionId:string) {
+  setBusy(subscriptionId);setError("");try {
+   const response=await fetch("/api/beta/billing/cancel",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({subscriptionId})});
+   const body=await response.json();if(!response.ok)throw Error(body.error||"Cancellation could not be completed.");
+   await load();
+  }catch(e){setError((e as Error).message);}finally{setBusy("");}
+ }
+ const action=(capability:"base"|"circles",label:string)=>reviewing||signedOut?<Link className="button primary" href="/login?next=%2Fhq%23purchases">Sign in to continue</Link>:<button type="button" className="button primary" disabled={loading||!status?.configured||Boolean(busy)||(capability==="circles"&&!status?.baseActive)} onClick={()=>checkout(capability)}>{busy===capability?"Opening checkout…":label}</button>;
+ const basePrice=status?.ownerDiscountEligible?(interval==="year"?"29.99":"2.99"):(interval==="year"?"49.99":"4.99");
+ return <section className="contextual-purchases" aria-label={management?"Sandbox2 subscription management":"Sandbox2 membership options"}>
+  {loading&&<p role="status">Checking your billing status…</p>}
+  {error&&<p role="alert">{error} <button type="button" className="button secondary" onClick={()=>window.location.reload()}>Try again</button></p>}
+  {status?.betaFree&&<p className="purchase-active">Your full beta access, including My Circles, is free. No subscription is required.</p>}
+  {status&&!status.configured&&<p>Paid checkout is not available yet. Your existing access is unchanged.</p>}
+  {!management&&<div className="purchase-offer-grid">
+   {area!=="circles"&&<article className="purchase-offer"><p className="section-label">Your personal journey</p><h3>DYDD Membership</h3>
+    <label>Billing interval <select value={interval} onChange={e=>setInterval(e.target.value as "month"|"year")}><option value="month">Monthly · ${status?.ownerDiscountEligible?"2.99":"4.99"}</option><option value="year">Yearly · ${status?.ownerDiscountEligible?"29.99":"49.99"}</option></select></label>
+    <p className="purchase-price">${basePrice} <span>/ {interval==="year"?"year":"month"}</span></p>
+    {status?.ownerDiscountEligible&&<p>Owner pricing applies to your account.</p>}
+    <p>The DYDD Journey, DesignID, Fruitful Life 360, Spiritual Gifts, DesignPD and supporting courses, Waypoints, and eligible live events. My Circles is a separate add-on.</p>
+    {status?.baseActive?<p className="purchase-active">Your DYDD Membership is active.</p>:action("base","Start DYDD Membership")}
+   </article>}
+   {area!=="personal"&&<article className="purchase-offer"><p className="section-label">Lead a Small Group or Class</p><h3>Camp Circles</h3><p className="purchase-price">${status&&status.qualifyingParticipants>=20?"0.00":status&&status.qualifyingParticipants>=10?"4.99":"9.99"} <span>/ month · additional</span></p>
+    <ul><li>10 qualifying paying participants in your own Circles: $4.99/month</li><li>20 qualifying paying participants in your own Circles: free</li><li>Free beta/family members do not count toward paying-participant tiers</li></ul>
+    <p>DYDD Membership is required. Participant pricing is rechecked at renewal.</p>
+    {status&&<p>{status.qualifyingParticipants} qualifying paying participants · next renewal estimate ${status.qualifyingParticipants>=20?"0.00":status.qualifyingParticipants>=10?"4.99":"9.99"}/month.</p>}
+    {status?.circlesActive?<p className="purchase-active">Camp Circles is active.</p>:action("circles","Add Camp Circles")}
+   </article>}
+  </div>}
+  {management&&<>{reviewing||signedOut?<p>Sign in with your own account to see your subscriptions and billing dates.</p>:status?.subscriptions.length?<ul className="profile-billing-history">{status.subscriptions.map(subscription=><li key={subscription.id}><strong>{subscription.capability==="base"?"DYDD Membership":"Camp Circles"}</strong><p>{subscription.status}{subscription.periodEnd?` · ${subscription.cancelAtPeriodEnd?"Access through":"Current period ends"} ${new Date(subscription.periodEnd).toLocaleDateString("en-US",{timeZone:"UTC"})}`:""}</p>{subscription.cancelAtPeriodEnd?<p>Cancellation scheduled. Access continues through the paid period.</p>:["active","trialing","past_due"].includes(subscription.status)&&<button type="button" className="button secondary" disabled={Boolean(busy)} onClick={()=>cancel(subscription.id)}>{busy===subscription.id?"Scheduling cancellation…":"Cancel at period end"}</button>}</li>)}</ul>:!loading&&<p>No new Sandbox2 subscriptions found. Existing records and separately granted access are unchanged.</p>}</>}
+  {management&&status?.legacySubscriptionsPresent&&<details><summary>Manage existing subscriptions</summary><p>Your previous billing agreement is unchanged. Existing subscriptions keep their original terms.</p><TestSubscriptionControls area="personal"/><TestSubscriptionControls area="circles"/></details>}
+  <small className="purchase-test-note">Sandbox2 test billing · No real charges</small>
+ </section>;
+}
+export function ContextualPurchases(props:Parameters<typeof LegacyContextualPurchases>[0]) {
+ if(!isSandbox2Billing())return <LegacyContextualPurchases {...props}/>;
+ if(props.area==="designpd")return <section className="contextual-purchases"><h3>DesignPD report + supporting course</h3><p>Included with DYDD Membership. Complete DesignID first.</p><ReviewAwareLink className="button primary" href="/designpd">Open DesignPD</ReviewAwareLink></section>;
+ return <Sandbox2Billing area={props.area} preview={props.preview}/>;
 }

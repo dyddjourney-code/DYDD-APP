@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import {sandbox2OwnerRuntime} from "./sandbox2-owner-access";
 import { getSupabaseConfig } from "@/lib/supabase/config";
 export const testCatalog = {
  personal: {price: "price_1UY7LrABW64O7Vgmz0jyqeJk", amount: 1000, recurring: true},
@@ -18,6 +19,7 @@ export function assertTestBilling() {
 }
 export function testBillingOrigin() {
  assertTestBilling();
+ if(sandbox2OwnerRuntime())return "https://dydd-online-school-sandbox-2.vercel.app";
  const url=new URL(process.env.DYDD_TEST_APP_URL || "https://dydd-online-school-sandbox.vercel.app");
  if(url.origin!=="https://dydd-online-school-sandbox.vercel.app" && !(process.env.NODE_ENV!=="production" && ["localhost","127.0.0.1"].includes(url.hostname)))
  throw new Error("TEST checkout return URL must be the sandbox.");

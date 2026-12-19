@@ -57,7 +57,8 @@ export default async function DesignPdPage({ searchParams }: DesignPdPageProps) 
   const designId = params?.snapshot ? assessmentReport.all.find((snapshot) => snapshot.assessment_type === "designid" && snapshot.id === params.snapshot) : latest.find((snapshot) => snapshot.assessment_type === "designid");
   const hasDesignId = Boolean(designId);
   const publicAccess = Boolean(designId && await hasPublicAssessmentEntitlement(user.id,"designpd",designId.id));
-  const paidAccess = Boolean(designId && await hasTestEntitlement(user.id,"designpd",designId.id));
+  const includedPersonal = await hasIncludedPersonalAccess(user.id) || await hasTestEntitlement(user.id,"personal");
+  const paidAccess = !includedPersonal && Boolean(designId && await hasTestEntitlement(user.id,"designpd",designId.id));
   const savedDesignPd = assessmentReport.all.find((snapshot) => snapshot.assessment_type === "designpd" && snapshot.scores.designIdSnapshotId === designId?.id && snapshot.scores.contentVersion === designPdContentVersion);
 
   return (
@@ -75,7 +76,7 @@ export default async function DesignPdPage({ searchParams }: DesignPdPageProps) 
           cardHref={cardHref}
           participantEmail={participantEmail}
           participantName={participantName}
-          ownerAccess={publicAccess || paidAccess || await hasIncludedPersonalAccess(user.id) || isDyddAdminEmail(user.email)}
+          ownerAccess={publicAccess || paidAccess || includedPersonal || isDyddAdminEmail(user.email)}
           designIdSnapshotId={designId?.id}
           paidAccess={paidAccess}
           lifetimeAccess={await hasLifetimePersonalAccess(user.id)}

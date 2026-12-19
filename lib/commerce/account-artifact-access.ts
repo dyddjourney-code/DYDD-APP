@@ -2,7 +2,7 @@ import {createSupabaseAdminClient} from '@/lib/supabase/admin';
 import {personalMembershipExpired} from './account-access';
 /** Call only AFTER exact artifact ownership. Retain separately paid session reports. */
 export async function membershipArtifactExpired(user:{id:string;email?:string|null},snapshot:{id:string;assessment_type:string}) {
- if(!['designid','fruit_360'].includes(snapshot.assessment_type)||!await personalMembershipExpired(user))return false;
+ if(!['designid','fruit_360'].includes(snapshot.assessment_type)||!await personalMembershipExpired(user,false))return false;
  if(snapshot.assessment_type==='designid'){
   const saved=await createSupabaseAdminClient().from('dydd_public_assessment_entitlements').select('id').eq('user_id',user.id).eq('product','designid').eq('completion_snapshot_id',snapshot.id).is('revoked_at',null).limit(1);
   if(saved.error)throw Error('Your saved assessment purchase could not be checked. Please retry.');

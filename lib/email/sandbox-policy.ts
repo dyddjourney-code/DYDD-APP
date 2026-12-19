@@ -1,4 +1,4 @@
-import {betaRecipientAllowed} from '@/lib/beta/access';
+import {betaRecipientAllowed,sandbox2HistoricalAuthRecipient} from '@/lib/beta/access';
 /** Sandbox transport is opt-in and exact-address only. Never redirects customer mail. */
 export function sandboxRecipientAllowed(email: string) {
   if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT !== 'sandbox') return false;
@@ -23,7 +23,9 @@ export function sandboxJobTransportBlocked(email: string, createdAt: string) {
 export async function sandboxBetaRecipientAllowed(email:string){
  if(sandboxRecipientAllowed(email))return true;
  if(process.env.DYDD_SANDBOX_EMAIL_ENABLED!=='true')return false;
- return betaRecipientAllowed(email);
+ if(await betaRecipientAllowed(email))return true;
+ const {billingRecipientAllowed}=await import('@/lib/beta/billing-access');
+ return billingRecipientAllowed(email);
 }
 export async function sandboxBetaTransportBlocked(email:string){
  // Synthetic acceptance users never cause a provider request.
@@ -38,7 +40,21 @@ export async function sandboxBetaJobTransportBlocked(email:string,createdAt:stri
  if(!sandboxRecipientAllowed(email)){
   const {createSupabaseAdminClient}=await import('@/lib/supabase/admin');
   const found=await createSupabaseAdminClient().from('dydd_s2_beta_invitations').select('created_at').eq('recipient_email',email.trim().toLowerCase()).is('revoked_at',null).maybeSingle();
-  if(found.error||!found.data||Date.parse(createdAt)<Date.parse(found.data.created_at))return true;
+  if(found.error)return true;
+  const rate=await createSupabaseAdminClient().from('dydd_s2_billing_owner_assignments').select('enabled,created_at').eq('recipient_email',email.trim().toLowerCase()).order('created_at',{ascending:false}).order('id',{ascending:false}).limit(1).maybeSingle();
+  if(rate.error)return true;
+  const starts=[found.data?.created_at,rate.data?.enabled?rate.data.created_at:null].filter(Boolean).map(v=>Date.parse(v!));
+  if(!starts.length||Date.parse(createdAt)<Math.min(...starts))return true;
  }
  return sandboxBetaTransportBlocked(email);
+}
+
+export async function sandboxAuthRecipientAllowed(email:string){
+ if(await sandboxBetaRecipientAllowed(email))return true;
+ if(process.env.DYDD_SANDBOX_EMAIL_ENABLED!=='true')return false;
+ return sandbox2HistoricalAuthRecipient(email);
+}
+export async function sandboxAuthTransportBlocked(email:string){
+ if(/@(?:[^@]+\.)?(?:invalid|example|test)$/i.test(email.trim()))return true;
+ return process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT==='sandbox'&&!await sandboxAuthRecipientAllowed(email);
 }

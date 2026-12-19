@@ -24,7 +24,7 @@ export default async function RenewPersonalMembership({ searchParams }: { search
       <a className="button secondary" href="/field-kit">View saved reports</a>{' '}
       <a className="button secondary" href="/spiritual-gifts">Open Spiritual Gifts</a>
     </section>
-    <Suspense fallback={<p>Opening your membership options…</p>}><ContextualPurchases area="personal" personalActionLabel="Renew membership" /></Suspense>
+    <Suspense fallback={<p>Opening your membership options…</p>}><ContextualPurchases area="personal" personalActionLabel={state.phase==='expired'?"Renew membership":"Choose membership"} /></Suspense>
     <p>Sandbox test payments · No real charges</p>
   </main>;
 }

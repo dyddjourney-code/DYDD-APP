@@ -1,3 +1,6 @@
+import {betaRuntime} from "@/lib/beta/access";
+import {startSandbox2Checkout} from "@/lib/beta/billing-server";
+import {strictCheckoutInput} from "@/lib/beta/billing-config";
 import { designPdPendingUnlockMessage } from "@/lib/designpd/generation";
 import { claimCoupleCircle } from "@/lib/commerce/circle-billing";
 import { dc3PersonalCoupon } from "@/lib/commerce/dc3";
@@ -23,6 +26,12 @@ export async function POST(request:Request) {
  if(authError||!user?.id||!user.email_confirmed_at)return reply("Sign in with a verified account before checkout.",401);
  if(Number(request.headers.get("content-length")||0)>4096)return reply("Checkout request is too large.",413);
  const body=await request.json(),capability=body.capability as TestCapability;
+ if(betaRuntime()){
+ if(!['personal','circle_leadership'].includes(capability))return reply('New Sandbox2 purchases use the base membership and separate My Circles add-on. Existing saved purchases remain valid.',409);
+ if(Object.keys(body).some(key=>!['capability','interval'].includes(key)))return reply('Sandbox2 rates are selected securely by your account. Public discount codes and caller prices are not accepted.',400);
+ const input=strictCheckoutInput({capability:capability==='personal'?'base':'circles',interval:body.interval||'month'});
+ return NextResponse.json({url:await startSandbox2Checkout({id:user.id,email:user.email},input.capability,input.interval)},{headers:{'Cache-Control':'private, no-store'}});
+ }
  if(!Object.hasOwn(testCatalog,capability))return reply("Choose a valid membership or add-on.",400);
  // New legacy per-result sales pause while the approved one-time commercial unlock is finalized.
  // Existing signed payment fulfillment, saved unlocks and included access are unchanged.

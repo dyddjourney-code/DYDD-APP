@@ -34,7 +34,7 @@ export function DesignPdAssessmentForm({action, participantEmail, participantNam
           <div><span>Email</span><strong>{participantEmail}</strong></div>
         </div>
         <p>No additional assessment questions are needed.</p>
-        <p><strong>{paidAccess ? "This DesignID result is unlocked in TEST mode" : lifetimeAccess ? "DesignPD is included in your lifetime personal all-access" : ownerAccess ? "DesignPD is included in your current access" : "One-time DesignPD unlock: pending"}</strong></p>
+        <p><strong>{paidAccess ? "This DesignID result is unlocked in TEST mode" : lifetimeAccess ? "DesignPD is included in your personal all-access" : ownerAccess ? "DesignPD is included in your current access" : "One-time DesignPD unlock: pending"}</strong></p>
         <p>{ownerAccess ? "Create or update DesignPD from the selected eligible DesignID result. Earlier reports stay saved. Reopening or downloading a ready report does not generate another report." : designPdPendingUnlockMessage}</p>
         {paidAccess ? <p>Your existing TEST purchase covers only this DesignID result. It has not been converted into an account-wide unlock.</p> : null}
         {ownerAccess ? <label className="fruitlife-checkbox-row"><input type="checkbox" name="emailReport" value="yes" /> Email me a link to this report</label> : null}

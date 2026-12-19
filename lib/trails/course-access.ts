@@ -40,7 +40,7 @@ export async function requireTrailCourseAssessment({
     const { data: { user } } = await db.auth.getUser();
     if (user && await hasSandbox2OwnerAccess(user.id)) return;
   }
-  if (signedIn && testBillingEnabled() && membershipBackedCourse(slug)) {
+  if (signedIn && (testBillingEnabled()||sandbox2OwnerRuntime()) && membershipBackedCourse(slug)) {
     const db = await createSupabaseServerClient();
     const { data: { user } } = await db.auth.getUser();
     await requirePersonalMembershipContent(user, `/courses/${slug}`);

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { sandboxRecipientAllowed, sandboxBetaRecipientAllowed } from '@/lib/email/sandbox-policy';
+import { sandboxRecipientAllowed, sandboxBetaRecipientAllowed, sandboxAuthRecipientAllowed } from '@/lib/email/sandbox-policy';
 import { verifyEmailWebhook } from '@/lib/email/webhook-signature';
 import { sendResendEmail } from '@/lib/email/resend';
 
@@ -29,7 +29,7 @@ export async function handleSandboxAuthEmail(request: Request) {
   const event = data?.email_data;
   // Email-change is intentionally unsupported: never send either half to a new, unapproved address.
   const copy = actions.get(event?.email_action_type);
-  if (typeof email !== 'string' || !await sandboxBetaRecipientAllowed(email) || !copy || data.user.new_email) {
+  if (typeof email !== 'string' || !await (['signup','invite'].includes(event?.email_action_type)?sandboxBetaRecipientAllowed(email):sandboxAuthRecipientAllowed(email)) || !copy || data.user.new_email) {
     return Response.json({ error: { http_code: 403, message: 'Authentication mail is restricted to the sandbox owner allowlist.' } }, { status: 403 });
   }
   if (typeof event.token_hash !== 'string' || event.token_hash.length < 16 || event.token_hash.length > 512) return Response.json({error:{http_code:400,message:'Sandbox auth token is missing or invalid.'}});
@@ -45,7 +45,7 @@ export async function handleSandboxAuthEmail(request: Request) {
   const link = base + '/auth/confirm?' + new URLSearchParams({ token_hash: event.token_hash, token_type: type, next });
   const text = `${copy[0]}\n\n${copy[1]}: ${link}\n\nThis link is for the separate DYDD sandbox only. Opening its preview does not use the link; continue on the confirmation page. If you did not request this, ignore this message. Your live school account is unchanged.`;
   const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-  const result = await sendResendEmail({ timeoutMs: 2500, to: email, subject: copy[0], text,
+  const result = await sendResendEmail({ timeoutMs: 2500, sandboxAuth:true, to: email, subject: copy[0], text,
     html: `<div style="font:16px Arial;line-height:1.6;max-width:640px;margin:auto"><h1>${copy[0]}</h1><p><a href="${escape(link)}">${copy[1]}</a></p><p>This link is for the separate DYDD sandbox only. Opening its preview does not use the link; continue on the confirmation page.</p><p>If you did not request this, ignore this message. Your live school account is unchanged.</p></div>`,
     // Stable across HTTP retries even when Supabase changes its webhook request ID.
     idempotencyKey: 'sandbox-auth-' + createHash('sha256').update(email.toLowerCase() + ':' + event.email_action_type + ':' + event.token_hash).digest('hex'),

@@ -21,6 +21,15 @@ export async function POST(request:Request){
  const found=await db.from(table).select('id').eq('recipient_email',email).is('revoked_at',null).maybeSingle();if(found.error)throw Error('Existing invitation could not be checked.');
  if(!found.data){const saved=await db.from(table).insert({recipient_email:email,recipient_name:name,environment:'sandbox2'});if(saved.error&&saved.error.code!=='23505')throw Error('Invitation could not be saved.');}
  return json({message:'Sandbox2 invitation ready. No email sent. Use the invited email; free beta access activates after verification and ordinary sign-in.',link:sandbox2BetaSignupLink});}
+ if(input.action==='assign_rate'){
+ const email=String(input.recipient_email||'').trim().toLowerCase();
+ if(!/^\S+@\S+\.\S+$/.test(email)||email.length>254||typeof input.enabled!=='boolean'||typeof input.reason!=='string'||input.reason.trim().length<8||input.reason.trim().length>500)return json({error:'Choose an exact recipient email and an audit reason of 8–500 characters.'},400);
+ // The authenticated, pinned private owner proxy is the authority. Never trust a
+ // submitted actor UUID; map it to the pre-existing verified Sandbox2 owner.
+ const {assignSandbox2OwnerDiscount}=await import('@/lib/beta/billing-access');
+ const id=await assignSandbox2OwnerDiscount({actorId:'bf8d59a6-69f6-4b30-82ad-fa722c3879a4',email,enabled:input.enabled,reason:input.reason.trim()});
+ return json({link:sandbox2BetaSignupLink,message:input.enabled?'Audited owner base rate enabled: $2.99/month or $29.99/year for the next eligible TEST checkout. My Circles remains separate; existing subscriptions and free grants are unchanged.':'Owner-selected base rate disabled for new checkout. Existing paid subscriptions, independent free grants and saved work are unchanged.',assignment_id:id});
+ }
  if(!uuid(input.id))return json({error:'Invalid invitation.'},400);
  if(input.action==='revoke'){
  const saved=await db.from(table).update({revoked_at:new Date().toISOString()}).eq('id',input.id).eq('environment','sandbox2').is('revoked_at',null).is('redeemed_at',null).select('id').maybeSingle();if(saved.error)throw Error('Revocation could not be saved.');return json({message:saved.data?'Unused Sandbox2 invitation revoked.':'Already redeemed or revoked. Existing access was not changed.'});}

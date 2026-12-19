@@ -28,3 +28,18 @@ export async function hasSandbox2BetaAccess(userId:string){
  if(concurrent.error)throw Error('Your beta access could not be confirmed.');
  return concurrent.data?.redeemed_by===userId;
 }
+
+/** Recovery remains available to an already verified, previously approved account
+ * after commercial eligibility ends. This never permits new signup or paid access.
+ */
+export async function sandbox2HistoricalAuthRecipient(email:string){
+ if(!betaRuntime()||!email)return false;
+ const normalized=email.trim().toLowerCase(),db=createSupabaseAdminClient();
+ const beta=await db.from('dydd_s2_beta_invitations').select('redeemed_by').eq('recipient_email',normalized).not('redeemed_by','is',null).limit(10);
+ if(beta.error)throw Error('Prior account eligibility could not be verified.');
+ const rates=await db.from('dydd_s2_billing_owner_assignments').select('user_id').eq('recipient_email',normalized).not('user_id','is',null).order('created_at',{ascending:false}).limit(10);
+ if(rates.error)throw Error('Prior account eligibility could not be verified.');
+ const ids=new Set<string>([...(beta.data||[]).map(r=>r.redeemed_by as string),...(rates.data||[]).map(r=>r.user_id as string)]);
+ for(const id of ids){const found=await db.auth.admin.getUserById(id);if(found.error)continue;const user=found.data.user;if(user?.email_confirmed_at&&!user.is_anonymous&&user.email?.trim().toLowerCase()===normalized)return true;}
+ return false;
+}

@@ -7,7 +7,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { sandboxBetaRecipientAllowed } from "@/lib/email/sandbox-policy";
+import { sandboxBetaRecipientAllowed, sandboxAuthRecipientAllowed } from "@/lib/email/sandbox-policy";
 
 const productionAppUrl = "https://dydd-online-school.vercel.app";
 
@@ -57,7 +57,7 @@ function getAppBaseUrl(requestHeaders: Headers) {
 
 export async function signInWithMagicLink(formData: FormData) {
   if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" &&
-      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxBetaRecipientAllowed(String(formData.get("email") ?? "")))) {
+      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxAuthRecipientAllowed(String(formData.get("email") ?? "")))) {
     loginRedirect("Sandbox email is available only to the owner and invited beta testers. Use your invited email or existing sandbox password account.", safeNextPath(formData.get("next")), "signin");
   }
   const next = safeNextPath(formData.get("next"));
@@ -240,7 +240,7 @@ export async function signInWithPassword(formData: FormData) {
 
 export async function requestPasswordReset(formData: FormData) {
   if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" &&
-      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxBetaRecipientAllowed(String(formData.get("email") ?? "")))) {
+      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxAuthRecipientAllowed(String(formData.get("email") ?? "")))) {
     loginRedirect("Sandbox email is available only to the owner and invited beta testers. Use your invited email or existing sandbox password account.", safeNextPath(formData.get("next")), "signin");
   }
   const next = safeNextPath(formData.get("next"));

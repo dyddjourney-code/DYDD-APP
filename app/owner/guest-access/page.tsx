@@ -8,6 +8,7 @@ import {formatGuestDeadline,guestGrantLink,individualGuestToken} from '@/lib/pub
 import {guestCapabilityHash} from '@/lib/public-assessments/guest-capability';
 import {guestInvitationKey} from '@/lib/public-assessments/guest-invitation';
 import { requireGuestAccessOwner } from './actions';
+import {Sandbox2InvitationList} from './sandbox2-list';
 import {VolunteerInvitationList} from './volunteer-list';
 import {isPrivateOwnerConsole} from '@/lib/private-owner';
 import { CreateGuestGrantForm } from './create-form';
@@ -16,7 +17,7 @@ import s from './guest-access.module.css';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={title:'DYDD Guest Pass | Owner',robots:{index:false,follow:false},referrer:'no-referrer'};
 const timestamp=(value:string)=>new Date(value).toLocaleString('en-US',{timeZone:'America/New_York',timeZoneName:'short'});
-export default async function OwnerGuestAccess({searchParams}:{searchParams:Promise<{q?:string;page?:string;beta_q?:string;beta_page?:string}>}) {
+export default async function OwnerGuestAccess({searchParams}:{searchParams:Promise<{q?:string;page?:string;beta_q?:string;beta_page?:string;beta_target?:string}>}) {
  await requireGuestAccessOwner();
  const db=createSupabaseAdminClient();
  const params=await searchParams,q=String(params.q||'').trim().slice(0,120),page=Math.max(1,Math.min(100000,Number.parseInt(params.page||'1',10)||1)),pageSize=12;
@@ -27,6 +28,7 @@ export default async function OwnerGuestAccess({searchParams}:{searchParams:Prom
  const found=await query.range((page-1)*pageSize,page*pageSize-1);
  const total=found.count||0,pages=Math.max(1,Math.ceil(total/pageSize));
  if(!found.error&&page>pages)redirect('/owner/guest-access?'+new URLSearchParams({...q?{q}:{},page:String(pages)}));
+ const betaTarget=isPrivateOwnerConsole()&&params.beta_target==='sandbox2'?'sandbox2':'published';
  const pageHref=(number:number)=>'/owner/guest-access?'+new URLSearchParams({...q?{q}:{},page:String(number)});
  if(found.error)throw Error('Guest access storage could not be read.');
  const grants=(found.data||[]) as (GuestAccessGrant&{token_hash:string})[],ids=grants.filter(g=>g.kind==='individual').map(g=>g.id);
@@ -41,7 +43,7 @@ export default async function OwnerGuestAccess({searchParams}:{searchParams:Prom
  const providerIds=(jobs.data||[]).map(j=>j.provider_id).filter(Boolean);
  const messages=providerIds.length?await db.from('dydd_email_messages').select('provider_id,status,last_event_at').in('provider_id',providerIds):{data:[],error:null};
  if(messages.error)throw Error('Email delivery status could not be read.');
- return <main className={s.shell}><div className={s.top}><div><span className={s.eyebrow}>Owner Command Center</span><h1>DYDD Guest Pass</h1><p className={s.intro}>Give someone a clear path to their design. Create a private assessment pass or invite a volunteer beta tester to the published app.</p></div><Link className={s.back} href="/command-center">Back to Command Center</Link></div><CreateGuestGrantForm/>{isPrivateOwnerConsole()?<VolunteerInvitationList query={params.beta_q} page={Math.max(1,Math.min(100000,Number.parseInt(params.beta_page||'1',10)||1))}/>:null}
+ return <main className={s.shell}><div className={s.top}><div><span className={s.eyebrow}>Owner Command Center</span><h1>DYDD Guest Pass</h1><p className={s.intro}>Give someone a clear path to their design. Create a private assessment pass or invite a volunteer beta tester to the published app or Sandbox2.</p></div><Link className={s.back} href="/command-center">Back to Command Center</Link></div><CreateGuestGrantForm key={betaTarget} betaTarget={betaTarget} privateOwner={isPrivateOwnerConsole()} showVolunteer={Boolean(params.beta_target)}/>{isPrivateOwnerConsole()?betaTarget==='sandbox2'?<Sandbox2InvitationList/>:<VolunteerInvitationList query={params.beta_q} page={Math.max(1,Math.min(100000,Number.parseInt(params.beta_page||'1',10)||1))}/>:null}
  <section aria-labelledby="passes-heading"><div className={s.listHead}><div><h2 id="passes-heading">Your guest passes <span className={s.note}>({total})</span></h2><p className={s.note}>Links, deadlines and invitation status in one place.</p></div><form className={s.search} action="/owner/guest-access"><label><span className={s.sr}>Search name, email or coupon</span><input name="q" type="search" defaultValue={q} placeholder="Search name, email or coupon…"/></label><button>Search</button>{q?<Link className={s.button} href="/owner/guest-access">Clear</Link>:null}</form></div>
  <div className={s.table}><div className={s.columns} aria-hidden="true"><span>Recipient / link</span><span>Assessments</span><span>Deadline / status</span><span>Share & invite</span></div>{!grants.length?<div className={s.empty}>{q?'No passes match your search. Try a name or email address.':'No guest passes yet. Create your first link above.'}</div>:grants.map(grant=>{
   const individual=grant.kind==='individual',expired=Date.parse(grant.expires_at)<=Date.now(),active=!grant.revoked_at&&!expired;

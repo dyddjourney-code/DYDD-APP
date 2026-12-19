@@ -56,3 +56,9 @@
 .inspect .viewport{padding-bottom:0}
 .plaque{width:var(--plaque-width);min-width:0;box-sizing:border-box;font-size:clamp(12px,.9vw,14px)}
 .upcomingPlaque[data-upcoming="care"],.upcomingPlaque[data-upcoming="testimonies"]{width:var(--plaque-width)}
+
+/* Labels stay inside their actual brass holders at every camera width and browser zoom.
+   Native container units scale the engraving with its plate, not the page viewport. */
+.plaque{container-type:inline-size;white-space:normal;height:44px;padding-inline:8px}
+.engraving{display:block;max-width:100%;padding:0 3px;text-align:center;white-space:normal;overflow-wrap:normal;line-height:1.04;font-size:clamp(8px,11cqi,14px);letter-spacing:0}
+.gatheringPlaque .engraving{font-size:clamp(8px,11cqi,13px)}

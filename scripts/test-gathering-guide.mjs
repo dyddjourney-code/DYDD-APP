@@ -1,0 +1,58 @@
+/** Synthetic pure-domain tests. No network, Storage, auth accounts or email provider. */
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import {mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+const dir=await mkdtemp(path.join(tmpdir(),'gathering-tests-'));
+try {
+ for(const f of ['types','schedule','core']){const source=await readFile(`lib/gathering/${f}.ts`,'utf8');const output=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText.replace(/from '\.\/schedule'/g,"from './schedule.mjs'");await writeFile(path.join(dir,f+'.mjs'),output);}
+ const {emptyGatheringWorkspace,applyGatheringAction,gatheringState}=await import(pathToFileURL(path.join(dir,'core.mjs')));
+ const {scheduleMeetings,zonedInstant,gatheringCalendar}=await import(pathToFileURL(path.join(dir,'schedule.mjs')));
+ const leader={id:'leader',email:'leader@example.test',name:'Leader'},member={id:'member',email:'member@example.test',name:'Member'},outsider={id:'outsider',email:'outside@example.test',name:'Outside'};
+ const w=emptyGatheringWorkspace(),schedule={frequency:'weekly',startDate:'2027-03-07',time:'10:00',timezone:'America/New_York',durationMinutes:90};
+ const options={now:'2027-01-01T00:00:00.000Z'}, act=(a,b)=>applyGatheringAction(w,a,b,options);
+ const created=await act(leader,{action:'create_group',name:'Synthetic Gathering',schedule}),g=w.groups[0];
+ const run=(a,b)=>act(a,{groupId:created.groupId,revision:g.revision,...b});
+ assert.equal(gatheringState(w,outsider,{enabled:false,reason:''}).groups.length,0);
+ const invite=await run(leader,{action:'invite_member',email:member.email,name:member.name});
+ assert(!JSON.stringify(gatheringState(w,leader,{enabled:false,reason:''})).includes(invite.token));
+ await assert.rejects(act(outsider,{action:'accept_invite',token:invite.token}),/verified invited/);
+ let fakeCalls=0,checkpoints=0;
+ const inviteSend={action:'send_messages',groupId:g.id,revision:g.revision,kind:'invite',memberIds:[invite.memberId],token:invite.token,requestId:'00000000-0000-4000-8000-000000000002'};
+ const mailOptions={...options,allowed:()=>true,checkpoint:async()=>{checkpoints++},transport:async message=>{assert(checkpoints>0);assert(message.text.includes(invite.token));fakeCalls++;return {sent:true,skipped:false};}};
+ await applyGatheringAction(w,leader,inviteSend,mailOptions);
+ await applyGatheringAction(w,leader,inviteSend,mailOptions);
+ assert.equal(fakeCalls,1);
+ await act(member,{action:'accept_invite',token:invite.token});
+ await assert.rejects(run(member,{action:'save_childcare',enabled:true,notes:'private'}),/leaders/);
+ await run(leader,{action:'save_childcare',enabled:true,notes:'private'});
+ await run(leader,{action:'add_prayer',text:'Sensitive',visibility:'leaders'});
+ const secret=g.prayers[0].id;
+ await assert.rejects(run(member,{action:'comment_prayer',prayerId:secret,text:'x'}),/not found/);
+ assert(!('childcare' in gatheringState(w,member,{enabled:false,reason:''}).groups[0]));
+ assert.equal(gatheringState(w,member,{enabled:false,reason:''}).groups[0].prayers.length,0);
+ const meetingId='date:2027-03-07';
+ await run(member,{action:'rsvp',meetingId,response:'yes'});
+ assert.equal(g.rsvps[0].memberId,g.members[1].id);
+ await assert.rejects(run(member,{action:'attendance',meetingId,memberId:g.members[0].id,present:true}),/leaders/);
+ const responsibility=await run(leader,{action:'offer_responsibility',meetingId,memberId:g.members[1].id,title:'Welcome'});
+ await assert.rejects(run(leader,{action:'respond_responsibility',responsibilityId:responsibility.responsibilityId,accept:true}),/your account/);
+ await run(member,{action:'respond_responsibility',responsibilityId:responsibility.responsibilityId,accept:true});
+ assert.equal(g.responsibilities[0].status,'accepted');
+ await assert.rejects(run(member,{action:'remove_member',memberId:g.members[0].id}),/owner/);
+ await assert.rejects(run(leader,{action:'remove_member',memberId:g.members[0].id}),/owner cannot/);
+ await assert.rejects(run(member,{action:'rsvp',meetingId,response:'yes',revision:0}),/changed/);
+ let sends=0;await assert.rejects(applyGatheringAction(w,leader,{action:'send_messages',groupId:g.id,revision:g.revision,kind:'reminder',meetingId,memberIds:[g.members[1].id],requestId:'00000000-0000-4000-8000-000000000001'},{...options,transport:async()=>{sends++;return {sent:true,skipped:false}},allowed:()=>false}),/allowlist/);assert.equal(sends,0);
+ const rows=scheduleMeetings(schedule,[],'','2027-03-01',2);assert.equal(rows[0].startsAt,'2027-03-07T15:00:00.000Z');assert.equal(rows[1].startsAt,'2027-03-14T14:00:00.000Z');
+ const monthly=scheduleMeetings({...schedule,frequency:'monthly',startDate:'2027-01-31'},[],'','2027-01-01',3);assert.deepEqual(monthly.map(x=>x.date),['2027-01-31','2027-02-28','2027-03-31']);
+ const fortnight=scheduleMeetings({...schedule,frequency:'fortnightly'},[],'','2027-03-01',2);assert.equal(fortnight[1].date,'2027-03-21');
+ const override={...rows[0],skipped:true};assert.equal(scheduleMeetings(schedule,[override],'','2027-03-01',2)[0].skipped,true);
+ assert(!gatheringCalendar('Test',[override]).includes('BEGIN:VEVENT'));
+ assert.equal(zonedInstant('2027-11-07','01:30','America/New_York'),'2027-11-07T05:30:00.000Z');
+ await run(leader,{action:'remove_member',memberId:g.members[1].id});
+ assert.equal(gatheringState(w,member,{enabled:false,reason:''}).groups.length,0);
+ await assert.rejects(act(member,{action:'accept_invite',token:invite.token}),/unavailable|revoked/);
+ console.log('PASS Gathering Guide: account isolation, free token acceptance, privacy, roles, RSVP, responsibility acceptance, mail blocking, revocation, DST/monthly/fortnightly/skip/calendar.');
+} finally {await rm(dir,{recursive:true,force:true});}

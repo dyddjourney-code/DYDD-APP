@@ -3,7 +3,7 @@ const base=process.env.BETA_QA_BASE||'http://127.0.0.1:3187';assert(['http://127
 const {fixtures}=JSON.parse(fs.readFileSync('tmp/beta-qa-fixtures.json'));assert(fixtures.every(f=>f.email.endsWith('@example.invalid')));
 const prefix=base.startsWith('https:')?'hosted':'local',out='outputs/beta-readiness-20261219';fs.mkdirSync(out,{recursive:true});
 const checks=[],errors=[],network=[],screens=[];
-const args=chromium.args.filter(a=>a!=='--single-process');let proxy;
+const args=chromium.args.filter(a=>a!=='--single-process'&&a!=='--disable-web-security');let proxy;
 if(base.startsWith('https:')&&process.env.HTTPS_PROXY){proxy=new URL(process.env.HTTPS_PROXY);args.push('--proxy-server='+proxy.protocol+'//'+proxy.host,'--ignore-certificate-errors');}
 const browser=await puppeteer.launch({args,executablePath:await chromium.executablePath(),headless:true});
 async function page(context){const p=await context.newPage();if(proxy?.username)await p.authenticate({username:decodeURIComponent(proxy.username),password:decodeURIComponent(proxy.password)});p.on('pageerror',e=>errors.push(e.message));await p.setRequestInterception(true);p.on('request',r=>{const u=new URL(r.url());if(!['GET','HEAD','OPTIONS'].includes(r.method())&&u.origin!==new URL(base).origin){network.push({blocked:u.hostname,path:u.pathname});return r.abort();}r.continue();});return p;}

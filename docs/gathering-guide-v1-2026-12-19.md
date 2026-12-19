@@ -31,3 +31,9 @@ Existing Circles memberships were inspected. Their paid acceptance/lifecycle con
 `outputs/gathering-guide-20261219/` contains sanitized baseline/final guards, functional reports, artwork pixel proof, responsive/palette screenshots, final deployment receipt and handoff. Regression entrypoints: `tests/gathering-guide-independent.cjs`, `scripts/test-gathering-guide.mjs`, `scripts/verify-gathering-storage.cjs`, `scripts/verify-gathering-functional.mjs`, `scripts/verify-gathering-outfitter.mjs`. Real tests use only synthetic verified accounts and exact tracked group cleanup, no real messages. `gathering-guide-protection.mjs` compares unrelated Git refs and protected targets/alias sets; `gathering-guide-db-protection.mjs` hashes 13 Circle/account tables and compares all schema/RLS and bucket configuration.
 
 Build/typecheck and hosted exact-SHA/project/alias/protected-target release receipt are recorded alongside the final handoff rather than invented here before release.
+
+## Profile-only appearance correction — 2026-12-19
+
+User preference: Gathering Guide has **no independent branding/color settings and no duplicate appearance chooser**. It inherits the selected Profile palette automatically. Appearance is changed only in Profile.
+
+The original tool embedded the shared `ProfileAppearance` chooser at its bottom: it saved the global account choice, not a separate group palette, but looked like tool-specific settings. Removed that duplicate UI/import and its local CSS only. Shared `app/layout.tsx` account resolution, `AppearanceProvider`, Profile appearance controls, all `--app-*` themed Gathering styles and group functions remain unchanged. No group branding fields or color persistence existed.

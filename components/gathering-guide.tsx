@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { ProfileAppearance } from "@/components/profile-appearance";
 import type { GatheringState, GatheringGroupView, GatheringMeeting, GatheringSchedule, GatheringAction } from "@/lib/gathering/types";
 import styles from "./gathering-guide.module.css";
 import { scheduleMeetings } from "@/lib/gathering/schedule";
@@ -158,7 +157,6 @@ export function GatheringGuide({ inviteToken, initialGroupId }: { inviteToken?: 
         </Section>
         {leader && group.childcare && <Section n="09" title="Childcare planning" detail="Visible to leaders & co-leaders only"><p className={styles.quiet}>Private coordination notes, not a childcare booking or safety screening. Confirm the arrangements directly with families.</p><form key={`care-${group.updatedAt}`} onSubmit={e => submit(e, "save_childcare", f => ({ enabled: check(f, "enabled"), notes: text(f, "notes") }), "Leader-only childcare notes saved.")}><fieldset disabled={busy}><label className={styles.check}><input type="checkbox" name="enabled" defaultChecked={group.childcare.enabled} />Childcare coordination is needed</label><Text title="Leader-only arrangements & follow-up" name="notes" value={group.childcare.notes} /><div className={styles.actions}><button>Save childcare notes</button></div></fieldset></form></Section>}
       </div>}
-      <div className={styles.palette}><ProfileAppearance /></div>
     </>}
     <footer className={styles.footer}>Gathering Guide v1 · Private, account-backed groups. Invitations require acceptance with the invited verified email. No paid Circle membership is required. Calendar events are copies, not live subscriptions. No automatic or background email reminders are installed.</footer>
   </main>;

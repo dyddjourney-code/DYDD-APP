@@ -21,11 +21,13 @@ export const outfitterTools = [
  ...upcomingTools.map(tool => ({...tool, href: null})),
  ...Array.from({ length: 2 }, (_, i) => ({ id: `character-${i + 11}`, label: null, href: null })),
 ] as const;
-// Cubby rails mapped from the former crop back to the original complete room.
-// Separate rotate/translate properties preserve anchoring during the global tactile press transform.
-const cubbyCenters = [17.6, 35.333, 49.974, 62.896];
+// Image-space positions on the narrow front faces of the original timber rails.
+// The first two lower holders leave the foreground lamp silhouette unobstructed.
 function plaquePosition(column: number, lower = false): React.CSSProperties {
- return { left: `${(65 + cubbyCenters[column] * 10.88) / 16.72}%`, top: `${(lower ? [76.787,75.527,74.486,73.567] : [48.654,49.409,50.033,50.583])[column] * 612 / 941}%`, "--plaque-width": `${[10.2,8.7,7.8,8.1][column]}%`, "--shelf-angle": lower ? "-2.29deg" : "1.372deg" } as React.CSSProperties;
+ const x = lower ? [245, 465, 610, 750] : [256, 449, 609, 750];
+ const y = lower ? [463, 456, 451, 446] : [295, 299, 303, 307];
+ const width = lower ? [116, 126, 112, 128] : [160, 132, 120, 102];
+ return { left: `${x[column] / 16.72}%`, top: `${y[column] / 9.41}%`, "--plaque-width": `${width[column] / 16.72}%`, "--shelf-angle": lower ? "-2deg" : "1.4deg" } as React.CSSProperties;
 }
 
 export function OutfitterRoom() {
@@ -51,10 +53,10 @@ export function OutfitterRoom() {
    onPointerUp={()=>{drag.current=null;}} onPointerCancel={()=>{drag.current=null;}}
    onKeyDown={e=>{if(e.target!==e.currentTarget)return;const moves:Record<string,[number,number]>={ArrowLeft:[-150,0],ArrowRight:[150,0],ArrowUp:[0,-100],ArrowDown:[0,100]};if(moves[e.key]){e.preventDefault();e.currentTarget.scrollBy({left:moves[e.key][0],top:moves[e.key][1],behavior:"instant"});}}}>
    <div className={styles.plane}>
-    <img className={styles.art} src="/scenes/outfitter/room-gathering-guide.webp" alt="The full warm timber Outfitter room, with its desk, lamp, leather journal, window, trunk and twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, a DYDD Gathering Guide booklet and brass compass, and three collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>
+    <img className={styles.art} src="/scenes/outfitter/room-continuity.webp" alt="The full warm timber Outfitter room, with its desk, lamp, leather journal, window, trunk and twelve stocked cubbies: Bibles and memory cards, dated composition journals, DYDD books, a little wooden chapel, CARE study journals and cards, photographic and recorded testimony keepsakes, document folios, an open planner with a watch and hourglass, a contour-map booklet and brass compass, and three collections of outdoor keepsakes." width="1672" height="941" draggable={false}/>
     <div className={styles.shelfDetails}>
      <p className={styles.srOnly}>Dated journals: 2023 and 2025. DYDD Bible Plan booklet. CARE study cards: Connect, Act, Reflect, Explore.</p>
-     <ReviewAwareLink href="/outfitter/gathering-guide" className={`${styles.plaque} ${styles.gatheringPlaque}`} style={{left:"52.3%",top:"33.55%","--plaque-width":"7.25%","--shelf-angle":"1.372deg"} as React.CSSProperties} aria-label="Gathering Guide — plan and care for your private group"><span className={styles.engraving}>Gathering Guide</span></ReviewAwareLink>
+     <ReviewAwareLink href="/outfitter/gathering-guide" className={`${styles.plaque} ${styles.gatheringPlaque}`} style={{left:"52.3%",top:"32.94%","--plaque-width":"6.2%","--shelf-angle":"1.372deg"} as React.CSSProperties} aria-label="Gathering Guide — plan and care for your private group"><span className={styles.engraving}>Gathering Guide</span></ReviewAwareLink>
      {upcomingTools.map((tool,i)=><button key={tool.id} type="button" data-upcoming={tool.id} className={`${styles.plaque} ${styles.upcomingPlaque}`} style={plaquePosition(i, true)} aria-haspopup="dialog" onClick={()=>{setSelected(tool);dialog.current?.showModal();}}><span className={styles.engraving}>{tool.label}</span></button>)}
      {outfitterTools.slice(0,4).map((tool,i)=>tool.href?<ReviewAwareLink key={tool.id} className={styles.plaque} style={plaquePosition(i)} href={tool.href} target={tool.id==="books"?"_blank":undefined} rel={tool.id==="books"?"noopener noreferrer":undefined} aria-label={tool.id==="books"?"DYDD Books — John Willoughby’s author page (opens in a new tab)":tool.label!}><span className={styles.engraving}>{tool.label}</span></ReviewAwareLink>:<button key={tool.id} type="button" data-upcoming="bible-plans" className={styles.plaque} style={plaquePosition(i)} aria-haspopup="dialog" onClick={()=>{setSelected(biblePlans);dialog.current?.showModal();}}><span className={styles.engraving}>{tool.label}</span></button>)}
     </div>

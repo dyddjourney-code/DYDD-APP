@@ -62,3 +62,17 @@
 .plaque{container-type:inline-size;white-space:normal;height:44px;padding-inline:8px}
 .engraving{display:block;max-width:100%;padding:0 3px;text-align:center;white-space:normal;overflow-wrap:normal;line-height:1.04;font-size:clamp(8px,11cqi,14px);letter-spacing:0}
 .gatheringPlaque .engraving{font-size:clamp(8px,11cqi,13px)}
+
+/* 2026-12-19: physical brass fittings, not viewport-sized UI rectangles.
+   A transparent 44px target owns a scene-scaled, single-line metal face.
+   Fixings are children of that face, so type, screws and perspective stay registered. */
+.inspect .plane{container-type:inline-size}
+.plaque{height:44px;min-height:44px;padding:0;border:0;background:transparent!important;box-shadow:none!important;container-type:normal;rotate:var(--shelf-angle,0deg);color:#f1d7a1!important}
+.plaque::before,.plaque::after{content:none}
+.engraving{position:relative;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:none;height:1.03cqw;min-height:0;padding:0 .62cqw;border:1px solid #6e421f;border-radius:1px;background:repeating-linear-gradient(0deg,#ffffff05 0 1px,#2c160909 1px 2px),linear-gradient(105deg,#71441f,#9a6831 25%,#a7793c 44%,#87592a 74%,#68411e);box-shadow:0 1px 1px #211006a6,inset 0 1px #e0ae6066,inset 0 -1px #48260f99;color:#f4dfb0;text-shadow:0 -1px #42250a;white-space:nowrap;line-height:1;font:600 .67cqw/1 Georgia,serif;letter-spacing:.005em}
+.gatheringPlaque .engraving{font-size:.62cqw}
+.engraving::before,.engraving::after{content:"";position:absolute;top:50%;translate:0 -50%;width:.24cqw;height:.24cqw;border-radius:50%;background:linear-gradient(125deg,transparent 40%,#34200e 43% 57%,transparent 60%),radial-gradient(circle at 35% 30%,#d7ac65,#79532a 68%,#42290e 72%);box-shadow:0 1px 1px #2a160b80}
+.engraving::before{left:.22cqw}.engraving::after{right:.22cqw}
+/* Anchor with layout offsets, not motion properties reset by reduced-motion themes. */
+.plaque{margin-left:calc(var(--plaque-width) * -.5);margin-top:-22px;translate:none}
+.upcomingPlaque[data-upcoming="testimonies"]{padding:0}

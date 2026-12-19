@@ -1,3 +1,4 @@
+import { appearanceAppliesToPath } from "./lib/profile/appearance";
 import { isAnonymousCourseReviewHost, isAnonymousCourseReviewPath } from "./lib/trails/anonymous-review-host";
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
@@ -5,14 +6,17 @@ import { isSandbox2SceneHost } from "./lib/basecamp/scene-host";
 import { getSupabaseConfig } from "./lib/supabase/config";
 
 export async function middleware(request: NextRequest) {
-  let response = NextResponse.next({ request });
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-dydd-appearance-scope", appearanceAppliesToPath(request.nextUrl.pathname) ? "reader" : "original");
+  let response = NextResponse.next({ request: { headers: requestHeaders } });
   const { anonKey, url } = getSupabaseConfig();
   const supabase = createServerClient(url, anonKey, {
     cookies: {
       getAll() { return request.cookies.getAll(); },
       setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
+        requestHeaders.set("cookie", request.headers.get("cookie") || "");
+        response = NextResponse.next({ request: { headers: requestHeaders } });
         cookiesToSet.forEach(({ name, options, value }) => response.cookies.set(name, value, options));
       },
     },

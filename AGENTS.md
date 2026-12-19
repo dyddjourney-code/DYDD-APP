@@ -28,14 +28,17 @@ lesson text, matrix cells, and stable response keys unless explicitly authorized
 See `docs/journey-identity-expertise-followup-2026-10-23.md` for release evidence.
 
 
-# Single account appearance rule (2026-12-19)
+# Scoped account appearance rule (2026-12-19; supersedes global rule)
 
-Profile is the sole palette selector for every account surface: classes, Passport,
-Circles, Scripture Memory, Gathering Guide, and future account tools. Read
-`useAppearance` / canonical `appearancePalettes`; use `--app-*` tokens in CSS.
-Never introduce tool-specific palette state, storage, selectors or invitation
-overrides. Ignore legacy memory/Gathering palette fields without discarding
-study, progress, challenge, reminder or group data; old challenge links must
-remain valid. Exports use the same canonical appearance metadata. Preserve
-semantic assessment/reflection colors and original artwork/badges; these are
-not cosmetic account palettes. Sandbox2-only release guard remains mandatory.
+Profile is the sole palette selector. The saved palette applies ONLY to Profile
+(including its legacy /hq alias), trails/courses (/journey, /courses, /learn),
+Scripture Memory and Gathering. Use `appearanceAppliesToPath` and canonical
+`appearancePalettes`; never apply the palette to the surrounding world or Circles.
+Physical Trail Guide/course books, Journal, Field Notes and Passport retain their
+original consistent book-standard colors, including every page-turn face, shadow
+and animation. Never recolor only a resting leaf or let a portal inherit reader
+ink against original paper. Preserve original artwork, badges and semantic
+assessment/reflection colors, scoring, authored text and all saved tool data.
+No tool-specific chooser/storage/invitation palette overrides. Old challenge
+links remain valid without changing the recipient appearance. Exports of Memory
+and Gathering use the canonical palette. Sandbox2-only release guard is mandatory.

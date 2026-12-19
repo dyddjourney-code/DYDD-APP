@@ -1,4 +1,4 @@
-/** Canonical account-wide appearance palettes. Profile is the sole selector. Cosmetic metadata, never authorization. */
+/** Canonical scoped appearance palettes. Profile is the sole selector. Cosmetic metadata, never authorization. */
 export const appearanceKey = 'sandbox2_appearance';
 export const appearancePalettes = [
   { id: 'fieldnotes', name: 'Field Notes', detail: 'Pale canvas · forest cloth', surface: '#eee8d9', panel: '#e1dbc9', text: '#2c3c2f', quiet: '#59614f', line: '#a3aa93', accent: '#745524', card: '#294c3e', cardtext: '#fff7e5', cardmuted: '#dfd2ac' },
@@ -9,3 +9,9 @@ export const appearancePalettes = [
 export type Appearance = typeof appearancePalettes[number]['id'];
 export const validAppearance = (value: unknown): value is Appearance => appearancePalettes.some(p => p.id === value);
 export const resolveAppearance = (value: unknown): Appearance => validAppearance(value) ? value : 'fieldnotes';
+
+/** Profile is the chooser, not a world/book skin. Keep this route boundary explicit. */
+export const appearanceAppliesToPath = (path: string) =>
+  path === '/profile' || path === '/hq' || path === '/journey' ||
+  /^\/(?:courses|learn)(?:\/|$)/.test(path) ||
+  path === '/outfitter/scripture-memory' || path === '/outfitter/gathering-guide';

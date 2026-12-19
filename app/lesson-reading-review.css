@@ -270,3 +270,124 @@ body:has(.sg-immersive-environment,[data-designid-stop],[data-journey-reader-ope
 .sg-immersive-environment.sg-arrived>.sg-scene-art,
 .sg-immersive-environment.sg-arrived [data-trail],
 .sg-immersive-environment.sg-arrived [data-fruit-cleanup-art]{scale:var(--scene-camera-scale,1);transform-origin:50% 50%}
+
+/* Profile palettes: lesson UI only. Never select the illustrated scene, physical
+   course books, badges, charts, or other account tools. Keep semantic reflection
+   matrices on their original light/tinted paper with dark ink. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson {
+ --lesson-ink:var(--app-text); --lesson-muted:var(--app-quiet); --lesson-link:var(--app-accent);
+ --lesson-paper:var(--app-surface); --lesson-panel:var(--app-panel);
+ --lesson-link:var(--app-accent); --lesson-control-line:var(--app-control-line);
+ --reading-paper:var(--app-surface); --reading-ink:var(--app-text); --reading-muted:var(--app-quiet);
+ color:var(--lesson-ink)!important; background:var(--lesson-paper)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(h1,h2,h3,h4,h5,h6,p,li,span,small,strong,em,b,i,cite,label,legend,dt,dd,caption,th,td,summary,figcaption) {
+ color:var(--lesson-ink)!important; text-shadow:none!important;
+}
+/* Pair every nested cosmetic paper with its ink, including How to CARE's four
+   demonstration cards, saving note and personal-record callout. Descendants
+   inherit the pair, so a span/strong cannot retain a legacy light/dark color. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(
+ .lesson-source,.readable-lesson-body,.journey-teaching-card,.journey-active-workbook,
+ .designid-lesson-reflections,.reflection-answer,.reflection-question,.reflection-care-card,
+ .journey-active-focus,.journey-active-focus>span,.companion-audio-card,.companion-audio-portraits,
+ .journey-care-introduction .journey-care-process>section,.journey-care-saving,.journey-care-record,
+ .journey-care-information,.journey-care-marker,.journey-care-process section,.journey-active-note,.journey-care-response-cell,.journey-care-response-cell>h4,
+ .journey-care-entry-grid>div,.journey-care-entry-grid>label,.journey-care-grid section,
+ .journey-care-heading>div>span,.journey-who-whose-prayer,.journey-niche-closing,
+ .journey-pathfinder-closing,.journey-review-closing,.journey-review-next-step,
+ .journey-pathfinder-waypoint,.journey-pathfinder-card,.journey-pathfinder-sign,.journey-pathfinder-number,
+ .journey-workbook-top-slice.pathfinder,.journey-niche-builder,.journey-niche-document,.designid-report-connection,
+ [class*="journey-course-navigator"][class*="builderEntry"],.course-completion-controls,.course-completion-controls>div,
+ .sg-assessment-connection,.personal-walkthrough,.lesson-insight-list>div,
+ .designid-welcome-snapshot,.designid-live-capacity,.designid-live-integrated,
+ .designid-capacity-band,.capacity-formula,.capacity-staircase>li,
+ .lesson-scripture-callout,.journey-scripture-callout,.journey-closing-scripture,blockquote
+) {
+ background:var(--lesson-panel)!important; color:var(--lesson-ink)!important;
+ border-color:var(--app-line)!important;
+}
+/* Source HTML may include nested inline light panels or white text. Override
+   cosmetic paint only, not layout, source words, or colored semantic borders. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .designid-semantic-body :is(div,section,aside,blockquote)[style*="background"]:not([style*="--reflection-"]) {
+ background:var(--lesson-panel)!important; color:var(--lesson-ink)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea,option) {
+ background:var(--lesson-paper)!important; color:var(--lesson-ink)!important;
+ border-color:var(--lesson-control-line)!important; caret-color:var(--lesson-ink);
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(input,textarea)::placeholder {color:var(--lesson-muted)!important;opacity:1}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(button,.button) {
+ background:var(--lesson-panel)!important;color:var(--lesson-ink)!important;border-color:var(--lesson-control-line)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson a:not(.button) {
+ color:var(--lesson-link)!important;text-decoration:underline;text-underline-offset:.18em;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible {
+ outline:3px solid var(--lesson-link)!important;outline-offset:3px;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(.journey-care-help,.reflection-answer-actions button,.journey-active-pagination button,summary) {min-height:44px}
+/* The CARE letters are instructional chrome, not DesignID reflection colors. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .journey-care-badges>span {
+ background:var(--lesson-panel)!important;color:var(--lesson-ink)!important;border:1px solid var(--app-line);
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .journey-care-help-dialog {
+ background:var(--lesson-paper)!important;color:var(--lesson-ink)!important;border-color:var(--app-line)!important;
+}
+/* Assessment meaning is deliberately palette-invariant. Only these semantic
+   islands use fixed paper/ink; their original row tints and color keys survive. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(
+ .journey-expertise-matrix,.journey-authored-table,.journey-designid-snapshot,
+ [data-designid-matrix],.designid-score-matrix,.designid-authored-table,.designid-live-snapshot,
+ .designid-shadow-results,.capacity-personal-grid>section,[data-capacity-reflection],
+ [class*="desire-reference-explorer"][class*="explorer"]
+) {
+ --lesson-ink:#28332b;--lesson-muted:#465b49;--lesson-paper:#f4f0e5;--lesson-panel:#e7ebdf;
+ --lesson-control-line:#747d68;--lesson-link:#36513b;
+ --line:#cbd0c1;--green-dark:#28332b;--green:#36513b;--muted:#465b49;
+ color:var(--lesson-ink)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(
+ .journey-expertise-matrix,.journey-authored-table,.journey-designid-snapshot,
+ [data-designid-matrix],.designid-score-matrix,.designid-authored-table,.designid-live-snapshot,
+ .designid-shadow-results,[class*="desire-reference-explorer"][class*="explorer"]
+) {background:var(--lesson-paper)!important}
+/* Keep table headers paired with dark semantic ink rather than inherited dark
+   reader paper. Do not paint tbody cells: their reflection tints remain intact. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(.designid-authored-table,.designid-live-snapshot,.journey-authored-table,.journey-expertise-matrix) thead {
+ background:var(--lesson-panel)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .capacity-calendar-key>div {
+ background:var(--lesson-panel)!important;
+}
+/* Mobile/zoom: preserve wrapping and native horizontal table regions without
+   changing artwork or imposing a fixed text size. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(.designid-semantic-body,.journey-care-response-content,.companion-audio-content) {min-width:0;overflow-wrap:anywhere}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson audio {color-scheme:inherit}
+/* Restore authored semantic row tints that the older uniform cabin table skin
+   obscured. Keep exact Architect/Artisan/Shepherd/Steward keys and border inks. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .journey-authored-table tbody tr[data-reflection] > :is(th,td) {
+ background:var(--reflection-tint)!important;color:#28332b!important;
+}
+/* Completion/primary links have their own painted CTA surface in legacy CSS;
+   pair the CTA itself, not only its enclosing status container. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(.button.primary,button.primary,.course-completion-controls>button,.course-completion-controls a) {
+ background:var(--lesson-link)!important;color:var(--lesson-paper)!important;border-color:var(--lesson-link)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson :is(.button.primary,button.primary,.course-completion-controls>button,.course-completion-controls a) :is(span,strong,small) {
+ color:var(--lesson-paper)!important;
+}
+
+/* Authored image captions are cosmetic reader surfaces; preserve their image
+   while pairing the complete caption and nested verse/reference ink. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .assessment-lesson-image figcaption {
+ background:var(--lesson-panel)!important;color:var(--lesson-ink)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .assessment-lesson-image figcaption :is(span,strong,small,em) {color:inherit!important}
+
+/* Focused-course lanes retain a translucent legacy section marker. Pair the
+   complete functional module label surface, not just its nested text. */
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .journey-active-section-marker {
+ background:var(--lesson-panel)!important;color:var(--lesson-ink)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body article.journey-active-lesson.journey-active-lesson.journey-active-lesson .journey-active-section-marker :is(span,strong,small) {color:inherit!important}

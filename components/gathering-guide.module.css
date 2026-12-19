@@ -6,3 +6,6 @@
 /* Legacy scene skins paint controls dark. Keep this workspace's reading controls
    on the account palette as a matched foreground/background pair. */
 .guide.guide :is(input:not([type=checkbox]):not([type=radio]),select,textarea,option){background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important}
+
+/* Error prose is functional text on the inset panel, not scene-colored copy. */
+.guide .error,.guide .error p{background:var(--app-panel);color:var(--app-text)!important}

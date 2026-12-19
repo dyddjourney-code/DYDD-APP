@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { AppearanceProvider } from '@/components/appearance-provider';
 import { appearanceKey, resolveAppearance } from '@/lib/profile/appearance';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -15,9 +16,10 @@ import "./game.css";
 import "./environments.css";
 import "./destination-rooms.css";
 import "./course-walkthrough.css";
-import "./lesson-reading-review.css";
 import "./appearance.css";
 import "./appearance-surfaces.css";
+import "./lesson-reading-review.css";
+import "./appearance-course-lanes.css";
 
 export const metadata: Metadata = {
   title: "DYDD — Sandbox 2",
@@ -39,7 +41,7 @@ export default async function RootLayout({
   // Project public metadata on the server; never bundle gated lesson bodies with the book.
   const courseBook=allCourseSummaries.map(({slug,title,description,hrefBase,logo})=>({slug,title,description,hrefBase,logo}));
   return (
-    <html lang="en" data-appearance={appearance}>
+    <html lang="en" data-appearance={appearance} data-appearance-scope={(await headers()).get("x-dydd-appearance-scope") === "reader" ? "reader" : undefined}>
       <body>
         <AppearanceProvider initial={appearance}><AnonymousCourseReviewProvider enabled={await anonymousCourseReview()}><AppChrome sceneReviewEnabled={sceneReviewEnabled} courses={courseBook} arrivalStatus={arrivalStatus}>{children}</AppChrome></AnonymousCourseReviewProvider></AppearanceProvider>
       </body>

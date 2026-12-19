@@ -1,0 +1,48 @@
+/* The retained lane=fruitlife course entry bypasses illustrated AppChrome on
+   purpose. It is still a course reader, not a physical book or another tool. */
+html[data-appearance-scope=reader] body .fruitlife-release-shell {
+ --ink:var(--app-text);--muted:var(--app-quiet);--paper:var(--app-surface);
+ --panel:var(--app-panel);--line:var(--app-line);--green:var(--app-accent);
+ --green-dark:var(--app-text);--green-soft:var(--app-panel);
+ background:var(--app-surface);color:var(--app-text);color-scheme:inherit;
+}
+html[data-appearance-scope=reader] body .fruitlife-release-shell :is(.course-nav,.course-hero,.course-personalization,.journey-course-index,.journey-module-accordion details,.journey-section-accordion,.journey-course-progress-label,.assessment-course-entry) {
+ background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-line)!important;
+}
+html[data-appearance-scope=reader] body .fruitlife-release-shell :is(.course-nav,.course-hero,.course-personalization,.journey-course-index) :is(h1,h2,h3,h4,p,small,strong,span,dt,dd,summary) {color:var(--app-text)!important}
+html[data-appearance-scope=reader] body .fruitlife-release-shell :is(.course-nav,.journey-course-index,.course-personalization) :is(button,a) {background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-control-line)!important}
+html[data-appearance-scope=reader] body .fruitlife-release-shell :is(button,a,input,textarea,summary):focus-visible {outline:3px solid var(--app-accent);outline-offset:3px}
+
+/* Map and expanded-outline UI are readers too. Pair actual HTML chrome at its
+   painted surface; preserve every SVG/terrain image and semantic visualization. */
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] {
+ background:var(--app-surface)!important;color:var(--app-text)!important;border-color:var(--app-line)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] :is(header,nav,ol,li,section,figcaption,button):not(svg *):not([data-capacity-reflection],[data-reflection],[data-designid-matrix]) {
+ background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-control-line)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] :is(h1,h2,h3,h4,p,small,strong,span,a,button,summary,label,dt,dd):not(svg *):not([data-capacity-reflection] *,[data-reflection] *,[data-designid-matrix] *) {
+ color:var(--app-text)!important;
+}
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] figcaption small {opacity:1}
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] :is(button,a,summary):focus-visible {outline:3px solid var(--app-accent)!important;outline-offset:3px}
+/* Current location is communicated by both native aria-current and a border. */
+html[data-appearance][data-appearance-scope=reader] body :is(.journey-course-index,[class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] button[aria-current="step"] {border-color:var(--app-accent)!important}
+/* Saved textual readouts retain semantic values and wording. Their inset
+   software cards are cosmetic, not the immutable assessment-color matrix. */
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] :is(.lesson-insight-list,[class*="tendencies"],[class*="identityNames"])>div {
+ background:var(--app-panel)!important;color:var(--app-text)!important;border-color:var(--app-control-line)!important;
+}
+/* Navigation markers are original status artwork: keep their authored white/
+   green pair instead of inheriting a reader paragraph color. */
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] [class*="spiritual-gifts-expedition"][class*="marker"] {color:#334332!important}
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] [class*="spiritual-gifts-expedition"][class*="marker"] span {color:inherit!important}
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] :is(button[aria-current="step"],button[class*="completed"]) [class*="spiritual-gifts-expedition"][class*="marker"] {color:#fff!important}
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] button:disabled [class*="spiritual-gifts-expedition"][class*="marker"] {color:#586352!important}
+/* This prerequisite link is a filled CTA in the existing renderer, not a
+   prose link. Pair its own paint while retaining the assessment gate. */
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] .sg-assessment-needed.sg-assessment-needed>a {
+ background:var(--app-accent)!important;color:var(--app-surface)!important;border-color:var(--app-accent)!important;
+}
+
+html[data-appearance][data-appearance-scope=reader] body :is([class*="mapDialog"],.sg-scene-map,.course-map-dialog)[class][class] .sg-assessment-needed.sg-assessment-needed>a :is(span,strong,small) {color:inherit!important}

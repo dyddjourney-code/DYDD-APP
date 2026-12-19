@@ -1,12 +1,17 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { useRouter } from 'next/navigation';
-import { type Appearance } from '@/lib/profile/appearance';
+import { createContext, useContext, useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { appearanceAppliesToPath, type Appearance } from '@/lib/profile/appearance';
 const Context = createContext<{ appearance: Appearance; apply: (value: Appearance) => void }>({ appearance: 'fieldnotes', apply: () => {} });
 export const useAppearance = () => useContext(Context);
 export function AppearanceProvider({ initial, children }: { initial: Appearance; children: ReactNode }) {
   const [appearance, setAppearance] = useState(initial);
   const router = useRouter();
+  const pathname = usePathname();
+  useLayoutEffect(() => {
+    if (appearanceAppliesToPath(pathname)) document.documentElement.dataset.appearanceScope = "reader";
+    else delete document.documentElement.dataset.appearanceScope;
+  }, [pathname]);
   function apply(value: Appearance) { document.documentElement.dataset.appearance = value; setAppearance(value); }
   useEffect(() => { apply(initial); }, [initial]);
   // Re-check authoritative account storage after returning from another device/tab.

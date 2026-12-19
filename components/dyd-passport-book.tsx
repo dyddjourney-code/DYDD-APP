@@ -3,6 +3,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { buildPassportBadges, type PassportBadge, type PassportBadgeState } from "@/lib/passport-badges";
 
+import styles from "./dyd-passport-book.module.css";
+
 import { passportInkArtwork } from "@/lib/passport/ink-artwork";
 
 // Keep historical award keys stable; correct only the learner-facing brand label.
@@ -133,7 +135,7 @@ export function DydPassportBook({
   const activePage = Math.min(page, spreadCount);
   const visibleLeaves = leaves.slice((activePage - 1) * spreadSize, activePage * spreadSize);
   return (
-    <section className="passport-book ranger-passport" id="passport" aria-label="DYDD Passport Book">
+    <section className={`passport-book ranger-passport ${styles.book}`} id="passport" aria-label="DYDD Passport Book">
       <header className="passport-book-heading">
         <div><p className="section-label">Your field record</p><h2>Passport</h2><p>Badges and milestones gathered along the way.</p></div>
         <button type="button" className="button secondary passport-book-toggle" aria-expanded={expanded} aria-controls={bookletId} onClick={() => setExpanded(!expanded)}>{expanded ? "Close passport" : "Open passport"}<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
@@ -160,7 +162,7 @@ export function DydPassportBook({
         <dialog
           ref={dialogRef}
           id={detailId}
-          className="passport-detail-sheet"
+          className={`passport-detail-sheet ${styles.detail}`}
           aria-labelledby={`${detailId}-title`}
           onKeyDown={(event) => {
             if (event.key !== "Tab") return;

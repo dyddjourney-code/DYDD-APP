@@ -1,4 +1,15 @@
 .journal {
+  color-scheme: light;
+  --ink: #162116;
+  --muted: #667263;
+  --paper: #fbfaf4;
+  --panel: #ffffff;
+  --line: #e4dccb;
+  --green: #476b42;
+  --green-dark: #243f27;
+  --green-soft: #eaf0e2;
+  --brass: #b88a43;
+  --brass-soft: #f3e4c4;
   --journal-ink: #493d2c;
   width: 100%;
   max-width: none;

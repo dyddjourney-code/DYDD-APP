@@ -1,3 +1,5 @@
+> **2026-12-19 scope correction:** Profile palettes now apply ONLY to Profile, trails (courses), Scripture Memory and Gathering. Passport and every physical book/tool retain original book-standard colors including page turns; Circles and illustrated-world surfaces do not inherit Profile appearance. This supersedes account-wide statements below. See `sandbox2-four-palette-readability-2026-12-19.md`.
+
 # Profile → Appearance — Sandbox2
 
 Four curated palettes recovered from `components/memory-experience.module.css` and the existing Profile palette definitions: Field Notes (default), Forest night, Daylight, Campfire. Profile visual previews show all four independently of the currently selected theme.

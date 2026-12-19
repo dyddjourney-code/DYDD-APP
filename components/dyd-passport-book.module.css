@@ -1,0 +1,25 @@
+/* Physical records retain their original ink and paper, including the top-layer detail sheet. */
+.book, .detail {
+  color-scheme: light;
+  /* Compatibility tokens used by profile-account.css, scoped to this physical
+     book only: its original field-record paper is not an account appearance. */
+  --app-surface: #eee8d9;
+  --app-panel: #e1dbc9;
+  --app-text: #2c3c2f;
+  --app-quiet: #59614f;
+  --app-line: #a3aa93;
+  --app-accent: #745524;
+  --app-card: #294c3e;
+  --app-cardtext: #fff7e5;
+  --app-cardmuted: #dfd2ac;
+  --ink: #162116;
+  --muted: #667263;
+  --paper: #fbfaf4;
+  --panel: #ffffff;
+  --line: #e4dccb;
+  --green: #476b42;
+  --green-dark: #243f27;
+  --green-soft: #eaf0e2;
+  --brass: #b88a43;
+  --brass-soft: #f3e4c4;
+}

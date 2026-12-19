@@ -160,3 +160,21 @@
 :global(.hq-app-shell):has(.panel) :is([role=alert],[role=status]),
 :global(.hq-app-shell):has(.panel) :global(.account-subscription-record),
 :global(.hq-app-shell):has(.panel) :global(.membership-cancel-dialog) { background:var(--profile-surface)!important; color:var(--profile-text)!important; border-color:var(--profile-line)!important; }
+/* Initials live on the card fill; broad profile span styling must not replace
+   that paired card ink (especially Field Notes and Campfire). */
+:global(.hq-app-shell):has(.panel) :global(#your-profile) .avatar > span {
+ color:var(--profile-cardtext)!important;
+}
+/* Preserve the Passport's native book standard. Its module owns fixed --app-*
+   book tokens; do not let account-wide --profile-* aliases leak into its pages. */
+:global(.hq-app-shell):has(.panel) :global(.ranger-passport) {
+ --profile-surface:var(--app-surface); --profile-panel:var(--app-panel);
+ --profile-text:var(--app-text); --profile-quiet:var(--app-quiet);
+ --profile-line:var(--app-line); --profile-accent:var(--app-accent);
+ --profile-card:var(--app-card); --profile-cardtext:var(--app-cardtext);
+}
+/* The closed native cloth cover keeps its established gold stamping even on
+   standalone Profile, where the scene-modal cover selector is not an ancestor. */
+:global(.hq-app-shell):has(.panel) :global(.ranger-passport .ranger-passport-cover) :is(span,p,small,strong,h3) {
+ color:#dec88f!important;
+}

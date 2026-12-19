@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { sandboxRecipientAllowed } from '@/lib/email/sandbox-policy';
+import { sandboxRecipientAllowed, sandboxBetaRecipientAllowed } from '@/lib/email/sandbox-policy';
 import { verifyEmailWebhook } from '@/lib/email/webhook-signature';
 import { sendResendEmail } from '@/lib/email/resend';
 
@@ -29,7 +29,7 @@ export async function handleSandboxAuthEmail(request: Request) {
   const event = data?.email_data;
   // Email-change is intentionally unsupported: never send either half to a new, unapproved address.
   const copy = actions.get(event?.email_action_type);
-  if (typeof email !== 'string' || !sandboxRecipientAllowed(email) || !copy || data.user.new_email) {
+  if (typeof email !== 'string' || !await sandboxBetaRecipientAllowed(email) || !copy || data.user.new_email) {
     return Response.json({ error: { http_code: 403, message: 'Authentication mail is restricted to the sandbox owner allowlist.' } }, { status: 403 });
   }
   if (typeof event.token_hash !== 'string' || event.token_hash.length < 16 || event.token_hash.length > 512) return Response.json({error:{http_code:400,message:'Sandbox auth token is missing or invalid.'}});

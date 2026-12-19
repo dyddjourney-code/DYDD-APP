@@ -8,11 +8,12 @@ export function getSupabaseConfig() {
     );
   }
 
-  if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox") {
-    const expected = process.env.NEXT_PUBLIC_DYDD_SANDBOX_SUPABASE_REF;
-    if (!expected || new URL(url).hostname !== `${expected}.supabase.co` || expected === "laojrzlqbkmirzcbcnyw") {
-      throw new Error("Sandbox database isolation is not configured.");
-    }
+  // This checkout is exclusively Sandbox2. A missing/wrong environment flag
+  // must not turn the service-role client into a production database client.
+  if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT !== "sandbox" ||
+      process.env.NEXT_PUBLIC_DYDD_SANDBOX_SUPABASE_REF !== "atemrshtshxoqnuevvqu" ||
+      new URL(url).hostname !== "atemrshtshxoqnuevvqu.supabase.co") {
+    throw new Error("Sandbox2 database isolation is not configured.");
   }
 
   return { anonKey, url };

@@ -3,7 +3,7 @@ import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {createSupabaseAdminClient} from '@/lib/supabase/admin';
 import {createSupabaseServerClient} from '@/lib/supabase/server';
 import {isDyddAdminEmail} from '@/lib/admin-access';
-import {sandboxRecipientAllowed} from '@/lib/email/sandbox-policy';
+import {sandboxBetaRecipientAllowed} from '@/lib/email/sandbox-policy';
 import {sendResendEmail,type SendEmailInput} from '@/lib/email/resend';
 import {getAssessmentEligibility} from './policy';
 
@@ -84,7 +84,7 @@ export async function flushRetakeMail(requestId:string){
  for(const row of rows.data??[]){
  const input=row.payload as SendEmailInput;
  let outcome;
- try {outcome=sandboxRecipientAllowed(input.to)?await sendResendEmail(input):{sent:false,skipped:true,message:'Recipient is not on the sandbox owner allowlist; no email sent.'};}
+ try {outcome=await sandboxBetaRecipientAllowed(input.to)?await sendResendEmail(input):{sent:false,skipped:true,message:'Recipient is not on the sandbox owner allowlist; no email sent.'};}
  catch {outcome={sent:false,skipped:false,message:'Transport failed. Retry uses the saved payload and key.'};}
  const saved=await db.from('dydd_assessment_retake_outbox').update({status:outcome.sent?'accepted':outcome.skipped?'blocked':'failed',provider_id:outcome.id||null,error_message:outcome.message||null,attempts:row.attempts+1,last_attempt_at:new Date().toISOString()}).eq('id',row.id).neq('status','accepted');
  if(saved.error) throw Error('Request saved; notification status persistence failed. Retry with the same request.');

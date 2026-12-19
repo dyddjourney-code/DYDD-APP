@@ -3,7 +3,7 @@ import designLibrary from './design-memory.json';
 import { createHash, randomUUID } from 'node:crypto';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
-import { sandboxRecipientAllowed, sandboxTransportBlocked } from '@/lib/email/sandbox-policy';
+import { sandboxBetaRecipientAllowed, sandboxBetaTransportBlocked } from '@/lib/email/sandbox-policy';
 import { queueMemoryEmail, type MemoryMailContext, type MemoryMailResult } from './shared-memory-mail';
 import type { MemoryAttempt, MemoryCard, MemoryChallenge, MemoryDelivery, MemoryMember, MemoryTemplates, MemoryTopicSet, MemoryUser, SharedMemoryState } from './shared-memory-types';
 
@@ -275,10 +275,10 @@ export async function applyMemoryAction(w: MemoryWorkspace, actor: MemoryUser, i
   const render = (value: string, m: MemoryMember) => value.replace(/\{\{(name|challenge|start|end|url)\}\}/g, (_, key: string) => ({name: m.name, challenge: c.name, start: when(c.startsAt), end: when(c.endsAt), url})[key]!);
   const invite = b.action === 'send_invites';
   const messages = members.map(m => ({memberId: m.id, to: m.email, subject: render(invite ? c.templates.inviteSubject : c.templates.reminderSubject, m), text: render(invite ? c.templates.inviteBody : c.templates.reminderBody, m), key: `scripture-${c.id}-${m.id}-${m.invitationRevision || 1}-${c.revision}-${invite ? 'invite' : 'reminder-' + now.slice(0,10)}`, context: {type: 'scripture_memory' as const, challengeId: c.id, memberId: m.id, ownerId: c.ownerId, revision: c.revision, invitationRevision: m.invitationRevision || 1, kind: invite ? 'invitation' as const : 'reminder' as const, expiresAt: new Date(Math.min(Date.parse(c.endsAt), Date.parse(now) + 23*3600000)).toISOString()}}));
-  if (b.dryRun === true) return {dryRun: true, sent: false, messages: messages.map(m => ({memberId: m.memberId, to: m.to, subject: m.subject, text: m.text, allowed: !sandboxTransportBlocked(m.to)}))};
+  if (b.dryRun === true) return {dryRun: true, sent: false, messages: await Promise.all(messages.map(async m => ({memberId: m.memberId, to: m.to, subject: m.subject, text: m.text, allowed: !await sandboxBetaTransportBlocked(m.to)})))};
   if (b.dryRun !== undefined && b.dryRun !== false) fail('Choose a valid preview option.');
   if (!memoryDelivery().enabled) fail(memoryDelivery().reason, 409);
-  if (members.some(m => !sandboxRecipientAllowed(m.email))) fail('One or more recipients are outside the sandbox exact-address allowlist. No emails were sent.', 403);
+  if ((await Promise.all(members.map(m => sandboxBetaRecipientAllowed(m.email)))).some(allowed=>!allowed)) fail('One or more recipients are outside the sandbox exact-address allowlist. No emails were sent.', 403);
   const key = `${c.id}:${actor.id}:${requestId}`, hash = createHash('sha256').update(JSON.stringify(b)).digest('hex');
   let intent = w.deliveries.find(d => d.key === key && d.actorId === actor.id);
   if (intent && intent.hash !== hash) fail('This send ID was already used for different details.', 409);

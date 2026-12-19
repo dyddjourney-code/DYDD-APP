@@ -1,5 +1,5 @@
 import { personalMembershipExpired } from "@/lib/commerce/account-access";
-import {sandboxJobTransportBlocked} from '@/lib/email/sandbox-policy';
+import {sandboxBetaJobTransportBlocked} from '@/lib/email/sandbox-policy';
 import { createHash, randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import {getSavedWaypointPrimary} from '@/lib/waypoints/user-context';
@@ -76,7 +76,7 @@ export async function runWaypointsWorker(){
    if(!await finish(authorization.data?.defer?'error':'skipped',authorization.data?.reason||'Send-time eligibility changed.'))return fail();
    skipped++;continue;
   }
-  if(sandboxJobTransportBlocked(s.data.email,job.created_at)){if(!await finish('sandbox_ready','Eligibility verified; sandbox prevented provider request.'))return fail();skipped++;continue;}
+  if(await sandboxBetaJobTransportBlocked(s.data.email,job.created_at)){if(!await finish('sandbox_ready','Eligibility verified; sandbox prevented provider request.'))return fail();skipped++;continue;}
   const result=await sendResendEmail({...content,idempotencyKey:`dydd-waypoint-${job.id}`});
   if(result.sent){if(!await finish('sent'))return fail();accepted++;}
   else if(result.skipped){if(!await finish('skipped',result.message))return fail();skipped++;}

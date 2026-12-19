@@ -1,3 +1,4 @@
+import {sandbox2LegacyPreviewDisabled} from './sandbox2-policy';
 import { isSandbox } from "@/lib/environment";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
@@ -25,7 +26,7 @@ export type ReviewSearchParams = {
 };
 
 export function isHeatherReviewRequest(params?: ReviewSearchParams | null) {
-  return (
+  return !sandbox2LegacyPreviewDisabled() && (
     params?.review === "heather" &&
     Boolean(params.key) &&
     Boolean(process.env.DYDD_REVIEW_TOKEN) &&
@@ -34,7 +35,7 @@ export function isHeatherReviewRequest(params?: ReviewSearchParams | null) {
 }
 
 export function isNewReviewRequest(params?: ReviewSearchParams | null) {
-  return (
+  return !sandbox2LegacyPreviewDisabled() && (
     params?.review === "new" &&
     Boolean(params.key) &&
     Boolean(process.env.DYDD_REVIEW_TOKEN) &&

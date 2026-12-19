@@ -3,6 +3,7 @@ const assert=require('node:assert/strict'),load=require('../scripts/fruitlife-te
 let owner=true,ready=false,eligibilityReads=0;
 const state={progress:[],legacyCourses:[],legacyJourney:false,awards:[]};
 const mocks={
+ '@/lib/trails/anonymous-review':{anonymousCourseReview:async()=>false},
  '@/lib/commerce/sandbox2-owner-access':{sandbox2OwnerRuntime:()=>true,hasSandbox2OwnerAccess:async()=>owner},
  '@/lib/commerce/account-access':{},'@/lib/spiritual-gifts/course-state':{},
  '@/lib/supabase/server':{createSupabaseServerClient:async()=>({auth:{getUser:async()=>({data:{user:{id:'synthetic-review-owner',email:'review@example.invalid'}}})}})},

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifyEmailWebhook } from '@/lib/email/webhook-signature';
-import { sandboxRecipientAllowed } from '@/lib/email/sandbox-policy';
+import { sandboxBetaRecipientAllowed } from '@/lib/email/sandbox-policy';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
 export const runtime = 'nodejs';
 const supported = new Set(['email.sent','email.delivered','email.bounced','email.failed','email.complained','email.delivery_delayed']);
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
     // untagged historical traffic must already belong to this sandbox's ledger.
     const tagged = event.data.tags?.dydd_environment === 'sandbox2' &&
       Array.isArray(event.data.to) && event.data.to.length === 1 &&
-      typeof event.data.to[0] === 'string' && sandboxRecipientAllowed(event.data.to[0]);
+      typeof event.data.to[0] === 'string' && await sandboxBetaRecipientAllowed(event.data.to[0]);
     if (!tagged) {
       const known = await db.from('dydd_email_messages').select('id').eq('provider_id',event.data.email_id).maybeSingle();
       if (known.error) return NextResponse.json({error:'Sandbox message lookup unavailable.'},{status:503});

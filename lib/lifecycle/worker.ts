@@ -1,6 +1,6 @@
 import {reportEmailEligibility} from './report-eligibility';
 import 'server-only';
-import {sandboxJobTransportBlocked} from '@/lib/email/sandbox-policy';
+import {sandboxBetaJobTransportBlocked} from '@/lib/email/sandbox-policy';
 import {createSupabaseAdminClient} from '@/lib/supabase/admin';
 import {sendResendEmail} from '@/lib/email/resend';
 import {getAssessmentSnapshotsForUser} from '@/lib/assessments/student-context';
@@ -256,7 +256,7 @@ export async function runLifecycleWorker({limit=10}:{limit?:number}={}){
     else {await finish({status:'skipped',error_message:fence.stop});skipped++;}
     continue;
    }
-   if(sandboxJobTransportBlocked(j.email,j.context.sourceCreatedAt||j.created_at)){
+   if(await sandboxBetaJobTransportBlocked(j.email,j.context.sourceCreatedAt||j.created_at)){
     await finish({status:'sandbox_ready',error_message:'Eligibility verified; sandbox delivery guard prevented provider request.'});sandboxReady++;continue;
    }
    const text=j.body+(optional?`\n\nEmail preferences / unsubscribe from this category: ${unsubscribe}\nStop all optional email: ${appBase()}/email-preferences?token=${globalToken}`:''),html=lifecycleHtml(j.subject,text);

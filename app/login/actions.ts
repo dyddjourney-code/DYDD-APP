@@ -1,24 +1,18 @@
 "use server";
 
 import {createHash} from "node:crypto";
-import { signedInAccountDestination } from "@/lib/commerce/account-access";
+import { safeAccountReturn, signedInAccountDestination } from "@/lib/commerce/account-access";
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
-import { sandboxRecipientAllowed } from "@/lib/email/sandbox-policy";
+import { sandboxBetaRecipientAllowed } from "@/lib/email/sandbox-policy";
 
 const productionAppUrl = "https://dydd-online-school.vercel.app";
 
 function safeNextPath(value: FormDataEntryValue | string | null | undefined) {
-  const next = String(value ?? "").trim();
-
-  if (!next.startsWith("/") || next.startsWith("//")) {
-    return "/hq";
-  }
-
-  return next;
+  return safeAccountReturn(typeof value==='string'?value:undefined);
 }
 
 function loginRedirect(message: string, next = "/hq", mode?: "signin" | "signup" | "recovery"): never {
@@ -63,8 +57,8 @@ function getAppBaseUrl(requestHeaders: Headers) {
 
 export async function signInWithMagicLink(formData: FormData) {
   if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" &&
-      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !sandboxRecipientAllowed(String(formData.get("email") ?? "")))) {
-    loginRedirect("Sandbox email is restricted to the configured test inbox. Use your separate sandbox password account.", safeNextPath(formData.get("next")), "signin");
+      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxBetaRecipientAllowed(String(formData.get("email") ?? "")))) {
+    loginRedirect("Sandbox email is available only to the owner and invited beta testers. Use your invited email or existing sandbox password account.", safeNextPath(formData.get("next")), "signin");
   }
   const next = safeNextPath(formData.get("next"));
   const email = String(formData.get("email") ?? "")
@@ -171,8 +165,8 @@ export async function createPasswordAccount(formData: FormData) {
     loginRedirect("The passwords do not match.", next, "signup");
   }
 
-  if(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" && !sandboxRecipientAllowed(email)) {
-    loginRedirect("Account creation is restricted to approved sandbox addresses.",next,"signup");
+  if(process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" && !await sandboxBetaRecipientAllowed(email)) {
+    loginRedirect("Account creation is available to invited Sandbox2 beta testers. Ask the owner to invite this exact email first.",next,"signup");
   }
   const requestHeaders = await headers();
   const appBaseUrl = getAppBaseUrl(requestHeaders);
@@ -246,8 +240,8 @@ export async function signInWithPassword(formData: FormData) {
 
 export async function requestPasswordReset(formData: FormData) {
   if (process.env.NEXT_PUBLIC_DYDD_ENVIRONMENT === "sandbox" &&
-      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !sandboxRecipientAllowed(String(formData.get("email") ?? "")))) {
-    loginRedirect("Sandbox email is restricted to the configured test inbox. Use your separate sandbox password account.", safeNextPath(formData.get("next")), "signin");
+      (process.env.DYDD_SANDBOX_AUTH_EMAIL_ENABLED !== "true" || !await sandboxBetaRecipientAllowed(String(formData.get("email") ?? "")))) {
+    loginRedirect("Sandbox email is available only to the owner and invited beta testers. Use your invited email or existing sandbox password account.", safeNextPath(formData.get("next")), "signin");
   }
   const next = safeNextPath(formData.get("next"));
   const email = String(formData.get("email") ?? "").trim().toLowerCase();

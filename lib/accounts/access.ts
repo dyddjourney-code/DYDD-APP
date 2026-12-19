@@ -9,5 +9,5 @@ export async function canReadAccounts(params?: OwnerPreviewParams) {
   if (isOwnerPreviewRequest(params)) return true;
   const db = await createSupabaseServerClient();
   const { data: { user }, error } = await db.auth.getUser();
-  return !error && Boolean(user) && isDyddAdminEmail(user?.email);
+  return !error && Boolean(user?.email_confirmed_at) && !user?.is_anonymous && isDyddAdminEmail(user?.email);
 }

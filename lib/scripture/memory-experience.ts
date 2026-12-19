@@ -1,15 +1,8 @@
 /** Browser-only memory practice. No service worker, server scheduler or account writes. */
-export type Palette = 'forest' | 'daylight' | 'campfire' | 'fieldnotes';
-export const palettes: {id:Palette; name:string; detail:string}[] = [
- {id:'forest',name:'Forest night',detail:'Dark / deep pine + brass'},
- {id:'daylight',name:'Daylight',detail:'Light / ivory + evergreen'},
- {id:'campfire',name:'Campfire',detail:'Mixed / charcoal + warm parchment'},
- {id:'fieldnotes',name:'Field notes',detail:'Mixed / pale canvas + forest card'},
-];
 export type Recurrence = 'once' | 'daily' | 'weekdays' | 'weekly' | 'random';
 export type Schedule = { id:string; start:string; time:string; recurrence:Recurrence; next:number; enabled:boolean; zone:string };
 export type Challenge = { category:string; target:number; completed:string[]; started:string };
-export type Invite = {v:1; category:string; target:number; palette:Palette};
+export type Invite = {v:1; category:string; target:number};
 export function nextOccurrence(schedule:Pick<Schedule,'start'|'time'|'recurrence'>, after:number, random= Math.random):number|null {
  const first=new Date(`${schedule.start}T${schedule.time}:00`);
  if(!Number.isFinite(first.getTime()))return null;
@@ -24,10 +17,11 @@ export function nextOccurrence(schedule:Pick<Schedule,'start'|'time'|'recurrence
  }
  return null;
 }
+// V1 links may contain a legacy palette. It is deliberately ignored, not required.
 export function parseInvite(hash:string,categories:string[]):Invite|null{
- try{const encoded=new URLSearchParams(hash.replace(/^#/, '')).get('challenge');if(!encoded||encoded.length>1200)return null;const v=JSON.parse(encoded);if(v.v!==1||!['all',...categories].includes(v.category)||!Number.isInteger(v.target)||v.target<1||v.target>47||!palettes.some(p=>p.id===v.palette))return null;return {v:1,category:v.category,target:v.target,palette:v.palette};}catch{return null;}
+ try{const encoded=new URLSearchParams(hash.replace(/^#/, '')).get('challenge');if(!encoded||encoded.length>1200)return null;const v=JSON.parse(encoded);if(v.v!==1||!['all',...categories].includes(v.category)||!Number.isInteger(v.target)||v.target<1||v.target>47)return null;return {v:1,category:v.category,target:v.target};}catch{return null;}
 }
-export function inviteUrl(origin:string,invite:Invite){return `${origin}/outfitter/scripture-memory#challenge=${encodeURIComponent(JSON.stringify(invite))}`;}
+export function inviteUrl(origin:string,invite:Invite){return `${origin}/outfitter/scripture-memory#challenge=${encodeURIComponent(JSON.stringify({v:invite.v,category:invite.category,target:invite.target}))}`;}
 const icsEscape=(s:string)=>s.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
 export function calendarFile(schedule:Schedule,url:string){
  if(schedule.recurrence==='random')throw Error('Random checks run in this browser, not in your calendar.');

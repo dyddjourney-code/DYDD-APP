@@ -22,7 +22,7 @@ export function ProfileAppearance({ preview = false }: { preview?: boolean }) {
   }
   return <details className="profile-appearance profile-account-section" aria-labelledby="appearance-title" aria-busy={busy}>
     <summary><span><small>Your preferred look</small><strong id="appearance-title">Appearance</strong></span><span className="profile-disclosure-mark" aria-hidden="true">+</span></summary>
-    <div className="profile-account-body"><p>Choose the look of your classes, Passport and Circles. {preview ? 'Preview these looks without changing an account.' : 'Your saved choice follows your account across devices.'}</p>
+    <div className="profile-account-body"><p>Choose one look for your account: classes, Passport, Circles, Scripture Memory and Gathering Guide. {preview ? 'Preview these looks without changing an account.' : 'Your saved choice follows your account across devices.'}</p>
     <fieldset disabled={busy}><legend>Choose an appearance</legend><div className="appearance-options">{appearancePalettes.map(p => <button type="button" key={p.id} aria-pressed={appearance === p.id} onClick={() => void choose(p.id)} className="appearance-option" data-appearance-option={p.id}>
       <span className="appearance-miniature" aria-hidden="true" style={{ background: p.surface, color: p.text, borderColor: p.line }}><span style={{ background: p.card, color: p.cardtext }}>DYDD · Passport</span><span>One faithful step.</span><span style={{ background: p.panel, color: p.quiet }}>Your journey, in view.</span><i style={{ background: p.accent }} /></span>
       <strong>{p.name}{p.id === 'fieldnotes' ? ' · Default' : ''}</strong><small>{p.detail}</small><span className="appearance-selected">{appearance === p.id ? 'Selected' : 'Choose'}</span>

@@ -26,3 +26,16 @@ Personalized primary/secondary labels must come from the authenticated learnerâ€
 saved DesignID assessment; never hardcode the owner-preview example. Preserve
 lesson text, matrix cells, and stable response keys unless explicitly authorized.
 See `docs/journey-identity-expertise-followup-2026-10-23.md` for release evidence.
+
+
+# Single account appearance rule (2026-12-19)
+
+Profile is the sole palette selector for every account surface: classes, Passport,
+Circles, Scripture Memory, Gathering Guide, and future account tools. Read
+`useAppearance` / canonical `appearancePalettes`; use `--app-*` tokens in CSS.
+Never introduce tool-specific palette state, storage, selectors or invitation
+overrides. Ignore legacy memory/Gathering palette fields without discarding
+study, progress, challenge, reminder or group data; old challenge links must
+remain valid. Exports use the same canonical appearance metadata. Preserve
+semantic assessment/reflection colors and original artwork/badges; these are
+not cosmetic account palettes. Sandbox2-only release guard remains mandatory.

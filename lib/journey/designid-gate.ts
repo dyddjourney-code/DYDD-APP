@@ -1,3 +1,4 @@
+import { newestSnapshotsFirst, snapshotCompletedAt } from "@/lib/assessments/snapshot-order";
 import type { AssessmentSnapshotSummary } from '@/lib/assessments/student-context';
 import { savedAssessmentComplete } from '@/lib/passport/evidence';
 
@@ -8,10 +9,8 @@ const object = (value: unknown): Record<string, unknown> => value && typeof valu
 export function finiteSavedDesignIdScore(value: unknown) {
  return (typeof value === 'number' || typeof value === 'string' && value.trim() !== '') && Number.isFinite(Number(value));
 }
-export function journeyCompletedAt(snapshot: AssessmentSnapshotSummary) {
- return snapshot.source_submitted_at && Number.isFinite(Date.parse(snapshot.source_submitted_at)) ? snapshot.source_submitted_at : snapshot.created_at;
-}
-const newestCompletedFirst=(a:AssessmentSnapshotSummary,b:AssessmentSnapshotSummary)=>(Date.parse(journeyCompletedAt(b))||0)-(Date.parse(journeyCompletedAt(a))||0) || (Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0) || b.id.localeCompare(a.id);
+export const journeyCompletedAt = snapshotCompletedAt;
+const newestCompletedFirst = newestSnapshotsFirst;
 export function completedJourneyDesignId(snapshots: AssessmentSnapshotSummary[]) {
  return [...snapshots].sort(newestCompletedFirst).find(snapshot => {
   if(snapshot.assessment_type !== 'designid' || !savedAssessmentComplete(snapshot,snapshots))return false;

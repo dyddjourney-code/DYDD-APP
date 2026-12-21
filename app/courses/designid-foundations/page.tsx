@@ -1,3 +1,4 @@
+import { courseAssessmentReport } from "@/lib/trails/course-assessment-report";
 import { completedJourneyDesignId } from "@/lib/journey/designid-gate";
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { designIdAuthoredLessons } from "@/lib/courses/designid-authored-lessons";
@@ -56,8 +57,9 @@ export default async function DesignIdCoursePage({
     (user
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
       : { all: [], latest: [] });
+  const completedAssessmentReport = await courseAssessmentReport(savedAssessmentReport, user ?? {id:"",email:""});
   const journeySaved = query?.from === "journey" ? completedJourneyDesignId(savedAssessmentReport.all) : undefined;
-  const assessmentReport = query?.from === "journey" ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : savedAssessmentReport;
+  const assessmentReport = query?.from === "journey" ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : completedAssessmentReport;
   await requireTrailCourseAssessment({
     slug: "designid-foundations",
     snapshots: assessmentReport.all,

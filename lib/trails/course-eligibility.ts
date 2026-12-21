@@ -1,3 +1,4 @@
+import { newestSnapshotsFirst, snapshotCompletedAt } from "@/lib/assessments/snapshot-order";
 import 'server-only';
 import type { AssessmentSnapshotSummary } from '@/lib/assessments/student-context';
 import { createSupabaseAdminClient } from '@/lib/supabase/admin';
@@ -21,12 +22,9 @@ function legacySelfReport(s: AssessmentSnapshotSummary): boolean {
   return Boolean(summary?.Report_Mode === 'SELF_ONLY' && Number(scores?.Observer_Count) === 0 &&
     Number(scores?.Response_Count) === 1 && (summary.Report_Date || summary.Most_Visible_Fruit || summary.Most_Visible_Fruit_List));
 }
-export function reportCompletedAt(s: AssessmentSnapshotSummary): string {
-  return s.source_submitted_at && Number.isFinite(Date.parse(s.source_submitted_at)) ? s.source_submitted_at : s.created_at;
-}
+export const reportCompletedAt = snapshotCompletedAt;
 export function newestCourseReports(snapshots: AssessmentSnapshotSummary[]): AssessmentSnapshotSummary[] {
-  const time = (s: AssessmentSnapshotSummary) => Date.parse(reportCompletedAt(s)) || 0;
-  return [...snapshots].sort((a,b) => time(b) - time(a) || (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0) || b.id.localeCompare(a.id));
+  return [...snapshots].sort(newestSnapshotsFirst);
 }
 /** No alias claims or email-only session lookup at this privileged boundary.
  * Only this user's rows or an unclaimed exact-email participant are eligible. */

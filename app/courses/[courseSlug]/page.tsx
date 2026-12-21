@@ -1,3 +1,4 @@
+import { courseAssessmentReport } from "@/lib/trails/course-assessment-report";
 import { completedJourneyGifts } from "@/lib/journey/designid-gate";
 import { anonymousCourseReview } from "@/lib/trails/anonymous-review";
 import { sandbox2OwnerRuntime } from "@/lib/commerce/sandbox2-owner-access";
@@ -112,11 +113,12 @@ export default async function LearningCoursePage({
     (user
       ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
       : { all: [], latest: [] });
+  const completedAssessmentReport = await courseAssessmentReport(savedAssessmentReport, user ?? {id:"",email:""});
   const journeySaved = query?.from === "journey" && isSpiritualGifts ? completedJourneyGifts(savedAssessmentReport.all) : undefined;
-  const assessmentReport = query?.from === "journey" && isSpiritualGifts ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : savedAssessmentReport;
+  const assessmentReport = query?.from === "journey" && isSpiritualGifts ? {all:savedAssessmentReport.all,latest:journeySaved?[journeySaved]:[]} : completedAssessmentReport;
   const accessReport =
     course.slug === "designpd-alignment" && reviewReport && user
-      ? await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email))
+      ? await courseAssessmentReport(await getAssessmentSnapshotsForUser(user.id, normalizeEmail(user.email)), user)
       : assessmentReport;
   await requireTrailCourseAssessment({
     allowIntroduction: spiritualPrototype,

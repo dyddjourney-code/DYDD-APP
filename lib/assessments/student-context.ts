@@ -1,3 +1,4 @@
+import { newestSnapshotsFirst } from "@/lib/assessments/snapshot-order";
 import { importVerifiedHistory } from "@/lib/assessments/verified-history";
 import { savedDesignPdTendencies } from "@/lib/designpd/tendencies";
 import { canonicalDesignIdShadow } from "@/lib/designid/shadow";
@@ -64,7 +65,7 @@ export function displayDateTime(value: string | null) {
 export function latestByAssessment(snapshots: AssessmentSnapshotSummary[]) {
   const latest = new Map<string, AssessmentSnapshotSummary>();
 
-  for (const snapshot of snapshots) {
+  for (const snapshot of [...snapshots].sort(newestSnapshotsFirst)) {
     if (!latest.has(snapshot.assessment_type)) {
       latest.set(snapshot.assessment_type, snapshot);
     }
@@ -117,6 +118,8 @@ function snapshotReadableSections(snapshot: AssessmentSnapshotSummary) {
     snapshotSection(snapshot, "scores"),
     giftSummaryFromAppSnapshot(snapshot),
     snapshot.scores ?? {},
+    snapshot.scores?.reportPayload && typeof snapshot.scores.reportPayload === "object" && !Array.isArray(snapshot.scores.reportPayload)
+      ? snapshot.scores.reportPayload as Record<string, unknown> : {},
   ];
 }
 

@@ -1,0 +1,37 @@
+const fs=require('fs'),assert=require('assert/strict'),{createClient}=require('@supabase/supabase-js');
+const secret=n=>JSON.parse(fs.readFileSync('/home/openclaw/.openclaw/secrets/'+n));
+const mgmt=secret('supabase-project.json'),s=secret('dydd-online-school-supabase.json'),t=secret('dydd-online-school-sandbox.json');
+assert.equal(s.ref,'laojrzlqbkmirzcbcnyw');assert.equal(t.ref,'atemrshtshxoqnuevvqu');
+const src=createClient(s.project_url,s.service_role_key),dst=createClient(t.project_url,t.service_role_key);
+const sql=async query=>{const r=await fetch('https://api.supabase.com/v1/projects/'+t.ref+'/database/query',{method:'POST',headers:{Authorization:'Bearer '+mgmt.management_access_token,'Content-Type':'application/json'},body:JSON.stringify({query})});if(!r.ok)throw Error(await r.text());return r.json()};
+const good=r=>{assert.ifError(r.error);return r.data};
+(async()=>{
+ const migration=fs.readFileSync('supabase/migrations/20261221201706_sandbox2_verified_history_import.sql','utf8');
+ if(process.argv.includes('--schema')){console.log(await sql('begin;'+migration+'commit;'));return;}
+ const email='willoughbyhs@gmail.com',id='050822ea-7365-473a-a423-40e711246e0f';
+ const p=good(await src.from('assessment_participants').select('*').eq('normalized_email',email).single());
+ const reports=good(await src.from('assessment_snapshots').select('*').eq('participant_id',p.id));
+ const args={target_user:id,verified_email:email,source_participant:p,source_reports:reports};
+ const before=good(await dst.from('assessment_snapshots').select('*').order('id'));
+ const result=good(await dst.rpc('dydd_s2_import_verified_history',args));assert.equal(result,0);
+ const again=good(await dst.rpc('dydd_s2_import_verified_history',args));assert.equal(again,0);
+ assert.deepEqual(good(await dst.from('assessment_snapshots').select('*').order('id')),before);
+ const denied=await dst.rpc('dydd_s2_import_verified_history',{...args,target_user:'bf8d59a6-69f6-4b30-82ad-fa722c3879a4'});assert(denied.error);
+ const anon=createClient(t.project_url,t.anon_key);assert((await anon.rpc('dydd_s2_import_verified_history',args)).error);
+ const q=v=>"'"+JSON.stringify(v).replaceAll("'","''")+"'::jsonb";
+ const synthetic={...reports[0],id:require('crypto').randomUUID(),source_response_id:'synthetic-rollback-'+Date.now()};
+ const rollback=await sql(`begin;set local role service_role;select public.dydd_s2_import_verified_history('${id}','${email}',${q(p)},${q([synthetic])}) as inserted;rollback;`);
+ assert.equal(rollback[0].inserted,1);
+ assert.deepEqual(good(await dst.from('assessment_snapshots').select('*').order('id')),before);
+ const fixtureUser='c0d84141-5dba-4bcf-a0ed-38672f1aeab1',fixtureEmail='dydd-runtime-qa-7c7729e6-6d1d-4e03-a1ab-ee162ef99960@example.com';
+ const fixtureP={...p,id:require('crypto').randomUUID(),user_id:null,normalized_email:fixtureEmail,display_name:'Synthetic rollback history fixture',dydd_participant_key:null};
+ const fixtureR={...synthetic,id:require('crypto').randomUUID(),participant_id:fixtureP.id,user_id:null,source:'synthetic-history-rollback',scores:{synthetic:true},source_response_id:'fixture-'+Date.now()};
+ const fixtureCall=`select public.dydd_s2_import_verified_history('${fixtureUser}','${fixtureEmail}',${q(fixtureP)},${q([fixtureR])})`;
+ const fixture=await sql(`begin;set local role service_role;insert into public.dydd_s2_beta_invitations(environment,recipient_email,recipient_name,redeemed_by,redeemed_at) values('sandbox2','${fixtureEmail}','Synthetic rollback only','${fixtureUser}',now());${fixtureCall};${fixtureCall} as replay_inserted;rollback;`);
+ const duplicateR={...fixtureR,id:require('crypto').randomUUID()};
+ const legacy=await sql(`begin;set local role service_role;insert into public.dydd_s2_beta_invitations(environment,recipient_email,recipient_name,redeemed_by,redeemed_at) values('sandbox2','${fixtureEmail}','Synthetic rollback only','${fixtureUser}',now());${fixtureCall};update public.assessment_snapshots set user_id=null where id='${fixtureR.id}';${fixtureCall};select public.dydd_s2_import_verified_history('${fixtureUser}','${fixtureEmail}',${q(fixtureP)},${q([duplicateR])}) as duplicate_inserted;rollback;`);
+ assert.equal(legacy[0].duplicate_inserted,0);
+ assert.equal(fixture[0].replay_inserted,0);assert.deepEqual(await dst.from('assessment_snapshots').select('*').order('id').then(r=>good(r)),before);
+ const perms=await sql("select has_function_privilege('anon','public.dydd_s2_import_verified_history(uuid,text,jsonb,jsonb)','execute') anon,has_function_privilege('authenticated','public.dydd_s2_import_verified_history(uuid,text,jsonb,jsonb)','execute') authenticated;");assert.equal(perms[0].anon,false);assert.equal(perms[0].authenticated,false);
+ const out={status:'PASS',existingReports:reports.length,replayInserted:result,secondReplayInserted:again,wrongTargetDenied:true,anonymousDenied:true,authenticatedExecuteDenied:true,rollbackInsert:1,newAccountRollbackReplayInserted:0,legacyUnownedReplayAndLogicalDuplicate:true,liveRowsUnchanged:true};fs.writeFileSync('outputs/verified-history-20261221/checks.json',JSON.stringify(out,null,2));console.log(out);
+})().catch(e=>{console.error(e.message);process.exitCode=1});

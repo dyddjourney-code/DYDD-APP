@@ -1,3 +1,4 @@
+import { importVerifiedHistory } from "@/lib/assessments/verified-history";
 import { savedDesignPdTendencies } from "@/lib/designpd/tendencies";
 import { canonicalDesignIdShadow } from "@/lib/designid/shadow";
 import { normalizeEmail, participantEmailCandidates } from "@/lib/identity/email";
@@ -261,7 +262,11 @@ export async function findOrAttachParticipant(userId: string, email: string) {
 
   // An authenticated account is not the owner of every Gmail delivery alias.
   // Canonical aliases remain available to explicit administrative matching, not claims.
-  const emailCandidates = [normalizeEmail(email)].filter(Boolean);
+  const identity = await supabaseAdmin.auth.admin.getUserById(userId);
+  const verifiedUser = identity.data?.user;
+  if (identity.error || !verifiedUser?.email_confirmed_at || verifiedUser.is_anonymous ||
+      normalizeEmail(verifiedUser.email) !== normalizeEmail(email)) return null;
+  const emailCandidates = [normalizeEmail(verifiedUser.email)].filter(Boolean);
 
   if (!emailCandidates.length) {
     return null;
@@ -299,6 +304,7 @@ export async function getAssessmentSnapshotsForUser(
   userId: string,
   email: string,
 ) {
+  try { await importVerifiedHistory(userId); } catch { console.error("Verified historical report import deferred; local reports preserved."); }
   const participantId = await findOrAttachParticipant(userId, email);
   const supabaseAdmin = createSupabaseAdminClient();
   const query = supabaseAdmin

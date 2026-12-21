@@ -1,0 +1,8 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),ts=require('typescript'),{createClient}=require('@supabase/supabase-js');
+const secret=n=>JSON.parse(fs.readFileSync('/home/openclaw/.openclaw/secrets/'+n)),src=secret('dydd-online-school-supabase.json'),dst=secret('dydd-online-school-sandbox.json');
+const target=createClient(dst.project_url,dst.service_role_key,{global:{headers:{'x-dydd-app':'sandbox2'}},auth:{persistSession:false,autoRefreshToken:false}}),exports_={};
+let sourceReads=0;const wrappedCreate=(...args)=>{sourceReads++;return createClient(...args)};
+const ctx={exports:exports_,process:{env:{DYDD_HISTORY_SOURCE_SERVICE_ROLE_KEY:src.service_role_key}},fetch,AbortSignal,console,require:n=>n==='server-only'?{}:n==='react'?{cache:f=>f}:n==='@supabase/supabase-js'?{createClient:wrappedCreate}:n.includes('supabase/admin')?{createSupabaseAdminClient:()=>target}:{betaRuntime:()=>true}};
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/assessments/verified-history.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,ctx);
+const rows=async()=>{const r=await target.from('assessment_snapshots').select('*').order('id');assert.ifError(r.error);return r.data};
+(async()=>{const before=await rows();await exports_.importVerifiedHistory('050822ea-7365-473a-a423-40e711246e0f');assert.equal(sourceReads,1);await exports_.importVerifiedHistory('bf8d59a6-69f6-4b30-82ad-fa722c3879a4');assert.equal(sourceReads,1,'No source access for uninvited account');assert.deepEqual(await rows(),before);console.log('PASS actual server module / trusted Auth / exact source lookup / service RPC; existing15 unchanged; uninvited account no source read.');})();
